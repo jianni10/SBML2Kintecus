@@ -361,7 +361,7 @@ INTERFACE NOTES
 28. (2026-11-23) -INT:5 is slow on the TIME repro (17 s against 1 s on -INT:1/2/4): DASPK writes about 10,000
     "DASPK-- TOUT TOO CLOSE TO T" warnings. Same on the 11-12 build, so not caused by TIME02.
 29. (2026-11-28, Lua build md5 30ef0beb...) -LUA:script:<number> (a call spacing instead of a time file) is not
-    honored: the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
+    implemented yet (J. Ianni, 2026-11-28): the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
     at 699/1100; with -LUA:enzyme_pert.lua:lua_times.txt it is exact (2e-16 against the workbook's CONC sheet).
 30. (2026-11-28) With a Lua time list, Kintecus sometimes stops stopping at the listed times and ignores
     -obeymaxint: BIOMD0000000493's deck with a do-nothing script writes 0, 0.3, 0.6, 0.9, 1.2, 1017.29, 3000 with
