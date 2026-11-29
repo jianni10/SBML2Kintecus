@@ -63,6 +63,11 @@ PROFILE_FORMAT = os.environ.get("KIN_PROFILE_FORMAT", "pairs")   # "pairs": Time
 PAIR_MAX = 1000        # pairs per Constant File (dimension 1052; largest file in the collection: 7 pairs)
 SPLIT_LONG = os.environ.get("KIN_SPLIT", "1") == "1"   # rate too long for one line -> several lines
 UNROLL = os.environ.get("KIN_UNROLL", "1") == "1"   # time-determined events -> time events
+# state-triggered events -> a Lua script called by Kintecus between steps (-LUA:EVENTS.LUA:LUATIMES.TXT, Kintecus
+# build of 2026-11-28 or later). Off by default; when on, ALL events of such a model go to the script.
+LUA_EVENTS = os.environ.get("KIN_LUA_EVENTS", "0") in ("1", "all")
+LUA_ALL = os.environ.get("KIN_LUA_EVENTS", "0") == "all"      # every model with events: all events to Lua
+LUA_FILE, LUA_TIMES_FILE, LUA_MAX_TIMES = "EVENTS.LUA", "LUATIMES.TXT", 10000
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
@@ -761,6 +766,8 @@ class Converter:
         self.time_used = False
         self.switches = {}                 # (t0, up) -> kintecus name
         self.tswitches = {}                # (v0, ((t, v), ...)) -> kintecus name (time-only conditions, tswitch)
+        self.lua_events = []               # events handled by the Lua script (KIN_LUA_EVENTS)
+        self.lua_targets = set()           # their assignment targets
 
     def flag(self, sev, text):
         if (sev, text) not in self.flags:
@@ -871,7 +878,7 @@ class Converter:
                 continue
             if sid in self.arule:
                 continue                     # defined by an assignment rule, not integrated
-            if sid in self.changed_by_event:
+            if sid in self.changed_by_event and sid not in self.lua_targets:
                 self.flag("info", f"'{sid}' goes below zero in the SBML but is changed by events; not shifted")
                 continue
             if sid in self.spec and sid not in self.rrule:
@@ -899,7 +906,7 @@ class Converter:
         """Decide which SBML species / parameters become Kintecus species."""
         self.pseudo = {}
         self.events = self.parse_events()
-        self.changed_by_event = {a for ev in self.events for a in ev["assign"]}
+        self.changed_by_event = {a for ev in self.events for a in ev["assign"]} | self.lua_targets
         self.pseudo = {}       # sbml id (parameter) -> kintecus name
         for pid in self.par:
             if pid in self.rrule or pid in self.changed_by_event:
@@ -964,6 +971,10 @@ class Converter:
 
     # events --------------------------------------------------------------------
     def parse_events(self):
+        if LUA_ALL and self.m.getNumEvents():
+            self.lua_events = list(self.m.getListOfEvents())
+            self.lua_targets = {a.getVariable() for e in self.lua_events for a in e.getListOfEventAssignments()}
+            return []
         if UNROLL and self.m.getNumEvents():
             plain = True
             for ev in self.m.getListOfEvents():
@@ -976,6 +987,19 @@ class Converter:
                     return self.unroll_events()
                 except _TD as ex:
                     self.flag("info", f"events not unrolled as time events ({ex})")
+        if LUA_EVENTS and self.m.getNumEvents():
+            plain = True
+            for ev in self.m.getListOfEvents():
+                try:
+                    self.time_trigger(ev.getTrigger().getMath() if ev.isSetTrigger() else None)
+                    if ev.isSetDelay() and not MathConv(self.resolver())(ev.getDelay().getMath()).is_Number:
+                        raise Unsupported("state-dependent delay")
+                except Unsupported:
+                    plain = False
+            if not plain:
+                self.lua_events = list(self.m.getListOfEvents())
+                self.lua_targets = {a.getVariable() for e in self.lua_events for a in e.getListOfEventAssignments()}
+                return []
         out = []
         for ev in self.m.getListOfEvents():
             eid = ev.getId() or "event"
@@ -1803,6 +1827,284 @@ class Converter:
             self.flag("partial", f"{len(self.ofiles)} profile files exceed the GUI's 10 O_ file limit")
         return col7
 
+
+    # Lua events (KIN_LUA_EVENTS) ---------------------------------------------------
+    def lua_num(self, v):
+        v = float(v)
+        if math.isnan(v):
+            return "(0/0)"
+        if math.isinf(v):
+            return "math.huge" if v > 0 else "(-math.huge)"
+        out = repr(v)
+        return f"({out})" if v < 0 else out
+
+    def lua_state(self, sid):
+        """Lua expression for the SBML value of a Kintecus state: C[ix[k]] (minus its shift)."""
+        k = self.lua_ix.setdefault(self.kname[sid], len(self.lua_ix) + 1)
+        sh = self.offset.get(sid)
+        return f"(C[ix[{k}]] - {self.lua_num(sh)})" if sh else f"C[ix[{k}]]"
+
+    def lua_name(self, name, depth):
+        if name in self.arule:
+            if depth > 50:
+                raise Unsupported("assignment rule recursion")
+            return "(" + self.lua_expr(self.arule[name].getMath(), depth + 1) + ")"
+        if name in self.spec:
+            s = self.spec[name]
+            if name in self.kname and (name in self.varying or name in self.lua_targets or name in self.rrule):
+                e = self.lua_state(name)
+            else:
+                v0 = self.init.get(name)
+                if v0 is None:
+                    v0 = (s.getInitialConcentration() if s.isSetInitialConcentration() else
+                          s.getInitialAmount() / self.vol(s.getCompartment()) if s.isSetInitialAmount() else 0.0)
+                e = self.lua_num(v0)
+            return f"({e} * {self.lua_num(self.vol(s.getCompartment()))})" if s.getHasOnlySubstanceUnits() else e
+        if name in self.pseudo:
+            return self.lua_state(name)
+        if name in self.par:
+            v = self.init.get(name, self.par[name].getValue())
+            if v is None or not math.isfinite(float(v)):
+                raise Unsupported(f"parameter '{name}' has no finite value")
+            return self.lua_num(v)
+        if name in self.comp:
+            if name in self.lua_targets:
+                raise Unsupported(f"event changes compartment '{name}'")
+            return self.lua_num(self.vol(name))
+        raise Unsupported(f"symbol '{name}' in an event")
+
+    def lua_expr(self, n, depth=0):
+        """libSBML AST -> Lua expression (numbers and booleans); C = K.conc, t = K.time."""
+        T = n.getType()
+        L = libsbml
+        kids = [self.lua_expr(n.getChild(i), depth) for i in range(n.getNumChildren())]
+        bin_ops = {L.AST_RELATIONAL_LT: "<", L.AST_RELATIONAL_GT: ">", L.AST_RELATIONAL_LEQ: "<=",
+                   L.AST_RELATIONAL_GEQ: ">=", L.AST_RELATIONAL_EQ: "==", L.AST_RELATIONAL_NEQ: "~="}
+        fun1 = {L.AST_FUNCTION_ABS: "math.abs", L.AST_FUNCTION_EXP: "math.exp", L.AST_FUNCTION_LN: "math.log",
+                L.AST_FUNCTION_FLOOR: "math.floor", L.AST_FUNCTION_CEILING: "math.ceil", L.AST_FUNCTION_SIN: "math.sin",
+                L.AST_FUNCTION_COS: "math.cos", L.AST_FUNCTION_TAN: "math.tan", L.AST_FUNCTION_ARCSIN: "math.asin",
+                L.AST_FUNCTION_ARCCOS: "math.acos", L.AST_FUNCTION_ARCTAN: "math.atan"}
+        if T in (L.AST_INTEGER,):
+            return self.lua_num(n.getInteger())
+        if T in (L.AST_REAL, L.AST_REAL_E):
+            return self.lua_num(n.getReal())
+        if T == L.AST_RATIONAL:
+            return self.lua_num(n.getNumerator() / n.getDenominator())
+        if T == L.AST_NAME_TIME:
+            return "t"
+        if T == L.AST_NAME_AVOGADRO:
+            return self.lua_num(6.02214179e23)
+        if T == L.AST_NAME:
+            return self.lua_name(n.getName(), depth)
+        if T == L.AST_CONSTANT_PI:
+            return "math.pi"
+        if T == L.AST_CONSTANT_E:
+            return "math.exp(1)"
+        if T == L.AST_CONSTANT_TRUE:
+            return "true"
+        if T == L.AST_CONSTANT_FALSE:
+            return "false"
+        if T == L.AST_PLUS:
+            return "(" + " + ".join(kids) + ")" if kids else "0"
+        if T == L.AST_MINUS:
+            return f"(-{kids[0]})" if len(kids) == 1 else f"({kids[0]} - {kids[1]})"
+        if T == L.AST_TIMES:
+            return "(" + " * ".join(kids) + ")" if kids else "1"
+        if T == L.AST_DIVIDE:
+            return f"({kids[0]} / {kids[1]})"
+        if T in (L.AST_POWER, L.AST_FUNCTION_POWER):
+            return f"({kids[0]} ^ {kids[1]})"
+        if T == L.AST_FUNCTION_ROOT:
+            return f"({kids[1]} ^ (1 / {kids[0]}))" if len(kids) == 2 else f"math.sqrt({kids[0]})"
+        if T == L.AST_FUNCTION_LOG:
+            return f"(math.log({kids[1]}) / math.log({kids[0]}))" if len(kids) == 2 else f"math.log({kids[0]}, 10)"
+        if T in fun1:
+            return f"{fun1[T]}({kids[0]})"
+        if T == L.AST_FUNCTION_SINH:
+            return f"((math.exp({kids[0]}) - math.exp(-{kids[0]})) / 2)"
+        if T == L.AST_FUNCTION_COSH:
+            return f"((math.exp({kids[0]}) + math.exp(-{kids[0]})) / 2)"
+        if T == L.AST_FUNCTION_TANH:
+            return f"(1 - 2 / (math.exp(2 * {kids[0]}) + 1))"
+        if T == L.AST_RELATIONAL_EQ and n.getNumChildren() == 2 and any(
+                n.getChild(i).getType() == L.AST_NAME_TIME for i in (0, 1)):
+            # time == x holds only at a call that lands on x (libRoadRunner likewise fires it only when one of
+            # its steps lands on x); the call times can carry a 1e-9 hair, so allow 1e-7 relative
+            other = kids[1] if n.getChild(0).getType() == L.AST_NAME_TIME else kids[0]
+            return f"(math.abs(t - {other}) <= 1e-7 * math.max(1, math.abs({other})))"
+        if T in bin_ops:
+            if len(kids) == 2:
+                return f"({kids[0]} {bin_ops[T]} {kids[1]})"
+            return "(" + " and ".join(f"({a} {bin_ops[T]} {b})" for a, b in zip(kids, kids[1:])) + ")"
+        if T == L.AST_LOGICAL_AND:
+            return "(" + " and ".join(kids) + ")" if kids else "true"
+        if T == L.AST_LOGICAL_OR:
+            return "(" + " or ".join(kids) + ")" if kids else "false"
+        if T == L.AST_LOGICAL_NOT:
+            return f"(not {kids[0]})"
+        if T == L.AST_LOGICAL_XOR:
+            return "(" + " ~= ".join(f"(not not {k})" for k in kids) + ")"
+        if T == L.AST_FUNCTION_PIECEWISE:
+            return "pw(" + ", ".join(kids) + ")"
+        if T == getattr(L, "AST_FUNCTION_MAX", -1):
+            return "math.max(" + ", ".join(kids) + ")"
+        if T == getattr(L, "AST_FUNCTION_MIN", -1):
+            return "math.min(" + ", ".join(kids) + ")"
+        raise Unsupported(f"'{libsbml.formulaToL3String(n)[:60]}' in an event")
+
+    def build_lua(self):
+        """Write EVENTS.LUA: every SBML event of the model, checked each time Kintecus calls the script
+        (icall = 1, at the times in LUATIMES.TXT, written by the pack builder)."""
+        self.lua_ix = {}
+        evs = []
+        for e in self.lua_events:
+            eid = e.getId() or f"event{len(evs) + 1}"
+            try:
+                if not e.isSetTrigger() or e.getTrigger().getMath() is None:
+                    raise Unsupported("event without trigger")
+                trig = self.lua_expr(e.getTrigger().getMath())
+                delay = self.lua_expr(e.getDelay().getMath()) if e.isSetDelay() and e.getDelay().getMath() else None
+                vals, sets = [], []
+                for a in e.getListOfEventAssignments():
+                    v = a.getVariable()
+                    if a.getMath() is None:
+                        continue
+                    if v in self.comp:
+                        raise Unsupported(f"event changes compartment '{v}'")
+                    if v in self.arule:
+                        raise Unsupported(f"event target '{v}' has an assignment rule")
+                    if v not in self.kname or not (v in self.spec or v in self.pseudo):
+                        raise Unsupported(f"event target '{v}' is not a Kintecus state")
+                    vals.append(self.lua_expr(a.getMath()))
+                    k = self.lua_ix.setdefault(self.kname[v], len(self.lua_ix) + 1)
+                    w = f"v[{len(vals)}]"
+                    if v in self.spec and self.spec[v].getHasOnlySubstanceUnits():
+                        w = f"{w} / {self.lua_num(self.vol(self.spec[v].getCompartment()))}"
+                    if self.offset.get(v):
+                        w = f"{w} + {self.lua_num(self.offset[v])}"
+                    sets.append((k, w, v))
+                trg = e.getTrigger()
+                evs.append(dict(id=eid, trig=trig, delay=delay, vals=vals, sets=sets,
+                                at_trigger=e.getUseValuesFromTriggerTime() if e.isSetUseValuesFromTriggerTime() else True,
+                                persistent=trg.getPersistent() if trg.isSetPersistent() else True))
+            except Unsupported as ex:
+                self.flag("blocker", f"event '{eid}' not converted to Lua ({ex})")
+        if not evs:
+            self.lua_events = []
+            return
+        names = sorted(self.lua_ix, key=self.lua_ix.get)
+        # trigger values at t = 0 from the deck's initial values (Kintecus first calls the script at the first
+        # LUATIMES time, so init(K) cannot see t = 0)
+        c0 = {r[0]: float(r[1]) for r in self.species_rows}
+        C = [None] + [c0.get(n, 0.0) for n in names]
+
+        def _pw(*a):
+            for k in range(0, len(a) - 1, 2):
+                if a[k + 1]:
+                    return a[k]
+            return a[-1] if len(a) % 2 == 1 else float("nan")
+        prev0 = []
+        for e in evs:
+            py = re.sub(r"C\[ix\[(\d+)\]\]", r"C[\1]", e["trig"].replace("~=", "!=").replace("^", "**")
+                        .replace("math.huge", "float('inf')"))
+            py = re.sub(r"math\.log\(([^()]*), 10\)", r"math.log10(\1)", py)
+            try:
+                prev0.append(bool(eval(py, {"math": math, "pw": _pw}, {"t": 0.0, "C": C})))
+            except Exception:
+                prev0.append(None)
+        L = ["--[[",
+             f" {LUA_FILE} : the SBML events of {self.m.getId() or 'this model'} for Kintecus",
+             " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:LUATIMES.TXT, Kintecus build 2026-11-28 or later)",
+             " --",
+             " Kintecus calls step(K, 1, 0) at every time listed in LUATIMES.TXT. Each call evaluates every",
+             " event trigger from the current concentrations; an event fires when its trigger turns from false",
+             " to true, so it fires at the first call after the SBML firing time (within one LUATIMES spacing).",
+             " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait",
+             " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here.",
+             "]]",
+             "local NAMES = { " + ", ".join(f'"{n}"' for n in names) + " }",
+             "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)",
+             "local prev = nil              -- trigger values at the previous call",
+             "local PREV0 = { " + ", ".join("nil" if v is None else str(v).lower() for v in prev0) +
+             " }   -- trigger values at t = 0 (from the initial values)",
+             "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }",
+             "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)",
+             "  local n, a = select('#', ...), { ... }",
+             "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end",
+             "  if n % 2 == 1 then return a[n] end",
+             "  return 0 / 0",
+             "end",
+             "local EV = {}"]
+        for i, e in enumerate(evs, 1):
+            L.append(f"-- event {i}: {e['id']}")
+            L.append(f"EV[{i}] = {{ at_trigger = {str(e['at_trigger']).lower()}, persistent = {str(e['persistent']).lower()} }}")
+            L.append(f"EV[{i}].trig = function(t, C) return {e['trig']} end")
+            if e["delay"]:
+                L.append(f"EV[{i}].delay = function(t, C) return {e['delay']} end")
+            L.append(f"EV[{i}].vals = function(t, C) return {{ " + ", ".join(e["vals"]) + " } end")
+            body = "; ".join(f"C[ix[{k}]] = {w}" for k, w, _ in e["sets"])
+            L.append(f"EV[{i}].apply = function(C, v) {body} end")
+        L += ["function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0",
+              "  for k, nm in ipairs(NAMES) do",
+              "    ix[k] = K.idx[nm]",
+              "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
+              "  end",
+              "  prev = {}                          -- t = 0 events are already in the initial values",
+              "  for i, e in ipairs(EV) do",
+              "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end",
+              "  end",
+              "end",
+              "function step(K, icall, irxn)",
+              "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end",
+              "  if icall ~= 1 then return 0 end",
+              "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50",
+              "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
+              "  if prev == nil then init(K) return 0 end",
+              "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing",
+              "  local changed = 0",
+              "  local k = 1                           -- delayed events now due",
+              "  while k <= #queue do",
+              "    local q = queue[k]",
+              "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then",
+              "      local e = EV[q.e]",
+              "      e.apply(C, q.v or e.vals(t, C)); changed = 1",
+              "      table.remove(queue, k)",
+              "    else",
+              "      k = k + 1",
+              "    end",
+              "  end",
+              "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time",
+              "    local fire = {}",
+              "    for i, e in ipairs(EV) do",
+              "      local now = e.trig(t, C)",
+              "      if now and not prev[i] then fire[#fire + 1] = i end",
+              "      if not now and not e.persistent then  -- a non-persistent event is cancelled",
+              "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end",
+              "      end",
+              "      prev[i] = now",
+              "    end",
+              "    if #fire == 0 then break end",
+              "    local todo = {}                     -- values of all events fired now, taken before any is applied",
+              "    for _, i in ipairs(fire) do",
+              "      local e = EV[i]",
+              "      local d = e.delay and e.delay(t, C) or 0",
+              "      if d > 0 then",
+              "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }",
+              "      else",
+              "        todo[#todo + 1] = { i, e.vals(t, C) }",
+              "      end",
+              "    end",
+              "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end",
+              "  end",
+              "  return changed",
+              "end"]
+        # Kintecus-Excel O_ sheets: no line may start with '-' (Excel reads a formula) and none may be blank
+        L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
+        self.ofiles.append({"filename": LUA_FILE, "rows": [[x] for x in L]})
+        self.lua_names = names
+        self.flag("info", f"{len(evs)} event(s) written to the Lua script {LUA_FILE} (Kintecus switch "
+                          f"-LUA:{LUA_FILE}:{LUA_TIMES_FILE}, build 2026-11-28 or later)")
+
     # driver ----------------------------------------------------------------------
     def build(self, t_end):
         self.t_end = float(t_end)
@@ -1820,6 +2122,8 @@ class Converter:
                 if self.is_dyn(sid) and abs(prod.get(sid, 0) - reac.get(sid, 0)) > 0:
                     self.reacting_ids.add(sid)
         self.reacting_ids |= {v for v in self.rrule if v in self.spec}
+        self.reacting_any = {sr.getSpecies() for r in self.m.getListOfReactions()
+                             for sr in list(r.getListOfReactants()) + list(r.getListOfProducts())}
         self.varying = set(self.reacting_ids) | {t for t in self.changed_by_event if t in self.spec}
         for r in self.m.getListOfReactions():
             self._retry_unmerged(lambda: self.convert_reaction(r), f"reaction '{r.getId()}'")
@@ -1845,6 +2149,11 @@ class Converter:
                 pin = col7[sid]
             elif sid not in self.rrule and (s.getBoundaryCondition() or s.getConstant() or sid not in self.reacting):
                 pin = num(c0)
+            if sid in self.lua_targets and pin != "No":
+                if s.getBoundaryCondition() and sid in self.reacting_any:
+                    self.flag("blocker", f"event target '{sid}' is a boundary species in reactions (Kintecus would "
+                                         f"consume it once unpinned)")
+                pin = "No"
             if sid in self.offset:
                 sh = self.offset[sid]
                 rows.append((self.kname[sid], float(c0) + sh, "N", pin, f"{s.getName() or sid} + {num(sh)} (shifted state)",
@@ -1853,7 +2162,7 @@ class Converter:
             rows.append((self.kname[sid], c0, "Y", pin, s.getName() or sid, sid))
         for pid, name in self.pseudo.items():
             v0 = self.init.get(pid, self.par[pid].getValue())
-            pin = col7.get(pid, "No" if pid in self.rrule else num(v0))
+            pin = col7.get(pid, "No" if pid in self.rrule or pid in self.lua_targets else num(v0))
             if pid in self.offset:
                 sh = self.offset[pid]
                 rows.append((name, float(v0) + sh, "N", pin, f"parameter {pid} + {num(sh)} (shifted state)",
@@ -1919,6 +2228,8 @@ class Converter:
                          f"OUTC[{self.kname[sid]};-{num(sh)}*{SOURCE}]"))   # factor first: '-source*2' (one-character
                                                                                # factor last) gives Kintecus soft error u82n
         self.species_rows = rows
+        if self.lua_events:
+            self.build_lua()
         if not self.lines:
             self.flag("blocker", "no reactions or rate rules could be converted")
         return self

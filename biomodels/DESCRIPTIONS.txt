@@ -45,14 +45,11 @@ BIOMD0000000006  Tyson1991 - Cell Cycle 2 var
   note: Kintecus matches the SBML within 0.1% (max 0.00033% of peak, worst species u). Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000007  Novak1997 - Cell Cycle
-  pack: BIOMD0000000007.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 370%   deck vs SBML: 370%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.3; 25 SBML reactions -> 55 Kintecus lines, 15 species
-  Kintecus runs: -INT:1: finished, off by 370%; -INT:5: finished, off by 370%
-  note: Kintecus finishes but is off by 370% of peak (worst species Mass). The deck itself is also off (370% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'Start' not converted (state-triggered (not a time >= t0 trigger)); event 'Division' not converted (state-triggered (not a time >= t0 trigger)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'Start' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Division' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000007.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.028%   deck vs SBML: 0.028%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..300 (dynamics), sampling 0.3; 25 SBML reactions -> 55 Kintecus lines, 16 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 25 s, off by 0.028%; -INT:1: finished, off by 370%; -INT:5: finished, off by 370%
+  note: Kintecus matches the SBML within 0.1% (max 0.028% of peak, worst species G2R) with the SBML events run by the Lua script EVENTS.LUA (2 event(s), called every 0.03; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.028% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 370% of peak (worst species Mass). The deck itself is also off (370% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'Start' not converted (state-triggered (not a time >= t0 trigger)); event 'Division' not converted (state-triggered (not a time >= t0 trigger)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000008  Gardner1998 - Cell Cycle Goldbeter
   pack: BIOMD0000000008.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -939,17 +936,11 @@ BIOMD0000000129  Izhikevich2004_SpikingNeurons_inhibitionInducedSpiking
     - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000000130  Izhikevich2004_SpikingNeurons_integrator
-  pack: BIOMD0000000130.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 69.2%   deck vs SBML: 69.2%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..1000 (dynamics), sampling 1; 0 SBML reactions -> 6 Kintecus lines, 5 species
-  Kintecus runs: -INT:1: finished, off by 69.2%; -INT:5: finished, off by 69.2%; -INT:5:10:0: finished, off by 69.2%; -INT:1 (deck before 11-01): finished, off by 69.2%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 69.2%; -INT:1 (deck before 11-01): finished, off by 69.2%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Kintecus finishes but is off by 69.2% of peak (worst species v). The deck itself is also off (69.2% in the independent run), consistent with the unconverted parts below. Not converted (5): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000005' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000130.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.133%   deck vs SBML: 0.133%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..1000 (dynamics), sampling 1; 0 SBML reactions -> 7 Kintecus lines, 6 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 6 s, off by 0.133%; -INT:1: finished, off by 69.2%; -INT:5: finished, off by 69.2%; -INT:5:10:0: finished, off by 69.2%; -INT:1 (deck before 11-01): finished, off by 69.2%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 69.2%; -INT:1 (deck before 11-01): finished, off by 69.2%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: Kintecus matches the SBML within 4% (max 0.133% of peak, worst species p_v) with the SBML events run by the Lua script EVENTS.LUA (5 event(s), called every 0.1; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.133% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 69.2% of peak (worst species v). The deck itself is also off (69.2% in the independent run), consistent with the unconverted parts below. Not converted (5): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000131  Izhikevich2004_SpikingNeurons_reboundBurst
   pack: BIOMD0000000131.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
@@ -972,48 +963,32 @@ BIOMD0000000132  Izhikevich2004_SpikingNeurons_reboundSpike
     - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000000133  Izhikevich2004_SpikingNeurons_resonator
-  pack: BIOMD0000000133.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 39%   deck vs SBML: 39%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..1000 (dynamics), sampling 1; 0 SBML reactions -> 6 Kintecus lines, 5 species
-  Kintecus runs: -INT:1: finished, off by 39%; -INT:5: finished, off by 39%; -INT:1 (deck before 11-01): finished, off by 39%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 39%; -INT:1 (deck before 11-01): finished, off by 39%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Kintecus finishes but is off by 39% of peak (worst species v). The deck itself is also off (39% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000005' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000133.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.921%   deck vs SBML: 0.92%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..1000 (dynamics), sampling 1; 0 SBML reactions -> 7 Kintecus lines, 6 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 14 s, off by 0.921%; -INT:1: finished, off by 39%; -INT:5: finished, off by 39%; -INT:1 (deck before 11-01): finished, off by 39%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 39%; -INT:1 (deck before 11-01): finished, off by 39%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: Kintecus matches the SBML within 4% (max 0.921% of peak, worst species p_u) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.1; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.92% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 39% of peak (worst species v). The deck itself is also off (39% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000134  Izhikevich2004_SpikingNeurons_SpikeLatency
-  pack: BIOMD0000000134.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 99.8%   deck vs SBML: 99.8%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..100 (dynamics), sampling 0.1; 0 SBML reactions -> 7 Kintecus lines, 6 species
-  Kintecus runs: -INT:1: finished, off by 99.8%; -INT:5: finished, off by 99.8%; -INT:1 (deck before 11-01): finished, off by 99.8%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 99.8%; -INT:1 (deck before 11-01): finished, off by 99.8%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Kintecus finishes but is off by 99.8% of peak (worst species v). The deck itself is also off (99.8% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 100 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000134.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.0794%   deck vs SBML: 0.0794%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..100 (dynamics), sampling 0.1; 0 SBML reactions -> 7 Kintecus lines, 6 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 18 s, off by 0.0794%; -INT:1: finished, off by 99.8%; -INT:5: finished, off by 99.8%; -INT:1 (deck before 11-01): finished, off by 99.8%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 99.8%; -INT:1 (deck before 11-01): finished, off by 99.8%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: Kintecus matches the SBML within 0.1% (max 0.0794% of peak, worst species p_v) with the SBML events run by the Lua script EVENTS.LUA (3 event(s), called every 0.01; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.0794% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 99.8% of peak (worst species v). The deck itself is also off (99.8% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 100 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000135  Izhikevich2004_SpikingNeurons_subthresholdOscillations
-  pack: BIOMD0000000135.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 125%   deck vs SBML: 125%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.297619; 0 SBML reactions -> 7 Kintecus lines, 6 species
-  Kintecus runs: -INT:1: finished, off by 125%; -INT:5: finished, off by 125%; -INT:1 (deck before 11-01): finished, off by 125%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 125%; -INT:1 (deck before 11-01): finished, off by 125%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Kintecus finishes but is off by 125% of peak (worst species v). The deck itself is also off (125% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000135.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.707%   deck vs SBML: 0.708%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..300 (dynamics), sampling 0.297619; 0 SBML reactions -> 7 Kintecus lines, 6 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 14 s, off by 0.707%; -INT:1: finished, off by 125%; -INT:5: finished, off by 125%; -INT:1 (deck before 11-01): finished, off by 125%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 125%; -INT:1 (deck before 11-01): finished, off by 125%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: Kintecus matches the SBML within 4% (max 0.707% of peak, worst species p_v) with the SBML events run by the Lua script EVENTS.LUA (3 event(s), called every 0.0330688; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.708% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 125% of peak (worst species v). The deck itself is also off (125% in the independent run), consistent with the unconverted parts below. Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000136  Izhikevich2004_SpikingNeurons_thresholdVariability
-  pack: BIOMD0000000136.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 96%   deck vs SBML: 96%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.3; 0 SBML reactions -> 6 Kintecus lines, 5 species
-  Kintecus runs: -INT:1: finished, off by 96%; -INT:5: finished, off by 96%; -INT:1 (deck before 11-01): finished, off by 96%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 96%; -INT:1 (deck before 11-01): finished, off by 96%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Kintecus finishes but is off by 96% of peak (worst species v). The deck itself is also off (96% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 300 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000136.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.156%   deck vs SBML: 0.156%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..300 (dynamics), sampling 0.3; 0 SBML reactions -> 7 Kintecus lines, 7 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 17 s, off by 0.156%; -INT:1: finished, off by 96%; -INT:5: finished, off by 96%; -INT:1 (deck before 11-01): finished, off by 96%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 96%; -INT:1 (deck before 11-01): finished, off by 96%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: Kintecus matches the SBML within 4% (max 0.156% of peak, worst species p_v) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.03; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.156% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 96% of peak (worst species v). The deck itself is also off (96% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000137  Sedaghat2002_InsulinSignalling_noFeedback
   pack: BIOMD0000000137.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
@@ -1102,16 +1077,11 @@ BIOMD0000000147  ODea2007_IkappaB
   note: Kintecus matches the SBML within 0.1% (max 0.0004% of peak, worst species IkBa_mRNA). Duration 10000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000148  Komarova2003_BoneRemodeling
-  pack: BIOMD0000000148.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 12.3%   deck vs SBML: 12.3%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.3; 6 SBML reactions -> 4 Kintecus lines, 7 species
-  Kintecus runs: -INT:1: finished, off by 12.3%; -INT:5: finished, off by 12.3%
-  note: Kintecus finishes but is off by 12.3% of peak (worst species z). The deck itself is also off (12.3% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 300 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000148.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00046%   deck vs SBML: 2.4e-05%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..300 (dynamics), sampling 0.3; 6 SBML reactions -> 8 Kintecus lines, 9 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 6 s, off by 0.00046%; -INT:1: finished, off by 12.3%; -INT:5: finished, off by 12.3%
+  note: Kintecus matches the SBML within 0.1% (max 0.00046% of peak, worst species z) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.03; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 2.4e-05% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 12.3% of peak (worst species z). The deck itself is also off (12.3% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000149  Kim2007 - Crosstalk between Wnt and ERK pathways
   pack: BIOMD0000000149.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -1181,14 +1151,11 @@ BIOMD0000000157  Zatorsky2006_p53_Model4
   note: Kintecus matches the SBML within 0.1% (max 0.0004% of peak, worst species y0). Duration 100 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000158  Zatorsky2006_p53_Model2
-  pack: BIOMD0000000158.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: inf%   (max |diff| / species peak)   status KINTECUS_FAILED_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..30 (dynamics), sampling 0.03; 6 SBML reactions -> 6 Kintecus lines, 5 species
-  Kintecus runs: -INT:1: FATAL #167; -INT:5: too slow (projected 300 s at t=16.32); -INT:5:10:0: stalled (no output row for 30 s at t=16.47); -INT:1 (deck before 11-01): FATAL #167; -INT:5 (deck before 11-01): finished, off by 97.5%
-  note: Kintecus did not finish within the time limit (-INT:1: FATAL #167; -INT:5: too slow (projected 300 s at t=16.32); -INT:5:10:0: stalled (no output row for 30 s at t=16.47); -INT:1 (deck before 11-01): FATAL #167; -INT:5 (deck before 11-01): finished, off by 97.5%). Independent run of the deck: off by inf% (unconverted parts below). Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 30 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000158.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00097%   deck vs SBML: 0.00039%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..30 (dynamics), sampling 0.03; 6 SBML reactions -> 8 Kintecus lines, 8 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 5 s, off by 0.00097%; -INT:1: FATAL #167; -INT:5: too slow (projected 300 s at t=16.32); -INT:5:10:0: stalled (no output row for 30 s at t=16.47); -INT:1 (deck before 11-01): FATAL #167; -INT:5 (deck before 11-01): finished, off by 97.5%
+  note: Kintecus matches the SBML within 0.1% (max 0.00097% of peak, worst species y0) with the SBML events run by the Lua script EVENTS.LUA (2 event(s), called every 0.003; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.00039% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus did not finish within the time limit (-INT:1: FATAL #167; -INT:5: too slow (projected 300 s at t=16.32); -INT:5:10:0: stalled (no output row for 30 s at t=16.47); -INT:1 (deck before 11-01): FATAL #167; -INT:5 (deck before 11-01): finished, off by 97.5%). Independent run of the deck: off by inf% (unconverted parts below). Not converted (2): event 'event_0000001' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)) Duration 30 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000159  Zatorsky2006_p53_Model1
   pack: BIOMD0000000159.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -1942,16 +1909,11 @@ BIOMD0000000264  Fujita2010_Akt_Signalling_EGFRinhib
   note: Kintecus matches the SBML within 0.1% (max 0.00037% of peak, worst species pS6). Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000265  Conradie2010_RPControl_CellCycle
-  pack: BIOMD0000000265.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 296%   deck vs SBML: 296%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..30 (dynamics), sampling 0.03; 52 SBML reactions -> 96 Kintecus lines, 25 species
-  Kintecus runs: -INT:1: finished, off by 296%; -INT:5: finished, off by 296%
-  note: Kintecus finishes but is off by 296% of peak (worst species MASS). The deck itself is also off (296% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'r31Ifpart1' not converted (state-triggered (not a time >= t0 trigger)); event 'r31Ifpart2' not converted (state-triggered (not a time >= t0 trigger)); event 'divisionEvent' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 30 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'r31Ifpart1' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'r31Ifpart2' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'divisionEvent' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'checkEvent' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000265.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.0631%   deck vs SBML: 0.0627%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..30 (dynamics), sampling 0.03; 52 SBML reactions -> 96 Kintecus lines, 27 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 30 s, off by 0.0631%; -INT:1: finished, off by 296%; -INT:5: finished, off by 296%
+  note: Kintecus matches the SBML within 0.1% (max 0.0631% of peak, worst species CE) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.003; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.0627% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 296% of peak (worst species MASS). The deck itself is also off (296% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'r31Ifpart1' not converted (state-triggered (not a time >= t0 trigger)); event 'r31Ifpart2' not converted (state-triggered (not a time >= t0 trigger)); event 'divisionEvent' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 30 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000266  Voit2003_Trehalose_Cycle
   pack: BIOMD0000000266.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -2174,16 +2136,11 @@ BIOMD0000000296  Balagaddé2008_E_coli_Predator_Prey
   note: Kintecus matches the SBML within 0.1% (max 0.00044% of peak, worst species A2). Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000297  Ciliberto2003_Morphogenesis_Checkpoint
-  pack: BIOMD0000000297.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 599%   deck vs SBML: 599%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..140 (SED-ML), sampling 1; 51 SBML reactions -> 75 Kintecus lines, 21 species
-  Kintecus runs: -INT:1: finished, off by 599%; -INT:5: finished, off by 599%
-  note: Kintecus finishes but is off by 599% of peak (worst species PClb). The deck itself is also off (599% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ...
-  NOT converted:
-    - event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'event_0000005' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000297.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.867%   deck vs SBML: 0.867%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..140 (SED-ML), sampling 1; 51 SBML reactions -> 77 Kintecus lines, 23 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 10 s, off by 0.867%; -INT:1: finished, off by 599%; -INT:5: finished, off by 599%
+  note: Kintecus matches the SBML within 4% (max 0.867% of peak, worst species Swe1) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.05; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.867% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 599% of peak (worst species PClb). The deck itself is also off (599% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000004' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) ...
 ====================================================================================================
 BIOMD0000000298  Leloup1999_CircadianRhythms_Drosophila
   pack: BIOMD0000000298.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -3172,13 +3129,11 @@ BIOMD0000000435  deBack2012 - Lineage Specification in Pancreas Development
   note: Kintecus matches the SBML within 0.1% (max 0.0056% of peak, worst species species_2). Duration 30 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000436  Gupta2009 - Eicosanoid Metabolism
-  pack: BIOMD0000000436.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 94.4%   deck vs SBML: 94.4%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:5 -obeymaxint   0..1000 (dynamics), sampling 1; 22 SBML reactions -> 26 Kintecus lines, 15 species
-  Kintecus runs: -INT:5 (native TIME, 11-23e build): finished, off by 94.3%; -INT:5 (native TIME, 11-23e build): finished, off by 94.3%; -INT:1 (TIME_ pseudo-species): finished, off by 94.4%; -INT:5: finished, off by 94.4%; -INT:5:10:0: finished, off by 94.4%
-  note: Kintecus finishes but is off by 94.4% of peak (worst species HETE). The deck itself is also off (94.4% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 1000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:5: finished, off by 94.3%; -INT:5: finished, off by 94.3%. Time is read as Kintecus TIME in 8 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
-  NOT converted:
-    - event 'event' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000436.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.94%   deck vs SBML: 0.94%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..1000 (dynamics), sampling 1; 22 SBML reactions -> 33 Kintecus lines, 24 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 38 s, off by 0.94%; -INT:5 (native TIME, 11-23e build): finished, off by 94.3%; -INT:5 (native TIME, 11-23e build): finished, off by 94.3%; -INT:1 (TIME_ pseudo-species): finished, off by 94.4%; -INT:5: finished, off by 94.4%; -INT:5:10:0: finished, off by 94.4%
+  note: Kintecus matches the SBML within 4% (max 0.94% of peak, worst species PGD2) with the SBML events run by the Lua script EVENTS.LUA (7 event(s), called every 0.1; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.94% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 94.4% of peak (worst species HETE). The deck itself is also off (94.4% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 1000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:5: finished, off by 94.3%; -INT:5: finished, off by 94.3%. Time is read as Kintecus TIME in 8 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000437  Tseng2012 - Circadian clock of N.crassa
   pack: BIOMD0000000437.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
@@ -3590,14 +3545,11 @@ BIOMD0000000492  Pathak2013 - MAPK activation in response to various biotic stre
   note: Kintecus matches the SBML within 0.1% (max 0.00043% of peak, worst species s7). Duration 100 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000493  Schittler2010 - Cell fate of progenitor cells, osteoblasts or chondrocytes
-  pack: BIOMD0000000493.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 98.7%   deck vs SBML: 98.7%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..3000 (dynamics), sampling 3; 6 SBML reactions -> 9 Kintecus lines, 5 species
-  Kintecus runs: -INT:1: finished, off by 98.7%; -INT:5: finished, off by 98.7%
-  note: Kintecus finishes but is off by 98.7% of peak (worst species O). The deck itself is also off (98.7% in the independent run), consistent with the unconverted parts below. Not converted (2): event '_E0' not converted (state-triggered (not a time >= t0 trigger)); event '_E1' not converted (state-triggered (not a time >= t0 trigger)) Duration 3000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event '_E0' not converted (state-triggered (not a time >= t0 trigger))
-    - event '_E1' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000493.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 1.57%   deck vs SBML: 1.57%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..3000 (dynamics), sampling 3; 6 SBML reactions -> 10 Kintecus lines, 7 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 6 s, off by 1.57%; -INT:1: finished, off by 98.7%; -INT:5: finished, off by 98.7%
+  note: Kintecus matches the SBML within 4% (max 1.57% of peak, worst species C) with the SBML events run by the Lua script EVENTS.LUA (2 event(s), called every 0.3; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 1.57% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 98.7% of peak (worst species O). The deck itself is also off (98.7% in the independent run), consistent with the unconverted parts below. Not converted (2): event '_E0' not converted (state-triggered (not a time >= t0 trigger)); event '_E1' not converted (state-triggered (not a time >= t0 trigger)) Duration 3000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000494  Roblitz2013 - Menstrual Cycle following GnRH analogue administration
   pack: BIOMD0000000494.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -3886,13 +3838,11 @@ BIOMD0000000533  Steckmann2012 - Amyloid beta-protein fibrillogenesis (kinetics 
   note: Kintecus matches the SBML within 0.1% (max 0.00042% of peak, worst species BTX).
 ====================================================================================================
 BIOMD0000000534  Dwivedi2014 - Healthy Volunteer IL6 Model
-  pack: BIOMD0000000534.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 100%   deck vs SBML: 100%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..30000 (dynamics), sampling 30; 71 SBML reactions -> 102 Kintecus lines, 41 species
-  Kintecus runs: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%
-  note: Kintecus finishes but is off by 100% of peak (worst species mwf345ed7a_0622_403c_b816_c8749a2c9ded). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event assignment to 'mwf345ed7a_0622_403c_b816_c8749a2c9ded' not converted (event times need more than 20,001  Duration 30000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event assignment to 'mwf345ed7a_0622_403c_b816_c8749a2c9ded' not converted (event times need more than 20,001 profile points)
+  pack: BIOMD0000000534.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 3.11%   deck vs SBML: 3.11%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..30000 (dynamics), sampling 30; 71 SBML reactions -> 102 Kintecus lines, 41 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 12 s, off by 3.11%; -INT:1: finished, off by 100%; -INT:5: finished, off by 100%
+  note: Kintecus matches the SBML within 4% (max 3.11% of peak, worst species mwf345ed7a0622403cb816c871) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 3; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 3.11% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 100% of peak (worst species mwf345ed7a_0622_403c_b816_c8749a2c9ded). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event assignment to 'mwf345ed7a_0622_403c_b816_c8749a2c9ded' not converted (event times need more than 20,001  Duration 30000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000535  Dwivedi2014 - Crohns IL6 Disease model - Anti-IL6 Antibody
   pack: BIOMD0000000535.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4510,22 +4460,18 @@ BIOMD0000000619  Sluka2016  - Acetaminophen PBPK
   note: Kintecus matches the SBML within 0.1% (max 0.00044% of peak, worst species CVen). Duration 30 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000620  Palmer2014 - Effect of IL-1β-Blocking therapies in T2DM - Disease Condition
-  pack: BIOMD0000000620.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 100%   deck vs SBML: 100%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..10 (dynamics), sampling 0.01; 20 SBML reactions -> 102 Kintecus lines, 37 species
-  Kintecus runs: -INT:1 (native TIME, 11-23e build): finished, off by 100%; -INT:5 (native TIME, 11-23e build): finished, off by 100%; -INT:1 (TIME_ pseudo-species): finished, off by 100%; -INT:5: finished, off by 100%; -INT:5:10:0: finished, off by 100%
-  note: Kintecus finishes but is off by 100% of peak (worst species Anakinra). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
-  NOT converted:
-    - event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000620.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00048%   deck vs SBML: 2.1e-05%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..10 (dynamics), sampling 0.01; 20 SBML reactions -> 102 Kintecus lines, 38 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 56 s, off by 0.00048%; -INT:1 (native TIME, 11-23e build): finished, off by 100%; -INT:5 (native TIME, 11-23e build): finished, off by 100%; -INT:1 (TIME_ pseudo-species): finished, off by 100%; -INT:5: finished, off by 100%; -INT:5:10:0: finished, off by 100%
+  note: Kintecus matches the SBML within 0.1% (max 0.00048% of peak, worst species a1c9) with the SBML events run by the Lua script EVENTS.LUA (1 event(s), called every 0.001; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 2.1e-05% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 100% of peak (worst species Anakinra). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000621  Palmer2014 - Effect of IL-1β-Blocking therapies in T2DM - Healthy Condition
-  pack: BIOMD0000000621.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 100%   deck vs SBML: 100%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..10 (dynamics), sampling 0.01; 20 SBML reactions -> 102 Kintecus lines, 37 species
-  Kintecus runs: -INT:1 (native TIME, 11-23e build): finished, off by 100%; -INT:5 (native TIME, 11-23e build): finished, off by 100%; -INT:1 (TIME_ pseudo-species): finished, off by 100%; -INT:5: finished, off by 100%; -INT:5:10:0: finished, off by 100%
-  note: Kintecus finishes but is off by 100% of peak (worst species Anakinra). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
-  NOT converted:
-    - event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000621.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00048%   deck vs SBML: 3.5e-05%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..10 (dynamics), sampling 0.01; 20 SBML reactions -> 102 Kintecus lines, 38 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 65 s, off by 0.00048%; -INT:1 (native TIME, 11-23e build): finished, off by 100%; -INT:5 (native TIME, 11-23e build): finished, off by 100%; -INT:1 (TIME_ pseudo-species): finished, off by 100%; -INT:5: finished, off by 100%; -INT:5:10:0: finished, off by 100%
+  note: Kintecus matches the SBML within 0.1% (max 0.00048% of peak, worst species a1c9) with the SBML events run by the Lua script EVENTS.LUA (1 event(s), called every 0.001; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 3.5e-05% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 100% of peak (worst species Anakinra). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Anakinra_Administration_event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000622  NguyenLK2011 - Ubiquitination dynamics in Ring1B/Bmi1 system
   pack: BIOMD0000000622.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4913,16 +4859,11 @@ BIOMD0000000674  Reyes-Palomares2012 - a combined model hepatic polyamine and su
   note: Kintecus matches the SBML within 0.1% (max 0.0081% of peak, worst species met).
 ====================================================================================================
 BIOMD0000000675  Chen2000_CellCycle
-  pack: BIOMD0000000675.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 144%   deck vs SBML: 144%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..175 (SED-ML), sampling 0.5; 0 SBML reactions -> 84 Kintecus lines, 22 species
-  Kintecus runs: -INT:1 (native TIME, 11-23e build): finished, off by 144%; -INT:5 (native TIME, 11-23e build): finished, off by 144%; -INT:1 (TIME_ pseudo-species): finished, off by 144%; -INT:5: finished, off by 144%; -INT:5:10:0: finished, off by 144%; -INT:1 (deck before 11-01): finished, off by 144%; -INT:5 (deck before 11-01): finished, off by 144%
-  note: Kintecus finishes but is off by 144% of peak (worst species BUD). The deck itself is also off (144% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'Event_detection_for_END_M' not converted (state-triggered (not a time >= t0 trigger)); event 'Event_detection_for_Cell_Division_and_BUD_SPN_reset' not converted (state-triggered (not a time >= t0 t; event 'Event_detection_for_START_S' not converted (state-triggered (not a time >= t0 trigger)) ... Native TIME: -INT:1: finished, off by 144%; -INT:5: finished, off by 144%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
-  NOT converted:
-    - event 'Event_detection_for_END_M' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Event_detection_for_Cell_Division_and_BUD_SPN_reset' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Event_detection_for_START_S' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Event_detection_for_ORI_reset' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000675.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.763%   deck vs SBML: 0.763%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..175 (SED-ML), sampling 0.5; 0 SBML reactions -> 78 Kintecus lines, 20 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 44 s, off by 0.763%; -INT:1 (native TIME, 11-23e build): finished, off by 144%; -INT:5 (native TIME, 11-23e build): finished, off by 144%; -INT:1 (TIME_ pseudo-species): finished, off by 144%; -INT:5: finished, off by 144%; -INT:5:10:0: finished, off by 144%; -INT:1 (deck before 11-01): finished, off by 144%; -INT:5 (deck before 11-01): finished, off by 144%
+  note: Kintecus matches the SBML within 4% (max 0.763% of peak, worst species Clb2_Sic1) with the SBML events run by the Lua script EVENTS.LUA (4 event(s), called every 0.025; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.763% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 144% of peak (worst species BUD). The deck itself is also off (144% in the independent run), consistent with the unconverted parts below. Not converted (4): event 'Event_detection_for_END_M' not converted (state-triggered (not a time >= t0 trigger)); event 'Event_detection_for_Cell_Division_and_BUD_SPN_reset' not converted (state-triggered (not a time >= t0 t; event 'Event_detection_for_START_S' not converted (state-triggered (not a time >= t0 trigger)) ... Native TIME: -INT:1: finished, off by 144%; -INT:5: finished, off by 144%. Time is read as Kintecus TIME in 2 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000676  Chen2006 - Nitric Oxide Release from Endothelial Cells
   pack: BIOMD0000000676.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -5217,23 +5158,11 @@ BIOMD0000000717  Lee2018 - Avian human half-saturated incidence (HSI) model
   note: Kintecus matches the SBML within 0.1% (max 0.00028% of peak, worst species S_h).
 ====================================================================================================
 BIOMD0000000718  Li2008 - Caulobacter Cell Cycle
-  pack: BIOMD0000000718.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 424%   deck vs SBML: 424%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..350 (SED-ML), sampling 0.35; 29 SBML reactions -> 35 Kintecus lines, 19 species
-  Kintecus runs: -INT:1: finished, off by 424%; -INT:5: finished, off by 424%; -INT:5:10:0: finished, off by 424%; -INT:1 (deck before 11-01): finished, off by 424%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=66.85); -INT:5:10:0 (deck before 11-01): finished, off by 424%; -INT:1 (deck before 11-01): finished, off by 424%; -INT:5 (deck before 11-01): too slow (projected 301 s at t=67.55)
-  note: Kintecus finishes but is off by 424% of peak (worst species Elong). The deck itself is also off (424% in the independent run), consistent with the unconverted parts below. Not converted (11): event 'Pelong_threshold' not converted (state-triggered (not a time >= t0 trigger)); event 'PctrA_threshold' not converted (state-triggered (not a time >= t0 trigger)); event 'PccrM_treshold' not converted (state-triggered (not a time >= t0 trigger)) ...
-  NOT converted:
-    - event 'Pelong_threshold' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'PctrA_threshold' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'PccrM_treshold' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Pfts_treshold' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Ini_reset' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Elong_reset_by_Ini' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Elong_reset_by_Count' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'DNA_reset_by_Ini' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'DNA_reset_by_Z_ring' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Count_assignment_by_Ini' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Count_reset_by_Z_ring' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000718.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.009%   deck vs SBML: 0.0088%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..350 (SED-ML), sampling 0.35; 29 SBML reactions -> 35 Kintecus lines, 20 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 31 s, off by 0.009%; -INT:1: finished, off by 424%; -INT:5: finished, off by 424%; -INT:5:10:0: finished, off by 424%; -INT:1 (deck before 11-01): finished, off by 424%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=66.85); -INT:5:10:0 (deck before 11-01): finished, off by 424%; -INT:1 (deck before 11-01): finished, off by 424%; -INT:5 (deck before 11-01): too slow (projected 301 s at t=67.55)
+  note: Kintecus matches the SBML within 0.1% (max 0.009% of peak, worst species DNA) with the SBML events run by the Lua script EVENTS.LUA (11 event(s), called every 0.035; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.0088% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 424% of peak (worst species Elong). The deck itself is also off (424% in the independent run), consistent with the unconverted parts below. Not converted (11): event 'Pelong_threshold' not converted (state-triggered (not a time >= t0 trigger)); event 'PctrA_threshold' not converted (state-triggered (not a time >= t0 trigger)); event 'PccrM_treshold' not converted (state-triggered (not a time >= t0 trigger)) ...
 ====================================================================================================
 BIOMD0000000719  Tsai2014 - Cell cycle duration control by oscillatory Dynamics  in Early Xenopus laevis Embryos
   pack: BIOMD0000000719.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -5988,13 +5917,11 @@ BIOMD0000000824  Lewkiewics2019 - effects of aging on naive T cell populations a
   note: Kintecus matches the SBML within 0.1% (max 0.00033% of peak, worst species N). Time is read as Kintecus TIME in 1 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000825  Greene2019 - Differentiate Spontaneous and Induced Evolution to Drug Resistance During Cancer Treatment
-  pack: BIOMD0000000825.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 1020%   deck vs SBML: 1020%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..90 (SED-ML), sampling 0.09; 4 SBML reactions -> 7 Kintecus lines, 2 species
-  Kintecus runs: -INT:1: finished, off by 1020%; -INT:5: finished, off by 1020%
-  note: Kintecus finishes but is off by 1020% of peak (worst species Sensitive_tumor_S). The deck itself is also off (1020% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'treatment' not converted (state-triggered (not a time >= t0 trigger))
-  NOT converted:
-    - event 'treatment' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000825.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.75%   deck vs SBML: 0.75%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..90 (SED-ML), sampling 0.09; 4 SBML reactions -> 9 Kintecus lines, 4 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 4 s, off by 0.75%; -INT:1: finished, off by 1020%; -INT:5: finished, off by 1020%
+  note: Kintecus matches the SBML within 4% (max 0.75% of peak, worst species Sensitive_tumor_S) with the SBML events run by the Lua script EVENTS.LUA (1 event(s), called every 0.009; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.75% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 1020% of peak (worst species Sensitive_tumor_S). The deck itself is also off (1020% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'treatment' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000000826  Shin_2018_EGFR-PYK2-c-Met interaction network_model
   pack: BIOMD0000000826.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -7061,13 +6988,11 @@ BIOMD0000000975  Leloup2004 - Mammalian Circadian Rhythm models for 23.8 and 24.
   note: Kintecus matches the SBML within 0.1% (max 0.0014% of peak, worst species PCNP).
 ====================================================================================================
 BIOMD0000000976  Ghanbari2020 - forecasting the second wave of COVID-19 in Iran
-  pack: BIOMD0000000976.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 746%   deck vs SBML: 746%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..93 (SED-ML), sampling 0.0909091; 5 SBML reactions -> 7 Kintecus lines, 6 species
-  Kintecus runs: -INT:1: finished, off by 746%; -INT:5: finished, off by 746%
-  note: Kintecus finishes but is off by 746% of peak (worst species Infected_weak_immune_system). The deck itself is also off (746% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Lockdown' not converted (state-triggered (not a time >= t0 trigger))
-  NOT converted:
-    - event 'Lockdown' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000976.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.0005%   deck vs SBML: 0.00018%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..93 (SED-ML), sampling 0.0909091; 5 SBML reactions -> 7 Kintecus lines, 6 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 4 s, off by 0.0005%; -INT:1: finished, off by 746%; -INT:5: finished, off by 746%
+  note: Kintecus matches the SBML within 0.1% (max 0.0005% of peak, worst species Infectedstrongimmunesyste1) with the SBML events run by the Lua script EVENTS.LUA (2 event(s), called every 0.010101; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.00018% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 746% of peak (worst species Infected_weak_immune_system). The deck itself is also off (746% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Lockdown' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000000977  Sarkar2020 - SAIR model of COVID-19 transmission with quarantine measures in India
   pack: BIOMD0000000977.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -7636,15 +7561,11 @@ BIOMD0000001058  Novak2022 - Mitotic kinase oscillation
   note: Kintecus matches the SBML within 0.1% (max 0.00039% of peak, worst species ClbMt).
 ====================================================================================================
 BIOMD0000001059  Stucki2005 - caspase-3 metabolism
-  pack: BIOMD0000001059.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 100%   deck vs SBML: 100%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..7000 (SED-ML), sampling 7; 21 SBML reactions -> 16 Kintecus lines, 12 species
-  Kintecus runs: -INT:1: finished, off by 100%; -INT:5: finished, off by 100%
-  note: Kintecus finishes but is off by 100% of peak (worst species cascade). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (3): event 'Release_of_SMAC' not converted (state-triggered (not a time >= t0 trigger)); event 'cascade__1' not converted (state-triggered (not a time >= t0 trigger)); event 'cascade__2' not converted (state-triggered (not a time >= t0 trigger))
-  NOT converted:
-    - event 'Release_of_SMAC' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'cascade__1' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'cascade__2' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000001059.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.266%   deck vs SBML: 0.266%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:EVENTS.LUA:LUATIMES.TXT   0..7000 (SED-ML), sampling 7; 21 SBML reactions -> 20 Kintecus lines, 16 species
+  Kintecus runs: -INT:1 with EVENTS.LUA (2026-11-28 Lua build (md5 30ef0beb...)): finished in 7 s, off by 0.266%; -INT:1: finished, off by 100%; -INT:5: finished, off by 100%
+  note: Kintecus matches the SBML within 4% (max 0.266% of peak, worst species cascade) with the SBML events run by the Lua script EVENTS.LUA (3 event(s), called every 0.7; Kintecus 2026-11-28 Lua build (md5 30ef0beb...), -INT:1). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 0.266% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 100% of peak (worst species cascade). The deck itself is also off (100% in the independent run), consistent with the unconverted parts below. Not converted (3): event 'Release_of_SMAC' not converted (state-triggered (not a time >= t0 trigger)); event 'cascade__1' not converted (state-triggered (not a time >= t0 trigger)); event 'cascade__2' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000001060  Frank2021 - Macrophage polarization
   pack: BIOMD0000001060.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES

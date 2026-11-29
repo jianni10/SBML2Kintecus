@@ -34,6 +34,14 @@ intended value; mis-read lines are re-padded with redundant parentheses until Ki
 Time: SBML time in rate laws is written as Kintecus TIME in the USER functions, which needs the 2026-11-23e build
 (md5 88f7fe5e...) or later. For an older build set KIN_NATIVE_TIME=0 before running: time is then the pseudo-species
 TIME_ (source==>TIME_ at k=1, so [TIME_] = t), as in packs built before 2026-11-24.
+
+Events: with KIN_LUA_EVENTS=1 a model whose events cannot all be written as time events gets every event in a Lua
+script EVENTS.LUA (triggers checked at each call, values taken at trigger time, delays queued) plus LUATIMES.TXT (10
+calls per output interval, at most 10,000), and the switch -LUA:EVENTS.LUA:LUATIMES.TXT is added. Needs the Kintecus
+Lua build of 2026-11-28 or later; run on -INT:1 (-INT:4/-INT:5 stall with a Lua time list in that build).
+KIN_LUA_EVENTS=all sends the events of every model to Lua; KIN_LUA_TIMES=hair writes the call times as multiples of
+the written (1e-9 long) sampling interval instead of the nominal one. The release settings carry these as variant
+flags +lua, +luaall and +luahair.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
@@ -280,6 +288,40 @@ def check_long_lines(conv, exe, runner=None, log=print):
 
 
 # ------------------------------------------------------------------ main
+def lua_target_shifts(rr, path, t_end, n=1000):
+    """KIN_LUA_EVENTS: sid -> shift for every event target the SBML run (with its events) takes below zero.
+    The Lua bridge rejects negative concentrations, so such targets are written shifted (value + shift)."""
+    import libsbml as _ls, numpy as _np
+    m = _ls.readSBMLFromFile(path).getModel()
+    tg = sorted({a.getVariable() for e in m.getListOfEvents() for a in e.getListOfEventAssignments()})
+    fl = set(rr.model.getFloatingSpeciesIds()) | set(rr.model.getBoundarySpeciesIds())
+    sel = [t for t in tg if t in fl or m.getParameter(t) is not None]
+    if not sel:
+        return {}
+    try:
+        rr.resetToOrigin()
+        rr.timeCourseSelections = ["time"] + [f"[{i}]" if i in fl else i for i in sel]
+        a = _np.asarray(rr.simulate(0, t_end, n + 1))
+    except Exception:
+        return {}
+    finally:
+        try:
+            rr.resetToOrigin()
+        except Exception:
+            pass
+    out = {}
+    for j, sid in enumerate(sel, 1):
+        col = a[:, j]
+        fin = col[_np.isfinite(col)]
+        lo = float(fin.min()) if fin.size else 0.0
+        pk = float(_np.abs(fin).max()) if fin.size else 0.0
+        if lo < -1e-6 * pk and abs(lo) < 1e15:          # below that: integration noise of a ~zero variable
+            need = 2 * abs(lo)
+            p = 10 ** math.floor(math.log10(need))
+            out[sid] = next(k * p for k in (1, 2, 5, 10) if k * p >= need)
+    return out
+
+
 def negative_shifts(rr, path, t_end, n=1000):
     """sid -> shift for every state the SBML run takes below zero by more than 0.1% of its peak: species and
     parameters with rate rules. shift = 1-2-5 step at or above 2 x |min| (so state = value + shift stays > 0)."""
@@ -417,8 +459,12 @@ def main():
         notes.append("duration defaulted to 100; pass --t-end")
     # states the SBML takes below zero are written shifted (state + shift > 0) with an OUTC[] output of the true value
     variant = rel["variant"] if rel and rel.get("variant") else "plain"
-    variant, _, pre1107 = variant.partition("+")
-    if pre1107 == "pre1107":                 # pack kept from before the 2026-11-07 converter changes (its deck is
+    variant, *vflags = variant.split("+")
+    if "lua" in vflags or "luaall" in vflags:   # SBML events as the Lua script EVENTS.LUA (2026-11-28 build)
+        K.LUA_EVENTS = True
+        K.LUA_ALL = "luaall" in vflags
+        K.LUA_TIMES_HAIR = "luahair" in vflags      # Lua times as multiples of the written (hair-long) interval
+    if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
         K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
     if rel and variant == "shifted":
         shifts = {k: float(v) for k, v in json.loads(rel["offsets"] or "{}").items()}
@@ -426,6 +472,11 @@ def main():
         shifts = {}
     else:
         shifts = negative_shifts(rr, path, t_end)
+    if K.LUA_EVENTS and rr is not None:
+        extra = {k: v for k, v in lua_target_shifts(rr, path, t_end).items() if k not in shifts}
+        if extra:
+            shifts.update(extra)
+            notes.append(f"{len(extra)} event target(s) go below zero: written shifted for the Lua script")
     if shifts:
         notes.append(f"{len(shifts)} state(s) go below zero in the SBML: written shifted, true value as OUTC[] output")
     if variant == "legacy":                  # deck written as by the converter before 2026-11-01
@@ -448,6 +499,27 @@ def main():
     title = conv.m.getName() or conv.m.getId() or name
     header = [f"{title}  (source file {os.path.basename(path)})", "Converted from SBML by sbml2kintpack.py"]
     model, species, parm = K.grids(conv, header, t_end, int(round(t_end / samp)), a.accuracy)
+    if conv.lua_events:
+        # Lua event script: Kintecus calls it at every time in LUATIMES.TXT (at most 10,000), m per output interval
+        # clean multiples of the nominal sampling interval: Kintecus (2026-11-28 build) stops calling the script and
+        # ignores -obeymaxint after a few calls when the times carry the 1e-9 "hair" of the written interval
+        sw = float(f"{samp:.8g}")
+        if getattr(K, "LUA_TIMES_HAIR", False) or os.environ.get("KIN_LUA_TIMES") == "hair":
+            sw = float(next(r for r in parm if str(r[0]).strip() == "None1")[1])
+        n_out = int(round(t_end / sw))
+        m = max(1, min(20, K.LUA_MAX_TIMES // max(n_out, 1)))
+        if n_out * m <= K.LUA_MAX_TIMES:
+            times = [float(f"{k * sw / m:.15g}") for k in range(1, n_out * m + 1) if k * sw / m <= t_end * (1 + 1e-12)]
+        else:                                # more output rows than the 10,000 Lua times: every j-th output time
+            j = -(-n_out // K.LUA_MAX_TIMES)
+            times = [float(f"{k * sw:.12g}") for k in range(j, n_out + 1, j)]
+            m = 1.0 / j
+        conv.ofiles.append({"filename": K.LUA_TIMES_FILE,
+                            "rows": [["Time(s)"]] + [[f"{x:.15g}"] for x in times] + [["END"]]})
+        lua_sw = f"-LUA:{K.LUA_FILE}:{K.LUA_TIMES_FILE}"
+        if lua_sw not in a.switches:
+            a.switches = f"{a.switches} {lua_sw}"
+        notes.append(f"Lua event script called {m} time(s) per output interval ({len(times):,} times)")
     deck = os.path.join(out, f"{name}_deck")
     shutil.rmtree(deck, ignore_errors=True); os.makedirs(deck)
     K.write_deck(deck, model, species, parm, conv.ofiles)
