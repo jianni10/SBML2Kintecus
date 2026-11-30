@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-01T20:17:24.679015+00:00",
- "description": "Rehm2006_Caspase\nBioModels BIOMD0000000256 (curated). SBML file: BIOMD0000000256_url.xml.\nSimulation: 0 to 3000 time units (SED-ML: BIOMD0000000256_url.sedml (auto-generated placeholder); duration chosen from the dynamics: settled), sampling 3.\nRun switches: -ig:mass -INT:5 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH_PARTIAL, max |difference| = 1.05e+01 of species peak (worst: BIR12)\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 1.05e+01 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [blocker] event 'Production_Breakdown' not converted (state-triggered (not a time >= t0 trigger))\n  [info] Apo_formation term 1/5: rate order differs from the stoichiometry; consumed on separate line(s) - PC9: zero order, signed\n  [info] Apo_formation term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - APAF1: zero order, signed\n  [info] Apo_formation term 3/5: rate order differs from the stoichiometry; consumed on separate line(s) - C9: zero order, signed\n  [info] Apo_formation term 4/5: rate order differs from the stoichiometry; consumed on separate line(s) - C9: zero order, signed\n  [info] Apo_formation term 5/5: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed",
+ "created": "2026-11-30T05:20:14.904126+00:00",
+ "description": "Rehm2006_Caspase\nSBML events: 1 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.15 time units (switch -LUA:EVENTS.LUA:0.15); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: BIOMD0000000256_url.xml.\nSimulation: 0 to 3000 time units (release setting (BIOMD0000000256)), sampling 3.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.15\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 9.42e-04 of species peak (worst: BIR3R_p2frag; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'Substrate', which changes continuously)\n  [info] Apo_formation term 1/5: rate order differs from the stoichiometry; consumed on separate line(s) - PC9: zero order, signed\n  [info] Apo_formation term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - APAF1: zero order, signed\n  [info] Apo_formation term 3/5: rate order differs from the stoichiometry; consumed on separate line(s) - C9: zero order, signed\n  [info] Apo_formation term 4/5: rate order differs from the stoichiometry; consumed on separate line(s) - C9: zero order, signed\n  [info] Apo_formation term 5/5: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 1 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000256: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua event script called every 0.15 (20 time(s) per output interval, 20,000 calls)\nRenamed species (Kintecus name = SBML id): p_k1 = k1; p_k1r = k1r; p_k2 = k2; p_k2r = k2r; p_k38 = k38; p_k39 = k39; p_k40 = k40; p_k43 = k43; p_k44 = k44; p_k46 = k46; p_k48 = k48; p_k50 = k50; p_k51 = k51; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:5 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.15",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Rehm2006_Caspase  (BIOMD0000000256, curated BioModels; source file BIOMD0000000256_url.xml)",
+     "Rehm2006_Caspase  (source file BIOMD0000000256_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -53,10 +53,10 @@
      ""
     ],
     [
-     "0.000468",
+     "1",
      "0",
      "0",
-     "source==>PC3",
+     "source+S[USER;cp_k1:(1*cp_k1)]==>PC3",
      ""
     ],
     [
@@ -67,10 +67,10 @@
      ""
     ],
     [
-     "0.0039",
+     "1",
      "0",
      "0",
-     "PC3==>sink",
+     "PC3+S[USER;cp_k1r:(1*cp_k1r)]==>sink",
      ""
     ],
     [
@@ -81,10 +81,10 @@
      ""
     ],
     [
-     "0.0007308",
+     "1",
      "0",
      "0",
-     "source==>XIAP",
+     "source+S[USER;cp_k2:(1*cp_k2)]==>XIAP",
      ""
     ],
     [
@@ -95,10 +95,10 @@
      ""
     ],
     [
-     "0.0116",
+     "1",
      "0",
      "0",
-     "XIAP==>sink",
+     "XIAP+S[USER;cp_k2r:(1*cp_k2r)]==>sink",
      ""
     ],
     [
@@ -112,7 +112,7 @@
      "6",
      "0",
      "0",
-     "C9+PC3==>C9+C3",
+     "C9+PC3==>C3+C9",
      ""
     ],
     [
@@ -126,7 +126,7 @@
      "12",
      "0",
      "0",
-     "C9+C3==>C9P+C3",
+     "C3+C9==>C3+C9P",
      ""
     ],
     [
@@ -140,7 +140,7 @@
      "48",
      "0",
      "0",
-     "C9P+PC3==>C9P+C3",
+     "C9P+PC3==>C3+C9P",
      ""
     ],
     [
@@ -280,7 +280,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP==>BIR3R+BIR12+C3",
+     "C3+XIAP==>BIR12+BIR3R+C3",
      ""
     ],
     [
@@ -294,7 +294,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP_C9==>BIR12+C3+BIR3R_C9",
+     "C3+XIAP_C9==>BIR12+BIR3R_C9+C3",
      ""
     ],
     [
@@ -308,7 +308,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP_C3==>BIR3R+BIR12_C3+C3",
+     "C3+XIAP_C3==>BIR12_C3+BIR3R+C3",
      ""
     ],
     [
@@ -322,7 +322,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP_p2frag==>BIR12+C3+BIR3R_p2frag",
+     "C3+XIAP_p2frag==>BIR12+BIR3R_p2frag+C3",
      ""
     ],
     [
@@ -336,7 +336,7 @@
      "12",
      "0",
      "0",
-     "XIAP_p2frag_C3+C3==>C3+BIR3R_p2frag+BIR12_C3",
+     "C3+XIAP_p2frag_C3==>BIR12_C3+BIR3R_p2frag+C3",
      ""
     ],
     [
@@ -350,7 +350,7 @@
      "12",
      "0",
      "0",
-     "XIAP_C9_C3+C3==>C3+BIR12_C3+BIR3R_C9",
+     "C3+XIAP_C9_C3==>BIR12_C3+BIR3R_C9+C3",
      ""
     ],
     [
@@ -364,7 +364,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP_2SMAC==>BIR12_SMAC+C3+BIR3R_SMAC",
+     "C3+XIAP_2SMAC==>BIR12_SMAC+BIR3R_SMAC+C3",
      ""
     ],
     [
@@ -378,7 +378,7 @@
      "12",
      "0",
      "0",
-     "XIAP_C9_C3+C3==>C3+XIAP_p2frag_C3+C9P",
+     "C3+XIAP_C9_C3==>C3+C9P+XIAP_p2frag_C3",
      ""
     ],
     [
@@ -392,7 +392,7 @@
      "12",
      "0",
      "0",
-     "C3+XIAP_C9==>C9P+C3+XIAP_p2frag",
+     "C3+XIAP_C9==>C3+C9P+XIAP_p2frag",
      ""
     ],
     [
@@ -406,7 +406,7 @@
      "12",
      "0",
      "0",
-     "C3+BIR3R_C9==>C9P+C3+BIR3R_p2frag",
+     "BIR3R_C9+C3==>BIR3R_p2frag+C3+C9P",
      ""
     ],
     [
@@ -476,7 +476,7 @@
      "0.144",
      "0",
      "0",
-     "BIR3R_C9==>C9+BIR3R",
+     "BIR3R_C9==>BIR3R+C9",
      ""
     ],
     [
@@ -490,7 +490,7 @@
      "156",
      "0",
      "0",
-     "C9+BIR3R==>BIR3R_C9",
+     "BIR3R+C9==>BIR3R_C9",
      ""
     ],
     [
@@ -504,7 +504,7 @@
      "0.133",
      "0",
      "0",
-     "XIAP_2SMAC==>XIAP+2SMAC",
+     "XIAP_2SMAC==>2SMAC+XIAP",
      ""
     ],
     [
@@ -518,7 +518,7 @@
      "420",
      "0",
      "0",
-     "XIAP+SMAC+SMAC==>XIAP_2SMAC",
+     "SMAC+SMAC+XIAP==>XIAP_2SMAC",
      ""
     ],
     [
@@ -532,7 +532,7 @@
      "420",
      "0",
      "0",
-     "XIAP_C9+SMAC+SMAC==>C9+XIAP_2SMAC",
+     "SMAC+SMAC+XIAP_C9==>C9+XIAP_2SMAC",
      ""
     ],
     [
@@ -546,7 +546,7 @@
      "156",
      "0",
      "0",
-     "C9+XIAP_2SMAC==>XIAP_C9+2SMAC",
+     "C9+XIAP_2SMAC==>2SMAC+XIAP_C9",
      ""
     ],
     [
@@ -560,7 +560,7 @@
      "420",
      "0",
      "0",
-     "XIAP_C3+SMAC+SMAC==>C3+XIAP_2SMAC",
+     "SMAC+SMAC+XIAP_C3==>C3+XIAP_2SMAC",
      ""
     ],
     [
@@ -574,7 +574,7 @@
      "156",
      "0",
      "0",
-     "C3+XIAP_2SMAC==>XIAP_C3+2SMAC",
+     "C3+XIAP_2SMAC==>2SMAC+XIAP_C3",
      ""
     ],
     [
@@ -588,7 +588,7 @@
      "420",
      "0",
      "0",
-     "XIAP_C9_C3+SMAC+SMAC==>C9+C3+XIAP_2SMAC",
+     "SMAC+SMAC+XIAP_C9_C3==>C3+C9+XIAP_2SMAC",
      ""
     ],
     [
@@ -602,7 +602,7 @@
      "156",
      "0",
      "0",
-     "C9+C3+XIAP_2SMAC==>XIAP_C9_C3+2SMAC",
+     "C3+C9+XIAP_2SMAC==>2SMAC+XIAP_C9_C3",
      ""
     ],
     [
@@ -728,7 +728,7 @@
      "156",
      "0",
      "0",
-     "XIAP_p2frag_2SMAC==>XIAP_p2frag+2SMAC",
+     "XIAP_p2frag_2SMAC==>2SMAC+XIAP_p2frag",
      ""
     ],
     [
@@ -742,7 +742,7 @@
      "420",
      "0",
      "0",
-     "XIAP_p2frag+SMAC+SMAC==>XIAP_p2frag_2SMAC",
+     "SMAC+SMAC+XIAP_p2frag==>XIAP_p2frag_2SMAC",
      ""
     ],
     [
@@ -795,10 +795,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "XIAP_C3==>sink",
+     "XIAP_C3+S[USER;cp_k38:(1*cp_k38)]==>sink",
      ""
     ],
     [
@@ -809,10 +809,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "XIAP_C9_C3==>sink",
+     "XIAP_C9_C3+S[USER;cp_k39:(1*cp_k39)]==>sink",
      ""
     ],
     [
@@ -823,10 +823,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "XIAP_C9==>sink",
+     "XIAP_C9+S[USER;cp_k40:(1*cp_k40)]==>sink",
      ""
     ],
     [
@@ -865,10 +865,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "XIAP_p2frag_2SMAC==>sink",
+     "XIAP_p2frag_2SMAC+S[USER;cp_k43:(1*cp_k43)]==>sink",
      ""
     ],
     [
@@ -879,10 +879,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "XIAP_2SMAC==>sink",
+     "XIAP_2SMAC+S[USER;cp_k44:(1*cp_k44)]==>sink",
      ""
     ],
     [
@@ -907,10 +907,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "BIR3R==>sink",
+     "BIR3R+S[USER;cp_k46:(1*cp_k46)]==>sink",
      ""
     ],
     [
@@ -935,10 +935,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "BIR3R_SMAC==>sink",
+     "BIR3R_SMAC+S[USER;cp_k48:(1*cp_k48)]==>sink",
      ""
     ],
     [
@@ -963,10 +963,10 @@
      ""
     ],
     [
-     "0.0058",
+     "1",
      "0",
      "0",
-     "BIR3R_C9==>sink",
+     "BIR3R_C9+S[USER;cp_k50:(1*cp_k50)]==>sink",
      ""
     ],
     [
@@ -977,10 +977,10 @@
      ""
     ],
     [
-     "0.0347",
+     "1",
      "0",
      "0",
-     "BIR3R_p2frag==>sink",
+     "BIR3R_p2frag+S[USER;cp_k51:(1*cp_k51)]==>sink",
      ""
     ],
     [
@@ -1092,7 +1092,7 @@
      "1",
      "0",
      "0",
-     "source+S[USER;cAPAF1,cPC9:(0.4347826086956522*cAPAF1^2*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>PC9+APAF1",
+     "source+S[USER;cAPAF1,cPC9:(0.4347826086956522*cAPAF1^2*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>APAF1+PC9",
      ""
     ],
     [
@@ -1120,7 +1120,7 @@
      "1",
      "0",
      "0",
-     "source+S[USER;cAPAF1,cPC9:(0.4347826086956522*cPC9^2*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>PC9+APAF1",
+     "source+S[USER;cAPAF1,cPC9:(0.4347826086956522*cPC9^2*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>APAF1+PC9",
      ""
     ],
     [
@@ -1148,7 +1148,7 @@
      "1",
      "0",
      "0",
-     "PC9+APAF1+S[USER;cAPAF1,cPC9:(0.8695652173913044*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>C9",
+     "APAF1+PC9+S[USER;cAPAF1,cPC9:(0.8695652173913044*log(2)/(2*abs(cAPAF1-cPC9)+2e-300))]==>C9",
      ""
     ],
     [
@@ -1507,6 +1507,149 @@
      ""
     ],
     [
+     "p_k1",
+     "0",
+     "0.000468",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k1 [k1]",
+     ""
+    ],
+    [
+     "p_k1r",
+     "0",
+     "0.0039",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k1r [k1r]",
+     ""
+    ],
+    [
+     "p_k2",
+     "0",
+     "0.0007308",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k2 [k2]",
+     ""
+    ],
+    [
+     "p_k2r",
+     "0",
+     "0.0116",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k2r [k2r]",
+     ""
+    ],
+    [
+     "p_k38",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k38 [k38]",
+     ""
+    ],
+    [
+     "p_k39",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k39 [k39]",
+     ""
+    ],
+    [
+     "p_k40",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k40 [k40]",
+     ""
+    ],
+    [
+     "p_k43",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k43 [k43]",
+     ""
+    ],
+    [
+     "p_k44",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k44 [k44]",
+     ""
+    ],
+    [
+     "p_k46",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k46 [k46]",
+     ""
+    ],
+    [
+     "p_k48",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k48 [k48]",
+     ""
+    ],
+    [
+     "p_k50",
+     "0",
+     "0.0058",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k50 [k50]",
+     ""
+    ],
+    [
+     "p_k51",
+     "0",
+     "0.0347",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k51 [k51]",
+     ""
+    ],
+    [
      "source",
      "0",
      "1",
@@ -1569,7 +1712,7 @@
     ],
     [
      "1e-6",
-     "3",
+     "3.000000003",
      "KCAL",
      "MOLES/LITER",
      "0",
@@ -1617,7 +1760,7 @@
     ],
     [
      "None1",
-     "3",
+     "3.000000003",
      "0",
      "1e-10",
      "0",
@@ -1665,5 +1808,258 @@
    "rows": []
   }
  },
- "ofiles": []
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Rehm2006_Caspase for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"Substrate\", \"p_k51\", \"p_k50\", \"p_k48\", \"p_k46\", \"p_k44\", \"p_k43\", \"p_k40\", \"p_k39\", \"p_k38\", \"p_k2r\", \"p_k2\", \"p_k1r\", \"p_k1\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: Production_Breakdown"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (C[ix[1]] < 0.01) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0058, 0.0058, 0.0058, 0.0058, 0.0058, 0.0058, 0.0058, 0.0058, 0.0058, 0.0, 0.0, 0.0, 0.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1]; C[ix[3]] = v[2]; C[ix[4]] = v[3]; C[ix[5]] = v[4]; C[ix[6]] = v[5]; C[ix[7]] = v[6]; C[ix[8]] = v[7]; C[ix[9]] = v[8]; C[ix[10]] = v[9]; C[ix[11]] = v[10]; C[ix[12]] = v[11]; C[ix[13]] = v[12]; C[ix[14]] = v[13] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
 }

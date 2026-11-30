@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-02T00:03:45.980268+00:00",
- "description": "Tyson2001_Cell_Cycle_Regulation\nBioModels BIOMD0000000195 (curated). SBML file: BIOMD0000000195_url.xml.\nSimulation: 0 to 1000 time units (SED-ML: BIOMD0000000195_url.sedml (auto-generated placeholder); duration chosen from the dynamics: oscillating), sampling 1.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH_PARTIAL, max |difference| = 1.04e+01 of species peak (worst: m)\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 1.04e+01 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [blocker] event 'event' not converted (state-triggered (not a time >= t0 trigger))\n  [info] species 'CycB' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Trimer' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Mad' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] Cdh1synthesis term 3/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1synthesis term 4/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1degradation term 1/3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1degradation term 2/3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdc20activation term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdc20ainhibition: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] IEPsynthesis term 3/4: rate order differs from the stoichiometry; consumed on separate line(s) - IEP: zero order, signed\nRenamed species (Kintecus name = SBML id): m1 = m",
+ "created": "2026-11-30T06:24:19.106035+00:00",
+ "description": "Tyson2001_Cell_Cycle_Regulation\nSBML events: 1 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.02 time units (switch -LUA:EVENTS.LUA:0.02); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: BIOMD0000000195_url.xml.\nSimulation: 0 to 1000 time units (release setting (BIOMD0000000195)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.02\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 1.77e-02 of species peak (worst: CKIt; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (event with delay)\n  [info] species 'CycB' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Trimer' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Mad' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] Cdh1synthesis term 3/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1synthesis term 4/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1degradation term 1/3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdh1degradation term 2/3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdc20activation term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Cdc20ainhibition: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] IEPsynthesis term 3/4: rate order differs from the stoichiometry; consumed on separate line(s) - IEP: zero order, signed\n  [info] 1 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000195: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua event script called every 0.02 (50 time(s) per output interval, 50,000 calls)\nRenamed species (Kintecus name = SBML id): m1 = m; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:1 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.02",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Tyson2001_Cell_Cycle_Regulation  (BIOMD0000000195, curated BioModels; source file BIOMD0000000195_url.xml)",
+     "Tyson2001_Cell_Cycle_Regulation  (source file BIOMD0000000195_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -702,7 +702,7 @@
     ],
     [
      "1e-6",
-     "1",
+     "1.000000001",
      "KCAL",
      "MOLES/LITER",
      "0",
@@ -750,7 +750,7 @@
     ],
     [
      "None1",
-     "1",
+     "1.000000001",
      "0",
      "1e-8",
      "0",
@@ -798,5 +798,261 @@
    "rows": []
   }
  },
- "ofiles": []
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of this model for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"CycBt\", \"CKIt\", \"m1\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { true }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: event1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((((C[ix[1]] * 1.0) - (((2.0 * (C[ix[1]] * 1.0)) * (C[ix[2]] * 1.0)) / ((((C[ix[1]] * 1.0) + (C[ix[2]] * 1.0)) + (1.0 / 1000.0)) + ((((((C[ix[1]] * 1.0) + (C[ix[2]] * 1.0)) + (1.0 / 1000.0)) ^ 2.0) - ((4.0 * (C[ix[1]] * 1.0)) * (C[ix[2]] * 1.0))) ^ (1.0 / 2.0)))))) < 0.1) end"
+    ],
+    [
+     "EV[1].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { ((C[ix[3]] * 1.0) / 2.0) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[3]] = v[1] / 1.0 end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
 }

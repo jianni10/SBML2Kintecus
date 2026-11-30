@@ -1,0 +1,688 @@
+{
+ "version": 3,
+ "created": "2026-11-30T05:20:06.268120+00:00",
+ "description": "Izhikevich2004_SpikingNeurons_reboundSpike\nSBML events: 3 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.01488095238095238 time units (switch -LUA:EVENTS.LUA:0.01488095238095238); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: BIOMD0000000132_url.xml.\nSimulation: 0 to 300 time units (release setting (BIOMD0000000132)), sampling 0.297619048.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.01488095238095238\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 8.28e-04 of species peak (worst: p_v; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'v', which changes continuously)\n  [info] 'v' goes below zero in the SBML: integrated as p_v_o = value + 200, output as p_v = OUTC[p_v_o;-200*source]\n  [info] 'u' goes below zero in the SBML: integrated as p_u_o = value + 50, output as p_u = OUTC[p_u_o;-50*source]\n  [info] 'i' goes below zero in the SBML: integrated as p_i_o = value + 50, output as p_i = OUTC[p_i_o;-50*source]\n  [info] 3 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000132: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 1 event target(s) go below zero: written shifted for the Lua script\n  [note] 3 state(s) go below zero in the SBML: written shifted, true value as OUTC[] output\n  [note] Lua event script called every 0.01488095238095238 (20 time(s) per output interval, 20,160 calls)\nRenamed species (Kintecus name = SBML id): p_i_o = __shifted__i; p_v_o = __shifted__v; p_u_o = __shifted__u; source = __source__; p_v = v; p_u = u; p_i = i",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.01488095238095238",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Izhikevich2004_SpikingNeurons_reboundSpike  (source file BIOMD0000000132_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dv/dt term 1 (shifted p_v_o)",
+     ""
+    ],
+    [
+     "140",
+     "0",
+     "0",
+     "source==>p_v_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dv/dt term 2 (shifted p_v_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_u_o:((-1*(cp_u_o-50)))]==>p_v_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dv/dt term 3 (shifted p_v_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_v_o:(5*(cp_v_o-200))]==>p_v_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dv/dt term 4 (shifted p_v_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_v_o:(0.04*(cp_v_o-200)^2)]==>p_v_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dv/dt term 5 (shifted p_v_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_i_o:((cp_i_o-50))]==>p_v_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule du/dt term 1 (shifted p_u_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_v_o:(0.0075*(cp_v_o-200))]==>p_u_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule du/dt term 2 (shifted p_u_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_u_o:((-1*0.03*(cp_u_o-50)))]==>p_u_o",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "p_i_o",
+     "0",
+     "50",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter i + 50 (shifted state) [__shifted__i]",
+     ""
+    ],
+    [
+     "p_v_o",
+     "0",
+     "136",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter v + 200 (shifted state) [__shifted__v]",
+     ""
+    ],
+    [
+     "p_u_o",
+     "0",
+     "34",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter u + 50 (shifted state) [__shifted__u]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "p_v",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_v_o;-200*source]",
+     "No",
+     "parameter v (= p_v_o - 200) [v]",
+     ""
+    ],
+    [
+     "p_u",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_u_o;-50*source]",
+     "No",
+     "parameter u (= p_u_o - 50) [u]",
+     ""
+    ],
+    [
+     "p_i",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_i_o;-50*source]",
+     "No",
+     "parameter i (= p_i_o - 50) [i]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.297619048",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "300",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.297619048",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Izhikevich2004_SpikingNeurons_reboundSpike for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"p_v_o\", \"p_u_o\", \"p_i_o\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: event_0000001"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((C[ix[1]] - 200.0) > 30.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { (-60.0), ((C[ix[2]] - 50.0) + 4.0) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[1]] = v[1] + 200.0; C[ix[2]] = v[2] + 50.0 end"
+    ],
+    [
+     " -- event 2: event_0000003"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return ((t > 20.0) and (t < 25.0)) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { (-15.0) } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[3]] = v[1] + 50.0 end"
+    ],
+    [
+     " -- event 3: event_0000004"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (t >= 25.0) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[3]] = v[1] + 50.0 end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

@@ -63,11 +63,11 @@ PROFILE_FORMAT = os.environ.get("KIN_PROFILE_FORMAT", "pairs")   # "pairs": Time
 PAIR_MAX = 1000        # pairs per Constant File (dimension 1052; largest file in the collection: 7 pairs)
 SPLIT_LONG = os.environ.get("KIN_SPLIT", "1") == "1"   # rate too long for one line -> several lines
 UNROLL = os.environ.get("KIN_UNROLL", "1") == "1"   # time-determined events -> time events
-# state-triggered events -> a Lua script called by Kintecus between steps (-LUA:EVENTS.LUA:LUATIMES.TXT, Kintecus
-# build of 2026-11-28 or later). Off by default; when on, ALL events of such a model go to the script.
+# state-triggered events -> a Lua script called by Kintecus between steps (-LUA:EVENTS.LUA:<spacing>, Kintecus
+# Lua build of 2026-11-29c or later). Off by default; when on, ALL events of such a model go to the script.
 LUA_EVENTS = os.environ.get("KIN_LUA_EVENTS", "0") in ("1", "all")
 LUA_ALL = os.environ.get("KIN_LUA_EVENTS", "0") == "all"      # every model with events: all events to Lua
-LUA_FILE, LUA_TIMES_FILE, LUA_MAX_TIMES = "EVENTS.LUA", "LUATIMES.TXT", 10000
+LUA_FILE, LUA_M, LUA_MAX_ROWS = "EVENTS.LUA", 20, 200000   # Lua calls per output interval, row limit
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
@@ -1954,7 +1954,7 @@ class Converter:
 
     def build_lua(self):
         """Write EVENTS.LUA: every SBML event of the model, checked each time Kintecus calls the script
-        (icall = 1, at the times in LUATIMES.TXT, written by the pack builder)."""
+        (icall = 1, every <spacing> time units, set by the pack builder in the -LUA switch)."""
         self.lua_ix = {}
         evs = []
         for e in self.lua_events:
@@ -1994,7 +1994,7 @@ class Converter:
             return
         names = sorted(self.lua_ix, key=self.lua_ix.get)
         # trigger values at t = 0 from the deck's initial values (Kintecus first calls the script at the first
-        # LUATIMES time, so init(K) cannot see t = 0)
+        # Lua time, so init(K) cannot see t = 0)
         c0 = {r[0]: float(r[1]) for r in self.species_rows}
         C = [None] + [c0.get(n, 0.0) for n in names]
 
@@ -2014,11 +2014,11 @@ class Converter:
                 prev0.append(None)
         L = ["--[[",
              f" {LUA_FILE} : the SBML events of {self.m.getId() or 'this model'} for Kintecus",
-             " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:LUATIMES.TXT, Kintecus build 2026-11-28 or later)",
+             " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)",
              " --",
-             " Kintecus calls step(K, 1, 0) at every time listed in LUATIMES.TXT. Each call evaluates every",
+             " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every",
              " event trigger from the current concentrations; an event fires when its trigger turns from false",
-             " to true, so it fires at the first call after the SBML firing time (within one LUATIMES spacing).",
+             " to true, so it fires at the first call after the SBML firing time (within one Lua spacing).",
              " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait",
              " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here.",
              "]]",
@@ -2103,7 +2103,7 @@ class Converter:
         self.ofiles.append({"filename": LUA_FILE, "rows": [[x] for x in L]})
         self.lua_names = names
         self.flag("info", f"{len(evs)} event(s) written to the Lua script {LUA_FILE} (Kintecus switch "
-                          f"-LUA:{LUA_FILE}:{LUA_TIMES_FILE}, build 2026-11-28 or later)")
+                          f"-LUA:{LUA_FILE}:<spacing>, Kintecus Lua build 2026-11-29c or later)")
 
     # driver ----------------------------------------------------------------------
     def build(self, t_end):

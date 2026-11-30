@@ -1,11 +1,11 @@
 BioModels -> Kintecus .kintpack collection
 ==========================================
-Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) and 2026-11-28 (20 packs with SBML events in Lua, see below). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
+Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 and 2026-11-30 (26 packs with SBML events in Lua, see below). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1045 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 984 packs
-  (954 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 990 packs
+  (958 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -15,10 +15,10 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                           984  Kintecus output matches the SBML to under 4%
+  1_success_under_4pct/                           990  Kintecus output matches the SBML to under 4%
   2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     58  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     52  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
   (no pack)                                        27  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 984 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 990 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -149,12 +149,13 @@ CONVERSION CONVENTIONS (also in each pack's description)
     the 2026-11-23e build (md5 88f7fe5e...) or later; on older builds TIME reads 0 or the last output time
     (KINTECUS_ISSUES 27). To rebuild such a pack for an older build, convert it with KIN_NATIVE_TIME=0 (time
     becomes the pseudo-species TIME_, source==>TIME_ at k=1).
-    20 packs run their SBML events (state-triggered thresholds, resets, delays) in a Lua script EVENTS.LUA that
-    Kintecus calls at the times in LUATIMES.TXT (switch -LUA:EVENTS.LUA:LUATIMES.TXT, Lua build of 2026-11-28,
-    md5 30ef0beb..., or later; -INT:1, since -INT:4/-INT:5 stall with a Lua time list in that build). Each event
-    fires at the first call after the SBML firing time; their references leave out the rows within half a
+    26 packs run their SBML events (state-triggered thresholds, resets, delays) in a Lua script EVENTS.LUA that
+    Kintecus calls every sampling/20 (sampling/50 for 0127, 0129, 0195) with the switch -LUA:EVENTS.LUA:<spacing>
+    (Lua build of 2026-11-29c, md5 dbd1f663..., or later; run on -INT:5; -INT:4 ignores the script's changes in
+    that build). Kintecus writes an output row at every call. Each event fires at the first call after the SBML
+    firing time; their references leave out the rows within half a
     sampling interval of an event firing, as for converted events. Converter: KIN_LUA_EVENTS=1 (release_settings
-    variant flag +lua).
+    variant flags +lua, +luaall, +luamNN = NN calls per output interval).
   * Long rates (since 2026-11-06): a rate law the SBML writes in factored form ((1+a/Ka)(1+b/Kb)...) is kept in
     that form (sympy's cancel/expand used to multiply such laws out to 5,000-20,000 characters); a rate that is
     still longer than the 2,153-character field and is a sum (or a factor times a sum) is written as several lines

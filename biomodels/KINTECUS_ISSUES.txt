@@ -139,29 +139,47 @@ INTERFACE NOTES
     and 0506 match to 0.0004% but are too slow here (as with TIME_); none of the 13 failing ones passes.
 28. (2026-11-23) -INT:5 is slow on the TIME repro (17 s against 1 s on -INT:1/2/4): DASPK writes about 10,000
     "DASPK-- TOUT TOO CLOSE TO T" warnings. Same on the 11-12 build, so not caused by TIME02.
-29. (2026-11-28, Lua build md5 30ef0beb...) -LUA:script:<number> (a call spacing instead of a time file) is not
-    implemented yet (J. Ianni, 2026-11-28): the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
+29. FIXED in the Lua build of 2026-11-29c (md5 dbd1f663...): -LUA:script:<spacing> calls the script every <spacing>
+    time units and writes an output row at each call. Enzyme example, spacings 1, 0.5, 0.25, 0.125, 0.2, 0.3, 0.1,
+    0.03, 0.001 and 7 (on -INT:1 and -INT:5, with and without -obeymaxint): all run to 1800 and agree with an
+    independent solution (scipy Radau, S added at the first multiple of the spacing at or after 699 and 1100) to
+    0.00042% of peak; a spacing that is not a whole multiple of the output interval (2.5 with 1 s output) is
+    rejected at setup. The 2026-11-29 build (md5 2b1e2821...) stopped early for spacings that are not exact in
+    binary ("Lua time ... was not handled"): the step limit landed a rounding error short of the output time.
+    Before (2026-11-28 build, not implemented then, J. Ianni): the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
     at 699/1100; with -LUA:enzyme_pert.lua:lua_times.txt it is exact (2e-16 against the workbook's CONC sheet).
 30. (2026-11-28) With a Lua time list, Kintecus sometimes stops stopping at the listed times and ignores
     -obeymaxint: BIOMD0000000493's deck with a do-nothing script writes 0, 0.3, 0.6, 0.9, 1.2, 1017.29, 3000 with
     times 0.3000000003, 0.6000000006, ... (multiples of the written interval 3.000000003/10), but all 10,002 rows
     with times 0.3, 0.6, ...; BIOMD0000000620 the other way round (clean times skip after t=0.021, interval-based
     times work). BIOMD0000000256 drifts off the listed times (rows 0.316 apart instead of 0.3) either way.
-    Without -LUA all of them are fine. The packs use whichever form works (release_settings flag luahair).
-31. (2026-11-28) A Lua time list that starts with 0 makes Kintecus write the t = 0 row without end (1.5 million
-    rows in 60 s).
+    Without -LUA all of them are fine. Not seen on the 2026-11-29c build: the packs now use a call spacing (29),
+    and 0256, 0493 and 0620 pass with it; BIOMD0000000148's time list also passes on that build.
+31. FIXED on the 2026-11-29c build: a Lua time list that starts with 0 gives the normal 1801 rows on the enzyme
+    example. (2026-11-28 build: Kintecus wrote the t = 0 row without end, 1.5 million rows in 60 s.)
 32. (2026-11-28) -INT:4 and -INT:5 stall with a dense Lua time list at fixed simulated times (-INT:5: "DASPK--
     TOUT (=R1) TOO CLOSE TO T (=R2)" with R1 = R2, 305,534 times in 2 minutes on a 3-line deck; -INT:4: step size
     1e-15 at the same times), also when no Lua time is near an output time. All 35 event packs stall on both;
-    -INT:1 and -INT:2 run them. The event packs therefore use -INT:1.
+    -INT:1 and -INT:2 run them. On the 2026-11-29c build with a call spacing, -INT:5 no longer stalls: 34 of the 36
+    event packs finish (0056 stops on NaN, 0087 is too slow), and the 26 that pass use -INT:5 (see 35 for -INT:4).
 33. (2026-11-28) At most 10,000 Lua times. Events fire at the first call after the SBML firing time, so the
     call spacing sets the accuracy of state-triggered events: with 10 calls per output interval BIOMD0000000127,
     0129, 0132, 0195 and 0612 stay 4-71% off; integrated by libRoadRunner with the same scripts and 10 times as
     many calls they are 0.4-0.8% off (0127 0.68%, 0129 0.81%, 0132 0.35%, 0195 0.79%, 0612 0.44%). A higher limit
-    or a working spacing (29) would add these.
+    or a working spacing (29) would add these. Resolved with the spacing of the 2026-11-29c build (no limit): all
+    five pass (0132, 0612 with 20 calls per output interval; 0127, 0129, 0195 with 50), and so does 0256.
 34. (2026-11-28, not a bug) A pinned species (number in the Constant File column) is reset after one interval
     when Lua changes it, and init(K) first runs at the first listed time, not at t = 0. The converter writes
     event targets unpinned and puts the t = 0 trigger values into the script.
+35. (2026-11-30, Lua build 2026-11-29c and earlier Lua builds) -INT:4 ignores every change a Lua script makes: on the
+    enzyme example S never jumps at 699 or 1100 (spacing 0.1, 0.5, 1 or the time list), so the run is the
+    unperturbed one, 140% off; -INT:1, -INT:2 and -INT:5 apply the changes. Probably the -INT:4 (Fortran CVODE)
+    path does not copy CONC into Y / reinitialize after a Lua change. The event packs do not use -INT:4.
+36. (2026-11-30, Lua build 2026-11-29c) After a FATAL error Kintecus still exits with code 0, so a batch file
+    cannot tell a run that stopped from one that finished; Lua timing and setup errors also print FATAL #899's
+    text "An unknown flag/setting was passed on the Kintecus command line".
+37. (2026-11-30, minor) With a call spacing that is not exact in binary (0.3, 0.1, 0.03) the last row (t_end) is
+    written twice.
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000

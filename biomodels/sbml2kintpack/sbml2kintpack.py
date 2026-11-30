@@ -36,12 +36,12 @@ Time: SBML time in rate laws is written as Kintecus TIME in the USER functions, 
 TIME_ (source==>TIME_ at k=1, so [TIME_] = t), as in packs built before 2026-11-24.
 
 Events: with KIN_LUA_EVENTS=1 a model whose events cannot all be written as time events gets every event in a Lua
-script EVENTS.LUA (triggers checked at each call, values taken at trigger time, delays queued) plus LUATIMES.TXT (10
-calls per output interval, at most 10,000), and the switch -LUA:EVENTS.LUA:LUATIMES.TXT is added. Needs the Kintecus
-Lua build of 2026-11-28 or later; run on -INT:1 (-INT:4/-INT:5 stall with a Lua time list in that build).
-KIN_LUA_EVENTS=all sends the events of every model to Lua; KIN_LUA_TIMES=hair writes the call times as multiples of
-the written (1e-9 long) sampling interval instead of the nominal one. The release settings carry these as variant
-flags +lua, +luaall and +luahair.
+script EVENTS.LUA (triggers checked at each call, values taken at trigger time, delays queued), and the switch
+-LUA:EVENTS.LUA:<h> is added: Kintecus calls the script every h = sampling/m (m = 20 calls per output interval, fewer
+if that would make more than 200,000 output rows; KIN_LUA_M=NN or the variant flag +luamNN sets m). Needs the
+Kintecus Lua build of 2026-11-29c (md5 dbd1f663...) or later; do not run on -INT:4 (it ignores the script's changes in
+that build). KIN_LUA_EVENTS=all sends the events of every model to Lua. The release settings carry these as variant
+flags +lua and +luaall.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
@@ -463,7 +463,11 @@ def main():
     if "lua" in vflags or "luaall" in vflags:   # SBML events as the Lua script EVENTS.LUA (2026-11-28 build)
         K.LUA_EVENTS = True
         K.LUA_ALL = "luaall" in vflags
-        K.LUA_TIMES_HAIR = "luahair" in vflags      # Lua times as multiples of the written (hair-long) interval
+        for f in vflags:                            # +luamNN: NN Lua calls per output interval
+            if re.fullmatch(r"luam\d+", f):
+                K.LUA_M = int(f[4:])
+    if os.environ.get("KIN_LUA_M"):
+        K.LUA_M = int(os.environ["KIN_LUA_M"])
     if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
         K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
     if rel and variant == "shifted":
@@ -500,26 +504,20 @@ def main():
     header = [f"{title}  (source file {os.path.basename(path)})", "Converted from SBML by sbml2kintpack.py"]
     model, species, parm = K.grids(conv, header, t_end, int(round(t_end / samp)), a.accuracy)
     if conv.lua_events:
-        # Lua event script: Kintecus calls it at every time in LUATIMES.TXT (at most 10,000), m per output interval
-        # clean multiples of the nominal sampling interval: Kintecus (2026-11-28 build) stops calling the script and
-        # ignores -obeymaxint after a few calls when the times carry the 1e-9 "hair" of the written interval
-        sw = float(f"{samp:.8g}")
-        if getattr(K, "LUA_TIMES_HAIR", False) or os.environ.get("KIN_LUA_TIMES") == "hair":
-            sw = float(next(r for r in parm if str(r[0]).strip() == "None1")[1])
-        n_out = int(round(t_end / sw))
-        m = max(1, min(20, K.LUA_MAX_TIMES // max(n_out, 1)))
-        if n_out * m <= K.LUA_MAX_TIMES:
-            times = [float(f"{k * sw / m:.15g}") for k in range(1, n_out * m + 1) if k * sw / m <= t_end * (1 + 1e-12)]
-        else:                                # more output rows than the 10,000 Lua times: every j-th output time
-            j = -(-n_out // K.LUA_MAX_TIMES)
-            times = [float(f"{k * sw:.12g}") for k in range(j, n_out + 1, j)]
-            m = 1.0 / j
-        conv.ofiles.append({"filename": K.LUA_TIMES_FILE,
-                            "rows": [["Time(s)"]] + [[f"{x:.15g}"] for x in times] + [["END"]]})
-        lua_sw = f"-LUA:{K.LUA_FILE}:{K.LUA_TIMES_FILE}"
-        if lua_sw not in a.switches:
-            a.switches = f"{a.switches} {lua_sw}"
-        notes.append(f"Lua event script called {m} time(s) per output interval ({len(times):,} times)")
+        # Lua event script: Kintecus calls it every h = sampling/m (switch -LUA:EVENTS.LUA:<h>, Kintecus Lua build of
+        # 2026-11-29c or later). Kintecus then writes an output row at every call (output interval = h), so m is
+        # limited to K.LUA_MAX_ROWS output rows in all.
+        # h = t_end/(n_out*m), so every m-th call (and output row) is a reference time k*t_end/n_out
+        n_out = max(int(round(t_end / samp)), 1)
+        m = max(1, min(K.LUA_M, K.LUA_MAX_ROWS // n_out))
+        h = t_end / (n_out * m)
+        hs = f"{h:.16g}"
+        if "e" in hs:
+            hs = f"{h:.25f}".rstrip("0")
+        lua_sw = f"-LUA:{K.LUA_FILE}:{hs}"
+        a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+        a.switches = f"{a.switches} {lua_sw}"
+        notes.append(f"Lua event script called every {hs} ({m} time(s) per output interval, {n_out * m:,} calls)")
     deck = os.path.join(out, f"{name}_deck")
     shutil.rmtree(deck, ignore_errors=True); os.makedirs(deck)
     K.write_deck(deck, model, species, parm, conv.ofiles)
