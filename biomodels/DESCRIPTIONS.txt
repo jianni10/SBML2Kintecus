@@ -5204,19 +5204,11 @@ BIOMD0000000726  Ruan2017 - Transmission dynamics and control of rabies in China
   note: Kintecus matches the SBML within 0.1% (max 0.00027% of peak, worst species S_h).
 ====================================================================================================
 BIOMD0000000727  Li2009- Assymetric Caulobacter cell cycle
-  pack: BIOMD0000000727.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 1293%   deck vs SBML: 1293%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..1000 (dynamics), sampling 1; 57 SBML reactions -> 67 Kintecus lines, 32 species
-  Kintecus runs: -INT:1: finished, off by 1293%; -INT:5: too slow (projected 589 s at t=17); -INT:5:10:0: too slow (projected 589 s at t=17)
-  note: Kintecus finishes but is off by 1293% of peak (worst species Elong). The deck itself is also off (1293% in the independent run), consistent with the unconverted parts below. Not converted (7): event 'Ini_equal_0_05Count' not converted (state-triggered (not a time >= t0 trigger)); event 'Z_equals_0' not converted (state-triggered (not a time >= t0 trigger)); event 'Elong_reset_by_count' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'Ini_equal_0_05Count' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Z_equals_0' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'Elong_reset_by_count' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'hcori_reset_by_Elong' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'hctrA_reset_by_Elong' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'hccrM_reset_by_Elong' not converted (state-triggered (not a time >= t0 trigger))
-    - event 'hftsZ_reset_by_Elong' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000000727.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 2.81%   deck vs SBML: 2.42%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.005   0..1000 (dynamics), sampling 1; 57 SBML reactions -> 68 Kintecus lines, 32 species
+  Kintecus runs: -INT:5 with EVENTS.LUA (2026-11-29c Lua build (md5 dbd1f663...)): finished in 4000 s, off by 2.81%; -INT:1: finished, off by 1293%; -INT:5: too slow (projected 589 s at t=17); -INT:5:10:0: too slow (projected 589 s at t=17)
+  note: Kintecus matches the SBML within 4% (max 2.81% of peak, worst species Z) with the SBML events run by the Lua script EVENTS.LUA (7 event(s), called every 0.005; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 2.42% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 1293% of peak (worst species Elong). The deck itself is also off (1293% in the independent run), consistent with the unconverted parts below. Not converted (7): event 'Ini_equal_0_05Count' not converted (state-triggered (not a time >= t0 trigger)); event 'Z_equals_0' not converted (state-triggered (not a time >= t0 trigger)); event 'Elong_reset_by_count' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000728  Norel1990 - MPF and Cyclin Oscillations
   pack: BIOMD0000000728.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -7446,13 +7438,11 @@ BIOMD0000001043  Wodarz2001 - Viruses as antitumor weapons
   note: Kintecus matches the SBML within 0.1% (max 8.6e-05% of peak, worst species uninfected_tumor_cells).
 ====================================================================================================
 BIOMD0000001044  Csikasz-Nagy2006 - Mammalian Cell Cycle model
-  pack: BIOMD0000001044.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 530%   deck vs SBML: 530%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..500 (SED-ML), sampling 0.5; 39 SBML reactions -> 83 Kintecus lines, 16 species
-  Kintecus runs: -INT:1: finished, off by 530%; -INT:5: finished, off by 530%
-  note: Kintecus finishes but is off by 530% of peak (worst species Mass). The deck itself is also off (530% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Event' not converted (state-triggered (not a time >= t0 trigger))
-  NOT converted:
-    - event 'Event' not converted (state-triggered (not a time >= t0 trigger))
+  pack: BIOMD0000001044.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 1.6%   deck vs SBML: 1.71%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.0025   0..500 (SED-ML), sampling 0.5; 39 SBML reactions -> 83 Kintecus lines, 16 species
+  Kintecus runs: -INT:5 with EVENTS.LUA (2026-11-29c Lua build (md5 dbd1f663...)): finished in 1470 s, off by 1.6%; -INT:1: finished, off by 530%; -INT:5: finished, off by 530%
+  note: Kintecus matches the SBML within 4% (max 1.6% of peak, worst species CycE) with the SBML events run by the Lua script EVENTS.LUA (1 event(s), called every 0.0025; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5). The same deck and script integrated by libRoadRunner (CVODE) instead of Kintecus: 1.71% off. Reference rows within half a sampling interval of an event firing are not compared, as for converted events. Before 2026-11-28: Kintecus finishes but is off by 530% of peak (worst species Mass). The deck itself is also off (530% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'Event' not converted (state-triggered (not a time >= t0 trigger))
 ====================================================================================================
 BIOMD0000001045  Smith&Moore2004 - The SIR model for the spread of HongKong Flu
   pack: BIOMD0000001045.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
