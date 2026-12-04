@@ -466,8 +466,12 @@ def main():
         for f in vflags:                            # +luamNN: NN Lua calls per output interval
             if re.fullmatch(r"luam\d+", f):
                 K.LUA_M = int(f[4:])
+            if f == "luaev":
+                K.LUA_EV = True
     if os.environ.get("KIN_LUA_M"):
         K.LUA_M = int(os.environ["KIN_LUA_M"])
+    if os.environ.get("KIN_LUA_EV") == "1":           # -LUA:EVENTS.LUA:EV (Kintecus locates the events)
+        K.LUA_EV = True
     if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
         K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
     if rel and variant == "shifted":
@@ -510,14 +514,19 @@ def main():
         # h = t_end/(n_out*m), so every m-th call (and output row) is a reference time k*t_end/n_out
         n_out = max(int(round(t_end / samp)), 1)
         m = max(1, min(K.LUA_M, K.LUA_MAX_ROWS // n_out))
-        h = t_end / (n_out * m)
-        hs = f"{h:.16g}"
-        if "e" in hs:
-            hs = f"{h:.25f}".rstrip("0")
-        lua_sw = f"-LUA:{K.LUA_FILE}:{hs}"
-        a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
-        a.switches = f"{a.switches} {lua_sw}"
-        notes.append(f"Lua event script called every {hs} ({m} time(s) per output interval, {n_out * m:,} calls)")
+        if K.LUA_EV:                                # -LUA:EVENTS.LUA:EV: Kintecus locates each event itself
+            a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+            a.switches = f"{a.switches} -LUA:{K.LUA_FILE}:EV"
+            notes.append("Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)")
+        else:
+            h = t_end / (n_out * m)
+            hs = f"{h:.16g}"
+            if "e" in hs:
+                hs = f"{h:.25f}".rstrip("0")
+            lua_sw = f"-LUA:{K.LUA_FILE}:{hs}"
+            a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+            a.switches = f"{a.switches} {lua_sw}"
+            notes.append(f"Lua event script called every {hs} ({m} time(s) per output interval, {n_out * m:,} calls)")
     deck = os.path.join(out, f"{name}_deck")
     shutil.rmtree(deck, ignore_errors=True); os.makedirs(deck)
     K.write_deck(deck, model, species, parm, conv.ofiles)

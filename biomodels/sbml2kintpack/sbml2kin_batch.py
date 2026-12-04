@@ -67,7 +67,7 @@ UNROLL = os.environ.get("KIN_UNROLL", "1") == "1"   # time-determined events -> 
 # Lua build of 2026-11-29c or later). Off by default; when on, ALL events of such a model go to the script.
 LUA_EVENTS = os.environ.get("KIN_LUA_EVENTS", "0") in ("1", "all")
 LUA_ALL = os.environ.get("KIN_LUA_EVENTS", "0") == "all"      # every model with events: all events to Lua
-LUA_FILE, LUA_M, LUA_MAX_ROWS = "EVENTS.LUA", 20, 200000   # Lua calls per output interval, row limit
+LUA_FILE, LUA_M, LUA_MAX_ROWS, LUA_EV = "EVENTS.LUA", 20, 200000, False   # Lua calls per output interval, row limit
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
@@ -2021,6 +2021,9 @@ class Converter:
              " to true, so it fires at the first call after the SBML firing time (within one Lua spacing).",
              " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait",
              " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here.",
+             " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,",
+             " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an",
+             " accepted step with no event.",
              "]]",
              "local NAMES = { " + ", ".join(f'"{n}"' for n in names) + " }",
              "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)",
@@ -2056,6 +2059,27 @@ class Converter:
               "end",
               "function step(K, icall, irxn)",
               "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end",
+              "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself",
+              "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
+              "    if prev == nil then init(K) end",
+              "    if icall == 5 then                  -- accepted step, no event: remember the trigger values",
+              "      for i, e in ipairs(EV) do",
+              "        local now = e.trig(t, C)",
+              "        if not now and not e.persistent then",
+              "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end",
+              "        end",
+              "        prev[i] = now",
+              "      end",
+              "      return 0",
+              "    end",
+              "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)",
+              "      if e.trig(t, C) and not prev[i] then return 1 end",
+              "    end",
+              "    for _, q in ipairs(queue) do",
+              "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end",
+              "    end",
+              "    return 0",
+              "  end",
               "  if icall ~= 1 then return 0 end",
               "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50",
               "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
