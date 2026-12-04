@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-30T05:20:06.268120+00:00",
- "description": "Izhikevich2004_SpikingNeurons_reboundSpike\nSBML events: 3 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.01488095238095238 time units (switch -LUA:EVENTS.LUA:0.01488095238095238); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: BIOMD0000000132_url.xml.\nSimulation: 0 to 300 time units (release setting (BIOMD0000000132)), sampling 0.297619048.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.01488095238095238\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 8.28e-04 of species peak (worst: p_v; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'v', which changes continuously)\n  [info] 'v' goes below zero in the SBML: integrated as p_v_o = value + 200, output as p_v = OUTC[p_v_o;-200*source]\n  [info] 'u' goes below zero in the SBML: integrated as p_u_o = value + 50, output as p_u = OUTC[p_u_o;-50*source]\n  [info] 'i' goes below zero in the SBML: integrated as p_i_o = value + 50, output as p_i = OUTC[p_i_o;-50*source]\n  [info] 3 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000132: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 1 event target(s) go below zero: written shifted for the Lua script\n  [note] 3 state(s) go below zero in the SBML: written shifted, true value as OUTC[] output\n  [note] Lua event script called every 0.01488095238095238 (20 time(s) per output interval, 20,160 calls)\nRenamed species (Kintecus name = SBML id): p_i_o = __shifted__i; p_v_o = __shifted__v; p_u_o = __shifted__u; source = __source__; p_v = v; p_u = u; p_i = i",
+ "created": "2026-12-04T02:32:08.504624+00:00",
+ "description": "Izhikevich2004_SpikingNeurons_reboundSpike\nSBML events: 3 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nSBML file: BIOMD0000000132_url.xml.\nSimulation: 0 to 300 time units (release setting (BIOMD0000000132)), sampling 0.297619048.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 2.77e-04 of species peak (worst: p_v; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'v', which changes continuously)\n  [info] 'i' goes below zero in the SBML: integrated as p_i_o = value + 50, output as p_i = OUTC[p_i_o;-50*source]\n  [info] 'v' goes below zero in the SBML: integrated as p_v_o = value + 200, output as p_v = OUTC[p_v_o;-200*source]\n  [info] 'u' goes below zero in the SBML: integrated as p_u_o = value + 50, output as p_u = OUTC[p_u_o;-50*source]\n  [info] 3 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000132: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 3 state(s) go below zero in the SBML: written shifted, true value as OUTC[] output\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_i_o = __shifted__i; p_v_o = __shifted__v; p_u_o = __shifted__u; source = __source__; p_i = i; p_v = v; p_u = u",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.01488095238095238",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
   "nation": false
  },
  "grids": {
@@ -232,6 +232,17 @@
      ""
     ],
     [
+     "p_i",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_i_o;-50*source]",
+     "No",
+     "parameter i (= p_i_o - 50) [i]",
+     ""
+    ],
+    [
      "p_v",
      "0",
      "0",
@@ -251,17 +262,6 @@
      "OUTC[p_u_o;-50*source]",
      "No",
      "parameter u (= p_u_o - 50) [u]",
-     ""
-    ],
-    [
-     "p_i",
-     "0",
-     "0",
-     "Y",
-     "0",
-     "OUTC[p_i_o;-50*source]",
-     "No",
-     "parameter i (= p_i_o - 50) [i]",
      ""
     ],
     [
@@ -437,6 +437,15 @@
      " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
     ],
     [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
      "]]"
     ],
     [
@@ -555,6 +564,69 @@
     ],
     [
      "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
     ],
     [
      "  if icall ~= 1 then return 0 end"

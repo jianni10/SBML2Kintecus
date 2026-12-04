@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-30T05:20:24.979198+00:00",
- "description": "Chen2000_CellCycle\nSBML events: 4 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.025 time units (switch -LUA:EVENTS.LUA:0.025); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: BIOMD0000000675.xml.\nSimulation: 0 to 175 time units (release setting (BIOMD0000000675)), sampling 0.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.025\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 7.63e-03 of species peak (worst: Clb2_Sic1; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'SPN', which changes continuously)\n  [info] species 'SBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Mcm1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Sic1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Swi5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Cln3' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'MBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Bck2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] rate rule dCdc20_T/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - Cdc20_T: zero order, signed\n  [info] rate rule dHct1/dt term 3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb2_Sic1/dt term 8: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_Sic1: zero order, signed\n  [info] rate rule dSic1_T/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb5_Sic1/dt term 7: rate order differs from the stoichiometry; consumed on separate line(s) - Clb5_Sic1: zero order, signed\n  [info] rate rule dClb2_T/dt term 6: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_T: zero order, signed\n  [info] rate rule dORI/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dORI/dt term 5: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dBUD/dt term 4: rate order differs from the stoichiometry; consumed on separate line(s) - p_BUD: zero order, signed\n  [info] rate rule dSPN/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_SPN: zero order, signed\n  [info] time read as Kintecus TIME in 1 USER line(s) (no TIME_ pseudo-species)\n  [info] 4 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000675: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua event script called every 0.025 (20 time(s) per output interval, 7,000 calls)\nRenamed species (Kintecus name = SBML id): p_mass = mass; p_ORI = ORI; p_BUD = BUD; p_SPN = SPN; p_END_M = END_M; p_START_S = START_S; source = __source__; sink = __sink__",
+ "created": "2026-12-04T02:32:34.811484+00:00",
+ "description": "Chen2000_CellCycle\nSBML events: 4 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nSBML file: BIOMD0000000675.xml.\nSimulation: 0 to 175 time units (release setting (BIOMD0000000675)), sampling 0.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.82e-05 of species peak (worst: Clb2_Sic1; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'SPN', which changes continuously)\n  [info] species 'SBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Mcm1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Sic1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Swi5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Cln3' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'MBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Bck2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] rate rule dCdc20_T/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - Cdc20_T: zero order, signed\n  [info] rate rule dHct1/dt term 3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb2_Sic1/dt term 8: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_Sic1: zero order, signed\n  [info] rate rule dSic1_T/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb5_Sic1/dt term 7: rate order differs from the stoichiometry; consumed on separate line(s) - Clb5_Sic1: zero order, signed\n  [info] rate rule dClb2_T/dt term 6: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_T: zero order, signed\n  [info] rate rule dORI/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dORI/dt term 5: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dBUD/dt term 4: rate order differs from the stoichiometry; consumed on separate line(s) - p_BUD: zero order, signed\n  [info] rate rule dSPN/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_SPN: zero order, signed\n  [info] time read as Kintecus TIME in 1 USER line(s) (no TIME_ pseudo-species)\n  [info] 4 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000675: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_mass = mass; p_ORI = ORI; p_BUD = BUD; p_SPN = SPN; p_END_M = END_M; p_START_S = START_S; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.025",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
   "nation": false
  },
  "grids": {
@@ -1574,6 +1574,15 @@
      " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
     ],
     [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
      "]]"
     ],
     [
@@ -1707,6 +1716,69 @@
     ],
     [
      "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
     ],
     [
      "  if icall ~= 1 then return 0 end"

@@ -181,6 +181,14 @@ INTERFACE NOTES
     text "An unknown flag/setting was passed on the Kintecus command line".
 37. (2026-11-30, minor) With a call spacing that is not exact in binary (0.3, 0.1, 0.03) the last row (t_end) is
     written twice.
+38. NEW in the Lua event-location build of 2026-12-03 (md5 6aee4d3e...): -LUA:script:EV. After each accepted step
+    Kintecus asks the script whether an event is due (step(K, 4, 0)); if so it retakes the step in halves from the
+    saved state until the firing time is known to 1e-10 and calls step(K, 1, 0) there; step(K, 5, 0) marks an
+    accepted step with no event; steps are at most 1/10 of the output interval. All 36 Lua event packs run on
+    -INT:5; 31 pass (0087, 0131 and 0142 for the first time: 0.094%, 0.49%, 0.63%; with a fixed spacing they were
+    3.6% too slow, 96%, 120%), and the others are more accurate than with a fixed spacing (0727 2.8% -> 0.048%,
+    and 9 minutes instead of 67). 0142's 0.63% is the integrator's own drift between spikes (each spike about
+    3e-4 early), not the event timing.
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000

@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-30T06:44:15.238890+00:00",
- "description": "Li2009- Assymetric Caulobacter cell cycle\nSBML events: 7 event(s) run by the Lua script EVENTS.LUA, called by Kintecus every 0.005 time units (switch -LUA:EVENTS.LUA:0.005); needs the Kintecus 2026-11-29c Lua build (md5 dbd1f663...) or later; not on -INT:4, which ignores the script's changes in that build.\nSBML file: Li2009.xml.\nSimulation: 0 to 1000 time units (release setting (BIOMD0000000727)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.005\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 2.81e-02 of species peak (worst: Z; Kintecus 2026-11-29c Lua build (md5 dbd1f663...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'Ini', which changes continuously)\n  [info] DnaA_synthesis term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - DnaA: zero order, signed\n  [info] DnaA_synthesis_2 term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - DnaA: zero order, signed\n  [info] FtsZ_synthesis term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - FtsZ: zero order, signed\n  [info] Z_synthesis term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Z_degrdataion term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Z_degrdataion term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 7 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000727: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua event script called every 0.005 (200 time(s) per output interval, 200,000 calls)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
+ "created": "2026-12-04T02:32:37.668735+00:00",
+ "description": "Li2009- Assymetric Caulobacter cell cycle\nSBML events: 7 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nSBML file: Li2009.xml.\nSimulation: 0 to 1000 time units (release setting (BIOMD0000000727)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.84e-04 of species peak (worst: Z; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'Ini', which changes continuously)\n  [info] DnaA_synthesis term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - DnaA: zero order, signed\n  [info] DnaA_synthesis_2 term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - DnaA: zero order, signed\n  [info] FtsZ_synthesis term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - FtsZ: zero order, signed\n  [info] Z_synthesis term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Z_degrdataion term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Z_degrdataion term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 7 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000727: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:0.005",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
   "nation": false
  },
  "grids": {
@@ -1566,6 +1566,15 @@
      " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
     ],
     [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
      "]]"
     ],
     [
@@ -1744,6 +1753,69 @@
     ],
     [
      "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
     ],
     [
      "  if icall ~= 1 then return 0 end"

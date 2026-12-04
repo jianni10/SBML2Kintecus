@@ -1,0 +1,1904 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:31:48.948675+00:00",
+ "description": "Proctor2006_telomere\nSBML events: 9 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nSBML file: BIOMD0000000087_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000087)), sampling 100.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 9.36e-04 of species peak (worst: G2CdkA; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'Mec1RPAssDNA', which changes continuously)\n  [info] Rad17binding: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] Exo1Rad24dependentActivation: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] 9 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000087: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): S1 = S; M1 = M; sink1 = sink; p_kalive = kalive; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Proctor2006_telomere  (source file BIOMD0000000087_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Capping",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Cdc13+Utelo+S[USER;cp_kalive:(0.0005*cp_kalive)]==>Ctelo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Uncapping",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ctelo+S[USER;cp_kalive:(0.000385*cp_kalive)]==>Cdc13+Utelo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Rad17binding",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "ATP+Rad17+Utelo+S[USER;cATP,cp_kalive:(1.05e-6*cp_kalive/(1*cATP+5000))]==>ADP+Rad17Utelo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ExoXactivation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "ExoXI+Rad17Utelo+S[USER;cp_kalive:(0.01*cp_kalive)]==>ExoXA+Rad17Utelo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ExoXactivity",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "ExoXA+Rad17Utelo+S[USER;cp_kalive:(0.0003*cp_kalive)]==>ExoXA+Rad17Utelo+ssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Exo1activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Exo1I+S[USER;cp_kalive:(5e-5*cp_kalive)]==>Exo1A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Exo1Rad24dependentActivation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Exo1I+S[USER;cp_kalive:(0.035*cp_kalive)]==>Exo1A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Exo1Rad17independentActivity",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Exo1A+Utelo+S[USER;cp_kalive:(3e-5*cp_kalive)]==>Exo1A+Utelo+ssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Exo1Rad17dependentActivity",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Exo1A+Rad17Utelo+S[USER;cp_kalive:(3e-5*cp_kalive)]==>Exo1A+Rad17Utelo+ssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RPAbinding1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "RPA+ssDNA+S[USER;cp_kalive:(0.001*cp_kalive)]==>RPAssDNA1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RPAbinding2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "RPAssDNA1+ssDNA+S[USER;cp_kalive:(100*cp_kalive)]==>RPAssDNA2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RPAbinding",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "RPAssDNA2+ssDNA+S[USER;cp_kalive:(100*cp_kalive)]==>RPAssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Mec1binding",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Mec1+RPAssDNA+S[USER;cp_kalive:(0.004*cp_kalive)]==>Mec1RPAssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Rad9activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Rad9I+Rad9Kin+S[USER;cp_kalive:(100*cp_kalive)]==>Rad9A+Rad9Kin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ExoXinhibition",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "ExoXA+Rad9A+S[USER;cp_kalive:(0.05*cp_kalive)]==>ExoXI+Rad9A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ExoXinhibition2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "ExoXA+Rad9I+S[USER;cp_kalive:(0.05*cp_kalive)]==>ExoXI+Rad9I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Rad53activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Rad53I+Rad9A+S[USER;cp_kalive:(1e-5*cp_kalive)]==>Rad53A+Rad9A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Chk1Activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Chk1I+Rad9A+S[USER;cp_kalive:(0.00017*cp_kalive)]==>Chk1A+Rad9A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Exo1inhibition",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Exo1A+Rad53A+S[USER;cp_kalive:(1*cp_kalive)]==>Exo1I+Rad53A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dun1activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Dun1I+Rad53A+S[USER;cp_kalive:(3.3e-6*cp_kalive)]==>Dun1A+Rad53A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Chk1cellArrest",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Chk1A+G2Mon+S[USER;cp_kalive:(0.2*cp_kalive)]==>Chk1A+G2Moff",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dun1cellArrest",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Dun1A+G2Mon+S[USER;cp_kalive:(0.1*cp_kalive)]==>Dun1A+G2Moff",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "SDNArepair1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Mec1RPAssDNA+S1+S[USER;cp_kalive:(0.05*cp_kalive)]==>Mec1+RPA+S1+3ssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2DNArepair1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2+G2Moff+Mec1RPAssDNA+S[USER;cp_kalive:(0.05*cp_kalive)]==>G2+G2Moff+Mec1+RPA+3ssDNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "SDNArepair2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "S1+ssDNA+S[USER;cp_kalive:(0.001*cp_kalive)]==>S1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2DNArepair2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2+G2Moff+ssDNA+S[USER;cp_kalive:(1e-5*cp_kalive)]==>G2+G2Moff",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Recovery",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Cdc13+Rad17Utelo+recovery+S[USER;cp_kalive:(0.001*cp_kalive)]==>Ctelo+Rad17+recovery",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G1cyclinSynthesis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G1+S[USER;cp_kalive:(0.16*cp_kalive)]==>G1+G1cyclin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ScyclinSynthesis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "S1+S[USER;cp_kalive:(0.16*cp_kalive)]==>S1+Scyclin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2cyclinSynthesis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2+S[USER;cp_kalive:(0.16*cp_kalive)]==>G2+G2cyclin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "McyclinSynthesis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "M1+S[USER;cp_kalive:(0.16*cp_kalive)]==>M1+Mcyclin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G1toSGenesOn",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G1+G1CdkA+G1Soff+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1+G1CdkA+G1Son",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "StoG2GenesOn",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "S1+SCdkA+SG2off+S[USER;cp_kalive:(0.01*cp_kalive)]==>S1+SCdkA+SG2on",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2toMGenesOn",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2+G2CdkA+G2Moff+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2+G2CdkA+G2Mon",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MtoG1GenesOn",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "M1+MCdkA+MG1off+S[USER;cp_kalive:(0.01*cp_kalive)]==>M1+MCdkA+MG1on",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G1cyclinDegradation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G1cyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "ScyclinDegradation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Scyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2cyclinDegradation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2cyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "McyclinDegradation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Mcyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G1toSProgession",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G1+G1CdkA+G1Son+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1CdkI+G1Soff+S1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "StoG2Progession",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "S1+SCdkA+SG2on+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2+SCdkI+SG2off",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "G2toMProgession",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "G2+G2CdkA+G2Mon+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2CdkI+G2Moff+M1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MtoG1Progession",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "M1+MCdkA+MG1on+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1+MCdkI+MG1off+budscar",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "Ctelo",
+     "0",
+     "64",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ctelo [Ctelo]",
+     ""
+    ],
+    [
+     "Utelo",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Utelo [Utelo]",
+     ""
+    ],
+    [
+     "Cdc13",
+     "0",
+     "300",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cdc13 [Cdc13]",
+     ""
+    ],
+    [
+     "Rad17Utelo",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad17Utelo [Rad17Utelo]",
+     ""
+    ],
+    [
+     "Rad17",
+     "0",
+     "70",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad17 [Rad17]",
+     ""
+    ],
+    [
+     "Rad24",
+     "0",
+     "70",
+     "Y",
+     "0",
+     "No",
+     "70",
+     "Rad24 [Rad24]",
+     ""
+    ],
+    [
+     "RPA",
+     "0",
+     "4000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RPA [RPA]",
+     ""
+    ],
+    [
+     "Mec1",
+     "0",
+     "4000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Mec1 [Mec1]",
+     ""
+    ],
+    [
+     "ssDNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ssDNA [ssDNA]",
+     ""
+    ],
+    [
+     "RPAssDNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RPAssDNA [RPAssDNA]",
+     ""
+    ],
+    [
+     "RPAssDNA1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RPAssDNA1 [RPAssDNA1]",
+     ""
+    ],
+    [
+     "RPAssDNA2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RPAssDNA2 [RPAssDNA2]",
+     ""
+    ],
+    [
+     "Mec1RPAssDNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Mec1RPAssDNA [Mec1RPAssDNA]",
+     ""
+    ],
+    [
+     "ExoXI",
+     "0",
+     "70",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ExoXI [ExoXI]",
+     ""
+    ],
+    [
+     "ExoXA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ExoXA [ExoXA]",
+     ""
+    ],
+    [
+     "Exo1I",
+     "0",
+     "670",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Exo1I [Exo1I]",
+     ""
+    ],
+    [
+     "Exo1A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Exo1A [Exo1A]",
+     ""
+    ],
+    [
+     "Rad9I",
+     "0",
+     "20",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad9I [Rad9I]",
+     ""
+    ],
+    [
+     "Rad9A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad9A [Rad9A]",
+     ""
+    ],
+    [
+     "Rad53I",
+     "0",
+     "6900",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad53I [Rad53I]",
+     ""
+    ],
+    [
+     "Rad53A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad53A [Rad53A]",
+     ""
+    ],
+    [
+     "Chk1I",
+     "0",
+     "60",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Chk1I [Chk1I]",
+     ""
+    ],
+    [
+     "Chk1A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Chk1A [Chk1A]",
+     ""
+    ],
+    [
+     "Dun1I",
+     "0",
+     "3000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Dun1I [Dun1I]",
+     ""
+    ],
+    [
+     "Dun1A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Dun1A [Dun1A]",
+     ""
+    ],
+    [
+     "ATP",
+     "0",
+     "10000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ATP [ATP]",
+     ""
+    ],
+    [
+     "ADP",
+     "0",
+     "1000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ADP [ADP]",
+     ""
+    ],
+    [
+     "Rad9Kin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Rad9Kin [Rad9Kin]",
+     ""
+    ],
+    [
+     "recovery",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "recovery [recovery]",
+     ""
+    ],
+    [
+     "G1",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1 [G1]",
+     ""
+    ],
+    [
+     "S1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "S [S]",
+     ""
+    ],
+    [
+     "G2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2 [G2]",
+     ""
+    ],
+    [
+     "M1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "M [M]",
+     ""
+    ],
+    [
+     "G1cyclin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1cyclin [G1cyclin]",
+     ""
+    ],
+    [
+     "Scyclin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Scyclin [Scyclin]",
+     ""
+    ],
+    [
+     "G2cyclin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2cyclin [G2cyclin]",
+     ""
+    ],
+    [
+     "Mcyclin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Mcyclin [Mcyclin]",
+     ""
+    ],
+    [
+     "G1CdkI",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1CdkI [G1CdkI]",
+     ""
+    ],
+    [
+     "G1CdkA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1CdkA [G1CdkA]",
+     ""
+    ],
+    [
+     "SCdkI",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SCdkI [SCdkI]",
+     ""
+    ],
+    [
+     "SCdkA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SCdkA [SCdkA]",
+     ""
+    ],
+    [
+     "G2CdkI",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2CdkI [G2CdkI]",
+     ""
+    ],
+    [
+     "G2CdkA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2CdkA [G2CdkA]",
+     ""
+    ],
+    [
+     "MCdkI",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MCdkI [MCdkI]",
+     ""
+    ],
+    [
+     "MCdkA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MCdkA [MCdkA]",
+     ""
+    ],
+    [
+     "G1Soff",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1Soff [G1Soff]",
+     ""
+    ],
+    [
+     "G1Son",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G1Son [G1Son]",
+     ""
+    ],
+    [
+     "SG2off",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SG2off [SG2off]",
+     ""
+    ],
+    [
+     "SG2on",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SG2on [SG2on]",
+     ""
+    ],
+    [
+     "G2Moff",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2Moff [G2Moff]",
+     ""
+    ],
+    [
+     "G2Mon",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "G2Mon [G2Mon]",
+     ""
+    ],
+    [
+     "MG1off",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MG1off [MG1off]",
+     ""
+    ],
+    [
+     "MG1on",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MG1on [MG1on]",
+     ""
+    ],
+    [
+     "sink1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "sink [sink]",
+     ""
+    ],
+    [
+     "budscar",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "budscar [budscar]",
+     ""
+    ],
+    [
+     "p_kalive",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter kalive [kalive]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "100.0000002",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "100.0000002",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of YeastWTmodel2 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"Mec1RPAssDNA\", \"Rad9Kin\", \"RPAssDNA\", \"ssDNA\", \"recovery\", \"G2\", \"Rad17Utelo\", \"G2Mon\", \"G2Moff\", \"Rad9A\", \"Rad9I\", \"Chk1A\", \"Chk1I\", \"Dun1A\", \"Dun1I\", \"Exo1A\", \"Exo1I\", \"ExoXA\", \"ExoXI\", \"Rad53I\", \"Rad53A\", \"G1cyclin\", \"G1CdkA\", \"G1CdkI\", \"Scyclin\", \"SCdkA\", \"SCdkI\", \"G2cyclin\", \"G2CdkA\", \"G2CdkI\", \"Mcyclin\", \"MCdkA\", \"MCdkI\", \"p_kalive\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, true, false, true, false, false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: Rad9KinaseActivation"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((C[ix[1]] * 1.0) >= 800.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1] / 1.0 end"
+    ],
+    [
+     " -- event 2: ssDNAremoval"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return ((((C[ix[1]] * 1.0) + (C[ix[3]] * 1.0)) + (C[ix[4]] * 1.0)) <= 1.0) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.0, 0.0, 0.0, 0.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[5]] = v[1] / 1.0; C[ix[1]] = v[2] / 1.0; C[ix[3]] = v[3] / 1.0; C[ix[4]] = v[4] / 1.0 end"
+    ],
+    [
+     " -- event 3: G2MRecoveryCompleted"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (((C[ix[6]] * 1.0) == 1.0) and ((C[ix[7]] * 1.0) == 0.0)) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 1.0, 0.0, 0.0, 0.0, 20.0, 0.0, 60.0, 0.0, 3000.0, 0.0, 670.0, 0.0, 70.0, 6900.0, 0.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[8]] = v[1] / 1.0; C[ix[9]] = v[2] / 1.0; C[ix[5]] = v[3] / 1.0; C[ix[10]] = v[4] / 1.0; C[ix[11]] = v[5] / 1.0; C[ix[12]] = v[6] / 1.0; C[ix[13]] = v[7] / 1.0; C[ix[14]] = v[8] / 1.0; C[ix[15]] = v[9] / 1.0; C[ix[16]] = v[10] / 1.0; C[ix[17]] = v[11] / 1.0; C[ix[18]] = v[12] / 1.0; C[ix[19]] = v[13] / 1.0; C[ix[20]] = v[14] / 1.0; C[ix[21]] = v[15] / 1.0 end"
+    ],
+    [
+     " -- event 4: SphaseRecoveryCompleted"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return ((C[ix[7]] * 1.0) == 0.0) end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[5]] = v[1] / 1.0 end"
+    ],
+    [
+     " -- event 5: G1CdkActivation"
+    ],
+    [
+     "EV[5] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[5].trig = function(t, C) return ((C[ix[22]] * 1.0) > 100.0) end"
+    ],
+    [
+     "EV[5].vals = function(t, C) return { 1.0, 0.0 } end"
+    ],
+    [
+     "EV[5].apply = function(C, v) C[ix[23]] = v[1] / 1.0; C[ix[24]] = v[2] / 1.0 end"
+    ],
+    [
+     " -- event 6: SCdkActivation"
+    ],
+    [
+     "EV[6] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[6].trig = function(t, C) return ((C[ix[25]] * 1.0) > 100.0) end"
+    ],
+    [
+     "EV[6].vals = function(t, C) return { 1.0, 0.0 } end"
+    ],
+    [
+     "EV[6].apply = function(C, v) C[ix[26]] = v[1] / 1.0; C[ix[27]] = v[2] / 1.0 end"
+    ],
+    [
+     " -- event 7: G2CdkActivation"
+    ],
+    [
+     "EV[7] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[7].trig = function(t, C) return ((C[ix[28]] * 1.0) > 100.0) end"
+    ],
+    [
+     "EV[7].vals = function(t, C) return { 1.0, 0.0 } end"
+    ],
+    [
+     "EV[7].apply = function(C, v) C[ix[29]] = v[1] / 1.0; C[ix[30]] = v[2] / 1.0 end"
+    ],
+    [
+     " -- event 8: MCdkActivation"
+    ],
+    [
+     "EV[8] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[8].trig = function(t, C) return ((C[ix[31]] * 1.0) > 100.0) end"
+    ],
+    [
+     "EV[8].vals = function(t, C) return { 1.0, 0.0 } end"
+    ],
+    [
+     "EV[8].apply = function(C, v) C[ix[32]] = v[1] / 1.0; C[ix[33]] = v[2] / 1.0 end"
+    ],
+    [
+     " -- event 9: CellDeath"
+    ],
+    [
+     "EV[9] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[9].trig = function(t, C) return ((((C[ix[1]] * 1.0) + (C[ix[3]] * 1.0)) + (C[ix[4]] * 1.0)) >= 2000.0) end"
+    ],
+    [
+     "EV[9].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[9].apply = function(C, v) C[ix[34]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}
