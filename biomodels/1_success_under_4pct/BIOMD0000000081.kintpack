@@ -1,7 +1,7 @@
 {
  "version": 3,
- "created": "2026-11-06T15:04:05.766428+00:00",
- "description": "Suh2004_KCNQ_Regulation\nBioModels BIOMD0000000081 (curated). SBML file: BIOMD0000000081_url.xml.\nSimulation: 0 to 100000 time units (SED-ML: BIOMD0000000081_url.sedml (auto-generated placeholder); duration chosen from the dynamics: still changing at cap), sampling 1.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH, max |difference| = 7.81e+01 of species peak (worst: ip3_C); with native TIME on the 2026-11-23e build (md5 88f7fe5e...): -INT:1: finished, off by 7811%; -INT:5: stalled (no new output row for 600 s (simulated time 3 of 100000))\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 7.81e+01 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] time read as Kintecus TIME in 2 USER line(s) (no TIME_ pseudo-species); needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later\n  [info] species 'GTP_C' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] PIP5kinase: non-integer reactant coefficient 0.0009967 on ATP_C written as a Kintecus coefficient\n  [info] PIP5kinase: rate order differs from the stoichiometry; consumed on separate line(s) - ATP_C: zero order, signed\n  [info] GTPon term 3/3: rate order differs from the stoichiometry; consumed on separate line(s) - GGTP_M: zero order, signed\n  [info] GTPgSon term 2/2: non-integer reactant coefficient 0.0009967 on GTPgS_C written as a Kintecus coefficient\n  [info] GDPbSon term 2/3: non-integer reactant coefficient 0.0009967 on GDPbS_C written as a Kintecus coefficient\n  [info] GDPdissoc term 3/3: non-integer reactant coefficient 0.0009967 on GDP_C written as a Kintecus coefficient\n  [info] AlF4on term 2/2: non-integer reactant coefficient 0.0009967 on AlF4_C written as a Kintecus coefficient\n  [info] PI4Kinase: non-integer reactant coefficient 0.0009967 on ATP_C written as a Kintecus coefficient\n  [info] PI4Kinase: rate order differs from the stoichiometry; consumed on separate line(s) - ATP_C: zero order, signed\n  [info] time event(s) on 'oxoM_EX' encoded as time/value pairs in EV_OXOM_EX.TXT (SET)",
+ "created": "2026-12-09T16:03:02.219330+00:00",
+ "description": "Suh2004_KCNQ_Regulation\nBioModels BIOMD0000000081 (curated). SBML file: BIOMD0000000081_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000081)), sampling 1.000000001.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.11e-06 of species peak (worst: G_M; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:1)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 4.02e-09 of species peak.\nConverter fix 2026-12-09: reaction IP3Phosphatase consumes ip3_C with stoichiometry 1.666e-18 (a unit conversion); the converter took it for 0, so ip3_C was never consumed. Tiny coefficients now go on their own line at n x rate (was 7811% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] species 'GTP_C' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] PIP5kinase: non-integer reactant coefficient 0.0009967 on ATP_C written as a Kintecus coefficient\n  [info] PIP5kinase: rate order differs from the stoichiometry; consumed on separate line(s) - ATP_C: zero order, signed\n  [info] IP3Phosphatase: non-integer reactant coefficient 1.666111296e-18 on ip3_C consumed on a separate line (n < 1e-09)\n  [info] GTPon term 3/3: rate order differs from the stoichiometry; consumed on separate line(s) - GGTP_M: zero order, signed\n  [info] GTPgSon term 2/2: non-integer reactant coefficient 0.0009967 on GTPgS_C written as a Kintecus coefficient\n  [info] GDPbSon term 2/3: non-integer reactant coefficient 0.0009967 on GDPbS_C written as a Kintecus coefficient\n  [info] GDPdissoc term 3/3: non-integer reactant coefficient 0.0009967 on GDP_C written as a Kintecus coefficient\n  [info] AlF4on term 2/2: non-integer reactant coefficient 0.0009967 on AlF4_C written as a Kintecus coefficient\n  [info] PI4Kinase: non-integer reactant coefficient 0.0009967 on ATP_C written as a Kintecus coefficient\n  [info] PI4Kinase: rate order differs from the stoichiometry; consumed on separate line(s) - ATP_C: zero order, signed\n  [info] time read as Kintecus TIME in 2 USER line(s) (no TIME_ pseudo-species)\n  [info] time event(s) on 'oxoM_EX' encoded as time/value pairs in EV_OXOM_EX.TXT (SET)\n  [note] BIOMD0000000081: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
   "switches": "-ig:mass -INT:1 -obeymaxint",
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Suh2004_KCNQ_Regulation  (BIOMD0000000081, curated BioModels; source file BIOMD0000000081_url.xml)",
+     "Suh2004_KCNQ_Regulation  (source file BIOMD0000000081_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -77,14 +77,14 @@
      "#",
      "",
      "",
-     "IP3Phosphatase",
+     "IP3Phosphatase consumption of ip3_C",
      ""
     ],
     [
-     "1.8066e17",
+     "0.30099966673536",
      "0",
      "0",
-     "ip3_C==>ip3_C",
+     "ip3_C==>sink",
      ""
     ],
     [
@@ -760,6 +760,17 @@
      "No",
      "1",
      "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
      ""
     ],
     [

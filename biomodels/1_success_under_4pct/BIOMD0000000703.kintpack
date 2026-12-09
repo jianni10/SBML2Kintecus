@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-01T22:19:55.706892+00:00",
- "description": "Diedrichs2018 - A data-entrained computational model for testing the regulatory logic of the vertebrate unfolded protein response\nBioModels BIOMD0000000703 (curated). SBML file: BIOMD0000000703_url.xml.\nSimulation: 0 to 4320 time units (SED-ML: Diedrichs2018.sedml), sampling 4.32.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH, max |difference| = 2.71e-01 of species peak (worst: c)\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 2.71e-01 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] b_syn term 2/8: rate order differs from the stoichiometry; consumed on separate line(s) - b: zero order, signed\n  [info] A6_syn term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - A6: zero order, signed\n  [info] U_degr: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] A4_syn term 2/3: rate order differs from the stoichiometry; consumed on separate line(s) - A4: zero order, signed\n  [info] g_syn term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - g: zero order, signed\n  [info] g_syn term 4/5: rate order differs from the stoichiometry; consumed on separate line(s) - g: zero order, signed\n  [info] Ep_degr term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ep_syn term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] x_syn term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\nRenamed species (Kintecus name = SBML id): C1 = C; G1 = G",
+ "created": "2026-12-09T16:01:03.403690+00:00",
+ "description": "Diedrichs2018 - A data-entrained computational model for testing the regulatory logic of the vertebrate unfolded protein response\nBioModels BIOMD0000000703 (curated). SBML file: BIOMD0000000703_url.xml.\nSimulation: 0 to 4320 time units (release setting (BIOMD0000000703)), sampling 4.32.\nRun switches: -ig:mass -INT:5 -obeymaxint\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 5.44e-06 of species peak (worst: C1; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 4.90e-09 of species peak.\nConverter fix 2026-12-09: kinetic law U_syn has a local parameter KUI = 0.01 that shadows the global KUI (an assignment rule); the converter had applied the local value inside the global rule for Ip as well. Global rules are now expanded without the kinetic law's local parameters, as SBML specifies (was 27% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] b_syn term 2/8: rate order differs from the stoichiometry; consumed on separate line(s) - b: zero order, signed\n  [info] A6_syn term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - A6: zero order, signed\n  [info] U_degr: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] A4_syn term 2/3: rate order differs from the stoichiometry; consumed on separate line(s) - A4: zero order, signed\n  [info] g_syn term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - g: zero order, signed\n  [info] g_syn term 4/5: rate order differs from the stoichiometry; consumed on separate line(s) - g: zero order, signed\n  [info] Ep_degr term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ep_syn term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] x_syn term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [note] BIOMD0000000703: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\nRenamed species (Kintecus name = SBML id): C1 = C; G1 = G; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:1 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Diedrichs2018 - A data-entrained computational model for testing the regulatory logic of the vertebrate unfolded protein response  (BIOMD0000000703, curated BioModels; source file BIOMD0000000703_url.xml)",
+     "Diedrichs2018 - A data-entrained computational model for testing the regulatory logic of the vertebrate unfolded protein response  (source file BIOMD0000000703_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -630,7 +630,7 @@
      "1",
      "0",
      "0",
-     "source+S[USER;cBtot,cEp,cU:(0.89/(0.3333333333333333*cEp*cU/(1*cBtot/(1.25*cU+1)+cU+0.01)+0.33*cEp+1*cU/(1*cBtot/(1.25*cU+1)+cU+0.01)+0.0007638888888888889*cU^4+0.0007716049382716049*cU^5/(1*cBtot/(1.25*cU+1)+cU+0.01)+0.99))]==>U",
+     "source+S[USER;cBtot,cEp,cU:(0.89/(0.3333333333333333*cEp*cU/(217.8484107579462*cBtot/(1.25*cU+1)+cU+2.178484107579462)+0.33*cEp+1*cU/(217.8484107579462*cBtot/(1.25*cU+1)+cU+2.178484107579462)+0.0007638888888888889*cU^4+0.0007716049382716049*cU^5/(217.8484107579462*cBtot/(1.25*cU+1)+cU+2.178484107579462)+0.99))]==>U",
      ""
     ],
     [

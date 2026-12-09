@@ -31,6 +31,7 @@ MODEL_LINE_MAX = REACTION_FIELD_MAX + len('1\t0\t0\t') + 1
 LINE_MAX = REACTION_FIELD_MAX   # reaction field of a USER line; comments go on a '#' line above
 USER_SAFE = 840         # converter preference only (long USER lines evaluate correctly since 2026-10-30; KINTECUS_ISSUES 2); was 236 for builds before 2026-10-30, whose parsers mis-evaluated (FATAL #999 or silently wrong) USER expressions past
                         # ~248 characters when they contain '^' (fewer with many '^'); len + count('^') is kept <= this
+FRAC_MIN = 1e-9         # non-integer coefficients below this go on their own line (a [A]^1e-18 order is meaningless)
 MAX_PRODUCTS = 10       # Kintecus build 2026-12-08b: 10 product entries per line work, an 11th is misread (FATAL #87/#40)
 MAX_REACTANTS = 3       # Kintecus V2027: a 4th reactant entry on one line gives FATAL #39
 USER_MAX_VARS = 92     # Kintecus build 2026-10-30 22:51: 92 variables per USER line run; 93 -> "missing a variable list" error
@@ -74,6 +75,10 @@ LUA_FILE, LUA_M, LUA_MAX_ROWS, LUA_EV = "EVENTS.LUA", 20, 200000, False   # Lua 
 # or later). Used only when the line cannot be written as S[USER] even with short names. Script: EVENTS.LUA when the
 # model also has Lua events, otherwise RATES.LUA (run with -LUA:RATES.LUA:EV).
 LUA_RATES = os.environ.get("KIN_LUA_RATES", "0") == "1"
+# models with nothing else to convert whose outputs are explicit formulas of time (assignment rules y = f(t) with
+# constants only, e.g. fitted aggregation curves): y becomes a state with dy/dt = f'(t) (sympy derivative) and
+# y(0) = f(0). Used only when no reaction or rate rule could be converted otherwise.
+TIME_RULES = os.environ.get("KIN_TIME_RULES", "1") == "1"
 LUA_RATE_FILE = "RATES.LUA"
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
@@ -199,6 +204,10 @@ class MathConv:
         if t == T.AST_TIMES:
             return sp.Mul(*k) if k else sp.Integer(1)
         if t == T.AST_DIVIDE:
+            if k[1].is_Number and k[1].is_zero:          # x/0 as in IEEE arithmetic (libRoadRunner): +-inf, 0/0 = nan;
+                if k[0].is_Number:                    # sympy then simplifies 1/(1+inf) to 0 as the SBML evaluates
+                    return sp.nan if k[0] == 0 else (sp.oo if k[0] > 0 else -sp.oo)
+                return sp.zoo * k[0]
             return k[0] / k[1]
         if t in (T.AST_POWER, T.AST_FUNCTION_POWER):
             return k[0] ** k[1]
@@ -827,6 +836,8 @@ class Converter:
         self.lua_targets = set()           # their assignment targets
         self.lua_rates = []                # (sympy rate constant, comment) of the S[LUA;n] lines, n = position + 1
         self.toomany = []                  # comments of USER lines refused for too many variables
+        self.time_rules_on = False         # convert(): assignment rules y = f(t) as states dy/dt = f'(t)
+        self.time_rule = set()
         self.lua_rates_on = False          # convert() turns this on when S[USER] lines do not fit (LUA_RATES)
         self.lua_file = LUA_FILE
 
@@ -852,6 +863,8 @@ class Converter:
             if v in self.comp:
                 self.flag("blocker", f"rate rule on compartment '{v}' (variable volume) not convertible")
                 del self.rrule[v]
+        if self.time_rules_on:
+            self.classify_time_rules()
         for c in self.comp:
             if c in self.arule:
                 self.flag("partial", f"compartment '{c}' has an assignment rule; its t=0 size is used")
@@ -864,6 +877,57 @@ class Converter:
             if s.isSetConversionFactor() or m.isSetConversionFactor():
                 self.flag("partial", "conversion factors ignored")
                 break
+
+    def classify_time_rules(self):
+        """Assignment rules whose value depends on time and constants only (through other such rules too) become
+        rate-rule states: dy/dt = f'(t), y(0) = f(0) (see TIME_RULES)."""
+        m = self.m
+        changed = set(self.rrule) | {a.getVariable() for e in m.getListOfEvents() for a in e.getListOfEventAssignments()}
+        for r in m.getListOfReactions():
+            for sr in list(r.getListOfReactants()) + list(r.getListOfProducts()):
+                sp_ = self.spec.get(sr.getSpecies())
+                if sp_ is not None and not sp_.getBoundaryCondition() and not sp_.getConstant():
+                    changed.add(sr.getSpecies())
+        memo = {}
+
+        def dep(ast, seen):
+            """'time', 'const' or None (depends on a state)"""
+            out = "const"
+            stack = [ast]
+            while stack:
+                n = stack.pop()
+                t = n.getType()
+                if t == libsbml.AST_NAME_TIME:
+                    out = "time"
+                elif t == libsbml.AST_NAME:
+                    k = kind(n.getName(), seen)
+                    if k is None:
+                        return None
+                    if k == "time":
+                        out = "time"
+                stack.extend(n.getChild(i) for i in range(n.getNumChildren()))
+            return out
+
+        def kind(name, seen):
+            if name in memo:
+                return memo[name]
+            if name in seen or name in changed:
+                return None
+            if name in self.arule:
+                k = dep(self.arule[name].getMath(), seen | {name})
+            elif name in self.spec or name in self.par or name in self.comp:
+                k = "const"
+            else:
+                k = None
+            memo[name] = k
+            return k
+        for v in list(self.arule):
+            if (v in self.spec or v in self.par) and kind(v, set()) == "time":
+                self.rrule[v] = self.arule.pop(v)
+                self.time_rule.add(v)
+        if self.time_rule:
+            self.flag("info", f"assignment rule(s) of time only, {', '.join(sorted(self.time_rule))}, integrated as "
+                              f"d/dt = derivative of the formula (the model has no reactions or rate rules to convert)")
 
     def vol(self, cid):
         c = self.comp[cid]
@@ -991,8 +1055,11 @@ class Converter:
             if name in self.arule:
                 if depth > 50:
                     raise Unsupported("assignment rule recursion")
-                # time conditions inside assignment rules become exact 0/1 switch species too (not abs() steps)
-                return MathConv(self.resolver(local, depth + 1), self.switch if ARULE_SWITCH else None)(
+                # time conditions inside assignment rules become exact 0/1 switch species too (not abs() steps).
+                # A global rule is expanded without the kinetic law's local parameters: in SBML a local parameter
+                # applies only to the kinetic law's own math (BIOMD0000000703: local KUI = 0.01 in U_syn must not
+                # replace the global KUI inside the rule for Ip)
+                return MathConv(self.resolver(None, depth + 1), self.switch if ARULE_SWITCH else None)(
                     self.arule[name].getMath())
             if name in self.spec:
                 s = self.spec[name]
@@ -1296,16 +1363,17 @@ class Converter:
                 self._line(term, [], R, comment)
                 return
         side_l, side_r = {}, {}
+        sep = False                              # a reactant consumed on its own line
         frac = {}                                # non-integer reactant coefficients, written as Kintecus coefficients
         denom = sp.Integer(1)
         tot = {}
         for nm, st in lhs:
             tot[nm] = tot.get(nm, 0.0) + float(st)
         for nm, n in tot.items():
-            if abs(n - round(n)) <= 1e-12:
+            if abs(n - round(n)) <= 1e-12 and (round(n) != 0 or n == 0):
                 side_l[nm] = int(round(n))
                 denom *= sp.Symbol("c" + nm) ** int(round(n))
-            elif n <= FRAC_MAX:
+            elif FRAC_MIN <= n <= FRAC_MAX:
                 # Kintecus: a line 'nA+...' has rate = (k or USER) * [A]^n and consumes n*rate of A (probed with
                 # 0.25, 0.5, 0.7, 1.5, 4.33 and 0.0009967), so the rate is divided by [A]^n like an integer order
                 frac[nm] = n
@@ -1314,12 +1382,23 @@ class Converter:
                                   f"Kintecus coefficient")
             else:
                 # large non-integer coefficient: [A]^n in the rate would over/underflow; consume A on its own line
-                # at n*rate (A + S[USER; n*rate/cA] ==> sink) and keep A out of the main line
+                # at n*rate (A + S[USER; n*rate/cA] ==> sink) and keep A out of the main line. Same for a tiny one
+                # (BIOMD0000000081: 1.666e-18, a unit-conversion stoichiometry, was taken for 0 and A not consumed)
                 self.flag("info", f"{comment}: non-integer reactant coefficient {num(n)} on {nm} consumed on a "
-                                  f"separate line (n > {FRAC_MAX})")
+                                  f"separate line ({'n > %s' % FRAC_MAX if n > FRAC_MAX else 'n < %s' % FRAC_MIN})")
                 self.emit(term * sp.Float(n, 17), [(nm, 1)], [], f"{comment} consumption of {nm}", allowed)
+                sep = True
         for nm, st in rhs:
             side_r[nm] = side_r.get(nm, 0) + float(st)
+        for nm, n in list(side_r.items()):
+            if 0 < n < FRAC_MIN:                 # tiny product coefficient: its own production line at n*rate
+                del side_r[nm]
+                self.flag("info", f"{comment}: product coefficient {num(n)} on {nm} produced on a separate line")
+                self.emit(term * sp.Float(n, 17), list(lhs), [(nm, 1)] + list(lhs), f"{comment} production of {nm}",
+                          allowed)
+                sep = True
+        if sep and not side_l and not frac and not side_r:
+            return                               # everything went on separate lines: no main line
         user = term / denom                      # Mul flattening cancels monomial factors automatically
         inden = lambda u: any(sp.Symbol("c" + n) in u.as_numer_denom()[1].free_symbols for n in list(side_l) + list(frac))
         if (side_l or frac) and inden(user):
@@ -1753,7 +1832,12 @@ class Converter:
     def _convert_rate_rule(self, var, rule):
         if True:
             if True:
-                f = MathConv(self.resolver(), self.switch)(rule.getMath())
+                if var in self.time_rule:        # y = f(t): dy/dt = f'(t)
+                    f = sp.diff(MathConv(self.resolver(), None)(rule.getMath()), sp.Symbol("cTIME_"))
+                    if f.has(sp.Derivative) or f.has(sp.Subs):
+                        raise Unsupported(f"no closed-form derivative of the rule for '{var}'")
+                else:
+                    f = MathConv(self.resolver(), self.switch)(rule.getMath())
                 if var in self.spec:
                     s = self.spec[var]
                     if s.getHasOnlySubstanceUnits():
@@ -2574,6 +2658,12 @@ def convert(path, init, t_end, offsets=None):
     """Build the deck; if some USER expressions are too long for Kintecus, rebuild once with short aliases
     (Q1, Q2, ...) for the species/parameters named in those expressions and keep the better build."""
     conv = Converter(path, init, offsets=offsets).build(t_end)
+    if TIME_RULES and any(t == "no reactions or rate rules could be converted" for _, t in conv.flags):
+        c2 = Converter(path, init, offsets=offsets)
+        c2.time_rules_on = True
+        c2.build(t_end)
+        if c2.lines:
+            conv = c2
     if not conv.long_lines and not conv.overlong:
         return lua_rebuild(conv, path, init, t_end, offsets, None)
     inv = {("c" + n).upper(): sid for sid, n in conv.kname.items()}

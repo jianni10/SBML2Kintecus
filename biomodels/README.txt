@@ -1,11 +1,11 @@
 BioModels -> Kintecus .kintpack collection
 ==========================================
-Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
+Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws; 10 more from converter fixes). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
-1072 curated models -> 1045 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 998 packs
-  (976 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+1072 curated models -> 1053 .kintpack files.
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1008 packs
+  (986 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -15,12 +15,12 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                           998  Kintecus output matches the SBML to under 4%
+  1_success_under_4pct/                          1008  Kintecus output matches the SBML to under 4%
   2_deck_verified_kintecus_too_slow_or_differs/    10  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     37  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     35  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
-  (no pack)                                        27  nothing convertible / converter error
+  (no pack)                                        19  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)
   RUN_ALL_CHECKS.bat               re-run every pack on YOUR PC and compare with the SBML reference (below)
   RUN_SLOW_JOBS.bat                run the packs that did not finish here, with no time limit (SLOW_JOBS_README.txt)
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 998 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1008 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -165,6 +165,14 @@ CONVERSION CONVENTIONS (also in each pack's description)
     the Lua rates are the same expressions the S[USER] line would hold. Kintecus takes at most 10 product
     entries per line: longer product lists go on extra lines with the same rate, reactants on both sides.
     0457, 0577, 0628 pass; 0469-0473, 0496, 0497 are deck verified and in SLOW_JOBS.csv (1.6-3.5 h here).
+    Converter fixes (2026-12-09, second round): 10 more packs pass. 0849: division by a constant zero parameter is
+    evaluated as IEEE inf like libRoadRunner (was a crash). 0703: a kinetic law's local parameter (KUI) no longer
+    leaks into a global assignment rule expanded inside it (was 27% off). 0081: a stoichiometry of 1.666e-18 was
+    taken for 0 (was 7811% off). 0531, 0532, 0555, 0561, 0566, 0567: outputs that are explicit formulas of time
+    (no reactions to convert) become states with d/dt = the exact derivative of the formula. 0632 converts again
+    (nothing changes at its curated settings). Not converter errors: 0373, 0376, 0682 (references not converged:
+    libRoadRunner at rtol 1e-12 differs from them by 89-99%), 0374, 0375 (phase-sensitive oscillators), 0286 (a
+    molecule-count model for stochastic simulation; unphysical deterministically), 0673 and 1008 (no time course).
   * Long rates (since 2026-11-06): a rate law the SBML writes in factored form ((1+a/Ka)(1+b/Kb)...) is kept in
     that form (sympy's cancel/expand used to multiply such laws out to 5,000-20,000 characters); a rate that is
     still longer than the 2,153-character field and is a sum (or a factor times a sum) is written as several lines

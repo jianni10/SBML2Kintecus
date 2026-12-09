@@ -48,6 +48,10 @@ even with short species names (too long, or more than 92 variables), is written 
 Kintecus calls the Lua script (step(K, 2, n)) for its rate constant at every derivative evaluation. The script is
 EVENTS.LUA when the model also has Lua events, otherwise RATES.LUA with the switch -LUA:RATES.LUA:EV. Needs Kintecus
 build 2026-12-08b (md5 e93dddff...) or later.
+
+Explicit formulas of time: a model with no reactions or rate rules to convert whose outputs are assignment rules of
+time and constants only (y = f(t), e.g. fitted aggregation curves) is converted with y as a state, dy/dt = f'(t)
+(exact sympy derivative), y(0) = f(0). KIN_TIME_RULES=0 turns this off.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
