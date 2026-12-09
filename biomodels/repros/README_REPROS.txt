@@ -65,3 +65,7 @@ Run each with:  Kintecus -ig:mass -INT:1 -obeymaxint
    accumulated in limited precision. BIOMD0000000537 (sgpFc doses at 0.1, 336, ..., 1680 h, spacing 0.1): the
    1344 h dose lands at 1344.2 instead of 1344.1, which alone gives a 99% one-row difference; with those rows
    excluded the run is within 0.6% of libRoadRunner.
+
+SLUA_RATES_20261208 (KINTECUS_ISSUES 39, build 2026-12-08b): S[LUA;n] rate constants from a Lua script (ex3_rates.lua);
+   expected values in scipy_reference.csv; matches to 8.7e-05% of peak on -INT:1, -INT:2, -INT:4 and -INT:5.
+PRODUCTS_10 / PRODUCTS_11 (KINTECUS_ISSUES 40): A==>P1+...+P10 runs; with P11 Kintecus stops with FATAL #87.

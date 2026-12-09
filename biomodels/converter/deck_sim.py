@@ -38,6 +38,26 @@ def side(s):
     return out
 
 
+def load_lua_rates(d):
+    """S[LUA;n] lines: the converter's Lua script holds RATE[n] = function(t, C) return <expr> end, with
+    concentrations C[ix[k]] of species NAMES[k] and time t. Returned as USER-syntax expressions (cNAME, time)."""
+    for fn in sorted(os.listdir(d)):
+        if not fn.upper().endswith(".LUA"):
+            continue
+        src = open(os.path.join(d, fn), encoding="latin-1").read()
+        if "RATE[" not in src:
+            continue
+        names = re.findall(r'"([^"]*)"', re.search(r"local NAMES = \{(.*?)\}", src).group(1))
+        out = {}
+        for n, body in re.findall(r"RATE\[(\d+)\] = function\(t, C\) return\s*(.*?)\n\s*end\n", src, re.S):
+            e = re.sub(r"\s+", "", body)
+            e = re.sub(r"(?<![A-Za-z0-9_.\[])t(?![A-Za-z0-9_\[(])", "time", e)
+            e = re.sub(r"C\[ix\[(\d+)\]\]", lambda m: "c" + names[int(m.group(1)) - 1], e)
+            out[int(n)] = e
+        return out
+    raise RuntimeError(f"{d}: S[LUA;n] lines but no Lua script with RATE[n]")
+
+
 def load_deck(d):
     names, init, disp, pins, profiles = [], {}, {}, {}, {}
     global OUTC
@@ -80,7 +100,7 @@ def load_deck(d):
             else:
                 vals = [float(l.split("\t")[0]) for l in L]
                 profiles[nm] = (mode, abs(vals[0]), vals[1:])
-    lines = []
+    lines, lua_rates = [], None
     for r in rows(f"{d}/MODEL.DAT"):
         k, rx = float(r[0]), r[3] if len(r) >= 5 else r[1]
         user = None
@@ -89,6 +109,12 @@ def load_deck(d):
             expr = m.group(2)
             rx = rx[:m.start()] + rx[m.end():]
             user = expr.replace("^", "**").lower()      # USER variables are case-insensitive
+        m = re.search(r"\+?S\[LUA;(\d+)\]", rx)
+        if m:                                           # rate constant from the Lua script (RATE[n] in *.LUA)
+            if lua_rates is None:
+                lua_rates = load_lua_rates(d)
+            rx = rx[:m.start()] + rx[m.end():]
+            user = lua_rates[int(m.group(1))].replace("^", "**").lower()
         lhs, rhs = rx.split("==>")
         lines.append((k, side(lhs), side(rhs), user))
     p = list(rows(f"{d}/PARM.DAT"))

@@ -1,11 +1,11 @@
 BioModels -> Kintecus .kintpack collection
 ==========================================
-Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
+Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1045 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 995 packs
-  (974 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 998 packs
+  (976 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -15,10 +15,10 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                           995  Kintecus output matches the SBML to under 4%
-  2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
+  1_success_under_4pct/                           998  Kintecus output matches the SBML to under 4%
+  2_deck_verified_kintecus_too_slow_or_differs/    10  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     47  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     37  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
   (no pack)                                        27  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 995 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 998 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -157,6 +157,14 @@ CONVERSION CONVENTIONS (also in each pack's description)
     within half a sampling interval of an event firing, as for converted events. Converter: KIN_LUA_EVENTS=1 and
     KIN_LUA_EV=1 (release_settings variant flags +lua, +luaall, +luaev; without +luaev the script is called at a
     fixed spacing, -LUA:EVENTS.LUA:<spacing>, +luamNN = NN calls per output interval).
+    10 packs (since 2026-12-09) have rate laws too long for any S[USER] form (even with short names and split
+    lines): those lines are written 'A+S[LUA;n]==>B' and Kintecus takes their rate constant from the Lua script
+    (RATES.LUA, or EVENTS.LUA with Lua events) at every derivative evaluation, step(K, 2, n), multiplied by the
+    reactant concentrations as for S[USER]. Switch -LUA:RATES.LUA:EV (the script reports no events); needs the
+    S[LUA] build of 2026-12-08b (md5 e93dddff...) or later. Converter: KIN_LUA_RATES=1 (variant flag +luarate);
+    the Lua rates are the same expressions the S[USER] line would hold. Kintecus takes at most 10 product
+    entries per line: longer product lists go on extra lines with the same rate, reactants on both sides.
+    0457, 0577, 0628 pass; 0469-0473, 0496, 0497 are deck verified and in SLOW_JOBS.csv (1.6-3.5 h here).
   * Long rates (since 2026-11-06): a rate law the SBML writes in factored form ((1+a/Ka)(1+b/Kb)...) is kept in
     that form (sympy's cancel/expand used to multiply such laws out to 5,000-20,000 characters); a rate that is
     still longer than the 2,153-character field and is a sum (or a factor times a sum) is written as several lines

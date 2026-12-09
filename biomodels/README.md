@@ -7,20 +7,22 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 |---|---|
 | Curated entries | 1,072 |
 | `.kintpack` files written | 1,045 |
-| **SUCCESS** — Kintecus within 4% of the SBML | **995** |
-| … of which within 0.1% | 974 |
-| Deck reproduces the SBML (independent SciPy run), Kintecus too slow | 3 |
-| Off, partial, or no SBML reference to check against | 47 |
+| **SUCCESS** — Kintecus within 4% of the SBML | **998** |
+| … of which within 0.1% | 976 |
+| Deck reproduces the SBML (independent check), Kintecus too slow | 10 |
+| Off, partial, or no SBML reference to check against | 37 |
 | No pack (nothing convertible / converter error) | 27 |
 
-Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-03.
+Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-09.
 
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later
 (Time/value-pair Constant Files); the 95 packs whose rate laws use time read Kintecus `TIME` in their USER
 functions and need the 2026-11-23e build (md5 `88f7fe5e…`) or later. The 31 packs whose SBML events run in a Lua
 script (`EVENTS.LUA`, switch `-LUA:EVENTS.LUA:EV`: Kintecus locates each event during the integration) need the
-Lua event-location build of 2026-12-03 (md5 `6aee4d3e…`) or later.
+Lua event-location build of 2026-12-03 (md5 `6aee4d3e…`) or later. The 10 packs whose rate laws are too long for a
+Kintecus `S[USER]` expression take those rate constants from a Lua script (`S[LUA;n]` lines, `RATES.LUA`, switch
+`-LUA:RATES.LUA:EV`) and need the build of 2026-12-08b (md5 `e93dddff…`) or later.
 
 ## Start here
 
@@ -61,7 +63,7 @@ MAKE_KINTPACK.bat path\to\model.xml
 or `python sbml2kintpack.py model.xml --kintecus C:\Kintecus\Kintecus.exe`. Needs Python 3.8+ with
 `python-libsbml`, `libroadrunner`, `sympy`, `numpy`. For a BioModels entry the duration, sampling, switches,
 accuracy and deck variant of the verified pack are taken from `release_settings.csv`, so converting any of the
-995 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
+998 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
 not verified — check the pack description's conversion notes and "NOT converted" list.
 
 ## Checking a Kintecus build

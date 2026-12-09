@@ -31,6 +31,7 @@ MODEL_LINE_MAX = REACTION_FIELD_MAX + len('1\t0\t0\t') + 1
 LINE_MAX = REACTION_FIELD_MAX   # reaction field of a USER line; comments go on a '#' line above
 USER_SAFE = 840         # converter preference only (long USER lines evaluate correctly since 2026-10-30; KINTECUS_ISSUES 2); was 236 for builds before 2026-10-30, whose parsers mis-evaluated (FATAL #999 or silently wrong) USER expressions past
                         # ~248 characters when they contain '^' (fewer with many '^'); len + count('^') is kept <= this
+MAX_PRODUCTS = 10       # Kintecus build 2026-12-08b: 10 product entries per line work, an 11th is misread (FATAL #87/#40)
 MAX_REACTANTS = 3       # Kintecus V2027: a 4th reactant entry on one line gives FATAL #39
 USER_MAX_VARS = 92     # Kintecus build 2026-10-30 22:51: 92 variables per USER line run; 93 -> "missing a variable list" error
 NAME_MAX = 26          # Kintecus >= 2026-10-26 15:30: USER variable 'c'+name up to 27 characters (was 10 -> 9)
@@ -68,6 +69,12 @@ UNROLL = os.environ.get("KIN_UNROLL", "1") == "1"   # time-determined events -> 
 LUA_EVENTS = os.environ.get("KIN_LUA_EVENTS", "0") in ("1", "all")
 LUA_ALL = os.environ.get("KIN_LUA_EVENTS", "0") == "all"      # every model with events: all events to Lua
 LUA_FILE, LUA_M, LUA_MAX_ROWS, LUA_EV = "EVENTS.LUA", 20, 200000, False   # Lua calls per output interval, row limit
+# rate laws too long for a Kintecus line (or with more than USER_MAX_VARS variables) -> model line 'A+S[LUA;n]==>B'
+# whose rate constant the Lua script returns at each derivative evaluation (step(K, 2, n); Kintecus build 2026-12-08b
+# or later). Used only when the line cannot be written as S[USER] even with short names. Script: EVENTS.LUA when the
+# model also has Lua events, otherwise RATES.LUA (run with -LUA:RATES.LUA:EV).
+LUA_RATES = os.environ.get("KIN_LUA_RATES", "0") == "1"
+LUA_RATE_FILE = "RATES.LUA"
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
@@ -427,6 +434,56 @@ def ulen(body):
     return len(body) + body.count("^")
 
 
+class LuaPrinter(KPrinter):
+    """A rate constant in Lua for the S[LUA;n] lines: the USER printer's syntax (Lua has the same operators and ^), with
+    concentrations as C[ix[k]] (k from ix, a dict kintecus name -> position in the script's NAMES list), time as t,
+    and every number written as a float literal (Lua 5.4 integer arithmetic wraps around on overflow)."""
+
+    def __init__(self, conv, ix=None):
+        super().__init__()
+        self.conv, self.ix = conv, ({} if ix is None else ix)
+        self.digits, self.nopow = 17, False
+
+    def _float(self, s):
+        return s + ".0" if re.fullmatch(r"-?\d+", s) else s
+
+    def _print_Float(self, e):
+        return self._float(super()._print_Float(e))
+
+    def _print_Integer(self, e):
+        return self._float(str(int(e)))
+
+    def _print_Rational(self, e):
+        return self._float(num(float(e), self.digits))
+
+    def _print_Symbol(self, e):
+        if e.name == "cTIME_":
+            return "t"
+        nm = e.name[1:]
+        if not e.name.startswith("c") or not nm:          # Kintecus species (switch species SWn included;
+            raise Unsupported(f"Lua rate: unknown variable {e.name}")   # the script's init checks each name)
+        return f"C[ix[{self.ix.setdefault(nm, len(self.ix) + 1)}]]"
+
+    def doprint(self, e):
+        s = super().doprint(e)
+        if "**" in s or "Piecewise" in s or re.search(r"(?<![A-Za-z0-9_])(zoo|nan|NaN|inf|oo)(?![A-Za-z0-9_])", s):
+            raise Unsupported("expression contains constructs the Lua rate printer cannot write")
+        return s.replace("--", "- -")       # never a Lua comment
+
+
+def lua_wrap(expr, width=160, indent="    "):
+    """Split a long Lua expression over lines after '+', '*', '/', ',' or '(' (always between tokens; numbers are
+    printed without '+'); every line is indented, so none starts with '-' (Excel O_ sheets)."""
+    out, cur = [], ""
+    for ch in expr:
+        cur += ch
+        if len(cur) >= width and ch in "+*/,(":
+            out.append(indent + cur); cur = ""
+    if cur:
+        out.append(indent + cur)
+    return out
+
+
 def kprint(e, digits=17, nopow=False):
     pr = KPrinter(); pr.digits = digits; pr.nopow = nopow
     s = pr.doprint(e)
@@ -768,6 +825,10 @@ class Converter:
         self.tswitches = {}                # (v0, ((t, v), ...)) -> kintecus name (time-only conditions, tswitch)
         self.lua_events = []               # events handled by the Lua script (KIN_LUA_EVENTS)
         self.lua_targets = set()           # their assignment targets
+        self.lua_rates = []                # (sympy rate constant, comment) of the S[LUA;n] lines, n = position + 1
+        self.toomany = []                  # comments of USER lines refused for too many variables
+        self.lua_rates_on = False          # convert() turns this on when S[USER] lines do not fit (LUA_RATES)
+        self.lua_file = LUA_FILE
 
     def flag(self, sev, text):
         if (sev, text) not in self.flags:
@@ -1475,10 +1536,13 @@ class Converter:
                 raise Unsupported(f"rate constant is not finite ({user})")
             if v == 0 or (v < 0 and reac):
                 return
-            self.lines.append((num(v), f"{L}==>{R}", comment))     # v < 0 only on a signed source line
+            self._put(num(v), L, "", R, comment)     # v < 0 only on a signed source line
             return
         vars_ = sorted({sym.name for sym in user.free_symbols})
+        if len(vars_) > USER_MAX_VARS and self.lua_rates_on:
+            return self._lua_line(user, L, R, comment, f"needs {len(vars_)} variables (> {USER_MAX_VARS})")
         if len(vars_) > USER_MAX_VARS:
+            self.toomany.append(comment)
             raise Unsupported(f"rate term needs {len(vars_)} variables (> {USER_MAX_VARS})")
         body = kprint(user)
         if ulen(body) > USER_SAFE:
@@ -1497,6 +1561,10 @@ class Converter:
                 body = min([body] + pref, key=len)
             if ulen(body) > USER_SAFE:
                 self.long_lines.append((comment, ulen(body), vars_))
+        if len(body) > USER_MAX_LEN and self.lua_rates_on:
+            # only reached when no S[USER] form of this reaction fits (Lua is the last resort): one Lua rate for
+            # the whole term, not split parts
+            return self._lua_line(user, L, R, comment, f"is {len(body)} characters (> {USER_MAX_LEN})")
         if len(body) > USER_MAX_LEN:
             parts = split_rate(user)
             if SPLIT_LONG and len(parts) > 1:
@@ -1511,24 +1579,60 @@ class Converter:
                 if cur:
                     chunks.append(sp.Add(*cur, evaluate=False))
                 if len(chunks) > 1:
-                    n0, nl0 = len(self.lines), len(self.long_lines)
+                    n0, nl0, nr0 = len(self.lines), len(self.long_lines), len(self.lua_rates)
                     try:
                         for k, ch in enumerate(chunks, 1):
                             self._line(ch, reac, R, f"{comment} (part {k}/{len(chunks)})")
                     except Unsupported:
-                        del self.lines[n0:]; del self.long_lines[nl0:]      # all or nothing
+                        del self.lines[n0:]; del self.long_lines[nl0:]; del self.lua_rates[nr0:]   # all or nothing
                         raise
                     self.flag("info", f"{comment}: rate is {len(body)} characters (> {USER_MAX_LEN}); written as "
                                       f"{len(chunks)} lines with the same reactants and products, each with part "
                                       f"of the rate (the parts add up to the rate)")
                     return
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, f"is {len(body)} characters (> {USER_MAX_LEN})")
             self.overlong.append((comment, vars_))     # convert() retries with short names
             raise Unsupported(f"rate term is {len(body)} characters (> {USER_MAX_LEN})")
         line = f"{L}+S[USER;{','.join(vars_)}:({body})]==>{R}"
         if len(line) > LINE_MAX:
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, f"line would be {len(line)} characters")
             self.overlong.append((comment, vars_))
             raise Unsupported(f"reaction line is {len(line)} characters")
-        self.lines.append(("1", line, comment))
+        self._put("1", L, f"+S[USER;{','.join(vars_)}:({body})]", R, comment)
+
+    def _put(self, k, L, mid, R, comment):
+        """Append 'L<mid>==>R'. More than MAX_PRODUCTS product entries: the rest go on extra lines with the same rate
+        and the reactants on both sides ('L<mid>==>L+P11+...'), so the reactants' net change is unchanged."""
+        prods = R.split("+") if R else []
+        if len(prods) <= MAX_PRODUCTS:
+            self.lines.append((k, f"{L}{mid}==>{R}", comment))
+            return
+        reac = [] if L == SOURCE else L.split("+")
+        room = MAX_PRODUCTS - len(reac)
+        if room < 1:
+            raise Unsupported(f"{len(prods)} products and {len(reac)} reactants (Kintecus: {MAX_PRODUCTS} products per line)")
+        rest = prods[MAX_PRODUCTS:]
+        chunks = ["+".join(prods[:MAX_PRODUCTS])] + ["+".join(reac + rest[i:i + room]) for i in range(0, len(rest), room)]
+        for i, ch in enumerate(chunks, 1):
+            line = f"{L}{mid}==>{ch}"
+            if len(line) > LINE_MAX:
+                raise Unsupported(f"reaction line is {len(line)} characters")
+            self.lines.append((k, line, f"{comment} (products {i}/{len(chunks)})"))
+        self.flag("info", f"{comment}: {len(prods)} products written on {len(chunks)} lines with the same rate "
+                          f"(Kintecus: {MAX_PRODUCTS} products per line)")
+
+    def _lua_line(self, user, L, R, comment, why):
+        """'L+S[LUA;n]==>R': Kintecus takes the rate constant from the Lua script (step(K, 2, n)) and multiplies it by
+        the reactant concentrations, as for S[USER]. The expression is printed into the script by build_lua."""
+        LuaPrinter(self).doprint(user)           # fails here (Unsupported) if the rate cannot be written in Lua
+                                                 # (a throwaway index map: build_lua numbers the species)
+        self.lua_rates.append((user, comment))
+        n = len(self.lua_rates)
+        self._put("1", L, f"+S[LUA;{n}]", R, f"{comment} (rate constant from the Lua script, S[LUA;{n}])")
+        self.flag("info", f"{comment}: USER rate {why}; written as S[LUA;{n}] (rate constant computed by the Lua "
+                          f"script during the integration, Kintecus build 2026-12-08b or later)")
 
     def stoich(self, r):
         """Gross stoichiometry {sid: n} for reactants and products."""
@@ -1605,25 +1709,42 @@ class Converter:
 
     def _retry_unmerged(self, fn, what):
         """Run one conversion; if it fails with merged opposite-sign terms (a merged rate can grow past the line
-        length once divided by its reactants), undo its lines and flags and convert it again term by term."""
-        n_l, n_f, n_o = len(self.lines), len(self.flags), len(self.ofiles)
+        length once divided by its reactants), undo its lines and flags and convert it again term by term.
+        With S[LUA] rates on (convert() rebuild), Lua is the last resort: both S[USER] forms are tried first."""
+        lua = self.lua_rates_on
+        n_l, n_f, n_o, n_r = len(self.lines), len(self.flags), len(self.ofiles), len(self.lua_rates)
+        self.lua_rates_on = False
+        try:
+            err = self._try_merged_unmerged(fn, what)
+            if err is not None and lua:
+                del self.lines[n_l:]; del self.flags[n_f:]; del self.ofiles[n_o:]; del self.lua_rates[n_r:]
+                self.lua_rates_on = True
+                err = self._try_merged_unmerged(fn, what)
+        finally:
+            self.lua_rates_on = lua
+        if err is not None:
+            self.flag("blocker", f"{what} not converted ({err})")
+
+    def _try_merged_unmerged(self, fn, what):
+        n_l, n_f, n_o, n_r = len(self.lines), len(self.flags), len(self.ofiles), len(self.lua_rates)
         try:
             fn()
-            return
+            return None
         except Unsupported as ex:
             err = ex
+            del self.lua_rates[n_r:]         # S[LUA;n] lines of a failed conversion are gone with its lines
         if MERGE_OPPOSITE and not getattr(self, "_nomerge", False):
-            del self.lines[n_l:]; del self.flags[n_f:]; del self.ofiles[n_o:]
+            del self.lines[n_l:]; del self.flags[n_f:]; del self.ofiles[n_o:]; del self.lua_rates[n_r:]
             self._nomerge = True
             try:
                 fn()
                 self.flag("info", f"{what}: converted term by term (merged rate too long: {err})")
-                return
+                return None
             except Unsupported as ex2:
                 err = ex2
             finally:
                 self._nomerge = False
-        self.flag("blocker", f"{what} not converted ({err})")
+        return err
 
     def convert_rate_rules(self):
         for var, rule in self.rrule.items():
@@ -1991,7 +2112,14 @@ class Converter:
                 self.flag("blocker", f"event '{eid}' not converted to Lua ({ex})")
         if not evs:
             self.lua_events = []
-            return
+            if not self.lua_rates:
+                return
+        # S[LUA;n] rate constants, printed with the same species numbering (event species first, so a script
+        # without rates is unchanged)
+        pr = LuaPrinter(self, self.lua_ix)
+        rates = [(pr.doprint(u), c) for u, c in self.lua_rates]
+        if not evs:
+            return self.build_lua_rates(rates)
         names = sorted(self.lua_ix, key=self.lua_ix.get)
         # trigger values at t = 0 from the deck's initial values (Kintecus first calls the script at the first
         # Lua time, so init(K) cannot see t = 0)
@@ -2038,6 +2166,9 @@ class Converter:
              "  return 0 / 0",
              "end",
              "local EV = {}"]
+        if rates:
+            L[L.index("]]")] = "\n".join(self.lua_rate_doc() + ["]]"])
+            L += self.lua_rate_defs(rates)
         for i, e in enumerate(evs, 1):
             L.append(f"-- event {i}: {e['id']}")
             L.append(f"EV[{i}] = {{ at_trigger = {str(e['at_trigger']).lower()}, persistent = {str(e['persistent']).lower()} }}")
@@ -2058,7 +2189,8 @@ class Converter:
               "  end",
               "end",
               "function step(K, icall, irxn)",
-              "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end",
+              ("  if icall == 2 then return rate(K, irxn) end   -- S[LUA;n] rate constant (K is not changed)" if rates else
+               "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"),
               "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself",
               "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
               "    if prev == nil then init(K) end",
@@ -2122,12 +2254,76 @@ class Converter:
               "  end",
               "  return changed",
               "end"]
+        L = "\n".join(L).split("\n")
         # Kintecus-Excel O_ sheets: no line may start with '-' (Excel reads a formula) and none may be blank
         L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
         self.ofiles.append({"filename": LUA_FILE, "rows": [[x] for x in L]})
         self.lua_names = names
         self.flag("info", f"{len(evs)} event(s) written to the Lua script {LUA_FILE} (Kintecus switch "
                           f"-LUA:{LUA_FILE}:<spacing>, Kintecus Lua build 2026-11-29c or later)")
+        if rates:
+            self.flag("info", f"{len(rates)} S[LUA;n] rate constant(s) also in {LUA_FILE}")
+
+    def lua_rate_doc(self):
+        return [" --",
+                " Rate constants: for each model line with S[LUA;n] Kintecus calls step(K, 2, n) at every derivative",
+                " evaluation and multiplies the returned value by the line's reactant concentrations. These are the",
+                " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later).",
+                " K.conc then holds the integrator's trial values: they are read, never changed."]
+
+    def lua_rate_defs(self, rates):
+        L = ["local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor",
+             "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan",
+             "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end",
+             "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end",
+             "local function tanh(x) if x > 20 then return 1 end if x < -20 then return -1 end"
+             " local a, b = math.exp(x), math.exp(-x) return (a - b) / (a + b) end",
+             "local RATE = {}               -- RATE[n](t, C) = rate constant of the model line with S[LUA;n]"]
+        for n, (ex, c) in enumerate(rates, 1):
+            L.append(f"-- S[LUA;{n}]: {c}")
+            L.append(f"RATE[{n}] = function(t, C) return")
+            L += lua_wrap(ex)
+            L.append("end")
+        L += ["local ixok = false",
+              "local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values",
+              "  if not ixok then",
+              "    for k, nm in ipairs(NAMES) do",
+              "      ix[k] = K.idx[nm]",
+              "      if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
+              "    end",
+              "    ixok = true",
+              "  end",
+              "  local f = RATE[n]",
+              "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end",
+              "  return f(K.time, K.conc)",
+              "end"]
+        return L
+
+    def build_lua_rates(self, rates):
+        """RATES.LUA: a script with only S[LUA;n] rate constants (no Lua events). Run with -LUA:RATES.LUA:EV."""
+        names = sorted(self.lua_ix, key=self.lua_ix.get)
+        self.lua_file = LUA_RATE_FILE
+        L = ["--[[",
+             f" {LUA_RATE_FILE} : rate constants of the S[LUA;n] lines of {self.m.getId() or 'this model'} for Kintecus",
+             f" (written by sbml2kin_batch.py; run with -LUA:{LUA_RATE_FILE}:EV, Kintecus build 2026-12-08b or later)"]
+        L += self.lua_rate_doc()
+        L += [" The script has no events: step(K, 4, 0) answers 0 (no event due) and the other calls change nothing.",
+              "]]",
+              "local NAMES = { " + ", ".join(f'"{n}"' for n in names) + " }",
+              "local ix = {}                 -- ix[k] = number of species NAMES[k] (set at the first call)"]
+        L += self.lua_rate_defs(rates)
+        L += ["function init(K)",
+              "end",
+              "function step(K, icall, irxn)",
+              "  if icall == 2 then return rate(K, irxn) end",
+              "  return 0",
+              "end"]
+        L = "\n".join(L).split("\n")
+        L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
+        self.ofiles.append({"filename": LUA_RATE_FILE, "rows": [[x] for x in L]})
+        self.lua_names = names
+        self.flag("info", f"{len(rates)} S[LUA;n] rate constant(s) written to the Lua script {LUA_RATE_FILE} "
+                          f"(Kintecus switch -LUA:{LUA_RATE_FILE}:EV, Kintecus build 2026-12-08b or later)")
 
     # driver ----------------------------------------------------------------------
     def build(self, t_end):
@@ -2252,7 +2448,7 @@ class Converter:
                          f"OUTC[{self.kname[sid]};-{num(sh)}*{SOURCE}]"))   # factor first: '-source*2' (one-character
                                                                                # factor last) gives Kintecus soft error u82n
         self.species_rows = rows
-        if self.lua_events:
+        if self.lua_events or self.lua_rates:
             self.build_lua()
         if not self.lines:
             self.flag("blocker", "no reactions or rate rules could be converted")
@@ -2364,12 +2560,22 @@ def kintpack(model, species, parm, ofiles, switches, description, created):
     }
 
 
+def lua_rebuild(conv, path, init, t_end, offsets, alias):
+    """LUA_RATES: lines that fit no S[USER] (too long, too many variables) -> rebuild with the same names, writing
+    those lines as S[LUA;n] with the rate constants in the Lua script."""
+    if not LUA_RATES or not (conv.overlong or conv.toomany):
+        return conv
+    c3 = Converter(path, init, alias, offsets=offsets)
+    c3.lua_rates_on = True
+    return c3.build(t_end)
+
+
 def convert(path, init, t_end, offsets=None):
     """Build the deck; if some USER expressions are too long for Kintecus, rebuild once with short aliases
     (Q1, Q2, ...) for the species/parameters named in those expressions and keep the better build."""
     conv = Converter(path, init, offsets=offsets).build(t_end)
     if not conv.long_lines and not conv.overlong:
-        return conv
+        return lua_rebuild(conv, path, init, t_end, offsets, None)
     inv = {("c" + n).upper(): sid for sid, n in conv.kname.items()}
     need = []
     for vars_ in [v for _, _, v in conv.long_lines] + [v for _, v in conv.overlong]:
@@ -2378,7 +2584,7 @@ def convert(path, init, t_end, offsets=None):
             if sid and len(conv.kname[sid]) > 3 and sid not in need:
                 need.append(sid)
     if not need:
-        return conv
+        return lua_rebuild(conv, path, init, t_end, offsets, None)
     taken = {n.upper() for n in conv.kname.values()}
     alias, i = {}, 1
     for sid in need:
@@ -2388,8 +2594,9 @@ def convert(path, init, t_end, offsets=None):
     conv2 = Converter(path, init, alias, offsets=offsets).build(t_end)
     # fewer refused lines first (each is a reaction not converted), then less USER text over USER_SAFE
     excess = lambda c: (len(c.overlong), sum(max(0, n - USER_SAFE) for _, n, _ in c.long_lines))
-    if excess(conv2) < excess(conv):
-        conv2.flag("info", f"{len(alias)} species/parameters given short names (Q1...) so USER expressions fit "
-                           f"Kintecus's expression length limit; original ids are in the SPECIES comments column")
-        return conv2
-    return conv
+    best, best_alias = (conv2, alias) if excess(conv2) < excess(conv) else (conv, None)
+    best = lua_rebuild(best, path, init, t_end, offsets, best_alias)
+    if best_alias:
+        best.flag("info", f"{len(alias)} species/parameters given short names (Q1...) so USER expressions fit "
+                          f"Kintecus's expression length limit; original ids are in the SPECIES comments column")
+    return best

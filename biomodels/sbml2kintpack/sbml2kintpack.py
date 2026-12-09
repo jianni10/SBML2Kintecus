@@ -42,6 +42,12 @@ if that would make more than 200,000 output rows; KIN_LUA_M=NN or the variant fl
 Kintecus Lua build of 2026-11-29c (md5 dbd1f663...) or later; do not run on -INT:4 (it ignores the script's changes in
 that build). KIN_LUA_EVENTS=all sends the events of every model to Lua. The release settings carry these as variant
 flags +lua and +luaall.
+
+Long rate laws: with KIN_LUA_RATES=1 (variant flag +luarate) a rate law that fits no Kintecus S[USER] expression,
+even with short species names (too long, or more than 92 variables), is written as the model line 'A+S[LUA;n]==>B';
+Kintecus calls the Lua script (step(K, 2, n)) for its rate constant at every derivative evaluation. The script is
+EVENTS.LUA when the model also has Lua events, otherwise RATES.LUA with the switch -LUA:RATES.LUA:EV. Needs Kintecus
+build 2026-12-08b (md5 e93dddff...) or later.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
@@ -460,6 +466,8 @@ def main():
     # states the SBML takes below zero are written shifted (state + shift > 0) with an OUTC[] output of the true value
     variant = rel["variant"] if rel and rel.get("variant") else "plain"
     variant, *vflags = variant.split("+")
+    if "luarate" in vflags:                 # over-long rate laws as S[LUA;n] lines (Kintecus build 2026-12-08b)
+        K.LUA_RATES = True
     if "lua" in vflags or "luaall" in vflags:   # SBML events as the Lua script EVENTS.LUA (2026-11-28 build)
         K.LUA_EVENTS = True
         K.LUA_ALL = "luaall" in vflags
@@ -507,7 +515,12 @@ def main():
     title = conv.m.getName() or conv.m.getId() or name
     header = [f"{title}  (source file {os.path.basename(path)})", "Converted from SBML by sbml2kintpack.py"]
     model, species, parm = K.grids(conv, header, t_end, int(round(t_end / samp)), a.accuracy)
-    if conv.lua_events:
+    if conv.lua_rates and not conv.lua_events:
+        # rate constants only (RATES.LUA): -LUA:RATES.LUA:EV (the script reports no events; Kintecus build 2026-12-08b)
+        a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+        a.switches = f"{a.switches} -LUA:{conv.lua_file}:EV"
+        notes.append(f"{len(conv.lua_rates)} rate constant(s) from the Lua script {conv.lua_file} (S[LUA;n] lines)")
+    elif conv.lua_events:
         # Lua event script: Kintecus calls it every h = sampling/m (switch -LUA:EVENTS.LUA:<h>, Kintecus Lua build of
         # 2026-11-29c or later). Kintecus then writes an output row at every call (output interval = h), so m is
         # limited to K.LUA_MAX_ROWS output rows in all.
@@ -546,7 +559,8 @@ def main():
     json.dump(pack, open(kp, "w"), indent=1)
     blockers = [t for s, t in conv.flags if s == "blocker"]
     print(f"{title}\n  {conv.m.getNumReactions()} SBML reactions -> {len(conv.lines)} Kintecus lines "
-          f"({sum('S[USER;' in rx for _, rx, _ in conv.lines)} USER), {len(conv.species_rows)} species")
+          f"({sum('S[USER;' in rx for _, rx, _ in conv.lines)} USER"
+          f"{', %d LUA' % len(conv.lua_rates) if conv.lua_rates else ''}), {len(conv.species_rows)} species")
     print(f"  0..{K.num(t_end)} ({dur_src}), sampling {K.num(samp)}")
     print(f"  wrote {kp}\n  wrote {deck}{os.sep}  (MODEL.DAT, SPECIES.DAT, PARM.DAT"
           f"{', ' + ', '.join(o['filename'] for o in conv.ofiles) if conv.ofiles else ''})")

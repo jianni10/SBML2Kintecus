@@ -189,6 +189,18 @@ INTERFACE NOTES
     3.6% too slow, 96%, 120%), and the others are more accurate than with a fixed spacing (0727 2.8% -> 0.048%,
     and 9 minutes instead of 67). 0142's 0.63% is the integrator's own drift between spikes (each spike about
     3e-4 early), not the event timing.
+39. NEW in the build of 2026-12-08b (md5 e93dddff...): S[LUA;n] rate constants. For every model line with S[LUA;n]
+    Kintecus calls step(K, 2, n) at each derivative evaluation (K holds the integrator's trial values) and
+    multiplies the returned value by the line's reactant concentrations. Test model (Michaelis-Menten S[LUA;1],
+    k(t) = 1e-3 exp(-t/500) S[LUA;2], one ordinary line) matches SciPy (Radau, rtol 1e-12) to 8.7e-05% of peak on
+    -INT:1, -INT:2, -INT:4 and -INT:5; an id the script does not define stops the run at t = 0 with the script's
+    error message (exit code still 0, issue 36). 10 BioModels packs use it (README); 0457, 0577 and 0628 pass.
+    The 650-790-species metabolic models (0469-0473, 0496, 0497) project 1.6-3.5 h on -INT:1 here and stall at
+    t = 0 on -INT:5, as they did before Lua.
+40. (2026-12-08b) A reaction line with 11 or more product entries stops the run: as a plain line with FATAL #87
+    ("rate constant set to zero", which is misleading) and as an S[LUA] line with FATAL #40 (too many products).
+    10 products work. The converter puts longer product lists on extra lines with the same rate and the
+    reactants on both sides. Repro: A==>P1+...+P11 at k = 0.1.
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000
