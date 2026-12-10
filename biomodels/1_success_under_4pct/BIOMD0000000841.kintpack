@@ -1,0 +1,706 @@
+{
+ "version": 3,
+ "created": "2026-12-10T19:59:08.624814+00:00",
+ "description": "Dhawan2019 - Endogenous miRNA sponges mediate the generation of oscillatory dynamics for a non-coding RNA network\nBioModels BIOMD0000000841 (curated). SBML file: Dhawan2019.xml.\nSimulation: 0 to 100 time units (release setting (BIOMD0000000841)), sampling 0.1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:RATES.LUA:EV\nVerification against the SBML delay-equation reference (ddesim.py; libRoadRunner cannot simulate delay()): PASS, max |difference| = 4.20e-06 of species peak (worst: P1; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck with its Lua delay history integrated by scipy LSODA, history taken at each accepted step) against the SBML: max |difference| = 4.43e-09 of species peak.\ndelay() 2026-12-10: delay(e, tau) is now converted: each rate that uses it is an S[LUA;n] line, and the Lua script keeps the solution at Kintecus's accepted steps (step(K,5,0)) and returns e at t - tau by cubic interpolation of that history (the initial state before t = 0). Duration set to 100 (about 10 oscillation periods; the SED-ML's 10 is an auto-generated placeholder). libRoadRunner cannot simulate delays, so the reference is ddesim.py (method of steps, scipy DOP853 rtol 1e-11; agrees with Radau rtol 1e-10 to 8.5e-08%; with the delays removed it matches libRoadRunner to 4.7e-07%). (Kintecus ran before, with nothing to compare.)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] miRNA_Activation_Transcription_Factor: USER rate uses delay(); written as S[LUA;1] (rate constant computed by the Lua script during the integration, Kintecus build 2026-12-08b or later)\n  [info] TF_Protein_Translation: USER rate uses delay(); written as S[LUA;2] (rate constant computed by the Lua script during the integration, Kintecus build 2026-12-08b or later)\n  [info] 2 S[LUA;n] rate constant(s) written to the Lua script RATES.LUA (Kintecus switch -LUA:RATES.LUA:EV, Kintecus build 2026-12-08b or later)\n  [note] libRoadRunner could not load the model (Unable to support delay differential equations.  The function 'delay(P, tau1)' is not supported., at llvm::Value* rrllvm); SBML values used\n  [note] BIOMD0000000841: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 2 rate constant(s) from the Lua script RATES.LUA (S[LUA;n] lines)\nRenamed species (Kintecus name = SBML id): M1 = M; P1 = P; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:RATES.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dhawan2019 - Endogenous miRNA sponges mediate the generation of oscillatory dynamics for a non-coding RNA network  (source file Dhawan2019.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sponge_Production_Basal",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source==>C",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "miRNA_Production_Basal",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source==>M1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "TF_mRNA_Production_Basal",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source==>F",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sponge_Degradation",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "C==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "miRNA_Degradation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "M1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "TF_mRNA_Degradation",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "F==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sponge_Inhibition_miRNA",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "C+M1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "TF_mRNA_Inhibition_miRNA",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "F+M1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "miRNA_Activation_Transcription_Factor (rate constant from the Lua script, S[LUA;1])",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[LUA;1]==>M1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "TF_Protein_Degradation",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "P1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "TF_Protein_Translation (rate constant from the Lua script, S[LUA;2])",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[LUA;2]==>P1",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "C",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "C [C]",
+     ""
+    ],
+    [
+     "M1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "M [M]",
+     ""
+    ],
+    [
+     "F",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "F [F]",
+     ""
+    ],
+    [
+     "P1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "P [P]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.1000000002",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.1000000002",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "RATES.LUA",
+   "key": "O_RATES.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " RATES.LUA : rate constants of the S[LUA;n] lines of Dhawan2019___Endogenous_miRNA_sponges_mediate_the_generation_of_oscillatory_dynamics_for_a_non_coding_RNA_network for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:RATES.LUA:EV, Kintecus build 2026-12-08b or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Rate constants: for each model line with S[LUA;n] Kintecus calls step(K, 2, n) at every derivative"
+    ],
+    [
+     " evaluation and multiplies the returned value by the line's reactant concentrations. These are the"
+    ],
+    [
+     " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later)."
+    ],
+    [
+     " K.conc then holds the integrator's trial values: they are read, never changed."
+    ],
+    [
+     " The script has no events: step(K, 4, 0) answers 0 (no event due) and the other calls change nothing."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"P1\", \"F\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set at the first call)"
+    ],
+    [
+     "local ixok = false"
+    ],
+    [
+     "local function setix(K)       -- species numbers from the names (first call)"
+    ],
+    [
+     "  if ixok then return end"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  ixok = true"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local HT, HC = {}, {}           -- solution history for delay(): times and copies of the concentrations"
+    ],
+    [
+     "local function rec(K)           -- store the accepted state (a later time replaces any stored at or after it)"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  while n > 0 and HT[n] >= K.time do HT[n] = nil; HC[n] = nil; n = n - 1 end"
+    ],
+    [
+     "  local c = {}"
+    ],
+    [
+     "  for k = 1, #NAMES do c[ix[k]] = K.conc[ix[k]] end"
+    ],
+    [
+     "  HT[n + 1] = K.time; HC[n + 1] = c"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function D(fn, s, t, C)   -- delay: fn (an expression of time and concentrations) at time s"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  if n == 0 then return fn(t, C) end"
+    ],
+    [
+     "  if s <= HT[1] then return fn(HT[1], HC[1]) end      -- before the start: the initial state"
+    ],
+    [
+     "  if s >= HT[n] then                                  -- after the last stored point: towards the trial point"
+    ],
+    [
+     "    if t <= HT[n] then return fn(HT[n], HC[n]) end"
+    ],
+    [
+     "    local w = (s - HT[n]) / (t - HT[n])"
+    ],
+    [
+     "    return (1 - w) * fn(HT[n], HC[n]) + w * fn(t, C)"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local lo, hi = 1, n                                 -- HT[lo] <= s < HT[hi]"
+    ],
+    [
+     "  while hi - lo > 1 do"
+    ],
+    [
+     "    local mid = (lo + hi) // 2"
+    ],
+    [
+     "    if HT[mid] <= s then lo = mid else hi = mid end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local a = math.max(1, math.min(lo - 1, n - 3))      -- cubic through 4 stored points around s"
+    ],
+    [
+     "  local b = math.min(n, a + 3)"
+    ],
+    [
+     "  local v = 0.0"
+    ],
+    [
+     "  for i = a, b do"
+    ],
+    [
+     "    local w = 1.0"
+    ],
+    [
+     "    for j = a, b do if j ~= i then w = w * (s - HT[j]) / (HT[i] - HT[j]) end end"
+    ],
+    [
+     "    v = v + w * fn(HT[i], HC[i])"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return v"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor"
+    ],
+    [
+     "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan"
+    ],
+    [
+     "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function tanh(x) if x > 20 then return 1 end if x < -20 then return -1 end local a, b = math.exp(x), math.exp(-x) return (a - b) / (a + b) end"
+    ],
+    [
+     "local RATE = {}               -- RATE[n](t, C) = rate constant of the model line with S[LUA;n]"
+    ],
+    [
+     " -- S[LUA;1]: miRNA_Activation_Transcription_Factor"
+    ],
+    [
+     "RATE[1] = function(t, C) return"
+    ],
+    [
+     "    200.0/(1e16*(1/D(function(t, C) return C[ix[1]] end, t - 0.5, t, C))^8.0+1.0)"
+    ],
+    [
+     "end"
+    ],
+    [
+     " -- S[LUA;2]: TF_Protein_Translation"
+    ],
+    [
+     "RATE[2] = function(t, C) return"
+    ],
+    [
+     "    10.0*D(function(t, C) return C[ix[2]] end, t - 0.5, t, C)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  if #HT == 0 then rec(K) end   -- the first call is at t = 0 with the initial values"
+    ],
+    [
+     "  local f = RATE[n]"
+    ],
+    [
+     "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end"
+    ],
+    [
+     "  return f(K.time, K.conc)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then return rate(K, irxn) end"
+    ],
+    [
+     "  if icall == 1 or icall == 5 then rec(K) end   -- accepted state: kept for delay()"
+    ],
+    [
+     "  return 0"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

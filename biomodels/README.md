@@ -7,24 +7,39 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 |---|---|
 | Curated entries | 1,072 |
 | `.kintpack` files written | 1,053 |
-| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1021** |
-| … of which within 0.1% | 994 |
+| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1036** |
+| … of which within 0.1% | 1009 |
 | Deck reproduces the SBML (independent check), Kintecus too slow | 4 |
-| Off, partial, or no SBML reference to check against | 28 |
+| Off, partial, or no SBML reference to check against | 13 |
 | No pack (nothing convertible / converter error) | 19 |
 
 Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-10.
 
-Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare. Breakdown: PASS 910, PASS[1] 8, PASS[2] 98, PASS[1,2] 5 · FAIL 3, FAIL[2] 19, FAIL[1,2] 3 · COMPLETED[1,3] 7 · no pack 19. See the `result` column and the note at the bottom of each table.
+Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare. Breakdown: PASS 913, PASS[1] 8, PASS[2] 103, PASS[1,2] 12 · FAIL 3, FAIL[2] 11, FAIL[1,2] 3 · no pack 19. See the `result` column and the note at the bottom of each table.
 
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later
 (Time/value-pair Constant Files); the 95 packs whose rate laws use time read Kintecus `TIME` in their USER
-functions and need the 2026-11-23e build (md5 `88f7fe5e…`) or later. The 35 packs whose SBML events run in a Lua
+functions and need the 2026-11-23e build (md5 `88f7fe5e…`) or later. The 41 packs whose SBML events run in a Lua
 script (`EVENTS.LUA`, switch `-LUA:EVENTS.LUA:EV`: Kintecus locates each event during the integration) need the
 Lua event-location build of 2026-12-03 (md5 `6aee4d3e…`) or later. The 10 packs whose rate laws are too long for a
 Kintecus `S[USER]` expression take those rate constants from a Lua script (`S[LUA;n]` lines, `RATES.LUA`, switch
-`-LUA:RATES.LUA:EV`) and need the build of 2026-12-08b (md5 `e93dddff…`) or later.
+`-LUA:RATES.LUA:EV`) and need the build of 2026-12-08b (md5 `e93dddff…`) or later. So do the 7 packs whose SBML
+uses `delay()` (0024, 0025, 0034, 0154, 0155, 0196, 0841): each delayed rate is an `S[LUA;n]` line, and the Lua script
+keeps the solution at Kintecus's accepted steps and returns the delayed value by cubic interpolation.
+
+**Added 2026-12-10 (17 more SUCCESS):**
+- *Variable volumes* (0429, 0570, 0856, 0338, 0339, 0342): a compartment whose size changes (rate rule, assignment
+  rule or event) is rewritten before conversion (`sbml2kintpack/vvol.py`). The volume becomes a parameter, its species
+  are integrated as concentrations with the dilution term −[S]·(dV/dt)/V, and events that change it keep the amounts.
+  0338/0339 also fix 7/11 species that stay exactly 0 in the SBML (`zeropin.py`, variant `+zeropin`). Otherwise an
+  integrator's rounding starts their autocatalytic loop.
+- *rateOf()* (0696): written out as the variable's rate expression (`rateof.py`).
+- *Equality conditions* (0301): `a == b` used to be written as 1/2 when true; it is now exactly 0 or 1.
+- *delay()* (7 models, above): libRoadRunner cannot simulate delays. Their references come from
+  `converter/ddesim.py` (method of steps, scipy DOP853, rtol 1e-11) via `converter/gen_refs_dde.py`. Radau at rtol
+  1e-10 agrees to ≤7e-7%, and with the delays removed ddesim matches libRoadRunner to ≤4e-6% on all 7.
+- *Lua event location* (0437, 0408).
 
 ## Start here
 
@@ -65,7 +80,7 @@ MAKE_KINTPACK.bat path\to\model.xml
 or `python sbml2kintpack.py model.xml --kintecus C:\Kintecus\Kintecus.exe`. Needs Python 3.8+ with
 `python-libsbml`, `libroadrunner`, `sympy`, `numpy`. For a BioModels entry the duration, sampling, switches,
 accuracy and deck variant of the verified pack are taken from `release_settings.csv`, so converting any of the
-1021 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
+1036 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
 not verified — check the pack description's conversion notes and "NOT converted" list.
 
 ## Checking a Kintecus build

@@ -1,0 +1,2300 @@
+{
+ "version": 3,
+ "created": "2026-12-10T19:58:44.113642+00:00",
+ "description": "Budding yeast size control by titration of nuclear sites\nBioModels BIOMD0000000856 (curated). SBML file: Heldt2018.xml.\nSimulation: 0 to 720 time units (release setting (BIOMD0000000856)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 2.18e-04 of species peak (worst: WHIp; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE with its EVENTS.LUA run by Lua (events located to 1e-10)) against the SBML: max |difference| = 1.41e-05 of species peak.\nVariable volume 2026-12-10: the compartment volume changes during the run; the SBML is rewritten with constant volumes (vvol.py: the volume becomes a parameter, its species are integrated as concentrations with the dilution term -[S](dV/dt)/V, events that change the volume keep the amounts) and the rewritten model is converted; previously the volume was frozen at its t=0 value; its cell-division events also run in EVENTS.LUA (-LUA:EVENTS.LUA:EV) (110110% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'tV', which changes continuously)\n  [info] species 'GI' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'GD' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'SBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'WHIt' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'SBFt' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'TMt' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'active_SBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'CLN3t' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] Synthesis_of_Cln1_2 term 5/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Synthesis_of_Cln1_2 term 6/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Synthesis_of_Cln1_2 term 7/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Synthesis_of_Cln1_2 term 8/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Synthesis_of_Cln1_2 term 9/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Synthesis_of_Cln1_2 term 10/10: rate order differs from the stoichiometry; consumed on separate line(s) - CLN: zero order, signed\n  [info] Activation_of_APC_Cdc20 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Activation_of_APC_Cdc20 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Inactivation_of_APC_C_Cdc20: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Activation_of_APC_C_Cdh1 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Activation_of_APC_C_Cdh1 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Inactivation_of_APC_C_Cdh1 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Inactivation_of_APC_C_Cdh1 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Association_of_Whi5_and_SBF term 2/5: rate order differs from the stoichiometry; consumed on separate line(s) - WHISBF: zero order, signed\n  [info] Association_of_Whi5_and_SBF term 4/5: rate order differs from the stoichiometry; consumed on separate line(s) - WHISBF: zero order, signed\n  [info] 2 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] variable volume: compartment(s) tV, mV, dV written as parameters; their 26 species integrated as concentrations in a constant unit volume (26 amount species written as concentration x volume); 18 dilution term(s) -[S](dV/dt)/V\n  [note] BIOMD0000000856: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_GDt = GDt; p_GCN = GCN; p_GWt = GWt; p_GCt = GCt; p_GRm = GRm; p_GRd = GRd; p_GIt = GIt; p_NSt = NSt; p_mV = mV; p_dV = dV; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Budding yeast size control by titration of nuclear sites  (source file Heldt2018.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_transcription_machninery term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(2.1*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>TM+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_transcription_machninery term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(2.1*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>TM+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_independent_genes term 1/4",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "GITM==>TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_independent_genes term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TM+S[USER;cp_GIt,cp_dV,cp_mV:(10*cp_GIt/(cp_dV+cp_mV))]==>GITM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_independent_genes term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GITM+TM+S[USER;cp_dV,cp_mV:(10*cp_dV/(cp_dV+cp_mV))]==>2TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_independent_genes term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GITM+TM+S[USER;cp_dV,cp_mV:(10*cp_mV/(cp_dV+cp_mV))]==>2TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_dependent_genes term 1/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM==>TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_dependent_genes term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TM+S[USER;cp_GDt,cp_dV,cp_mV:(1*cp_GDt/(cp_dV+cp_mV))]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_dependent_genes term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+TM+S[USER;cp_dV,cp_mV:(1*cp_dV/(cp_dV+cp_mV))]==>2TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_TM_and_size_dependent_genes term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+TM+S[USER;cp_dV,cp_mV:(1*cp_mV/(cp_dV+cp_mV))]==>2TM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln3 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCt,cp_GDt,cp_dV,cp_mV:(1.5*cp_GCt*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CLN3+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln3 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCt,cp_GDt,cp_dV,cp_mV:(1.5*cp_GCt*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CLN3+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Degradation_of_Cln3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Phosphorylation_of_SBF term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFu+CLB+S[USER;cp_dV,cp_mV:(5*cp_dV/(cp_dV+cp_mV))]==>SBFp+CLB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Phosphorylation_of_SBF term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFu+CLB+S[USER;cp_dV,cp_mV:(5*cp_mV/(cp_dV+cp_mV))]==>SBFp+CLB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dephosphorylation_of_SBF",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "SBFp==>SBFu",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 1/10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8e-12*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 2/10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8e-12*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 3/10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8*cp_GCN*cp_NSt*cp_dV/(cp_GDt*cp_dV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+2*cp_GDt*cp_dV*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 4/10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8*cp_GCN*cp_NSt*cp_mV/(cp_GDt*cp_dV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+2*cp_GDt*cp_dV*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 5/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCLN3WHISBF,cGDTM,cSBFu,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cCLN3WHISBF*cGDTM*cSBFu*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 6/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCLN3WHISBF,cGDTM,cSBFu,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cCLN3WHISBF*cGDTM*cSBFu*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 7/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGDTM,cSBFu,cWHISBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHISBF*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 8/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGDTM,cSBFu,cWHISBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHISBF*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 9/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGDTM,cSBFu,cWHIpSBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHIpSBF*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cln1_2 term 10/10 (consumes CLN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGDTM,cSBFu,cWHIpSBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHIpSBF*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Degradation_of_Cln1_2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cdh1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDHi+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cdh1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDHi+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cdc20 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDCi+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Cdc20 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDCi+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Activation_of_APC_Cdc20 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCi+CLB+S[USER;cCDCi,cp_dV,cp_mV:(0.5*cp_dV/(1*cp_dV*(cCDCi+1e-30)+0.001*cp_dV+1*cp_mV*(cCDCi+1e-30)+0.001*cp_mV))]==>CDCa+CLB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Activation_of_APC_Cdc20 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCi+CLB+S[USER;cCDCi,cp_dV,cp_mV:(0.5*cp_mV/(1*cp_dV*(cCDCi+1e-30)+0.001*cp_dV+1*cp_mV*(cCDCi+1e-30)+0.001*cp_mV))]==>CDCa+CLB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Inactivation_of_APC_C_Cdc20",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCa+S[USER;cCDCa:(0.25/(1*cCDCa+0.001))]==>CDCi",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Activation_of_APC_C_Cdh1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHi+S[USER;cCDHi:(0.01/(1*cCDHi+0.001))]==>CDHa",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Activation_of_APC_C_Cdh1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHi+CDCa+S[USER;cCDHi:(2/(1*cCDHi+0.001))]==>CDHa+CDCa",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Inactivation_of_APC_C_Cdh1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHa+CLN+S[USER;cCDHa:(0.125/(1*cCDHa+0.001))]==>CDHi+CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Inactivation_of_APC_C_Cdh1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHa+CLB+S[USER;cCDHa:(2/(1*cCDHa+0.001))]==>CDHi+CLB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Clb1_2 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt:(0.01*cp_GCN/cp_GDt)]==>CLB+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Clb1_2 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLB+GDTM+S[USER;cCLB,cp_GCN,cp_GDt:(0.3*cp_GCN/(cCLB*cp_GDt+0.3*cp_GDt))]==>2CLB+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Degradation_of_Clb1_2 term 1/2",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "CLB==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Degradation_of_Clb1_2 term 2/2",
+     ""
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "CLB+CDHa==>CDHa",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Synthesis_of_Whi5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GITM+S[USER;cp_GIt,cp_GRd,cp_GWt:(0.02*cp_GRd*cp_GWt/cp_GIt)]==>WHIn+GITM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_Cln3_and_Whi5_SBF term 1/2",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "CLN3WHISBF==>CLN3+WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_dissociation_of_Cln3_and_Whi5_SBF term 2/2",
+     ""
+    ],
+    [
+     "100",
+     "0",
+     "0",
+     "CLN3+WHISBF==>CLN3WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 1/5",
+     ""
+    ],
+    [
+     "1e-12",
+     "0",
+     "0",
+     "WHI==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 2/5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCLN3WHISBF,cWHI:(1*cCLN3WHISBF*cWHI)]==>WHI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 2/5 (consumes WHISBF)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCLN3WHISBF,cWHI:((-1*1*cCLN3WHISBF*cWHI))]==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 3/5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHISBF+WHI==>2WHI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 4/5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cWHI,cWHIpSBF:(1*cWHI*cWHIpSBF)]==>WHI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 4/5 (consumes WHISBF)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cWHI,cWHIpSBF:((-1*1*cWHI*cWHIpSBF))]==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Association_of_Whi5_and_SBF term 5/5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHI+S[USER;cp_NSt,cp_dV,cp_mV:(1*cp_NSt/(cp_dV+cp_mV))]==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Phosphorylation_of_free_Whi5 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHI+CLN+S[USER;cp_dV,cp_mV:(100*cp_dV/(cp_dV+cp_mV))]==>WHIp+CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Phosphorylation_of_free_Whi5 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHI+CLN+S[USER;cp_dV,cp_mV:(100*cp_mV/(cp_dV+cp_mV))]==>WHIp+CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dephosphorylation_of_free_Whi5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIp==>WHI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Phosphorylation_of_Whi5_in_Cln3_Whi5_SBF_complexes",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3WHISBF==>CLN3+WHIpSBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Degradation_of_Cln3_in_Cln3_Whi5_SBF_complexes",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3WHISBF==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Dephosphorylation_of_hypo_phosphorylated_Whi5_in_Whi5_SBF_complexes",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIpSBF==>WHISBF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Hyper_phosphorylation_of_Whi5_in_hypo_phosphorylated_Whi5_SBF_complexes term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIpSBF+CLN3==>WHIp+CLN3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Hyper_phosphorylation_of_Whi5_in_hypo_phosphorylated_Whi5_SBF_complexes term 2/2",
+     ""
+    ],
+    [
+     "3",
+     "0",
+     "0",
+     "WHIpSBF+CLN==>WHIp+CLN",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_TM term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_TM term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_GITM term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GITM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_GITM term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GITM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_GDTM term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_GDTM term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN3 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN3 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHI term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHI+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHI term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHI+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIp term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIp term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHISBF term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHISBF term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIn term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIn+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIn term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIn+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_SBFu term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFu+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_SBFu term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFu+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_SBFp term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_SBFp term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "SBFp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLB term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLB+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLB term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLB+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDHa term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDHa term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDHi term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDHi term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDHi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDCa term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDCa term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDCi term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CDCi term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDCi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN3WHISBF term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_CLN3WHISBF term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CLN3WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIpSBF term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIpSBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_WHIpSBF term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "WHIpSBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dmV/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm,cp_dV:(0.042*cp_GCN*cp_GRm*cp_dV/cp_GDt)]==>p_mV+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dmV/dt term 2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm,cp_mV:(0.042*cp_GCN*cp_GRm*cp_mV/cp_GDt)]==>p_mV+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule ddV/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd,cp_dV:(0.042*cp_GCN*cp_GRd*cp_dV/cp_GDt)]==>p_dV+GDTM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule ddV/dt term 2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd,cp_mV:(0.042*cp_GCN*cp_GRd*cp_mV/cp_GDt)]==>p_dV+GDTM",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "TM",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "TM [TM]",
+     ""
+    ],
+    [
+     "GITM",
+     "0",
+     "0.833333333333333",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "GITM [GITM]",
+     ""
+    ],
+    [
+     "GDTM",
+     "0",
+     "50",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "GDTM [GDTM]",
+     ""
+    ],
+    [
+     "CLN3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CLN3 [CLN3]",
+     ""
+    ],
+    [
+     "WHI",
+     "0",
+     "3.33333333333333",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WHI [WHI]",
+     ""
+    ],
+    [
+     "WHIp",
+     "0",
+     "0.0833333333333333",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WHIp [WHIp]",
+     ""
+    ],
+    [
+     "WHISBF",
+     "0",
+     "0.55",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WHISBF [WHISBF]",
+     ""
+    ],
+    [
+     "WHIn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WHIn [WHIn]",
+     ""
+    ],
+    [
+     "SBFu",
+     "0",
+     "0.833333333334333",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SBFu [SBFu]",
+     ""
+    ],
+    [
+     "SBFp",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "SBFp [SBFp]",
+     ""
+    ],
+    [
+     "CLN",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CLN [CLN]",
+     ""
+    ],
+    [
+     "CLB",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CLB [CLB]",
+     ""
+    ],
+    [
+     "CDHa",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CDHa [CDHa]",
+     ""
+    ],
+    [
+     "CDHi",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CDHi [CDHi]",
+     ""
+    ],
+    [
+     "CDCa",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CDCa [CDCa]",
+     ""
+    ],
+    [
+     "CDCi",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CDCi [CDCi]",
+     ""
+    ],
+    [
+     "CLN3WHISBF",
+     "0",
+     "0.141666666666667",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CLN3WHISBF [CLN3WHISBF]",
+     ""
+    ],
+    [
+     "WHIpSBF",
+     "0",
+     "0.141666666666667",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WHIpSBF [WHIpSBF]",
+     ""
+    ],
+    [
+     "p_GDt",
+     "0",
+     "500",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GDt [GDt]",
+     ""
+    ],
+    [
+     "p_GCN",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GCN [GCN]",
+     ""
+    ],
+    [
+     "p_GWt",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GWt [GWt]",
+     ""
+    ],
+    [
+     "p_GCt",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GCt [GCt]",
+     ""
+    ],
+    [
+     "p_GRm",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GRm [GRm]",
+     ""
+    ],
+    [
+     "p_GRd",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GRd [GRd]",
+     ""
+    ],
+    [
+     "p_GIt",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GIt [GIt]",
+     ""
+    ],
+    [
+     "p_NSt",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter NSt [NSt]",
+     ""
+    ],
+    [
+     "p_mV",
+     "0",
+     "1.2",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter mV [mV]",
+     ""
+    ],
+    [
+     "p_dV",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter dV [dV]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1.000000001",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "720",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1.000000001",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Budding_yeast_size_control_by_titration_of_nuclear_sites for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"CLN\", \"p_mV\", \"p_dV\", \"p_GRm\", \"p_GRd\", \"p_GCN\", \"p_GCt\", \"p_GWt\", \"p_GIt\", \"p_GDt\", \"p_NSt\", \"SBFp\", \"SBFu\", \"CLB\", \"CLN3\", \"GDTM\", \"GITM\", \"TM\", \"WHI\", \"WHIn\", \"WHIp\", \"WHISBF\", \"CDCa\", \"CDCi\", \"CDHa\", \"CDHi\", \"CLN3WHISBF\", \"WHIpSBF\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, true }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: Start"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (((C[ix[1]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) >= 0.3) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0, 1.0, (C[ix[6]] * 2.0), (C[ix[7]] * 2.0), (C[ix[8]] * 2.0), (C[ix[9]] * 2.0), (C[ix[10]] * 2.0), (C[ix[11]] * 2.0), (((((C[ix[12]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * 2.0) * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))), (((((C[ix[13]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * 2.0) * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[4]] = v[1]; C[ix[5]] = v[2]; C[ix[6]] = v[3]; C[ix[7]] = v[4]; C[ix[8]] = v[5]; C[ix[9]] = v[6]; C[ix[10]] = v[7]; C[ix[11]] = v[8]; C[ix[12]] = v[9]; C[ix[13]] = v[10] end"
+    ],
+    [
+     " -- event 2: Division"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return ((((C[ix[1]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) + ((C[ix[14]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]])))) <= 0.2) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.0, 0.0, (C[ix[6]] / 2.0), (C[ix[7]] / 2.0), (C[ix[8]] / 2.0), C[ix[3]], (((((C[ix[1]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[14]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[15]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), 0.0, (((((C[ix[16]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (C[ix[10]] / 2.0), (((((C[ix[17]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (C[ix[9]] / 2.0), (((((C[ix[18]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), ((((((C[ix[19]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) + ((C[ix[20]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]])))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[21]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[22]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), ((0.0 * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[12]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) / 2.0) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[13]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) / 2.0) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[23]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[24]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[25]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[26]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (C[ix[11]] / 2.0), (((((C[ix[27]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)), (((((C[ix[28]] * ((C[ix[2]] + C[ix[3]]))) / ((C[ix[2]] + C[ix[3]]))) * ((C[ix[3]] / ((C[ix[2]] + C[ix[3]]))))) * ((C[ix[2]] + C[ix[3]]))) / (C[ix[3]] + 0.0)) } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[4]] = v[1]; C[ix[5]] = v[2]; C[ix[6]] = v[3]; C[ix[7]] = v[4]; C[ix[8]] = v[5]; C[ix[2]] = v[6]; C[ix[1]] = v[7]; C[ix[14]] = v[8]; C[ix[15]] = v[9]; C[ix[3]] = v[10]; C[ix[16]] = v[11]; C[ix[10]] = v[12]; C[ix[17]] = v[13]; C[ix[9]] = v[14]; C[ix[18]] = v[15]; C[ix[19]] = v[16]; C[ix[21]] = v[17]; C[ix[22]] = v[18]; C[ix[20]] = v[19]; C[ix[12]] = v[20]; C[ix[13]] = v[21]; C[ix[23]] = v[22]; C[ix[24]] = v[23]; C[ix[25]] = v[24]; C[ix[26]] = v[25]; C[ix[11]] = v[26]; C[ix[27]] = v[27]; C[ix[28]] = v[28] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

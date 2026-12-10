@@ -440,6 +440,29 @@ def main():
                          "(models that set them by rules may start wrong)")
         except Exception as ex:
             notes.append(f"libRoadRunner could not load the model ({str(ex)[:120]}); SBML values used")
+    # variable compartment volumes (2026-12-10): the model is rewritten with constant volumes (vvol.py) and the
+    # rewritten SBML is converted; the original file name stays in the description
+    mpath = path
+    import libsbml as _ls, rateof as _ro
+    _m = _ls.readSBMLFromFile(path).getModel()
+    if _m is not None and _ro.needed(_m):      # rateOf(x) -> the rate expression of x (2026-12-10)
+        os.makedirs(out, exist_ok=True)
+        mpath = os.path.join(out, f"{name}_rateof.xml")
+        notes += _ro.rewrite(path, mpath)
+        if rr is not None:
+            rr, init = rr_load(mpath)
+    if os.environ.get("KIN_VVOL", "1") != "0":
+        import vvol as _vv
+        _m = _ls.readSBMLFromFile(mpath).getModel()
+        if _m is not None and _vv.needed(_m):
+            if rr is None:
+                sys.exit("variable compartment volumes need libRoadRunner (initial concentrations)")
+            txt, vnotes = _vv.transform(mpath, init)
+            os.makedirs(out, exist_ok=True)
+            mpath = os.path.join(out, f"{name}_vvol.xml")
+            open(mpath, "w").write(txt)
+            rr, init = rr_load(mpath)
+            notes += vnotes
     # release settings: a BioModels entry converted with the same duration, sampling, switches and accuracy as the
     # verified pack in biomodels_kintpacks_final.zip (release_settings.csv next to this file; also the deck variant: shifted states, unshifted, or legacy)
     rel = None if a.no_release_settings else release_setting(path)
@@ -472,6 +495,10 @@ def main():
     variant, *vflags = variant.split("+")
     if "luarate" in vflags:                 # over-long rate laws as S[LUA;n] lines (Kintecus build 2026-12-08b)
         K.LUA_RATES = True
+    if "luadelay" in vflags:                # delay(): S[LUA;n] rates with the solution history in Lua (2026-12-10)
+        K.LUA_DELAY = True
+    if K.LUA_DELAY:
+        K.LUA_RATES = True
     if "lua" in vflags or "luaall" in vflags:   # SBML events as the Lua script EVENTS.LUA (2026-11-28 build)
         K.LUA_EVENTS = True
         K.LUA_ALL = "luaall" in vflags
@@ -486,14 +513,24 @@ def main():
         K.LUA_EV = True
     if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
         K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
+    if ("zeropin" in vflags or os.environ.get("KIN_ZEROPIN") == "1") and rr is not None:
+        import zeropin as _zp                # species that stay exactly 0 fixed at 0 (2026-12-10)
+        zpath = os.path.join(out, f"{name}_zeropin.xml")
+        os.makedirs(out, exist_ok=True)
+        zs = _zp.pin(mpath, zpath, init)
+        if zs:
+            mpath = zpath
+            rr, init = rr_load(mpath)
+            notes.append(f"{len(zs)} species stay exactly 0 in the SBML (every reaction that changes them has zero "
+                         f"rate while they are 0): fixed at 0 so rounding cannot start them ({', '.join(zs)})")
     if rel and variant == "shifted":
         shifts = {k: float(v) for k, v in json.loads(rel["offsets"] or "{}").items()}
     elif rel or rr is None or a.no_shift:
         shifts = {}
     else:
-        shifts = negative_shifts(rr, path, t_end)
+        shifts = negative_shifts(rr, mpath, t_end)
     if K.LUA_EVENTS and rr is not None:
-        extra = {k: v for k, v in lua_target_shifts(rr, path, t_end).items() if k not in shifts}
+        extra = {k: v for k, v in lua_target_shifts(rr, mpath, t_end).items() if k not in shifts}
         if extra:
             shifts.update(extra)
             notes.append(f"{len(extra)} event target(s) go below zero: written shifted for the Lua script")
@@ -501,7 +538,7 @@ def main():
         notes.append(f"{len(shifts)} state(s) go below zero in the SBML: written shifted, true value as OUTC[] output")
     if variant == "legacy":                  # deck written as by the converter before 2026-11-01
         K.DIV_MODE, K.ARULE_SWITCH = "eps", False
-    conv = K.convert(path, init, t_end, offsets=shifts) if shifts else K.convert(path, init, t_end)
+    conv = K.convert(mpath, init, t_end, offsets=shifts) if shifts else K.convert(mpath, init, t_end)
     ev = sorted({e["t"] for e in conv.events} | set(getattr(conv, "switch_times", [])))
     samp = float(rel["sampling"]) if rel and not a.t_end and not a.points else choose_sampling(t_end, n_pts, ev)
     if t_end / samp > 100000:

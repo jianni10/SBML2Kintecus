@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-10-31T04:41:45.895360+00:00",
- "description": "Smolen2004_CircClock\nBioModels BIOMD0000000034 (curated). SBML file: BIOMD0000000034_url.xml.\nSimulation: 0 to 10 time units (SED-ML: BIOMD0000000034_url.sedml (auto-generated placeholder)), sampling 0.01.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): RAN_UNVERIFIED_PARTIAL\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [blocker] reaction 'reaction_0000003' not converted (delay)\n  [info] reaction_0000008: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000009: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000010: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000011: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000012: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000013: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\nRenamed species (Kintecus name = SBML id): p_parameter_0000001 = parameter_0000001; p_parameter_0000002 = parameter_0000002; p_parameter_0000003 = parameter_0000003; p_parameter_0000020 = parameter_0000020; p_parameter_0000021 = parameter_0000021; p_parameter_0000022 = parameter_0000022",
+ "created": "2026-12-10T19:59:03.447823+00:00",
+ "description": "Smolen2004_CircClock\nBioModels BIOMD0000000034 (curated). SBML file: BIOMD0000000034_url.xml.\nSimulation: 0 to 480 time units (release setting (BIOMD0000000034)), sampling 0.48.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:RATES.LUA:EV\nVerification against the SBML delay-equation reference (ddesim.py; libRoadRunner cannot simulate delay()): PASS, max |difference| = 2.31e-04 of species peak (worst: p_parameter_0000021; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck with its Lua delay history integrated by scipy LSODA, history taken at each accepted step) against the SBML: max |difference| = 1.06e-08 of species peak.\ndelay() 2026-12-10: delay(e, tau) is now converted: each rate that uses it is an S[LUA;n] line, and the Lua script keeps the solution at Kintecus's accepted steps (step(K,5,0)) and returns e at t - tau by cubic interpolation of that history (the initial state before t = 0). Duration set to 480 (about 10 oscillation periods; the SED-ML's 10 is an auto-generated placeholder). libRoadRunner cannot simulate delays, so the reference is ddesim.py (method of steps, scipy DOP853 rtol 1e-11; agrees with Radau rtol 1e-10 to 2.0e-07%; with the delays removed it matches libRoadRunner to 3.8e-06%). (Kintecus ran before, with nothing to compare.)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] reaction_0000003: USER rate uses delay(); written as S[LUA;1] (rate constant computed by the Lua script during the integration, Kintecus build 2026-12-08b or later)\n  [info] reaction_0000008: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000009: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000010: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000011: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000012: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_0000013: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 1 S[LUA;n] rate constant(s) written to the Lua script RATES.LUA (Kintecus switch -LUA:RATES.LUA:EV, Kintecus build 2026-12-08b or later)\n  [note] libRoadRunner could not load the model (Unable to support delay differential equations.  The function 'delay(parameter_0000029 * parameter_0000022 + parameter_0); SBML values used\n  [note] BIOMD0000000034: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] 1 rate constant(s) from the Lua script RATES.LUA (S[LUA;n] lines)\nRenamed species (Kintecus name = SBML id): p_parameter_0000001 = parameter_0000001; p_parameter_0000002 = parameter_0000002; p_parameter_0000003 = parameter_0000003; p_parameter_0000020 = parameter_0000020; p_parameter_0000021 = parameter_0000021; p_parameter_0000022 = parameter_0000022; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:1 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:RATES.LUA:EV",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Smolen2004_CircClock  (BIOMD0000000034, curated BioModels; source file BIOMD0000000034_url.xml)",
+     "Smolen2004_CircClock  (source file BIOMD0000000034_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -99,6 +99,20 @@
      "0",
      "0",
      "source+S[USER;cp_parameter_0000020:(76.464*cp_parameter_0000020)]==>species_0000007",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_0000003 (rate constant from the Lua script, S[LUA;1])",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[LUA;1]==>species_0000009",
      ""
     ],
     [
@@ -863,7 +877,7 @@
     ],
     [
      "1e-6",
-     "0.01",
+     "0.4800000005",
      "KCAL",
      "MOLES/LITER",
      "0",
@@ -897,7 +911,7 @@
      "0",
      "0",
      "0",
-     "10",
+     "480",
      "0",
      ""
     ],
@@ -911,7 +925,7 @@
     ],
     [
      "None1",
-     "0.01",
+     "0.4800000005",
      "0",
      "1e-8",
      "0",
@@ -959,5 +973,249 @@
    "rows": []
   }
  },
- "ofiles": []
+ "ofiles": [
+  {
+   "filename": "RATES.LUA",
+   "key": "O_RATES.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " RATES.LUA : rate constants of the S[LUA;n] lines of model_0000001 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:RATES.LUA:EV, Kintecus build 2026-12-08b or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Rate constants: for each model line with S[LUA;n] Kintecus calls step(K, 2, n) at every derivative"
+    ],
+    [
+     " evaluation and multiplies the returned value by the line's reactant concentrations. These are the"
+    ],
+    [
+     " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later)."
+    ],
+    [
+     " K.conc then holds the integrator's trial values: they are read, never changed."
+    ],
+    [
+     " The script has no events: step(K, 4, 0) answers 0 (no event due) and the other calls change nothing."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"p_parameter_0000022\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set at the first call)"
+    ],
+    [
+     "local ixok = false"
+    ],
+    [
+     "local function setix(K)       -- species numbers from the names (first call)"
+    ],
+    [
+     "  if ixok then return end"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  ixok = true"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local HT, HC = {}, {}           -- solution history for delay(): times and copies of the concentrations"
+    ],
+    [
+     "local function rec(K)           -- store the accepted state (a later time replaces any stored at or after it)"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  while n > 0 and HT[n] >= K.time do HT[n] = nil; HC[n] = nil; n = n - 1 end"
+    ],
+    [
+     "  local c = {}"
+    ],
+    [
+     "  for k = 1, #NAMES do c[ix[k]] = K.conc[ix[k]] end"
+    ],
+    [
+     "  HT[n + 1] = K.time; HC[n + 1] = c"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function D(fn, s, t, C)   -- delay: fn (an expression of time and concentrations) at time s"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  if n == 0 then return fn(t, C) end"
+    ],
+    [
+     "  if s <= HT[1] then return fn(HT[1], HC[1]) end      -- before the start: the initial state"
+    ],
+    [
+     "  if s >= HT[n] then                                  -- after the last stored point: towards the trial point"
+    ],
+    [
+     "    if t <= HT[n] then return fn(HT[n], HC[n]) end"
+    ],
+    [
+     "    local w = (s - HT[n]) / (t - HT[n])"
+    ],
+    [
+     "    return (1 - w) * fn(HT[n], HC[n]) + w * fn(t, C)"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local lo, hi = 1, n                                 -- HT[lo] <= s < HT[hi]"
+    ],
+    [
+     "  while hi - lo > 1 do"
+    ],
+    [
+     "    local mid = (lo + hi) // 2"
+    ],
+    [
+     "    if HT[mid] <= s then lo = mid else hi = mid end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local a = math.max(1, math.min(lo - 1, n - 3))      -- cubic through 4 stored points around s"
+    ],
+    [
+     "  local b = math.min(n, a + 3)"
+    ],
+    [
+     "  local v = 0.0"
+    ],
+    [
+     "  for i = a, b do"
+    ],
+    [
+     "    local w = 1.0"
+    ],
+    [
+     "    for j = a, b do if j ~= i then w = w * (s - HT[j]) / (HT[i] - HT[j]) end end"
+    ],
+    [
+     "    v = v + w * fn(HT[i], HC[i])"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return v"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor"
+    ],
+    [
+     "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan"
+    ],
+    [
+     "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function tanh(x) if x > 20 then return 1 end if x < -20 then return -1 end local a, b = math.exp(x), math.exp(-x) return (a - b) / (a + b) end"
+    ],
+    [
+     "local RATE = {}               -- RATE[n](t, C) = rate constant of the model line with S[LUA;n]"
+    ],
+    [
+     " -- S[LUA;1]: reaction_0000003"
+    ],
+    [
+     "RATE[1] = function(t, C) return"
+    ],
+    [
+     "    1.0*D(function(t, C) return 344.09*C[ix[1]]+0.38232 end, t - 2.8249, t, C)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  if #HT == 0 then rec(K) end   -- the first call is at t = 0 with the initial values"
+    ],
+    [
+     "  local f = RATE[n]"
+    ],
+    [
+     "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end"
+    ],
+    [
+     "  return f(K.time, K.conc)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then return rate(K, irxn) end"
+    ],
+    [
+     "  if icall == 1 or icall == 5 then rec(K) end   -- accepted state: kept for delay()"
+    ],
+    [
+     "  return 0"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
 }

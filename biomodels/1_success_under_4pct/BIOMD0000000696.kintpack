@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-11-05T15:53:51.938053+00:00",
- "description": "Friedland2009_Ara_RTC3_counter\nBioModels BIOMD0000000301 (curated). SBML file: BIOMD0000000301_url.xml.\nSimulation: 0 to 3000 time units (SED-ML: BIOMD0000000301_url.sedml (auto-generated placeholder); duration chosen from the dynamics: settled), sampling 3.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH_PARTIAL, max |difference| = 1.00e+00 of species peak (worst: ara)\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 1.00e+00 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [blocker] event 'pulse_start1' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'pulse_start2' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'pulse_start3' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'pulse_end1' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'pulse_end2' not converted (state-triggered (not a time >= t0 trigger))\n  [info] r0: piecewise/conditional rate encoded with abs()-based step functions\n  [info] r0 term 1/8: rate order differs from the stoichiometry; consumed on separate line(s) - ara: zero order, signed\n  [info] r0 term 3/8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] r0 term 7/8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] time event(s) on 'pulse_flag' encoded as time/value pairs in EV_P_PULSE_FLAG.TXT (SET)\n  [partial] event times do not fit a practical sampling grid; events fire up to one sampling interval (3) late\nRenamed species (Kintecus name = SBML id): p_pulse_flag = pulse_flag",
+ "created": "2026-12-10T19:58:57.923174+00:00",
+ "description": "Boada2016 - Incoherent type 1 feed-forward loop (I1-FFL)\nBioModels BIOMD0000000696 (curated). SBML file: BIOMD0000000696_url.xml.\nSimulation: 0 to 50 time units (release setting (BIOMD0000000696)), sampling 0.05.\nRun switches: -ig:mass -INT:5 -obeymaxint\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 3.50e-06 of species peak (worst: x8; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 4.96e-09 of species peak.\nrateOf 2026-12-10: the SBML uses rateOf(x) (sum_abs_dx8, P_theta); rateOf(x) is now written out as x's rate expression (rateof.py: stoichiometry x kinetic laws / volume) (100% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] r019___AI2_dim_3 term 1/2: rate order differs from the stoichiometry; consumed on separate line(s) - x2: zero order, signed; x3: zero order, signed\n  [info] r020___AI2_dim_4 term 3/4: rate order differs from the stoichiometry; consumed on separate line(s) - x4: zero order, signed\n  [note] rateOf(): 2 formula(s) use the rate of change of a variable; written out as that variable's rate expression (reaction kinetic laws / rate rule)\n  [note] BIOMD0000000696: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\nRenamed species (Kintecus name = SBML id): p_sum_abs_dx8 = sum_abs_dx8; p_P_theta = P_theta; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:1 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Friedland2009_Ara_RTC3_counter  (BIOMD0000000301, curated BioModels; source file BIOMD0000000301_url.xml)",
+     "Boada2016 - Incoherent type 1 feed-forward loop (I1-FFL)  (source file BIOMD0000000696_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -49,378 +49,448 @@
      "#",
      "",
      "",
-     "r0 term 1/8 (consumes ara)",
+     "r001___mA_transcription",
      ""
     ],
     [
-     "-7.5e-5",
+     "104",
      "0",
      "0",
-     "source==>ara",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r0 term 2/8",
-     ""
-    ],
-    [
-     "0.090075",
-     "0",
-     "0",
-     "ara==>sink",
+     "source==>x1",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 3/8",
+     "r002___A_translation",
+     ""
+    ],
+    [
+     "80",
+     "0",
+     "0",
+     "x1==>x1+x2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r003___mA_degradation",
+     ""
+    ],
+    [
+     "0.3624",
+     "0",
+     "0",
+     "x1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r004___A_degradation",
+     ""
+    ],
+    [
+     "0.035",
+     "0",
+     "0",
+     "x2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r005___AI2_dim_1",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "x2+x3==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r006a___I_transport",
+     ""
+    ],
+    [
+     "0.06",
+     "0",
+     "0",
+     "x3==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r007___I_degradation",
+     ""
+    ],
+    [
+     "0.0164",
+     "0",
+     "0",
+     "x3==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r008___Ie_degradation",
+     ""
+    ],
+    [
+     "0.0164",
+     "0",
+     "0",
+     "x9==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r009___AI2_degradation",
+     ""
+    ],
+    [
+     "0.035",
+     "0",
+     "0",
+     "x4==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r010___mB_transcription",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+S[USER;cara:(0.00015/(2*abs(cara+1e-30)+2e-300))]==>sink",
+     "x4+S[USER;cx4:(1/(cx4+107.4))]==>x5+x4",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 4/8",
+     "r011___B_translation",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "source+S[USER;cp_pulse_flag:(0.00015*abs(cp_pulse_flag-1)/(2*abs(cp_pulse_flag-1)+2e-300))]==>ara",
+     "x5==>x5+x6",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 5/8",
+     "r012___B_degradation",
+     ""
+    ],
+    [
+     "0.016",
+     "0",
+     "0",
+     "x6==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r013___mB_degradation",
+     ""
+    ],
+    [
+     "0.3624",
+     "0",
+     "0",
+     "x5==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r014___mC_transcription term 1/3",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+ara+S[USER;cara:(0.06005/(2*abs(cara)+2e-300))]==>3ara",
+     "x4+S[USER;cx4,cx6:(1/(8.56*cx4*cx6+0.01*cx4+1.15*cx6+0.2))]==>x7+x4",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 6/8",
+     "r014___mC_transcription term 2/3",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+S[USER;cp_pulse_flag:(0.06005*abs(cp_pulse_flag-1)/(2*abs(cp_pulse_flag-1)+2e-300))]==>sink",
+     "x6+S[USER;cx4,cx6:(0.057499999999999996/(8.56*cx4*cx6+0.01*cx4+1.15*cx6+0.2))]==>x7+x6",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 7/8",
+     "r014___mC_transcription term 3/3",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+ara+S[USER;cara,cp_pulse_flag:(0.1201*abs(cp_pulse_flag-1)/(4*abs(cara+1e-30)*abs(cp_pulse_flag-1)+4e-300*abs(cara+1e-30)+4e-300*abs(cp_pulse_flag-1)+0))]==>ara",
+     "x4+x6+S[USER;cx4,cx6:(0.42800000000000005/(8.56*cx4*cx6+0.01*cx4+1.15*cx6+0.2))]==>x7+x4+x6",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r0 term 8/8",
+     "r015___C_translation",
+     ""
+    ],
+    [
+     "11.42",
+     "0",
+     "0",
+     "x7==>x7+x8",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r016___C_degradation",
+     ""
+    ],
+    [
+     "0.2784",
+     "0",
+     "0",
+     "x8==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r017___mC_degradation",
+     ""
+    ],
+    [
+     "0.3624",
+     "0",
+     "0",
+     "x7==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r018___AI2_dim_2",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+S[USER;cara,cp_pulse_flag:(0.0003*abs(cp_pulse_flag-1)/(4*abs(cara)*abs(cp_pulse_flag-1)+4e-300*abs(cara)+4e-300*abs(cp_pulse_flag-1)+0))]==>2ara",
+     "x4==>sink",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r1a term 1/2",
+     "r019___AI2_dim_3 term 1/2 (consumes x2)",
      ""
     ],
     [
-     "0.0008",
+     "-1001.75",
      "0",
      "0",
-     "source==>taRNA",
+     "source==>x2",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r1a term 2/2",
+     "r019___AI2_dim_3 term 1/2 (consumes x3)",
+     ""
+    ],
+    [
+     "-1001.75",
+     "0",
+     "0",
+     "source==>x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r019___AI2_dim_3 term 2/2",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "ara+S[USER;cara:(0.8467/(cara+0.0571))]==>taRNA+ara",
+     "source+S[USER;cx2,cx3,cx4:(50*sqrt(0.08000000000000002*cx2*cx3+1.6*cx4+401.401225))]==>x2+x3",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r1b",
+     "r020___AI2_dim_4 term 1/4",
      ""
     ],
     [
-     "0.1177",
+     "501.75153124999997",
      "0",
      "0",
-     "taRNA==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r2a",
-     ""
-    ],
-    [
-     "0.0252",
-     "0",
-     "0",
-     "source==>mT7cr",
+     "source==>x4",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r2b",
-     ""
-    ],
-    [
-     "0.0706",
-     "0",
-     "0",
-     "mT7cr==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r3a term 1/2",
-     ""
-    ],
-    [
-     "0.0123",
-     "0",
-     "0",
-     "source==>mGFPcr",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r3a term 2/2",
+     "r020___AI2_dim_4 term 2/4",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "source+S[USER;cpT3:(3.006*cpT3^0.8892/(cpT3^0.8892+6.288346398785608))]==>mGFPcr",
+     "x4==>2x4",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r3b",
-     ""
-    ],
-    [
-     "0.07",
-     "0",
-     "0",
-     "mGFPcr==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r6 term 1/2",
-     ""
-    ],
-    [
-     "0.0003",
-     "0",
-     "0",
-     "mT7cr==>pT7+mT7cr",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r6 term 2/2",
-     ""
-    ],
-    [
-     "0.0766",
-     "0",
-     "0",
-     "mT7cr+taRNA==>pT7+mT7cr+taRNA",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r7 term 1/2",
-     ""
-    ],
-    [
-     "0.1007",
-     "0",
-     "0",
-     "mGFPcr==>pGFP+mGFPcr",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r7 term 2/2",
-     ""
-    ],
-    [
-     "0.9923",
-     "0",
-     "0",
-     "mGFPcr+taRNA==>pGFP+mGFPcr+taRNA",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r8",
-     ""
-    ],
-    [
-     "0.0056",
-     "0",
-     "0",
-     "pT7==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r9",
-     ""
-    ],
-    [
-     "0.003",
-     "0",
-     "0",
-     "pGFP==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r10a term 1/2",
-     ""
-    ],
-    [
-     "0.0003",
-     "0",
-     "0",
-     "source==>mT3cr",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r10a term 2/2",
+     "r020___AI2_dim_4 term 3/4 (consumes x4)",
      ""
     ],
     [
      "1",
      "0",
      "0",
-     "source+S[USER;cpT7:(3.8009*cpT7^2.602/(cpT7^2.602+18.133418602890835))]==>mT3cr",
+     "source+S[USER;cx2,cx3,cx4:((-1*25.04375*sqrt(0.08000000000000002*cx2*cx3+1.6*cx4+401.401225)))]==>x4",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r10b",
+     "r020___AI2_dim_4 term 4/4",
      ""
     ],
     [
-     "0.0701",
+     "0.05",
      "0",
      "0",
-     "mT3cr==>sink",
-     ""
-    ],
-    [
-     "#",
-     "",
-     "",
-     "r11",
-     ""
-    ],
-    [
-     "0.0115",
-     "0",
-     "0",
-     "mT3cr+taRNA==>pT3+mT3cr+taRNA",
+     "x2+x3==>x4+x2+x3",
      ""
     ],
     [
      "#",
      "",
      "",
-     "r12",
+     "r006b___I_transport",
      ""
     ],
     [
-     "0.0069",
+     "0.06",
      "0",
      "0",
-     "pT3==>sink",
+     "x9==>x3+x9",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r006c___I_transport",
+     ""
+    ],
+    [
+     "8.000000000000001e-11",
+     "0",
+     "0",
+     "x9==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r006d___I_transport",
+     ""
+    ],
+    [
+     "8.000000000000001e-11",
+     "0",
+     "0",
+     "x3==>x9+x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dsum_abs_dx8/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx7,cx8:(abs(11.42*cx7-0.2784*cx8))]==>p_sum_abs_dx8",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dP_theta/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx5,cx6:(abs(1*cx5-0.016*cx6))]==>p_P_theta",
      ""
     ],
     [
@@ -468,102 +538,124 @@
      ""
     ],
     [
-     "taRNA",
+     "x1",
      "0",
-     "0.006796941377",
+     "12.397350993377483",
      "Y",
      "0",
      "No",
      "No",
-     "taRNA [taRNA]",
+     "x1 [x1]",
      ""
     ],
     [
-     "mT7cr",
+     "x2",
      "0",
-     "0.3569405099",
+     "28336.8022705771",
      "Y",
      "0",
      "No",
      "No",
-     "mT7cr [mT7cr]",
+     "x2 [x2]",
      ""
     ],
     [
-     "mGFPcr",
-     "0",
-     "0.176991329",
-     "Y",
-     "0",
-     "No",
-     "No",
-     "mGFPcr [mGFPcr]",
-     ""
-    ],
-    [
-     "pT7",
-     "0",
-     "0.05230744612",
-     "Y",
-     "0",
-     "No",
-     "No",
-     "pT7 [pT7]",
-     ""
-    ],
-    [
-     "pGFP",
-     "0",
-     "6.338921181",
-     "Y",
-     "0",
-     "No",
-     "No",
-     "pGFP [pGFP]",
-     ""
-    ],
-    [
-     "ara",
+     "x3",
      "0",
      "0",
      "Y",
      "0",
      "No",
      "No",
-     "ara [ara]",
+     "x3 [x3]",
      ""
     ],
     [
-     "pT3",
+     "x4",
      "0",
-     "6.41674e-5",
+     "0",
      "Y",
      "0",
      "No",
      "No",
-     "pT3 [pT3]",
+     "x4 [x4]",
      ""
     ],
     [
-     "mT3cr",
+     "x5",
      "0",
-     "0.00566438",
+     "0",
      "Y",
      "0",
      "No",
      "No",
-     "mT3cr [mT3cr]",
+     "x5 [x5]",
      ""
     ],
     [
-     "p_pulse_flag",
+     "x6",
      "0",
      "0",
-     "N",
+     "Y",
      "0",
      "No",
-     "EV_P_PULSE_FLAG.TXT-SET",
-     "parameter pulse_flag [pulse_flag]",
+     "No",
+     "x6 [x6]",
+     ""
+    ],
+    [
+     "x7",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "x7 [x7]",
+     ""
+    ],
+    [
+     "x8",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "x8 [x8]",
+     ""
+    ],
+    [
+     "x9",
+     "0",
+     "9000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "x9 [x9]",
+     ""
+    ],
+    [
+     "p_sum_abs_dx8",
+     "0",
+     "1e-15",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter sum_abs_dx8 [sum_abs_dx8]",
+     ""
+    ],
+    [
+     "p_P_theta",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter P_theta [P_theta]",
      ""
     ],
     [
@@ -629,7 +721,7 @@
     ],
     [
      "1e-6",
-     "3.000000003",
+     "0.05",
      "KCAL",
      "MOLES/LITER",
      "0",
@@ -663,7 +755,7 @@
      "0",
      "0",
      "0",
-     "3000",
+     "50",
      "0",
      ""
     ],
@@ -677,9 +769,9 @@
     ],
     [
      "None1",
-     "3.000000003",
+     "0.05",
      "0",
-     "1e-8",
+     "1e-10",
      "0",
      ""
     ],
@@ -725,28 +817,5 @@
    "rows": []
   }
  },
- "ofiles": [
-  {
-   "filename": "EV_P_PULSE_FLAG.TXT",
-   "key": "O_EV_P_PULSE_FLAG.TXT",
-   "cols": [
-    "Col1",
-    "Col2"
-   ],
-   "rows": [
-    [
-     "Time(s)",
-     "Concentrations"
-    ],
-    [
-     "84.01",
-     "0"
-    ],
-    [
-     "END",
-     ""
-    ]
-   ]
-  }
- ]
+ "ofiles": []
 }

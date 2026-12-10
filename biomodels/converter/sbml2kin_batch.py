@@ -80,6 +80,15 @@ LUA_RATES = os.environ.get("KIN_LUA_RATES", "0") == "1"
 # y(0) = f(0). Used only when no reaction or rate rule could be converted otherwise.
 TIME_RULES = os.environ.get("KIN_TIME_RULES", "1") == "1"
 LUA_RATE_FILE = "RATES.LUA"
+# SBML delay(e, tau) (constant tau) -> the rate is an S[LUA;n] line; the Lua script keeps the solution at Kintecus's
+# accepted steps (step(K, 5, 0); step(K, 1, 0) in spacing mode) and returns e at t - tau by cubic interpolation of
+# that history (the initial state before t = 0). 2026-12-10; needs LUA_RATES (Kintecus build 2026-12-08b or later).
+LUA_DELAY = os.environ.get("KIN_LUA_DELAY", "0") == "1"
+
+
+class DLY(sp.Function):
+    """delay(e, tau): opaque for sympy; printed only in Lua (D(function(t, C) return e end, t - tau, t, C))."""
+    nargs = 2
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
@@ -288,7 +297,10 @@ class MathConv:
                 if conv_ is not None and TIME_SWITCH else None
             if sw is not None:
                 return sw
-            ne = step(sp.Abs(a - b))
+            # a != b as 0/1: H(|a-b|) is 1/2 at a = b (H(0) = 1/2), so 2*H(|a-b|) - 1 = |a-b|/(|a-b|+eps): exactly
+            # 0 when equal, 1 otherwise (before 2026-12-10: H(|a-b|), which made a == b worth 1/2; BIOMD0000000301)
+            d = a - b
+            ne = (sp.Integer(0) if d == 0 else sp.Integer(1)) if d.is_Number else 2 * step(sp.Abs(d)) - 1
             self.used_step = True
             return ne if t == T.AST_RELATIONAL_NEQ else 1 - ne
         if t == T.AST_LOGICAL_AND:
@@ -308,7 +320,14 @@ class MathConv:
         if t == T.AST_CONSTANT_FALSE:
             return sp.Integer(0)
         if t == T.AST_FUNCTION_DELAY:
-            raise Unsupported("delay")
+            if not LUA_DELAY:
+                raise Unsupported("delay")
+            e, tau = self.conv(n.getChild(0)), self.conv(n.getChild(1))
+            if not tau.is_number:
+                raise Unsupported("state-dependent delay")
+            if float(tau) <= 0:
+                return e
+            return DLY(e, sp.Float(float(tau), 17))
         if t == T.AST_FUNCTION:
             raise Unsupported(f"function '{n.getName()}' not inlined")
         raise Unsupported(f"MathML node '{n.getName() or t}'")
@@ -464,6 +483,11 @@ class LuaPrinter(KPrinter):
 
     def _print_Rational(self, e):
         return self._float(num(float(e), self.digits))
+
+    def _print_Function(self, e):
+        if e.func.__name__ == "DLY":           # delay(e, tau): e on the stored solution at t - tau
+            return (f"D(function(t, C) return {self._print(e.args[0])} end, t - {self._print(e.args[1])}, t, C)")
+        return super()._print_Function(e)
 
     def _print_Symbol(self, e):
         if e.name == "cTIME_":
@@ -1617,6 +1641,11 @@ class Converter:
                 return
             self._put(num(v), L, "", R, comment)     # v < 0 only on a signed source line
             return
+        if user.has(DLY):                              # delay(): only the Lua script keeps the history
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, "uses delay()")
+            self.toomany.append(comment)                 # convert() rebuilds with Lua rates
+            raise Unsupported("delay() needs a Lua rate (S[LUA;n])")
         vars_ = sorted({sym.name for sym in user.free_symbols})
         if len(vars_) > USER_MAX_VARS and self.lua_rates_on:
             return self._lua_line(user, L, R, comment, f"needs {len(vars_)} variables (> {USER_MAX_VARS})")
@@ -2279,6 +2308,7 @@ class Converter:
               "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
               "    if prev == nil then init(K) end",
               "    if icall == 5 then                  -- accepted step, no event: remember the trigger values",
+              *(["      rec(K)                            -- accepted state: kept for delay()"] if rates else []),
               "      for i, e in ipairs(EV) do",
               "        local now = e.trig(t, C)",
               "        if not now and not e.persistent then",
@@ -2336,6 +2366,7 @@ class Converter:
               "    end",
               "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end",
               "  end",
+              *(["  rec(K)                                -- state after any events: kept for delay()"] if rates else []),
               "  return changed",
               "end"]
         L = "\n".join(L).split("\n")
@@ -2355,8 +2386,54 @@ class Converter:
                 " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later).",
                 " K.conc then holds the integrator's trial values: they are read, never changed."]
 
+    def lua_history(self):
+        """Lua: species numbers (setix), the solution history (rec) and delayed values (D)."""
+        return ["local ixok = false",
+                "local function setix(K)       -- species numbers from the names (first call)",
+                "  if ixok then return end",
+                "  for k, nm in ipairs(NAMES) do",
+                "    ix[k] = K.idx[nm]",
+                "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
+                "  end",
+                "  ixok = true",
+                "end",
+                "local HT, HC = {}, {}           -- solution history for delay(): times and copies of the concentrations",
+                "local function rec(K)           -- store the accepted state (a later time replaces any stored at or after it)",
+                "  setix(K)",
+                "  local n = #HT",
+                "  while n > 0 and HT[n] >= K.time do HT[n] = nil; HC[n] = nil; n = n - 1 end",
+                "  local c = {}",
+                "  for k = 1, #NAMES do c[ix[k]] = K.conc[ix[k]] end",
+                "  HT[n + 1] = K.time; HC[n + 1] = c",
+                "end",
+                "local function D(fn, s, t, C)   -- delay: fn (an expression of time and concentrations) at time s",
+                "  local n = #HT",
+                "  if n == 0 then return fn(t, C) end",
+                "  if s <= HT[1] then return fn(HT[1], HC[1]) end      -- before the start: the initial state",
+                "  if s >= HT[n] then                                  -- after the last stored point: towards the trial point",
+                "    if t <= HT[n] then return fn(HT[n], HC[n]) end",
+                "    local w = (s - HT[n]) / (t - HT[n])",
+                "    return (1 - w) * fn(HT[n], HC[n]) + w * fn(t, C)",
+                "  end",
+                "  local lo, hi = 1, n                                 -- HT[lo] <= s < HT[hi]",
+                "  while hi - lo > 1 do",
+                "    local mid = (lo + hi) // 2",
+                "    if HT[mid] <= s then lo = mid else hi = mid end",
+                "  end",
+                "  local a = math.max(1, math.min(lo - 1, n - 3))      -- cubic through 4 stored points around s",
+                "  local b = math.min(n, a + 3)",
+                "  local v = 0.0",
+                "  for i = a, b do",
+                "    local w = 1.0",
+                "    for j = a, b do if j ~= i then w = w * (s - HT[j]) / (HT[i] - HT[j]) end end",
+                "    v = v + w * fn(HT[i], HC[i])",
+                "  end",
+                "  return v",
+                "end"]
+
     def lua_rate_defs(self, rates):
-        L = ["local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor",
+        L = self.lua_history() + [
+             "local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor",
              "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan",
              "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end",
              "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end",
@@ -2368,15 +2445,9 @@ class Converter:
             L.append(f"RATE[{n}] = function(t, C) return")
             L += lua_wrap(ex)
             L.append("end")
-        L += ["local ixok = false",
-              "local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values",
-              "  if not ixok then",
-              "    for k, nm in ipairs(NAMES) do",
-              "      ix[k] = K.idx[nm]",
-              "      if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
-              "    end",
-              "    ixok = true",
-              "  end",
+        L += ["local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values",
+              "  setix(K)",
+              "  if #HT == 0 then rec(K) end   -- the first call is at t = 0 with the initial values",
               "  local f = RATE[n]",
               "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end",
               "  return f(K.time, K.conc)",
@@ -2400,6 +2471,7 @@ class Converter:
               "end",
               "function step(K, icall, irxn)",
               "  if icall == 2 then return rate(K, irxn) end",
+              "  if icall == 1 or icall == 5 then rec(K) end   -- accepted state: kept for delay()",
               "  return 0",
               "end"]
         L = "\n".join(L).split("\n")
