@@ -8,7 +8,7 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 | Curated entries | 1,072 |
 | `.kintpack` files written | 1,053 |
 | **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1019** |
-| … of which within 0.1% | 986 |
+| … of which within 0.1% | 993 |
 | Deck reproduces the SBML (independent check), Kintecus too slow | 3 |
 | Off, partial, or no SBML reference to check against | 31 |
 | No pack (nothing convertible / converter error) | 19 |

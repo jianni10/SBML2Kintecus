@@ -5,7 +5,7 @@ Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to
 
 1072 curated models -> 1053 .kintpack files.
 SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1019 packs
-  (986 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+  (993 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -175,6 +175,10 @@ CONVERSION CONVENTIONS (also in each pack's description)
     [1,2] for both; COMPLETED[3] means Kintecus ran but there is nothing to compare. Counts: PASS 910, PASS[1] 8,
     PASS[2] 96, PASS[1,2] 5; FAIL 3, FAIL[2] 21, FAIL[1,2] 3; COMPLETED[1,3] 7; no pack 19. Column 'result' in
     FINAL_RESULTS_TABLE.csv / results_detail.csv; the note is at the bottom of each table and sheet.
+    Laptop runs (James, 2026-12-10): -INT:1 at accuracy 1e-8 finishes 0469-0473, 0496, 0497 in 82-205 min and matches
+    the SBML to 0.00046% (0496) and 0.0005% (0497), checked here against libRoadRunner over every output species; these
+    -INT:1 runs are now the recorded results (-INT:4 stays the fast alternative). 0541 was within 0.0015% when it hit
+    the 4 h cap at t=602 of 3000 (projected 14401 s): rerun it with a longer cap.
     Integrator settings (2026-12-09): 0496 and 0497 pass on DVODE (-INT:4) at accuracy 1e-12 in about 75 s (0.88%,
     0.86%; -INT:1 projected 1.5 h, -INT:5 stalls at t = 0); their error falls with the accuracy (5.06/3.16% at 1e-8,
     2.66/1.24% at 1e-10). 0469-0473 finish on -INT:4 in about 30 s but are flat at their curated settings (nothing
