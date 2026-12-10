@@ -2902,13 +2902,11 @@ BIOMD0000000407  Schliemann2011_TNF_ProAntiApoptosis
   note: Kintecus matches the SBML within 0.1% (max 0.00048% of peak, worst species TRAF2). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000408  Hettling2011_CreatineKinase
-  result: FAIL[2]   pack: BIOMD0000000408.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 36.6%   deck vs SBML: 36.6%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..10 (dynamics), sampling 0.01; 9 SBML reactions -> 29 Kintecus lines, 16 species
-  Kintecus runs: -INT:1: finished, off by 36.6%; -INT:5: finished, off by 36.6%; -INT:5:10:0: finished, off by 36.6%
-  note: Kintecus finishes but is off by 36.6% of peak (worst species ADP). The deck itself is also off (36.6% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event' not converted (state-triggered (not a time >= t0 trigger))
+  result: PASS[2]   pack: BIOMD0000000408.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00075%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:4 -obeymaxint -LUA:EVENTS.LUA:EV   0..10 (release setting), sampling 0.01; 9 SBML reactions -> 29 Kintecus lines, 17 species
+  Kintecus runs: -INT:4 (2026-12-08b build): finished in 110 s, off by 0.00075%; -INT:1: finished, off by 36.6%; -INT:5: finished, off by 36.6%; -INT:5:10:0: finished, off by 36.6%
+  note: Kintecus matches the SBML within 0.1% (max 0.00075% of peak, worst species P_i; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:4). Independent deck check not available (the libRoadRunner run of the deck with its Lua events did not finish in 25 min). Lua events 2026-12-10: the model's state-triggered events are now written to EVENTS.LUA and located by Kintecus during the integration (-LUA:EVENTS.LUA:EV); previously they were not converted and the run was 36.6% off. -INT:4 (DVODE) finishes; -INT:5 gives the same numbers but is slower (projected 77 min). Before 2026-12-09: Kintecus finishes but is off by 36.6% of peak (worst species ADP). The deck itself is also off (36.6% in the independent run), consistent with the unconverted parts below. Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 10 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000409  Queralt2006_MitoticExit_Cdc55DownregulationBySeparase
   result: PASS   pack: BIOMD0000000409.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES

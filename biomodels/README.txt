@@ -1,11 +1,11 @@
 BioModels -> Kintecus .kintpack collection
 ==========================================
-Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws; 10 more from converter fixes) 2026-12-10 (0437: its 6 SBML events now in Lua, passes at 1.34%). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
+Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws; 10 more from converter fixes) 2026-12-10 (0437 and 0408: their SBML events now in Lua; pass at 1.34% and 0.00075%). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1053 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1020 packs
-  (993 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1021 packs
+  (994 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -15,10 +15,10 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                          1020  Kintecus output matches the SBML to under 4%
+  1_success_under_4pct/                          1021  Kintecus output matches the SBML to under 4%
   2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     30  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     29  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
   (no pack)                                        19  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1020 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1021 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
