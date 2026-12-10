@@ -1,10 +1,10 @@
 BioModels -> Kintecus .kintpack collection
 ==========================================
-Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws; 10 more from converter fixes). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
+Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to 2026-12-03 (31 packs with SBML events in Lua, see below) 2026-12-09 (10 packs with S[LUA] rate constants for long rate laws; 10 more from converter fixes) 2026-12-10 (0437: its 6 SBML events now in Lua, passes at 1.34%). Source: the curated BioModels set as mirrored in github.com/sys-bio/temp-biomodels
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1053 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1019 packs
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1020 packs
   (993 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
@@ -15,10 +15,10 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                          1019  Kintecus output matches the SBML to under 4%
+  1_success_under_4pct/                          1020  Kintecus output matches the SBML to under 4%
   2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     31  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     30  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
   (no pack)                                        19  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1019 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1020 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -76,7 +76,8 @@ CONVERTING YOUR OWN SBML FILES (sbml2kintpack/)
   lines Kintecus mis-reads (recommended; MAKE_KINTPACK.bat does it when it finds Kintecus.exe - set the
   path at the top of the .bat). For a BioModels entry (ID in the file or folder name, or the model's own
   annotation) the duration, sampling, switches, accuracy and deck variant (shifted states etc.) of the released
-  pack are taken from sbml2kintpackelease_settings.csv: converting any of the 890 SUCCESS models from
+  pack are taken from sbml2kintpack
+elease_settings.csv: converting any of the 890 SUCCESS models from
   biomodels_original_sbml.zip this way was checked here to give the verified deck (838 identical; 52 written by
   the current converter instead of an older one, all 52 run in Kintecus and PASS). --no-release-settings skips
   the table. States that go below zero are written shifted with an OUTC[] output (--no-shift: signed lines).

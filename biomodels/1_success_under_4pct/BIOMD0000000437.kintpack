@@ -1,10 +1,10 @@
 {
  "version": 3,
- "created": "2026-10-31T05:37:12.837228+00:00",
- "description": "Tseng2012 - Circadian clock of N.crassa\nBioModels BIOMD0000000437 (curated). SBML file: BIOMD0000000437_url.xml.\nSimulation: 0 to 100000 time units (SED-ML: BIOMD0000000437_url.sedml (auto-generated placeholder); duration chosen from the dynamics: still changing at cap), sampling 62.5.\nRun switches: -ig:mass -INT:1 -obeymaxint\nVerification against libRoadRunner (SBML reference): MISMATCH_PARTIAL, max |difference| = 1.00e+00 of species peak (worst: X)\nIndependent check of this deck (SciPy integration with Kintecus semantics) against the SBML: max |difference| = 1.00e+00 of species peak.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [blocker] event 'n_CYCLE' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'calculate_period_find_Y' not converted (state-triggered (not a time >= t0 trigger))\n  [blocker] event 'calculate_period_find_X' not converted (state-triggered (not a time >= t0 trigger))\n  [info] species 'Period' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'c_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'n_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQc' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_VVD' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WCCn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyper_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypoWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypo_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyperWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 's61' is defined by an assignment rule; not a Kintecus state (not output)\n  [blocker] event assignment to 'frq_level_A' not converted (assigned value depends on dynamic state)\nRenamed species (Kintecus name = SBML id): T1 = T; p_kact_L_WCC = kact_L_WCC",
+ "created": "2026-12-10T17:31:38.239879+00:00",
+ "description": "Tseng2012 - Circadian clock of N.crassa\nBioModels BIOMD0000000437 (curated). SBML file: BIOMD0000000437_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000437)), sampling 62.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 1.34e-02 of species peak (worst: hyperWCCn; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 6.21e-06 of species peak.\nLua events 2026-12-10: the model's 6 state-triggered events (some with delays) are now written to EVENTS.LUA and located by Kintecus during the integration (-LUA:EVENTS.LUA:EV); previously they were not converted and the run was 100% off.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (event with delay)\n  [info] species 'Period' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'c_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'n_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQc' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_VVD' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WCCn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyper_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypoWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypo_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyperWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 's61' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] 6 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000437: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): T1 = T; p_kact_L_WCC = kact_L_WCC; source = __source__; sink = __sink__",
  "settings": {
   "kpath": "",
-  "switches": "-ig:mass -INT:1 -obeymaxint",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
   "nation": false
  },
  "grids": {
@@ -28,14 +28,14 @@
      "#",
      "",
      "",
-     "Tseng2012 - Circadian clock of N.crassa  (BIOMD0000000437, curated BioModels; source file BIOMD0000000437_url.xml)",
+     "Tseng2012 - Circadian clock of N.crassa  (source file BIOMD0000000437_url.xml)",
      ""
     ],
     [
      "#",
      "",
      "",
-     "Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)",
+     "Converted from SBML by sbml2kintpack.py",
      ""
     ],
     [
@@ -504,7 +504,7 @@
      "20",
      "0",
      "0",
-     "VVDn+L_WCC==>L_WCCVVDn",
+     "L_WCC+VVDn==>L_WCCVVDn",
      ""
     ],
     [
@@ -803,7 +803,7 @@
      "Y",
      "0",
      "No",
-     "0",
+     "No",
      "X [X]",
      ""
     ],
@@ -814,7 +814,7 @@
      "Y",
      "0",
      "No",
-     "0",
+     "No",
      "Y [Y]",
      ""
     ],
@@ -836,7 +836,7 @@
      "Y",
      "0",
      "No",
-     "0",
+     "No",
      "cycle [cycle]",
      ""
     ],
@@ -1012,7 +1012,7 @@
      "Y",
      "0",
      "No",
-     "0",
+     "No",
      "frq_level_A [frq_level_A]",
      ""
     ],
@@ -1232,7 +1232,7 @@
      "N",
      "0",
      "No",
-     "0",
+     "No",
      "parameter kact_L_WCC [kact_L_WCC]",
      ""
     ],
@@ -1299,7 +1299,7 @@
     ],
     [
      "1e-6",
-     "62.5",
+     "62.50000007",
      "KCAL",
      "MOLES/LITER",
      "0",
@@ -1347,7 +1347,7 @@
     ],
     [
      "None1",
-     "62.5",
+     "62.50000007",
      "0",
      "1e-8",
      "0",
@@ -1395,5 +1395,423 @@
    "rows": []
   }
  },
- "ofiles": []
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of MODEL1212150000 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"frq_mRNA\", \"frq_level_A\", \"cycle\", \"p_kact_L_WCC\", \"Y\", \"X\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: n_CYCLE"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((t > 125.0) and (C[ix[1]] > C[ix[2]])) end"
+    ],
+    [
+     "EV[1].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { (C[ix[3]] + 1.0) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[3]] = v[1] end"
+    ],
+    [
+     " -- event 2: light_on"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (t > 10000000.0) end"
+    ],
+    [
+     "EV[2].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 5.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[4]] = v[1] end"
+    ],
+    [
+     " -- event 3: light_off"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (t > (10000000.0 + 60.0)) end"
+    ],
+    [
+     "EV[3].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[4]] = v[1] end"
+    ],
+    [
+     " -- event 4: calculate_period_find_frq_level_A"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return (t > 125.0) end"
+    ],
+    [
+     "EV[4].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { C[ix[1]] } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[2]] = v[1] end"
+    ],
+    [
+     " -- event 5: calculate_period_find_Y"
+    ],
+    [
+     "EV[5] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[5].trig = function(t, C) return (((t > 125.0) and (C[ix[1]] > C[ix[2]])) and (C[ix[3]] < 3.0)) end"
+    ],
+    [
+     "EV[5].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[5].vals = function(t, C) return { t } end"
+    ],
+    [
+     "EV[5].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 6: calculate_period_find_X"
+    ],
+    [
+     "EV[6] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[6].trig = function(t, C) return (((t > 125.0) and (C[ix[1]] > C[ix[2]])) and (C[ix[3]] < 2.0)) end"
+    ],
+    [
+     "EV[6].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[6].vals = function(t, C) return { t } end"
+    ],
+    [
+     "EV[6].apply = function(C, v) C[ix[6]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
 }

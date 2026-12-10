@@ -46,6 +46,8 @@ Laptop runs (James, 2026-12-10): -INT:1 at accuracy 1e-8 finishes 0469-0473, 049
 the SBML to 0.00046% (0496) and 0.0005% (0497), checked here against libRoadRunner over every output species; these
 -INT:1 runs are now the recorded results (-INT:4 stays the fast alternative). 0541 was within 0.0015% when it hit
 the 4 h cap at t=602 of 3000 (projected 14401 s): rerun it with a longer cap.
+Lua events (2026-12-10): 0437 (6 state-triggered events, some delayed) now converts completely with its events in
+EVENTS.LUA (-LUA:EVENTS.LUA:EV) and passes on -INT:5 at 1.34% (1219 s; was 100% off).
 Integrator settings (2026-12-09): 0496 and 0497 pass on DVODE (-INT:4) at accuracy 1e-12 in about 75 s (0.88%,
 0.86%; -INT:1 projected 1.5 h, -INT:5 stalls at t = 0); their error falls with the accuracy (5.06/3.16% at 1e-8,
 2.66/1.24% at 1e-10). 0469-0473 finish on -INT:4 in about 30 s but are flat at their curated settings (nothing
@@ -53,17 +55,17 @@ changes over 0-10), so they count as 'runs, nothing changes'. A sweep of DVODE a
 63-65) on 0144, 0215, 0235, 0336, 0608, 0611, 0627, 0666 found no other pass; 0215 and 0235 are correct as far
 as they ran on -INT:4:1:23 and -INT:4:1:10 and are in SLOW_JOBS.csv with those switches.
 
-  SUCCESS (under 4%, or within the reference spread)  1019
+  SUCCESS (under 4%, or within the reference spread)  1020
     of which within 0.1%                               993
-  off by 4% or more                                     16
+  off by 4% or more                                     15
   deck correct, Kintecus too slow / stops                3
   Kintecus too slow / stops, deck not confirmed          8
   runs, SBML reference not simulable                     7
   runs, nothing changes to compare                      14
-  by mark (see the note at the bottom):  PASS 910, PASS[1] 8, PASS[2] 96, PASS[1,2] 5; FAIL 3, FAIL[2] 21,
+  by mark (see the note at the bottom):  PASS 910, PASS[1] 8, PASS[2] 97, PASS[1,2] 5; FAIL 3, FAIL[2] 20,
   FAIL[1,2] 3; COMPLETED[1,3] 7; NO PACK 19
   no pack (nothing convertible / converter error)       19
-  (of all packs, 37 have parts that could not be converted - listed in the notes)
+  (of all packs, 36 have parts that could not be converted - listed in the notes)
   1072 entries were rebuilt with the latest converter (column built_with_latest_fixes); the rest keep their earlier build and result.
 
 Columns in FINAL_RESULTS_TABLE.csv: id, name, success_under_4pct, within_0.1pct, kintecus_match_error_percent (Kintecus vs
@@ -2147,14 +2149,18 @@ BIOMD0000000436  PASS[2]          Kintecus  0.00043%  deck  1.4e-06%  PASS
     1000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:5: finished, off by
     94.3%; -INT:5: finished, off by 94.3%. Time is read as Kintecus TIME in 8 USER line(s) (needs the
     Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
-BIOMD0000000437  FAIL[2]          Kintecus      100%  deck      100%  MISMATCH_PARTIAL
+BIOMD0000000437  PASS[2]          Kintecus     1.34%  deck  0.00062%  PASS
     Tseng2012 - Circadian clock of N.crassa
-    Kintecus finishes but is off by 100% of peak (worst species X). The deck itself is also off (100% in the
-    independent run), consistent with the unconverted parts below. Not converted (4): event 'n_CYCLE' not
-    converted (state-triggered (not a time >= t0 trigger)); event 'calculate_period_find_Y' not converted
-    (state-triggered (not a time >= t0 trigger)); event 'calculate_period_find_X' not converted (state-
-    triggered (not a time >= t0 trigger)) ... Duration 100000 chosen from the dynamics (no curated SED-ML
-    time course).
+    Kintecus matches the SBML within 4% (max 1.34% of peak, worst species hyperWCCn; Kintecus 2026-12-08b
+    build (md5 e93dddff...), -INT:5). The deck integrated by libRoadRunner (CVODE): 0.00062% off. Lua events
+    2026-12-10: the model's 6 state-triggered events (some with delays) are now written to EVENTS.LUA and
+    located by Kintecus during the integration (-LUA:EVENTS.LUA:EV); previously they were not converted and
+    the run was 100% off. Before 2026-12-09: Kintecus finishes but is off by 100% of peak (worst species X).
+    The deck itself is also off (100% in the independent run), consistent with the unconverted parts below.
+    Not converted (4): event 'n_CYCLE' not converted (state-triggered (not a time >= t0 trigger)); event
+    'calculate_period_find_Y' not converted (state-triggered (not a time >= t0 trigger)); event
+    'calculate_period_find_X' not converted (state-triggered (not a time >= t0 trigger)) ... Duration 100000
+    chosen from the dynamics (no curated SED-ML time course).
 BIOMD0000000438  PASS             Kintecus   0.0003%  deck  2.8e-07%  PASS
     Saeidi2012 - Quorum sensing device that produces GFP
     Kintecus matches the SBML within 0.1% (max 0.0003% of peak, worst species s5). Duration 100 chosen from
