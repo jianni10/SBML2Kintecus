@@ -16,9 +16,9 @@ match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
   1_success_under_4pct/                          1021  Kintecus output matches the SBML to under 4%
-  2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
+  2_deck_verified_kintecus_too_slow_or_differs/     4  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
-  3_off_partial_or_unverified/                     29  off by 4% or more, too slow, parts not convertible,
+  3_off_partial_or_unverified/                     28  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
   (no pack)                                        19  nothing convertible / converter error
   FINAL_RESULTS_TABLE.csv / .txt   the results table (see above)

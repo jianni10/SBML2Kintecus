@@ -9,8 +9,8 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 | `.kintpack` files written | 1,053 |
 | **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1021** |
 | … of which within 0.1% | 994 |
-| Deck reproduces the SBML (independent check), Kintecus too slow | 3 |
-| Off, partial, or no SBML reference to check against | 29 |
+| Deck reproduces the SBML (independent check), Kintecus too slow | 4 |
+| Off, partial, or no SBML reference to check against | 28 |
 | No pack (nothing convertible / converter error) | 19 |
 
 Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-10.
@@ -20,7 +20,7 @@ Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later
 (Time/value-pair Constant Files); the 95 packs whose rate laws use time read Kintecus `TIME` in their USER
-functions and need the 2026-11-23e build (md5 `88f7fe5e…`) or later. The 33 packs whose SBML events run in a Lua
+functions and need the 2026-11-23e build (md5 `88f7fe5e…`) or later. The 35 packs whose SBML events run in a Lua
 script (`EVENTS.LUA`, switch `-LUA:EVENTS.LUA:EV`: Kintecus locates each event during the integration) need the
 Lua event-location build of 2026-12-03 (md5 `6aee4d3e…`) or later. The 10 packs whose rate laws are too long for a
 Kintecus `S[USER]` expression take those rate constants from a Lua script (`S[LUA;n]` lines, `RATES.LUA`, switch
