@@ -7,9 +7,9 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 |---|---|
 | Curated entries | 1,072 |
 | `.kintpack` files written | 1,053 |
-| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1012** |
+| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 4 bursting models) | **1019** |
 | … of which within 0.1% | 986 |
-| Deck reproduces the SBML (independent check), Kintecus too slow | 10 |
+| Deck reproduces the SBML (independent check), Kintecus too slow | 3 |
 | Off, partial, or no SBML reference to check against | 31 |
 | No pack (nothing convertible / converter error) | 19 |
 
@@ -63,7 +63,7 @@ MAKE_KINTPACK.bat path\to\model.xml
 or `python sbml2kintpack.py model.xml --kintecus C:\Kintecus\Kintecus.exe`. Needs Python 3.8+ with
 `python-libsbml`, `libroadrunner`, `sympy`, `numpy`. For a BioModels entry the duration, sampling, switches,
 accuracy and deck variant of the verified pack are taken from `release_settings.csv`, so converting any of the
-1012 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
+1019 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
 not verified — check the pack description's conversion notes and "NOT converted" list.
 
 ## Checking a Kintecus build

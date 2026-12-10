@@ -42,14 +42,20 @@ converged in the fast spikes: libRoadRunner itself, at rtol 1e-6 to 1e-12, diffe
 reference by up to 99-110% there. Each counts as PASS (status PASS_REFERENCE_SPREAD) because every species is
 within 4% of the reference or within that libRoadRunner scatter; the slow variables agree to under 1%. 0373
 misses narrowly (V 64.7% against a 63.4% scatter) and stays off.
+Integrator settings (2026-12-09): 0496 and 0497 pass on DVODE (-INT:4) at accuracy 1e-12 in about 75 s (0.88%,
+0.86%; -INT:1 projected 1.5 h, -INT:5 stalls at t = 0); their error falls with the accuracy (5.06/3.16% at 1e-8,
+2.66/1.24% at 1e-10). 0469-0473 finish on -INT:4 in about 30 s but are flat at their curated settings (nothing
+changes over 0-10), so they count as 'runs, nothing changes'. A sweep of DVODE and DASPK settings (manual pages
+63-65) on 0144, 0215, 0235, 0336, 0608, 0611, 0627, 0666 found no other pass; 0215 and 0235 are correct as far
+as they ran on -INT:4:1:23 and -INT:4:1:10 and are in SLOW_JOBS.csv with those switches.
 
-  SUCCESS (under 4%, or within the reference spread)  1012
-    of which within 0.1%                               986
+  SUCCESS (under 4%, or within the reference spread)  1019
+    of which within 0.1%                               991
   off by 4% or more                                     16
-  deck correct, Kintecus too slow / stops               10
+  deck correct, Kintecus too slow / stops                3
   Kintecus too slow / stops, deck not confirmed          8
   runs, SBML reference not simulable                     7
-  runs, nothing changes to compare                       9
+  runs, nothing changes to compare                      14
   no pack (nothing convertible / converter error)       19
   (of all packs, 37 have parts that could not be converted - listed in the notes)
   1072 entries were rebuilt with the latest converter (column built_with_latest_fixes); the rest keep their earlier build and result.
@@ -1119,14 +1125,15 @@ BIOMD0000000214  YES  Kintecus  0.00047%  deck        -%  PASS
     from the dynamics (no curated SED-ML time course).
 BIOMD0000000215  NO   Kintecus        -%  deck        -%  KINTECUS_FAILED
     Schulz2009_Th1_differentiation
-    Kintecus did not finish within the time limit (-INT:1: too slow (projected 911 s at t=330); -INT:5:
-    reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time, but the output
-    contains NaN; -INT:1 on James's PC: projected 40002 s > cap 3600 s (at t=540 of 30000)). The independent
-    deck run also failed (deck simulation over 180 s). Duration 30000 chosen from the dynamics (no curated
-    SED-ML time course). Native TIME: -INT:1: stalled (no new output row for 120 s (simulated time 480 of
-    30000)); -INT:5: ran to the end, but the output contains NaN or inf. Time is read as Kintecus TIME in 5
-    USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a
-    TIME_ pseudo-species).
+    Integrator sweep 2026-12-09: DVODE (-INT:4, -INT:4:1:23) matches the reference exactly to t=570 of 30000
+    (-INT:5 gives NaN) but is slow; in SLOW_JOBS.csv. Kintecus did not finish within the time limit (-INT:1:
+    too slow (projected 911 s at t=330); -INT:5: reached the end time, but the output contains NaN;
+    -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 on James's PC: projected 40002 s
+    > cap 3600 s (at t=540 of 30000)). The independent deck run also failed (deck simulation over 180 s).
+    Duration 30000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: stalled
+    (no new output row for 120 s (simulated time 480 of 30000)); -INT:5: ran to the end, but the output
+    contains NaN or inf. Time is read as Kintecus TIME in 5 USER line(s) (needs the Kintecus 2026-11-23e
+    build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 BIOMD0000000216  YES  Kintecus  0.00035%  deck        -%  PASS
     Hong2009_CircadianClock
     Kintecus matches the SBML within 0.1% (max 0.00035% of peak, worst species M). Duration 100 chosen from
@@ -1204,11 +1211,13 @@ BIOMD0000000234  YES  Kintecus  0.00016%  deck        -%  PASS
     Kintecus matches the SBML within 0.1% (max 0.00016% of peak, worst species Ce).
 BIOMD0000000235  NO   Kintecus     99.1%  deck        -%  MISMATCH
     Kuhn2009_EndoMesodermNetwork
-    Kintecus finishes but is off by 99.1% of peak (worst species mRNA_E_Gcm). Independent deck check not
-    available (deck simulation over 180 s). Duration 300 chosen from the dynamics (no curated SED-ML time
-    course). Native TIME: -INT:1: finished, off by 99.1%; -INT:5: stalled (no new output row for 600 s
-    (simulated time 0 of 300)). Time is read as Kintecus TIME in 63 USER line(s) (needs the Kintecus
-    2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
+    Integrator sweep 2026-12-09: DVODE Adams (-INT:4:1:10) stays within 0.0008% of the reference to t=19 of
+    300 (every other integrator ends 99% off) but is slow; in SLOW_JOBS.csv. Kintecus finishes but is off by
+    99.1% of peak (worst species mRNA_E_Gcm). Independent deck check not available (deck simulation over 180
+    s). Duration 300 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1:
+    finished, off by 99.1%; -INT:5: stalled (no new output row for 600 s (simulated time 0 of 300)). Time is
+    read as Kintecus TIME in 63 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or
+    later; earlier packs used a TIME_ pseudo-species).
 BIOMD0000000236  YES  Kintecus  0.00036%  deck        -%  PASS
     Westermark2003_Pancreatic_GlycOsc_extended
     Kintecus matches the SBML within 0.1% (max 0.00036% of peak, worst species FBP). Duration 1000 chosen
@@ -2271,59 +2280,82 @@ BIOMD0000000468  YES  Kintecus    0.355%  deck   0.0012%  PASS
     PASS under the 4% rule: Kintecus is off by 0.355% of peak (worst species s66); before 2026-10-30 (0.1%
     rule) this was ?. The deck itself reproduces the SBML to 0.0012% (independent SciPy run of the same
     deck), so the remaining difference arises inside Kintecus (integration or evaluation).
-BIOMD0000000469  NO   Kintecus        -%  deck  2.7e-09%  DECK_VERIFIED_KINTECUS_NUMERICS
+BIOMD0000000469  YES  Kintecus        0%  deck  2.7e-09%  NOTHING_COMPARED
     Smallbone2013 - E.coli metabolic model with linlog rate law
-    The deck reproduces the SBML to 2.7e-09% (the same deck and Lua rates integrated by
-    libRoadRunner/CVODE), with 132 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 66
-    rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish
-    within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:5: stalled, no new
-    output row for 120 s (simulated time 0 of 10); -INT:1: projected 12649 s > cap 1200 s (at t=0.19 of
-    10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by
-    393% of peak (worst species Q36). The deck itself is also off (393% in the independent run), consistent
-    with the unconverted parts below. Not converted (1): reaction 'r_2584' not converted (reaction line is
-    2417 characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
-BIOMD0000000470  NO   Kintecus        -%  deck  2.5e-09%  DECK_VERIFIED_KINTECUS_NUMERICS
+    Kintecus runs and matches the SBML (max 0% of peak), but no species changes over the curated time
+    course, so there is nothing dynamic to compare. The deck integrated by libRoadRunner (CVODE): 2.7e-09%
+    off. Integrator setting 2026-12-09: the DVODE integrator (-INT:4) finishes in about 30 s where -INT:1
+    projected 1.5-3.5 h and -INT:5 stalled at t = 0. At the curated settings no species changes over 0-10
+    (the reference is constant), so there is nothing dynamic to compare. Before 2026-12-09: The deck
+    reproduces the SBML to 2.7e-09% (the same deck and Lua rates integrated by libRoadRunner/CVODE), with
+    132 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 66 rate(s); these SBML rate
+    laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here
+    (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:5: stalled, no new output row for 120 s
+    (simulated time 0 of 10); -INT:1: projected 12649 s > cap 1200 s (at t=0.19 of 10)). Listed in
+    SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by 393% of peak
+    (worst species Q36). The deck itself is also off (393% in the independent run), consistent with the
+    unconverted parts below. Not converted (1): reaction 'r_2584' not converted (reaction line is 2417
+    characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
+BIOMD0000000470  YES  Kintecus        0%  deck  2.5e-09%  NOTHING_COMPARED
     Smallbone2013 - E.coli metabolic model with modular rate law
-    The deck reproduces the SBML to 2.5e-09% (the same deck and Lua rates integrated by
-    libRoadRunner/CVODE), with 132 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 66
-    rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish
-    within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 10015
-    s > cap 1200 s (at t=0.24 of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08:
-    Kintecus finishes but is off by 417% of peak (worst species Q68). The deck itself is also off (417% in
-    the independent run), consistent with the unconverted parts below. Not converted (1): reaction 'r_2584'
-    not converted (reaction line is 2158 characters) Duration 10 chosen from the dynamics (no curated SED-ML
-    time course).
-BIOMD0000000471  NO   Kintecus        -%  deck  1.6e-08%  DECK_VERIFIED_KINTECUS_NUMERICS
+    Kintecus runs and matches the SBML (max 0% of peak), but no species changes over the curated time
+    course, so there is nothing dynamic to compare. The deck integrated by libRoadRunner (CVODE): 2.5e-09%
+    off. Integrator setting 2026-12-09: the DVODE integrator (-INT:4) finishes in about 30 s where -INT:1
+    projected 1.5-3.5 h and -INT:5 stalled at t = 0. At the curated settings no species changes over 0-10
+    (the reference is constant), so there is nothing dynamic to compare. Before 2026-12-09: The deck
+    reproduces the SBML to 2.5e-09% (the same deck and Lua rates integrated by libRoadRunner/CVODE), with
+    132 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 66 rate(s); these SBML rate
+    laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here
+    (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 10015 s > cap 1200 s (at t=0.24
+    of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by
+    417% of peak (worst species Q68). The deck itself is also off (417% in the independent run), consistent
+    with the unconverted parts below. Not converted (1): reaction 'r_2584' not converted (reaction line is
+    2158 characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
+BIOMD0000000471  YES  Kintecus        0%  deck  1.6e-08%  NOTHING_COMPARED
     Smallbone2013 - Yeast metabolic model with linlog rate law
-    The deck reproduces the SBML to 1.6e-08% (the same deck and Lua rates integrated by
-    libRoadRunner/CVODE), with 108 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52
-    rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish
-    within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 6678
-    s > cap 1200 s (at t=0.36 of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08:
-    Kintecus finishes but is off by 981% of peak (worst species s_0555). Independent deck check not
-    available (deck simulation over 180 s). Not converted (1): reaction 'r_2111' not converted (reaction
-    line is 2382 characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
-BIOMD0000000472  NO   Kintecus        -%  deck  1.6e-08%  DECK_VERIFIED_KINTECUS_NUMERICS
+    Kintecus runs and matches the SBML (max 0% of peak), but no species changes over the curated time
+    course, so there is nothing dynamic to compare. The deck integrated by libRoadRunner (CVODE): 1.6e-08%
+    off. Integrator setting 2026-12-09: the DVODE integrator (-INT:4) finishes in about 30 s where -INT:1
+    projected 1.5-3.5 h and -INT:5 stalled at t = 0. At the curated settings no species changes over 0-10
+    (the reference is constant), so there is nothing dynamic to compare. Before 2026-12-09: The deck
+    reproduces the SBML to 1.6e-08% (the same deck and Lua rates integrated by libRoadRunner/CVODE), with
+    108 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52 rate(s); these SBML rate
+    laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here
+    (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 6678 s > cap 1200 s (at t=0.36
+    of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by
+    981% of peak (worst species s_0555). Independent deck check not available (deck simulation over 180 s).
+    Not converted (1): reaction 'r_2111' not converted (reaction line is 2382 characters) Duration 10 chosen
+    from the dynamics (no curated SED-ML time course).
+BIOMD0000000472  YES  Kintecus        0%  deck  1.6e-08%  NOTHING_COMPARED
     Smallbone2013 - Yeast metabolic model with modular rate law
-    The deck reproduces the SBML to 1.6e-08% (the same deck and Lua rates integrated by
-    libRoadRunner/CVODE), with 108 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52
-    rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish
-    within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 5591
-    s > cap 1200 s (at t=0.43 of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08:
-    Kintecus finishes but is off by 402% of peak (worst species s_1275). The deck itself is also off (402%
-    in the independent run), consistent with the unconverted parts below. Not converted (1): reaction
-    'r_2111' not converted (reaction line is 2372 characters) Duration 10 chosen from the dynamics (no
-    curated SED-ML time course).
-BIOMD0000000473  NO   Kintecus        -%  deck    5e-07%  DECK_VERIFIED_KINTECUS_NUMERICS
-    Smallbone2013 - Yeast metabolic model with modular rate law, merged with Pritchard 2002
-    The deck reproduces the SBML to 5e-07% (the same deck and Lua rates integrated by libRoadRunner/CVODE),
-    with 108 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52 rate(s); these SBML
-    rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit
-    here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 6011 s > cap 1200 s (at
-    t=0.4 of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is
-    off by 362% of peak (worst species Q15). The deck itself is also off (362% in the independent run),
+    Kintecus runs and matches the SBML (max 0% of peak), but no species changes over the curated time
+    course, so there is nothing dynamic to compare. The deck integrated by libRoadRunner (CVODE): 1.6e-08%
+    off. Integrator setting 2026-12-09: the DVODE integrator (-INT:4) finishes in about 30 s where -INT:1
+    projected 1.5-3.5 h and -INT:5 stalled at t = 0. At the curated settings no species changes over 0-10
+    (the reference is constant), so there is nothing dynamic to compare. Before 2026-12-09: The deck
+    reproduces the SBML to 1.6e-08% (the same deck and Lua rates integrated by libRoadRunner/CVODE), with
+    108 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52 rate(s); these SBML rate
+    laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here
+    (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 5591 s > cap 1200 s (at t=0.43
+    of 10)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by
+    402% of peak (worst species s_1275). The deck itself is also off (402% in the independent run),
     consistent with the unconverted parts below. Not converted (1): reaction 'r_2111' not converted
-    (reaction line is 2365 characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
+    (reaction line is 2372 characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
+BIOMD0000000473  YES  Kintecus  0.00025%  deck    5e-07%  NOTHING_COMPARED
+    Smallbone2013 - Yeast metabolic model with modular rate law, merged with Pritchard 2002
+    Kintecus runs and matches the SBML (max 0.00025% of peak), but no species changes over the curated time
+    course, so there is nothing dynamic to compare. The deck integrated by libRoadRunner (CVODE): 5e-07%
+    off. Integrator setting 2026-12-09: the DVODE integrator (-INT:4) finishes in about 30 s where -INT:1
+    projected 1.5-3.5 h and -INT:5 stalled at t = 0. At the curated settings no species changes over 0-10
+    (the reference is constant), so there is nothing dynamic to compare. Before 2026-12-09: The deck
+    reproduces the SBML to 5e-07% (the same deck and Lua rates integrated by libRoadRunner/CVODE), with 108
+    line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 52 rate(s); these SBML rate laws do
+    not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here (Kintecus
+    2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 6011 s > cap 1200 s (at t=0.4 of 10)).
+    Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by 362% of
+    peak (worst species Q15). The deck itself is also off (362% in the independent run), consistent with the
+    unconverted parts below. Not converted (1): reaction 'r_2111' not converted (reaction line is 2365
+    characters) Duration 10 chosen from the dynamics (no curated SED-ML time course).
 BIOMD0000000474  YES  Kintecus  0.00057%  deck        -%  PASS
     Smith2013 - Regulation of Insulin Signalling by Oxidative Stress
     Kintecus matches the SBML within 0.1% (max 0.00057% of peak, worst species
@@ -2424,26 +2456,38 @@ BIOMD0000000495  YES  Kintecus  0.00035%  deck        -%  PASS
     Kintecus matches the SBML within 0.1% (max 0.00035% of peak, worst species
     mwf166ad55_4ff0_49fb_95d2_b657ad7653d5). Duration 3000 chosen from the dynamics (no curated SED-ML time
     course).
-BIOMD0000000496  NO   Kintecus        -%  deck  4.6e-07%  DECK_VERIFIED_KINTECUS_NUMERICS
+BIOMD0000000496  YES  Kintecus     0.88%  deck  4.6e-07%  PASS
     Stanford2013 - Kinetic model of yeast metabolic network (standard)
-    The deck reproduces the SBML to 4.6e-07% (the same deck and Lua rates integrated by
-    libRoadRunner/CVODE), with 72 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 36
-    rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish
-    within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 5589
-    s > cap 1200 s (at t=4300 of 100000)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08:
-    Kintecus finishes but is off by 97711% of peak (worst species s_0017). Independent deck check not
-    available (deck simulation over 180 s). Not converted (1): reaction 'r_1812' not converted (rate term is
-    3108 characters (> 2153)) Duration 100000 chosen from the dynamics (no curated SED-ML time course).
-BIOMD0000000497  NO   Kintecus        -%  deck    5e-07%  DECK_VERIFIED_KINTECUS_NUMERICS
+    Kintecus matches the SBML within 4% (max 0.88% of peak, worst species Q38; Kintecus 2026-12-08b build
+    (md5 e93dddff...), -INT:4). The deck integrated by libRoadRunner (CVODE): 4.6e-07% off. Integrator
+    setting 2026-12-09: the DVODE integrator (-INT:4) at accuracy 1e-12 finishes in about 75 s (-INT:1
+    projected 1.5 h, -INT:5 stalled at t = 0). Its error falls with the accuracy (1e-8: 5.06%/3.16%, 1e-10:
+    2.66%/1.24%, 1e-12: 0.88%/0.86% for 0496/0497), and an independent libRoadRunner run over all 279
+    species agrees (median 0.09%). Before 2026-12-09: The deck reproduces the SBML to 4.6e-07% (the same
+    deck and Lua rates integrated by libRoadRunner/CVODE), with 72 line(s) with rate constants from the Lua
+    script RATES.LUA (S[LUA;n], 36 rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression),
+    but Kintecus did not finish within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5
+    e93dddff...): -INT:1: projected 5589 s > cap 1200 s (at t=4300 of 100000)). Listed in SLOW_JOBS.csv
+    (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is off by 97711% of peak (worst species
+    s_0017). Independent deck check not available (deck simulation over 180 s). Not converted (1): reaction
+    'r_1812' not converted (rate term is 3108 characters (> 2153)) Duration 100000 chosen from the dynamics
+    (no curated SED-ML time course).
+BIOMD0000000497  YES  Kintecus    0.863%  deck    5e-07%  PASS
     Stanford2013 - Kinetic model of yeast metabolic network (regulation)
-    The deck reproduces the SBML to 5e-07% (the same deck and Lua rates integrated by libRoadRunner/CVODE),
-    with 72 line(s) with rate constants from the Lua script RATES.LUA (S[LUA;n], 36 rate(s); these SBML rate
-    laws do not fit a Kintecus S[USER] expression), but Kintecus did not finish within the time limit here
-    (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1: projected 5589 s > cap 1200 s (at t=4300
-    of 100000)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat). Before 2026-12-08: Kintecus finishes but is
-    off by 78816% of peak (worst species s_0017). Independent deck check not available (deck simulation over
-    180 s). Not converted (1): reaction 'r_1812' not converted (rate term is 3108 characters (> 2153))
-    Duration 100000 chosen from the dynamics (no curated SED-ML time course).
+    Kintecus matches the SBML within 4% (max 0.863% of peak, worst species Q38; Kintecus 2026-12-08b build
+    (md5 e93dddff...), -INT:4). The deck integrated by libRoadRunner (CVODE): 5e-07% off. Integrator setting
+    2026-12-09: the DVODE integrator (-INT:4) at accuracy 1e-12 finishes in about 75 s (-INT:1 projected 1.5
+    h, -INT:5 stalled at t = 0). Its error falls with the accuracy (1e-8: 5.06%/3.16%, 1e-10: 2.66%/1.24%,
+    1e-12: 0.88%/0.86% for 0496/0497), and an independent libRoadRunner run over all 279 species agrees
+    (median 0.09%). Before 2026-12-09: The deck reproduces the SBML to 5e-07% (the same deck and Lua rates
+    integrated by libRoadRunner/CVODE), with 72 line(s) with rate constants from the Lua script RATES.LUA
+    (S[LUA;n], 36 rate(s); these SBML rate laws do not fit a Kintecus S[USER] expression), but Kintecus did
+    not finish within the time limit here (Kintecus 2026-12-08b S[LUA] build (md5 e93dddff...): -INT:1:
+    projected 5589 s > cap 1200 s (at t=4300 of 100000)). Listed in SLOW_JOBS.csv (RUN_SLOW_JOBS.bat).
+    Before 2026-12-08: Kintecus finishes but is off by 78816% of peak (worst species s_0017). Independent
+    deck check not available (deck simulation over 180 s). Not converted (1): reaction 'r_1812' not
+    converted (rate term is 3108 characters (> 2153)) Duration 100000 chosen from the dynamics (no curated
+    SED-ML time course).
 BIOMD0000000498  YES  Kintecus  0.00043%  deck        -%  PASS
     Mitchell2013 - Liver Iron Metabolism
     Kintecus matches the SBML within 0.1% (max 0.00043% of peak, worst species species_6). Duration 100000

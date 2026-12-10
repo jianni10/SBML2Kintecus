@@ -4,7 +4,7 @@ Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1053 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1012 packs
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1019 packs
   (986 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
@@ -15,8 +15,8 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                          1012  Kintecus output matches the SBML to under 4%
-  2_deck_verified_kintecus_too_slow_or_differs/    10  the deck reproduces the SBML (independent
+  1_success_under_4pct/                          1019  Kintecus output matches the SBML to under 4%
+  2_deck_verified_kintecus_too_slow_or_differs/     3  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
   3_off_partial_or_unverified/                     31  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1012 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1019 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -170,6 +170,12 @@ CONVERSION CONVENTIONS (also in each pack's description)
     reference by up to 99-110% there. Each counts as PASS (status PASS_REFERENCE_SPREAD) because every species is
     within 4% of the reference or within that libRoadRunner scatter; the slow variables agree to under 1%. 0373
     misses narrowly (V 64.7% against a 63.4% scatter) and stays off.
+    Integrator settings (2026-12-09): 0496 and 0497 pass on DVODE (-INT:4) at accuracy 1e-12 in about 75 s (0.88%,
+    0.86%; -INT:1 projected 1.5 h, -INT:5 stalls at t = 0); their error falls with the accuracy (5.06/3.16% at 1e-8,
+    2.66/1.24% at 1e-10). 0469-0473 finish on -INT:4 in about 30 s but are flat at their curated settings (nothing
+    changes over 0-10), so they count as 'runs, nothing changes'. A sweep of DVODE and DASPK settings (manual pages
+    63-65) on 0144, 0215, 0235, 0336, 0608, 0611, 0627, 0666 found no other pass; 0215 and 0235 are correct as far
+    as they ran on -INT:4:1:23 and -INT:4:1:10 and are in SLOW_JOBS.csv with those switches.
     Converter fixes (2026-12-09, second round): 10 more packs pass. 0849: division by a constant zero parameter is
     evaluated as IEEE inf like libRoadRunner (was a crash). 0703: a kinetic law's local parameter (KUI) no longer
     leaks into a global assignment rule expanded inside it (was 27% off). 0081: a stoichiometry of 1.666e-18 was

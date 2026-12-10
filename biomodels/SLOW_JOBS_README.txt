@@ -2,11 +2,11 @@ SLOW JOBS - BioModels packs that did not finish within the time limits used here
 =====================================================================================================  (2026-11-13)
 
 WHICH PACKS
-  SLOW_JOBS.csv lists 15 packs. Each one ran out of time (too slow, or no new output row for the stall
+  SLOW_JOBS.csv lists 9 packs. Each one ran out of time (too slow, or no new output row for the stall
   window) on -INT:1 and -INT:5, 300 s each. -INT:2 (explicit Cash-Karp Runge-Kutta) is no longer used: it
   cannot integrate stiff systems (runs end with NaN/Inf), so only -INT:1 and -INT:5 are suggested. Kept run
   folders have VIEW.TXT / KWARN.OUT over 20 MB cut to their first and last 1,000 lines (*_head_tail.txt).
-    - 8 have a verified deck: an independent SciPy run of the same pack matches the SBML, so the pack is right
+    - 1 has a verified deck: an independent SciPy run of the same pack matches the SBML, so the pack is right
       and only Kintecus's run time stands in the way. These come first in the list.
     - the rest are not confirmed (the independent run was also off or could not finish), so a finished run may
       still differ from the SBML.
@@ -21,8 +21,8 @@ WHAT TO DO ON YOUR PC
          if "%KINTECUS_EXE%"=="" set "KINTECUS_EXE=C:\Kintecus\Kintecus.exe"
      (use the 2026-11-05 08:40:46 build or later: earlier builds misapply Time/value-pair Constant Files and
      fail on packs with reaction lines over 897 characters or more than 52 variables on a USER line; packs that
-     use time in their rates need the 2026-11-23e build, md5 88f7fe5e..., which evaluates TIME in USER functions; the 7 packs with S[LUA] lines,
-     switch -LUA:RATES.LUA:EV, need the 2026-12-08b build, md5 e93dddff..., or later).
+     use time in their rates need the 2026-11-23e build, md5 88f7fe5e..., which evaluates TIME in USER functions; 0215 and 0235 use DVODE settings
+     -INT:4:1:23 and -INT:4:1:10 from the 2026-12-09 integrator sweep, on which they were correct as far as they ran).
   4. Double-click RUN_SLOW_JOBS.bat. It runs the jobs one after another, fastest estimate first, each with the
      switches in SLOW_JOBS.csv, with NO time limit and NO stall limit, prints progress every minute, and compares
      each finished run with the SBML reference (PASS = under 4% of peak; --tol 0.001 for the strict 0.1% check).

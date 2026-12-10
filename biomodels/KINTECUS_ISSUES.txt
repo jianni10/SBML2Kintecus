@@ -201,6 +201,16 @@ INTERFACE NOTES
     ("rate constant set to zero", which is misleading) and as an S[LUA] line with FATAL #40 (too many products).
     10 products work. The converter puts longer product lists on extra lines with the same rate and the
     reactants on both sides. Repro: A==>P1+...+P11 at k = 0.1.
+41. (manual pages 63-65 vs the program, 2026-12-09) -INT:5 setting 20 is listed as 'maximum number of iterations'
+    but the program takes that count from setting 22; 20 goes to an unused DASPK option. -INT:4 setting 10 is
+    listed with default 200000; the program's default is 2e9. The -INT parser accepts any setting number without
+    a range check (e.g. -INT:5:999:1). DASPK's absolute tolerance has a floor of 1e-8 (concentration units) unless
+    setting 59 is given, so species below ~1e-6 are integrated with little accuracy control by default;
+    -INT:5:59:1e-15:60:1e-9 let 0627 run past t = 0 (it then overflows later). -INT:5:12:1 selects DASPK's Krylov
+    (GMRES) solver and works without a preconditioner.
+42. (2026-12-09) DVODE (-INT:4) is much faster than -INT:1/-INT:5 on the large metabolic models: 0469-0473, 0496,
+    0497 (650-790 species, S[LUA] rates) finish in 30-80 s where -INT:1 projected 1.5-3.5 h and -INT:5 stalls at
+    t = 0. Its accuracy follows the Accuracy field (0496: 5.06% at 1e-8, 2.66% at 1e-10, 0.88% at 1e-12).
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000
