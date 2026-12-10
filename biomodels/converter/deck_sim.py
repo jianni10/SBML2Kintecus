@@ -153,6 +153,7 @@ def simulate(d, times):
         if v in var_of:
             src.append(f"    {v} = y[{var_of[v]}]")
     src.append("    t = 298.0")
+    src.append("    time = _t")                       # Kintecus TIME in USER rates (and Lua rates' t): the integration time
     for j, (k, reac, net, user) in enumerate(L):
         src.append(f"    r = {user if user is not None else repr(k)}")
         for i, c in reac:

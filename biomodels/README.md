@@ -13,7 +13,9 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 | Off, partial, or no SBML reference to check against | 31 |
 | No pack (nothing convertible / converter error) | 19 |
 
-Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-09.
+Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-10.
+
+Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare. Breakdown: PASS 910, PASS[1] 8, PASS[2] 96, PASS[1,2] 5 · FAIL 3, FAIL[2] 21, FAIL[1,2] 3 · COMPLETED[1,3] 7 · no pack 19. See the `result` column and the note at the bottom of each table.
 
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later

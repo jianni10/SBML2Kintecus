@@ -170,6 +170,11 @@ CONVERSION CONVENTIONS (also in each pack's description)
     reference by up to 99-110% there. Each counts as PASS (status PASS_REFERENCE_SPREAD) because every species is
     within 4% of the reference or within that libRoadRunner scatter; the slow variables agree to under 1%. 0373
     misses narrowly (V 64.7% against a 63.4% scatter) and stays off.
+    Marks (2026-12-10): every PASS/FAIL carries [1] when libRoadRunner fails on the SBML (cannot simulate it, or only at
+    default tolerances), [2] when the SciPy run of the same deck cannot run or does not reproduce the SBML within 4%,
+    [1,2] for both; COMPLETED[3] means Kintecus ran but there is nothing to compare. Counts: PASS 910, PASS[1] 8,
+    PASS[2] 96, PASS[1,2] 5; FAIL 3, FAIL[2] 21, FAIL[1,2] 3; COMPLETED[1,3] 7; no pack 19. Column 'result' in
+    FINAL_RESULTS_TABLE.csv / results_detail.csv; the note is at the bottom of each table and sheet.
     Integrator settings (2026-12-09): 0496 and 0497 pass on DVODE (-INT:4) at accuracy 1e-12 in about 75 s (0.88%,
     0.86%; -INT:1 projected 1.5 h, -INT:5 stalls at t = 0); their error falls with the accuracy (5.06/3.16% at 1e-8,
     2.66/1.24% at 1e-10). 0469-0473 finish on -INT:4 in about 30 s but are flat at their curated settings (nothing
