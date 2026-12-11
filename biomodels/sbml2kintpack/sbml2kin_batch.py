@@ -246,6 +246,10 @@ class MathConv:
         if t == T.AST_FUNCTION_LOG:
             return sp.log(k[1], k[0]) if len(k) == 2 else sp.log(k[0], 10)
         if t == T.AST_FUNCTION_ROOT:
+            arg = k[-1]
+            if (len(k) == 1 or (k[0].is_Number and float(k[0]) == 2.0)) and arg.is_Pow and arg.exp.is_Number \
+                    and float(arg.exp) == 2.0:
+                return sp.Abs(arg.base)         # sqrt(x^2) = |x|: sympy may otherwise fold it to x (0246 I_Na_abs)
             return k[1] ** (1 / k[0]) if len(k) == 2 else sp.sqrt(k[0])
         if t == T.AST_FUNCTION_ABS:
             return sp.Abs(k[0])
@@ -462,6 +466,37 @@ def ulen(body):
     return len(body) + body.count("^")
 
 
+def unfold_recip(e):
+    """g^p*(1/g + a)^p -> (1 + g*a)^p, bottom-up (2026-12-11). Inlined rules leave products like C*(1/C + 0.16),
+    1/(C*(1/C + 0.16)) or 1/(B^2*(1/B^2 + 1)), which are 0*inf = NaN when the species is 0 (0246 VIP_accumulation
+    at t = 0). The rewritten form is the same function without the 0*inf."""
+    if not isinstance(e, sp.Basic) or e.is_Atom:
+        return e
+    args = [unfold_recip(a) for a in e.args]
+    if args != list(e.args):
+        e = e.func(*args)
+    if not e.is_Mul:
+        return e
+    fs = [f.as_base_exp() for f in e.args]
+    changed = True
+    while changed:
+        changed = False
+        for i, (A, pa) in enumerate(fs):
+            if not A.is_Add or not pa.is_Number:
+                continue
+            for j, (b, pb) in enumerate(fs):
+                if j == i or b.is_Number or not pb.is_Number:
+                    continue
+                g = b ** (pb / pa)
+                if any((t * g).is_Number for t in A.args):
+                    fs = [f for k, f in enumerate(fs) if k not in (i, j)] + [(sp.Add(*[t * g for t in A.args]), pa)]
+                    changed = True
+                    break
+            if changed:
+                break
+    return sp.Mul(*[b ** x for b, x in fs])
+
+
 class LuaPrinter(KPrinter):
     """A rate constant in Lua for the S[LUA;n] lines: the USER printer's syntax (Lua has the same operators and ^), with
     concentrations as C[ix[k]] (k from ix, a dict kintecus name -> position in the script's NAMES list), time as t,
@@ -498,6 +533,7 @@ class LuaPrinter(KPrinter):
         return f"C[ix[{self.ix.setdefault(nm, len(self.ix) + 1)}]]"
 
     def doprint(self, e):
+        e = unfold_recip(e)
         s = super().doprint(e)
         if "**" in s or "Piecewise" in s or re.search(r"(?<![A-Za-z0-9_])(zoo|nan|NaN|inf|oo)(?![A-Za-z0-9_])", s):
             raise Unsupported("expression contains constructs the Lua rate printer cannot write")

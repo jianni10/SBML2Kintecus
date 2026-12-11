@@ -1,0 +1,815 @@
+{
+ "version": 3,
+ "created": "2026-12-11T04:45:24.531616+00:00",
+ "description": "Lockwood2006 - Alzheimer's Disease PBPK model\nBioModels BIOMD0000000673 (curated). SBML file: BIOMD0000000673_url.xml.\nSimulation: 0 to 76 time units (the output row at time k + 1 is dose point k, k = 0..75: SED-ML scan: CeA = 0, 1, ..., 75 (task2), output S against CeA (MODEL_TYPE = 3, sigmoidal)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1\nVerification against libRoadRunner (the SED-ML dose scan, one reset and evaluation per dose point): PASS, max |difference| = 4.07e-06 of species peak (worst: p_Keq_P; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua scripts).\nDose-response model 2026-12-11: no time course in the SBML (only assignment rules of constants), so it was not convertible. Now a dummy reaction dummyA ==> dummyB keeps Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan every second and calculates every assignment rule (static2kin.py).\nDose-response model (2026-12-11): the SBML has no reactions and no time course; every output is a formula of constants. A dummy reaction dummyA ==> dummyB keeps Kintecus running, and DOSE.LUA sets the next dose every second and calculates every assignment rule: the call at time k sets dose point k of the SED-ML scan, which shows in the output row at time k + 1.\nConversion notes:\n  [info] p_Emax kept shifted by 10 (it is negative at some doses)\n  [info] p_Model_active_Linear kept shifted by 10 (it is negative at some doses)\n  [info] p_Model_active_Hyperbolic kept shifted by 10 (it is negative at some doses)\n  [info] p_Model_active_Sigmoidal kept shifted by 10 (it is negative at some doses)\n  [info] p_PD_CeA kept shifted by 10 (it is negative at some doses)\n  [info] p_ADAS_COG_P kept shifted by 1 (it is negative at some doses)\n  [info] p_PD_CeP kept shifted by 1 (it is negative at some doses)",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Lockwood2006 - Alzheimer's Disease PBPK model  (source file BIOMD0000000673_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "No reactions in the SBML: a dummy reaction keeps time moving; DOSE.LUA does the calculation",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "dummyA==>dummyB",
+     "dummy reaction (no effect on the outputs)"
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ]
+  },
+  "species": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "p_CeA",
+     "0",
+     "0.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter CeA (set by DOSE.LUA) [CeA]",
+     ""
+    ],
+    [
+     "p_Keq_P",
+     "0",
+     "0.11552453009332421",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter Keq_P (set by DOSE.LUA) [Keq_P]",
+     ""
+    ],
+    [
+     "p_Kel_P",
+     "0",
+     "0.09902102579427789",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter Kel_P (set by DOSE.LUA) [Kel_P]",
+     ""
+    ],
+    [
+     "p_Emax_o",
+     "0",
+     "7.0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Emax + 10 (shifted state, set by DOSE.LUA) [__shifted__Emax]",
+     ""
+    ],
+    [
+     "p_Emax",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_Emax_o;-10*source]",
+     "No",
+     "parameter Emax (= p_Emax_o - 10) [Emax]",
+     ""
+    ],
+    [
+     "p_n",
+     "0",
+     "4.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter n (set by DOSE.LUA) [n]",
+     ""
+    ],
+    [
+     "p_CeA_U",
+     "0",
+     "0.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter CeA_U (set by DOSE.LUA) [CeA_U]",
+     ""
+    ],
+    [
+     "p_ICea_U",
+     "0",
+     "0.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter ICea_U (set by DOSE.LUA) [ICea_U]",
+     ""
+    ],
+    [
+     "p_Model_Inactive",
+     "0",
+     "0.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter Model_Inactive (set by DOSE.LUA) [Model_Inactive]",
+     ""
+    ],
+    [
+     "p_Model_active_Linear_o",
+     "0",
+     "10.0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Model_active_Linear + 10 (shifted state, set by DOSE.LUA) [__shifted__Model_active_Linear]",
+     ""
+    ],
+    [
+     "p_Model_active_Linear",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_Model_active_Linear_o;-10*source]",
+     "No",
+     "parameter Model_active_Linear (= p_Model_active_Linear_o - 10) [Model_active_Linear]",
+     ""
+    ],
+    [
+     "p_Model_active_Hyperbolic_o",
+     "0",
+     "10.0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Model_active_Hyperbolic + 10 (shifted state, set by DOSE.LUA) [__shifted__Model_active_Hyperbolic]",
+     ""
+    ],
+    [
+     "p_Model_active_Hyperbolic",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_Model_active_Hyperbolic_o;-10*source]",
+     "No",
+     "parameter Model_active_Hyperbolic (= p_Model_active_Hyperbolic_o - 10) [Model_active_Hyperbolic]",
+     ""
+    ],
+    [
+     "p_Model_active_Sigmoidal_o",
+     "0",
+     "10.0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Model_active_Sigmoidal + 10 (shifted state, set by DOSE.LUA) [__shifted__Model_active_Sigmoidal]",
+     ""
+    ],
+    [
+     "p_Model_active_Sigmoidal",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_Model_active_Sigmoidal_o;-10*source]",
+     "No",
+     "parameter Model_active_Sigmoidal (= p_Model_active_Sigmoidal_o - 10) [Model_active_Sigmoidal]",
+     ""
+    ],
+    [
+     "p_Model_active_U_Shaped",
+     "0",
+     "-0.0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter Model_active_U_Shaped (set by DOSE.LUA) [Model_active_U_Shaped]",
+     ""
+    ],
+    [
+     "p_PD_CeA_o",
+     "0",
+     "10.0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter PD_CeA + 10 (shifted state, set by DOSE.LUA) [__shifted__PD_CeA]",
+     ""
+    ],
+    [
+     "p_PD_CeA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_PD_CeA_o;-10*source]",
+     "No",
+     "parameter PD_CeA (= p_PD_CeA_o - 10) [PD_CeA]",
+     ""
+    ],
+    [
+     "p_ADAS_COG_P_o",
+     "0",
+     "0.6886761314050838",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter ADAS_COG_P + 1 (shifted state, set by DOSE.LUA) [__shifted__ADAS_COG_P]",
+     ""
+    ],
+    [
+     "p_ADAS_COG_P",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_ADAS_COG_P_o;-1*source]",
+     "No",
+     "parameter ADAS_COG_P (= p_ADAS_COG_P_o - 1) [ADAS_COG_P]",
+     ""
+    ],
+    [
+     "p_PD_CeP_o",
+     "0",
+     "0.6886761314050838",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter PD_CeP + 1 (shifted state, set by DOSE.LUA) [__shifted__PD_CeP]",
+     ""
+    ],
+    [
+     "p_PD_CeP",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_PD_CeP_o;-1*source]",
+     "No",
+     "parameter PD_CeP (= p_PD_CeP_o - 1) [PD_CeP]",
+     ""
+    ],
+    [
+     "p_S",
+     "0",
+     "29.705076131405086",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter S (set by DOSE.LUA) [S]",
+     ""
+    ],
+    [
+     "dummyA",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction: keeps the integrator running [__dummy__]",
+     ""
+    ],
+    [
+     "dummyB",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction product [__dummy__]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0 (for the OUTC shifts) [__source__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ]
+  },
+  "parm": {
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "76",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ]
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "DOSE.LUA",
+   "key": "O_DOSE.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[[ DOSE.LUA : Lockwood2006 - Alzheimer's Disease PBPK model (BIOMD0000000673), generated 2026-12-11."
+    ],
+    [
+     " This SBML model has no time course: every output is a formula of constants (a dose-response"
+    ],
+    [
+     " calculation). SED-ML scan: CeA = 0, 1, ..., 75 (task2), output S against CeA (MODEL_TYPE = 3, sigmoidal)."
+    ],
+    [
+     " Kintecus runs it with a dummy reaction (dummyA ==> dummyB) to keep time moving; this script"
+    ],
+    [
+     " (-LUA:DOSE.LUA:1) is called every second: the call at t = k s sets dose point k and calculates every"
+    ],
+    [
+     " formula, which shows in the output row at t = k + 1 s. Change a dose list or a parameter below and rerun."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local function PW(...)          -- SBML piecewise(value1, condition1, value2, condition2, ..., otherwise)"
+    ],
+    [
+     "  local a = {...}"
+    ],
+    [
+     "  for i = 1, #a - 1, 2 do"
+    ],
+    [
+     "    if a[i + 1] then return a[i] end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if #a % 2 == 1 then return a[#a] end"
+    ],
+    [
+     "  return 0.0"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local V = {}                    -- every SBML value by its id"
+    ],
+    [
+     " -- constants (parameters, compartments, species not set by a rule)"
+    ],
+    [
+     "V[\"S0\"] = 30.0"
+    ],
+    [
+     "V[\"alpha\"] = 0.0164"
+    ],
+    [
+     "V[\"MODEL_TIME\"] = 1.0"
+    ],
+    [
+     "V[\"epsilon\"] = 0.0"
+    ],
+    [
+     "V[\"Beta_P\"] = -3.0"
+    ],
+    [
+     "V[\"t_half_eq\"] = 6.0"
+    ],
+    [
+     "V[\"t_half_el\"] = 7.0"
+    ],
+    [
+     "V[\"Beta_A\"] = -0.047"
+    ],
+    [
+     "V[\"CeA\"] = 25.0"
+    ],
+    [
+     "V[\"ECeA_50\"] = 21.0"
+    ],
+    [
+     "V[\"ECea_U50\"] = 18.0"
+    ],
+    [
+     "V[\"ICea_U50\"] = 38.0"
+    ],
+    [
+     "V[\"MODEL_TYPE\"] = 3.0"
+    ],
+    [
+     "V[\"ANT_AGONIST_COMBINATION\"] = 0.0"
+    ],
+    [
+     "V[\"Compartment\"] = 1.0"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- the dose points (the scan of the SED-ML file)"
+    ],
+    [
+     "local DOSES = {}"
+    ],
+    [
+     "for i = 0, 75 do                -- CeA = 0, 1, ..., 75"
+    ],
+    [
+     "  DOSES[#DOSES + 1] = { CeA = i }"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- the formulas (SBML assignment rules), in the order they depend on each other"
+    ],
+    [
+     "local function evaluate()"
+    ],
+    [
+     "  V[\"Keq_P\"] = (math.log(2.0) / V[\"t_half_eq\"])"
+    ],
+    [
+     "  V[\"Kel_P\"] = (math.log(2.0) / V[\"t_half_el\"])"
+    ],
+    [
+     "  V[\"Emax\"] = PW((-4.0), (V[\"MODEL_TYPE\"] == 2.0), PW((-3.0), (V[\"MODEL_TYPE\"] == 3.0), PW((-6.0), (V[\"MODEL_TYPE\"] == 4.0), 0.0)))"
+    ],
+    [
+     "  V[\"n\"] = PW(4.0, (V[\"MODEL_TYPE\"] == 3.0), PW(3.0, (V[\"MODEL_TYPE\"] == 4.0), 0.0))"
+    ],
+    [
+     "  V[\"CeA_U\"] = PW(PW((0.0 * V[\"CeA\"]), (V[\"ANT_AGONIST_COMBINATION\"] == 0.0), PW((0.0 * V[\"CeA\"]), (V[\"ANT_AGONIST_COMBINATION\"] == 2.0), 0.0)), (V[\"MODEL_TYPE\"] == 4.0), 0.0)"
+    ],
+    [
+     "  V[\"ICea_U\"] = PW(PW((0.0 * V[\"CeA\"]), (V[\"ANT_AGONIST_COMBINATION\"] == 1.0), PW((0.0 * V[\"CeA\"]), (V[\"ANT_AGONIST_COMBINATION\"] == 2.0), 0.0)), (V[\"MODEL_TYPE\"] == 4.0), 0.0)"
+    ],
+    [
+     "  V[\"Model_Inactive\"] = (0.0 * V[\"CeA\"])"
+    ],
+    [
+     "  V[\"Model_active_Linear\"] = (V[\"Beta_A\"] * V[\"CeA\"])"
+    ],
+    [
+     "  V[\"Model_active_Hyperbolic\"] = ((V[\"Emax\"] * V[\"CeA\"]) / (V[\"ECeA_50\"] + V[\"CeA\"]))"
+    ],
+    [
+     "  V[\"Model_active_Sigmoidal\"] = ((V[\"Emax\"] * (V[\"CeA\"] ^ V[\"n\"])) / ((V[\"ECeA_50\"] ^ V[\"n\"]) + (V[\"CeA\"] ^ V[\"n\"])))"
+    ],
+    [
+     "  V[\"Model_active_U_Shaped\"] = (V[\"Emax\"] * (((V[\"CeA_U\"] ^ V[\"n\"]) / ((V[\"ECea_U50\"] ^ V[\"n\"]) + (V[\"CeA_U\"] ^ V[\"n\"]))) - ((V[\"ICea_U\"] ^ V[\"n\"]) / ((V[\"ICea_U50\"] ^ V[\"n\"]) + (V[\"ICea_U\"] ^ V[\"n\"])))))"
+    ],
+    [
+     "  V[\"PD_CeA\"] = PW(V[\"Model_Inactive\"], (V[\"MODEL_TYPE\"] == 0.0), PW(V[\"Model_active_Linear\"], (V[\"MODEL_TYPE\"] == 1.0), PW(V[\"Model_active_Hyperbolic\"], (V[\"MODEL_TYPE\"] == 2.0), PW(V[\"Model_active_Sigmoidal\"], (V[\"MODEL_TYPE\"] == 3.0), PW(V[\"Model_active_U_Shaped\"], (V[\"MODEL_TYPE\"] == 4.0), 0.0)))))"
+    ],
+    [
+     "  V[\"ADAS_COG_P\"] = (((V[\"Beta_P\"] * V[\"Keq_P\"]) / (V[\"Keq_P\"] - V[\"Kel_P\"])) * (math.exp((((-1.0) * V[\"Kel_P\"]) * V[\"MODEL_TIME\"])) - math.exp((((-1.0) * V[\"Keq_P\"]) * V[\"MODEL_TIME\"]))))"
+    ],
+    [
+     "  V[\"PD_CeP\"] = V[\"ADAS_COG_P\"]"
+    ],
+    [
+     "  V[\"S\"] = ((((V[\"S0\"] + (V[\"alpha\"] * V[\"MODEL_TIME\"])) + V[\"PD_CeP\"]) + V[\"PD_CeA\"]) + V[\"epsilon\"])"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- outputs: Kintecus species, SBML id, shift (a value that can be negative is kept shifted)"
+    ],
+    [
+     "local OUT = {"
+    ],
+    [
+     "  { \"p_CeA\", \"CeA\", 0.0 },"
+    ],
+    [
+     "  { \"p_Keq_P\", \"Keq_P\", 0.0 },"
+    ],
+    [
+     "  { \"p_Kel_P\", \"Kel_P\", 0.0 },"
+    ],
+    [
+     "  { \"p_Emax_o\", \"Emax\", 10.0 },"
+    ],
+    [
+     "  { \"p_n\", \"n\", 0.0 },"
+    ],
+    [
+     "  { \"p_CeA_U\", \"CeA_U\", 0.0 },"
+    ],
+    [
+     "  { \"p_ICea_U\", \"ICea_U\", 0.0 },"
+    ],
+    [
+     "  { \"p_Model_Inactive\", \"Model_Inactive\", 0.0 },"
+    ],
+    [
+     "  { \"p_Model_active_Linear_o\", \"Model_active_Linear\", 10.0 },"
+    ],
+    [
+     "  { \"p_Model_active_Hyperbolic_o\", \"Model_active_Hyperbolic\", 10.0 },"
+    ],
+    [
+     "  { \"p_Model_active_Sigmoidal_o\", \"Model_active_Sigmoidal\", 10.0 },"
+    ],
+    [
+     "  { \"p_Model_active_U_Shaped\", \"Model_active_U_Shaped\", 0.0 },"
+    ],
+    [
+     "  { \"p_PD_CeA_o\", \"PD_CeA\", 10.0 },"
+    ],
+    [
+     "  { \"p_ADAS_COG_P_o\", \"ADAS_COG_P\", 1.0 },"
+    ],
+    [
+     "  { \"p_PD_CeP_o\", \"PD_CeP\", 1.0 },"
+    ],
+    [
+     "  { \"p_S\", \"S\", 0.0 },"
+    ],
+    [
+     "}"
+    ],
+    [
+     "local ix = {}"
+    ],
+    [
+     "local k = 0                     -- dose point now shown"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "  for j, o in ipairs(OUT) do"
+    ],
+    [
+     "    ix[j] = K.idx[o[1]]"
+    ],
+    [
+     "    if not ix[j] then error('species ' .. o[1] .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  k = math.floor(K.time + 0.5)   -- the call at t = k sets dose point k; it shows in the row at t = k + 1"
+    ],
+    [
+     "  if k > #DOSES - 1 then return 0 end"
+    ],
+    [
+     "  for name, x in pairs(DOSES[k + 1]) do V[name] = x end"
+    ],
+    [
+     "  evaluate()"
+    ],
+    [
+     "  for j, o in ipairs(OUT) do"
+    ],
+    [
+     "    K.conc[ix[j]] = V[o[2]] + o[3]"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return 1"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

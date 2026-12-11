@@ -211,6 +211,22 @@ INTERFACE NOTES
 42. (2026-12-09) DVODE (-INT:4) is much faster than -INT:1/-INT:5 on the large metabolic models: 0469-0473, 0496,
     0497 (650-790 species, S[LUA] rates) finish in 30-80 s where -INT:1 projected 1.5-3.5 h and -INT:5 stalls at
     t = 0. Its accuracy follows the Accuracy field (0496: 5.06% at 1e-8, 2.66% at 1e-10, 0.88% at 1e-12).
+43. NEW (2026-12-11, build 2026-12-08b) A slow change of a catalyst is lost next to a fast catalytic line.
+    D==>sink (k 1.92527e-5, D = 1.25e-10), X+D==>Y+D (k 1e10), source==>X (k 100), X = 120000: D stays at
+    1.250000E-10 for the whole run (exact: 1.2074e-10 at 1800 s). The catalytic line adds -r and +r (r ~ 100 M/s) to
+    D's rate of change; the 2.4e-15 M/s decay, added before them, is lost to rounding. With the decay line LAST, or
+    with D taken off both sides (X+S[USER;cD:(1e10*cD)]==>Y), D decays correctly. -INT:1 and -INT:5 alike.
+    Suggested fix: no rate-of-change term for a species that is on both sides of a line with the same coefficient
+    (net stoichiometry). Repro: repros/CATALYST_CANCEL_0666. Converter workaround: variant +catfold (0666 now passes).
+44. NEW (2026-12-11, build 2026-12-08b) A value of exactly 0 is raised to 1E-55 after the first step, and an
+    autocatalytic line multiplies it. A+E==>2E (k 1000, A = 1, E = 0) and B==>C (k 1, B = 1): E must stay 0, but with
+    -INT:5 E = 1.5E-26 at 0.16 s and 1.0 at 0.33 s (A used up). -y0 does not change it. The same 0.100000E-54 shows
+    wherever a value should be 0. Suggested fix: keep exact zeros at 0 (apply the lower bound only to values that
+    are not 0). Repro: repros/ZERO_FLOOR_SEEDS_0611. Converter workaround: variant +zeropin (0611, 0608, 0235 pass;
+    0608 also runs in 13 s instead of stalling after 89 min).
+45. NEW (2026-12-11) CONC.TXT writes 3-digit exponents without the 'E' (Fortran E format): 0.253420+211 for
+    0.253420E+211, 0.100000-120 for 1E-121. Excel and most readers take these as text. kintcheck now reads both forms
+    (0608: x_4 reaches 2.5e210 in the SBML too). Suggested fix: an ES/E...E3 edit descriptor (0.253420E+211).
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000

@@ -1,0 +1,565 @@
+{
+ "version": 3,
+ "created": "2026-12-11T04:54:42.094536+00:00",
+ "description": "Scaramellini1997 - Two-receptor:One-transducer model\nBioModels BIOMD0000001008 (curated). SBML file: Scaramellini1997.xml.\nSimulation: 0 to 4004 time units (the output row at time k + 1 is dose point k, k = 0..4003: SED-ML scan: Agonist_1 = 1e-14 ... 1e-6 M (1001 log-spaced values) for each Agonist_2 = 1e-15, 3.1623e-13, 1e-11, 3.1623e-10 M; output Effect against Agonist_1), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1\nVerification against libRoadRunner (the SED-ML dose scan, one reset and evaluation per dose point): PASS, max |difference| = 5.48e-07 of species peak (worst: p_M_tot; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua scripts).\nDose-response model 2026-12-11: no time course in the SBML (only assignment rules of constants), so it was not convertible. Now a dummy reaction dummyA ==> dummyB keeps Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan (4 x 1001 points) every second and calculates every assignment rule (static2kin.py).\nDose-response model (2026-12-11): the SBML has no reactions and no time course; every output is a formula of constants. A dummy reaction dummyA ==> dummyB keeps Kintecus running, and DOSE.LUA sets the next dose every second and calculates every assignment rule: the call at time k sets dose point k of the SED-ML scan, which shows in the output row at time k + 1.\nConversion notes:",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Scaramellini1997 - Two-receptor:One-transducer model  (source file Scaramellini1997.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "No reactions in the SBML: a dummy reaction keeps time moving; DOSE.LUA does the calculation",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "dummyA==>dummyB",
+     "dummy reaction (no effect on the outputs)"
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ]
+  },
+  "species": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "Agonist_2",
+     "0",
+     "1e-15",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "species Agonist_2 (set by DOSE.LUA) [Agonist_2]",
+     ""
+    ],
+    [
+     "Agonist_1",
+     "0",
+     "1e-14",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "species Agonist_1 (set by DOSE.LUA) [Agonist_1]",
+     ""
+    ],
+    [
+     "Mediator_A1",
+     "0",
+     "0.000999999999",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "species Mediator_A1 (set by DOSE.LUA) [Mediator_A1]",
+     ""
+    ],
+    [
+     "Mediator_A2",
+     "0",
+     "9.999999999e-05",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "species Mediator_A2 (set by DOSE.LUA) [Mediator_A2]",
+     ""
+    ],
+    [
+     "p_M_tot",
+     "0",
+     "0.00109999999899",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter M_tot (set by DOSE.LUA) [M_tot]",
+     ""
+    ],
+    [
+     "Effect",
+     "0",
+     "9.551288641776337",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "species Effect (set by DOSE.LUA) [Effect]",
+     ""
+    ],
+    [
+     "dummyA",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction: keeps the integrator running [__dummy__]",
+     ""
+    ],
+    [
+     "dummyB",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction product [__dummy__]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0 (for the OUTC shifts) [__source__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ]
+  },
+  "parm": {
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "4004",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ]
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "DOSE.LUA",
+   "key": "O_DOSE.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[[ DOSE.LUA : Scaramellini1997 - Two-receptor:One-transducer model (BIOMD0000001008), generated 2026-12-11."
+    ],
+    [
+     " This SBML model has no time course: every output is a formula of constants (a dose-response"
+    ],
+    [
+     " calculation). SED-ML scan: Agonist_1 = 1e-14 ... 1e-6 M (1001 log-spaced values) for each Agonist_2 = 1e-15, 3.1623e-13, 1e-11, 3.1623e-10 M; output Effect against Agonist_1."
+    ],
+    [
+     " Kintecus runs it with a dummy reaction (dummyA ==> dummyB) to keep time moving; this script"
+    ],
+    [
+     " (-LUA:DOSE.LUA:1) is called every second: the call at t = k s sets dose point k and calculates every"
+    ],
+    [
+     " formula, which shows in the output row at t = k + 1 s. Change a dose list or a parameter below and rerun."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local function PW(...)          -- SBML piecewise(value1, condition1, value2, condition2, ..., otherwise)"
+    ],
+    [
+     "  local a = {...}"
+    ],
+    [
+     "  for i = 1, #a - 1, 2 do"
+    ],
+    [
+     "    if a[i + 1] then return a[i] end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if #a % 2 == 1 then return a[#a] end"
+    ],
+    [
+     "  return 0.0"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local V = {}                    -- every SBML value by its id"
+    ],
+    [
+     " -- constants (parameters, compartments, species not set by a rule)"
+    ],
+    [
+     "V[\"m1\"] = 1000000.0"
+    ],
+    [
+     "V[\"K1\"] = 1e-05"
+    ],
+    [
+     "V[\"n1\"] = 1.0"
+    ],
+    [
+     "V[\"m2\"] = 1000000.0"
+    ],
+    [
+     "V[\"K2\"] = 1e-05"
+    ],
+    [
+     "V[\"n2\"] = 1.0"
+    ],
+    [
+     "V[\"Em\"] = 100.0"
+    ],
+    [
+     "V[\"K\"] = 1.0"
+    ],
+    [
+     "V[\"n3\"] = 0.33"
+    ],
+    [
+     "V[\"Agonist_1\"] = 1e-14"
+    ],
+    [
+     "V[\"Agonist_2\"] = 1e-15"
+    ],
+    [
+     "V[\"Cell\"] = 1.0"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- the dose points (the scan of the SED-ML file)"
+    ],
+    [
+     "local DOSES = {}"
+    ],
+    [
+     "local A2 = { 1e-15, 3.1623e-13, 1e-11, 3.1623e-10 }   -- Agonist_2 (M)"
+    ],
+    [
+     "for _, a2 in ipairs(A2) do"
+    ],
+    [
+     "  for i = 0, 1000 do            -- Agonist_1 = 1e-14 ... 1e-6 M, log-spaced"
+    ],
+    [
+     "    DOSES[#DOSES + 1] = { Agonist_2 = a2, Agonist_1 = 10 ^ (-14 + 8 * i / 1000) }"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- the formulas (SBML assignment rules), in the order they depend on each other"
+    ],
+    [
+     "local function evaluate()"
+    ],
+    [
+     "  V[\"Mediator_A1\"] = ((V[\"m1\"] * (V[\"Agonist_1\"] ^ V[\"n1\"])) / ((V[\"K1\"] ^ V[\"n1\"]) + (V[\"Agonist_1\"] ^ V[\"n1\"])))"
+    ],
+    [
+     "  V[\"Mediator_A2\"] = ((V[\"m2\"] * (V[\"Agonist_2\"] ^ V[\"n2\"])) / ((V[\"K2\"] ^ V[\"n2\"]) + (V[\"Agonist_2\"] ^ V[\"n2\"])))"
+    ],
+    [
+     "  V[\"M_tot\"] = (V[\"Mediator_A1\"] + V[\"Mediator_A2\"])"
+    ],
+    [
+     "  V[\"Effect\"] = ((V[\"Em\"] * (V[\"M_tot\"] ^ V[\"n3\"])) / ((V[\"K\"] ^ V[\"n3\"]) + (V[\"M_tot\"] ^ V[\"n3\"])))"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     " -- outputs: Kintecus species, SBML id, shift (a value that can be negative is kept shifted)"
+    ],
+    [
+     "local OUT = {"
+    ],
+    [
+     "  { \"Agonist_2\", \"Agonist_2\", 0.0 },"
+    ],
+    [
+     "  { \"Agonist_1\", \"Agonist_1\", 0.0 },"
+    ],
+    [
+     "  { \"Mediator_A1\", \"Mediator_A1\", 0.0 },"
+    ],
+    [
+     "  { \"Mediator_A2\", \"Mediator_A2\", 0.0 },"
+    ],
+    [
+     "  { \"p_M_tot\", \"M_tot\", 0.0 },"
+    ],
+    [
+     "  { \"Effect\", \"Effect\", 0.0 },"
+    ],
+    [
+     "}"
+    ],
+    [
+     "local ix = {}"
+    ],
+    [
+     "local k = 0                     -- dose point now shown"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "  for j, o in ipairs(OUT) do"
+    ],
+    [
+     "    ix[j] = K.idx[o[1]]"
+    ],
+    [
+     "    if not ix[j] then error('species ' .. o[1] .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  k = math.floor(K.time + 0.5)   -- the call at t = k sets dose point k; it shows in the row at t = k + 1"
+    ],
+    [
+     "  if k > #DOSES - 1 then return 0 end"
+    ],
+    [
+     "  for name, x in pairs(DOSES[k + 1]) do V[name] = x end"
+    ],
+    [
+     "  evaluate()"
+    ],
+    [
+     "  for j, o in ipairs(OUT) do"
+    ],
+    [
+     "    K.conc[ix[j]] = V[o[2]] + o[3]"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return 1"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

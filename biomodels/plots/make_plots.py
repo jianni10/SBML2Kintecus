@@ -6,7 +6,7 @@ For each model with both curves: plots/<ID>/<ID>_overlay.png (no Kintecus-only o
   Species:  up to 15 compared species with the largest SBML peak |value|; each drawn twice (SBML solid colored,
             Kintecus dashed on top), so up to 30 curves per plot.
 """
-import csv, json, os, sys, math
+import csv, json, os, sys, math, re
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import matplotlib
@@ -19,6 +19,17 @@ TOP = 15
 COLORS = list(plt.get_cmap("tab10").colors) + ["#e6c700", "#ff00ff", "#008080", "#bc8f8f", "#a6d854"]
 
 
+def kfloat(x):
+    """Kintecus writes 3-digit exponents without the E (0.253420+211); read both forms."""
+    try:
+        return float(x)
+    except ValueError:
+        m = re.match(r"^\s*([-+]?\d*\.?\d+)([-+]\d{3})\s*$", x)
+        if m:
+            return float(f"{m.group(1)}E{m.group(2)}")
+        raise
+
+
 def read_conc(path):
     with open(path, encoding="latin-1", errors="replace") as fh:
         lines = [l.rstrip("\r\n").split("\t") for l in fh if l.strip()]
@@ -29,7 +40,7 @@ def read_conc(path):
     rows = []
     for l in lines[1:]:
         try:
-            v = [float(l[i]) for i, _ in idx]
+            v = [kfloat(l[i]) for i, _ in idx]
         except (ValueError, IndexError):
             continue
         rows.append(v)

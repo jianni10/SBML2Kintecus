@@ -95,11 +95,14 @@ def _ev(a, env):
     raise _NoEval(f"AST type {t}")
 
 
-def pin(path_in, path_out, init, samples=6):
+def pin(path_in, path_out, init, samples=6, allow_events=False):
     doc = libsbml.readSBMLFromFile(path_in)
     cp = libsbml.ConversionProperties(); cp.addOption("expandFunctionDefinitions", True)
     doc.convert(cp)
     m = doc.getModel()
+    if m.getNumEvents() and not allow_events:   # an event can change a value the test assumed fixed (0137: the
+        return []                               # insulin step starts x17); pin in event models only when asked
+                                                # (+zeropinev, checked against the reference: 0235) (2026-12-11)
     ruled = {r.getVariable() for r in m.getListOfRules()}
     ruled |= {ia.getSymbol() for ia in m.getListOfInitialAssignments() if init.get(ia.getSymbol(), 0) != 0}
     spec = {s.getId(): s for s in m.getListOfSpecies()}

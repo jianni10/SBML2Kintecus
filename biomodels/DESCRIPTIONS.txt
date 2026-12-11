@@ -1014,13 +1014,11 @@ BIOMD0000000143  Olsen2003_neutrophil_oscillatory_metabolism
   note: Kintecus matches the SBML within 0.1% (max 0.0332% of peak, worst species H2O2_p). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000144  Calzone2007_CellCycle
-  result: FAIL[2]   pack: BIOMD0000000144.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 16246%   deck vs SBML: n/a%   (max |diff| / species peak)   status MISMATCH_PARTIAL
-  run: -ig:mass -INT:5:10:0 -obeymaxint   0..100000 (dynamics), sampling 100; 54 SBML reactions -> 59 Kintecus lines, 19 species
-  Kintecus runs: -INT:1: too slow (projected 2502 s at t=400); -INT:5: too slow (projected 1252 s at t=800); -INT:5:10:0: too slow (projected 1112 s at t=900); -INT:1 (deck before 11-01): too slow (projected 2002 s at t=500); -INT:5 (deck before 11-01): too slow (projected 1112 s at t=900); -INT:2: too slow (projected 2002 s at t=500); -INT:5:10:0 on James's PC: finished, off by 16246%
-  note: Kintecus finishes but is off by 16246% of peak (worst species FZYa). Independent deck check not available (deck simulation over 180 s). Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 100000 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - event 'event' not converted (state-triggered (not a time >= t0 trigger))
+  result: PASS[2]   pack: BIOMD0000000144.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.0094%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5:10:0 -obeymaxint -LUA:EVENTS.LUA:EV   0..2000 (dynamics), sampling 2; 54 SBML reactions -> 54 Kintecus lines, 19 species
+  Kintecus runs: -INT:5:10:0 (2026-12-08b build): finished in 132 s, off by 0.0094%; -INT:1: too slow (projected 2502 s at t=400); -INT:5: too slow (projected 1252 s at t=800); -INT:5:10:0: too slow (projected 1112 s at t=900); -INT:1 (deck before 11-01): too slow (projected 2002 s at t=500); -INT:5 (deck before 11-01): too slow (projected 1112 s at t=900); -INT:2: too slow (projected 2002 s at t=500); -INT:5:10:0 on James's PC: finished, off by 16246%
+  note: Kintecus matches the SBML within 0.1% (max 0.0094% of peak, worst species IEa_1; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5:10:0). Independent check of this deck: not available (the SciPy deck checker does not run Lua events). Lua events 2026-12-11: the state-triggered nuclear-division event (FZYa >= 0.5: N x 1.95 and the nuclear species diluted) is now EVENTS.LUA, located by Kintecus (-LUA:EVENTS.LUA:EV); Maximum Integration Time 2 so no FZYa window above the threshold (2.7 time units) is stepped over; duration 2000 (was 100000, no curated SED-ML: the 14 divisions end by t = 247). All 14 divisions match libRoadRunner. Before 2026-12-11: Kintecus finishes but is off by 16246% of peak (worst species FZYa). Independent deck check not available (deck simulation over 180 s). Not converted (1): event 'event' not converted (state-triggered (not a time >= t0 trigger)) Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000145  Wang2007 - ATP induced intracellular Calcium Oscillation
   result: PASS   pack: BIOMD0000000145.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -1653,11 +1651,11 @@ BIOMD0000000234  Tham2008 - PDmodel, Tumour shrinkage by gemcitabine and carbopl
   note: Kintecus matches the SBML within 0.1% (max 0.00016% of peak, worst species Ce).
 ====================================================================================================
 BIOMD0000000235  Kuhn2009_EndoMesodermNetwork
-  result: FAIL[2]   pack: BIOMD0000000235.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 99.1%   deck vs SBML: n/a%   (max |diff| / species peak)   status MISMATCH
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.25; 778 SBML reactions -> 1055 Kintecus lines, 688 species
-  Kintecus runs: -INT:1 (native TIME, 11-23e build): finished, off by 99.1%; -INT:5 (native TIME, 11-23e build): stalled (no new output row for 600 s (simulated time 0 of 300)); -INT:1 (TIME_ pseudo-species): stalled (no output row for 30 s at t=0); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: finished, off by 99.1%
-  note: Integrator sweep 2026-12-09: DVODE Adams (-INT:4:1:10) stays within 0.0008% of the reference to t=19 of 300 (every other integrator ends 99% off) but is slow; in SLOW_JOBS.csv. Kintecus finishes but is off by 99.1% of peak (worst species mRNA_E_Gcm). Independent deck check not available (deck simulation over 180 s). Duration 300 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 99.1%; -INT:5: stalled (no new output row for 600 s (simulated time 0 of 300)). Time is read as Kintecus TIME in 63 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
+  result: PASS[2]   pack: BIOMD0000000235.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00049%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint   0..300 (release setting), sampling 0.25; 778 SBML reactions -> 685 Kintecus lines, 688 species
+  Kintecus runs: -INT:1 (2026-12-08b build): finished in 405 s, off by 0.00049%; -INT:1 (native TIME, 11-23e build): finished, off by 99.1%; -INT:5 (native TIME, 11-23e build): stalled (no new output row for 600 s (simulated time 0 of 300)); -INT:1 (TIME_ pseudo-species): stalled (no output row for 30 s at t=0); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: finished, off by 99.1%
+  note: Kintecus matches the SBML within 0.1% (max 0.00049% of peak, worst species PROTEIN_P_GataC; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:1). Independent check of this deck: not available (the SciPy run of the deck did not finish in 15 min). Converter fix 2026-12-11: 134 species stay exactly 0 in the SBML (checked against the libRoadRunner reference, which includes the 14 events); fixed at 0 (variant +zeropinev) Kintecus -INT:1 runs to the end and matches (it was 99.1% off and a slow job). Before 2026-12-11: Integrator sweep 2026-12-09: DVODE Adams (-INT:4:1:10) stays within 0.0008% of the reference to t=19 of 300 (every other integrator ends 99% off) but is slow; in SLOW_JOBS.csv. Kintecus finishes but is off by 99.1% of peak (worst species mRNA_E_Gcm). Independent deck check not available (deck simulation over 180 s). Duration 300 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: finished, off by 99.1%; -INT:5: stalled (no new output row for 600 s (simulated time 0 of 300)). Time is read as Kintecus TIME in 63 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000236  Westermark2003_Pancreatic_GlycOsc_extended
   result: PASS   pack: BIOMD0000000236.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -1730,13 +1728,11 @@ BIOMD0000000245  Lei2001_Yeast_Aerobic_Metabolism
   note: Kintecus matches the SBML within 0.1% (max 0.00033% of peak, worst species s_glu). Duration 100 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000246  Vasalou2010_Pacemaker_Neuron_SCN
-  result: FAIL[2]   pack: BIOMD0000000246.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: 186%   (max |diff| / species peak)   status KINTECUS_FAILED_PARTIAL
-  run: -ig:mass -INT:1 -obeymaxint   0..300 (dynamics), sampling 0.3; 41 SBML reactions -> 65 Kintecus lines, 28 species
-  Kintecus runs: -INT:1: stalled (no output row for 30 s at t=0); -INT:5: reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 (deck before 11-01): finished, off by 186%; -INT:5 (deck before 11-01): reached the end time, but the output contains NaN
-  note: Kintecus did not finish within the time limit (-INT:1: stalled (no output row for 30 s at t=0); -INT:5: reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 (deck before 11-01): finished, off by 186%; -INT:5 (deck before 11-01): reached the end time, but the output contains NaN). Independent run of the deck: off by 186% (unconverted parts below). Not converted (1): reaction 'VIP_accumulation' not converted (rate term is 20654 characters (> 2153)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
-  NOT converted:
-    - reaction 'VIP_accumulation' not converted (rate term is 20654 characters (> 2153))
+  result: PASS   pack: BIOMD0000000246.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00038%   deck vs SBML: 5.2e-06%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint -LUA:RATES.LUA:EV   0..300 (release setting), sampling 0.3; 41 SBML reactions -> 66 Kintecus lines, 28 species
+  Kintecus runs: -INT:1 (2026-12-08b build): finished in 37 s, off by 0.00038%; -INT:1: stalled (no output row for 30 s at t=0); -INT:5: reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 (deck before 11-01): finished, off by 186%; -INT:5 (deck before 11-01): reached the end time, but the output contains NaN
+  note: Kintecus matches the SBML within 0.1% (max 0.00038% of peak, worst species P_CP; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:1). The SciPy run of the deck (Kintecus semantics): 5.2e-06% off. Converter fix 2026-12-11: the VIP_accumulation rate (20,654 characters, too long for a USER line) is now an S[LUA;1] line computed in RATES.LUA (variant +luarate). Two converter fixes made it finite: sqrt(I_Na^2) is written abs(I_Na) (it had been folded to I_Na, negative, raised to a fractional power), and products like C*(1/C + 0.16) are written 1 + 0.16*C (0*inf when C = 0). Before 2026-12-11: Kintecus did not finish within the time limit (-INT:1: stalled (no output row for 30 s at t=0); -INT:5: reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 (deck before 11-01): finished, off by 186%; -INT:5 (deck before 11-01): reached the end time, but the output contains NaN). Independent run of the deck: off by 186% (unconverted parts below). Not converted (1): reaction 'VIP_accumulation' not converted (rate term is 20654 characters (> 2153)) Duration 300 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000247  Ralser2007_Carbohydrate_Rerouting_ROS
   result: PASS   pack: BIOMD0000000247.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -2365,11 +2361,11 @@ BIOMD0000000335  Hockin2002_BloodCoagulation
   note: Kintecus matches the SBML within 0.1% (max 0.00047% of peak, worst species IXa_ATIII). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000336  Jones1994_BloodCoagulation
-  result: FAIL[2]   pack: BIOMD0000000336.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 100%   deck vs SBML: n/a%   (max |diff| / species peak)   status MISMATCH
-  run: -ig:mass -INT:5 -obeymaxint   0..10000 (dynamics), sampling 10; 20 SBML reactions -> 31 Kintecus lines, 20 species
-  Kintecus runs: -INT:1: too slow (projected 300 s at t=1050); -INT:5: finished, off by 100%; -INT:5:10:0: too slow (projected 304 s at t=940); -INT:1 (deck before 11-01): finished, off by 100%; -INT:5 (deck before 11-01): finished, off by 100%
-  note: Kintecus finishes but is off by 100% of peak (worst species I). Independent deck check not available (deck simulation over 180 s). Duration 10000 chosen from the dynamics (no curated SED-ML time course).
+  result: PASS[2]   pack: BIOMD0000000336.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 0.601%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint   0..10000 (SED-ML), sampling 10; 20 SBML reactions -> 31 Kintecus lines, 20 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 18 s, off by 0.601%; -INT:1: too slow (projected 300 s at t=1050); -INT:5: finished, off by 100%; -INT:5:10:0: too slow (projected 304 s at t=940); -INT:1 (deck before 11-01): finished, off by 100%; -INT:5 (deck before 11-01): finished, off by 100%
+  note: Kintecus matches the SBML within 4% (max 0.601% of peak, worst species X_VIIIa_IXa; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy run of the deck did not finish in 28 min). Reference fix 2026-12-11: the SBML parameter I (rate rule dI/dt = 2 k20 min(I - VIIIa_IXa, 0), I(0) = 0) runs off to -1e164; it only acts when I > VIIIa_IXa, which never happens, so no species depends on it. The old reference kept only I (every species fell under the 1e-12 x peak cut against 1e164), and Kintecus, which keeps I at 0, was scored 100% off. The reference now holds the 18 species; the pack is unchanged. Before 2026-12-11: Kintecus finishes but is off by 100% of peak (worst species I). Independent deck check not available (deck simulation over 180 s). Duration 10000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000337  Pfeiffer2001_ATP-ProducingPathways_CooperationCompetition
   result: PASS   pack: BIOMD0000000337.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -2626,11 +2622,11 @@ BIOMD0000000372  Tolic2000_InsulinGlucoseFeedback
   note: Kintecus matches the SBML within 0.1% (max 0.00046% of peak, worst species x3). Duration 1000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000373  Bertram2004_PancreaticBetaCell_modelB
-  result: FAIL[2]   pack: BIOMD0000000373.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 99.9%   deck vs SBML: 99.6%   (max |diff| / species peak)   status MISMATCH
+  result: PASS[2]   pack: BIOMD0000000373.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
+  Kintecus vs SBML: 99.6%   deck vs SBML: 99.6%   (max |diff| / species peak)   status PASS_REFERENCE_SPREAD
   run: -ig:mass -INT:1 -obeymaxint   0..700000 (SED-ML), sampling 700; 0 SBML reactions -> 28 Kintecus lines, 10 species
-  Kintecus runs: -INT:1: finished, off by 99.9%; -INT:5: finished, off by 99.9%; -INT:5:10:0: finished, off by 99.9%; -INT:1 (deck before 11-01): finished, off by 99.6%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 99.9%; -INT:1 (deck before 11-01): finished, off by 403%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
-  note: Reference-spread test 2026-12-09: misses narrowly: V is 64.7% off against a 63.4% scatter of libRoadRunner at rtol 1e-6..1e-12; all other species are within the scatter. Diagnosis 2026-12-09: the reference is not converged. libRoadRunner itself differs from it by 99.6% at rtol 1e-12 (bursting oscillator over many cycles: the phase depends on the tolerance), so no simulator can match it point by point. Kintecus finishes but is off by 99.9% of peak (worst species n). The deck itself is also off (99.6% in the independent run), so the conversion is the likely cause.
+  Kintecus runs: -INT:1, Accuracy 1e-10 (2026-12-08b build): finished in 56 s, off by 99.65% (within the libRoadRunner scatter); Accuracy 1e-9: 99.0%, 1e-11: 99.49% (both within it); -INT:1: finished, off by 99.9%; -INT:5: finished, off by 99.9%; -INT:5:10:0: finished, off by 99.9%; -INT:1 (deck before 11-01): finished, off by 99.6%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01): finished, off by 99.9%; -INT:1 (deck before 11-01): finished, off by 403%; -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0)
+  note: PASS (reference spread, 2026-12-11): bursting oscillator: the SBML reference is not converged (libRoadRunner itself, at rtol 1e-6 to 1e-12, differs from its own rtol 1e-10 reference by up to 105%). With Accuracy 1e-10 (was 1e-8) Kintecus passes because every species is within 4% of the reference or within that libRoadRunner scatter (Kintecus max 99.65%, worst n; V 60.0% against a 63.4% scatter); the slow metabolites g6p, fbp and adp agree to 0.44%. Accuracy 1e-9 and 1e-11 pass the same test. Before 2026-12-11: Reference-spread test 2026-12-09: misses narrowly: V is 64.7% off against a 63.4% scatter of libRoadRunner at rtol 1e-6..1e-12; all other species are within the scatter. Diagnosis 2026-12-09: the reference is not converged. libRoadRunner itself differs from it by 99.6% at rtol 1e-12 (bursting oscillator over many cycles: the phase depends on the tolerance), so no simulator can match it point by point. Kintecus finishes but is off by 99.9% of peak (worst species n). The deck itself is also off (99.6% in the independent run), so the conversion is the likely cause.
 ====================================================================================================
 BIOMD0000000374  Bertram1995_PancreaticBetaCell_CRAC
   result: PASS[2]   pack: BIOMD0000000374.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: NO
@@ -3949,12 +3945,11 @@ BIOMD0000000561  Martins2013 - True and apparent inhibition of amyloid fribril f
   note: Kintecus matches the SBML within 0.1% (max 9e-05% of peak, worst species Amyloid; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). The deck integrated by libRoadRunner (CVODE): 4.7e-07% off. Converter fix 2026-12-09: the model has no reactions or rate rules; its outputs are assignment rules of time only (fitted curve), now integrated as states with d/dt = the exact derivative of the formula (sympy) and the formula's value at t = 0. Before 2026-12-09: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000000562  Chaouiya2013 - EGF and TNFalpha mediated signalling pathway
-  pack: (none)   folder: (no pack)   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status NOT_CONVERTIBLE
-  note: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
-  NOT converted:
-    - no reactions or rate rules could be converted
-    - nothing convertible
+  result: PASS[1,2]   pack: BIOMD0000000562.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1   0..120 (dynamics), sampling 1; 0 SBML reactions -> 1 Kintecus lines, 30 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 2 s, off by 0%
+  note: Kintecus matches the independent Python evaluation of the logical network within 0.1% (max 0% of peak, worst species erk; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy deck checker does not run Lua scripts). Logical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (28 nodes, inputs egf and tnfa: 4 experiments; 3 steady states in all, matching CellNOpt's logic). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py). Before 2026-12-11: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000000563  Pritchard2014 - plant-microbe interaction
   result: PASS   pack: BIOMD0000000563.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4160,20 +4155,18 @@ BIOMD0000000591  Boehm2014 - isoform-specific dimerization of pSTAT5A and pSTAT5
   note: Kintecus matches the SBML within 0.1% (max 0.00043% of peak, worst species nucpApB). Time is read as Kintecus TIME in 3 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000592  Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional regulatory network
-  pack: (none)   folder: (no pack)   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status NOT_CONVERTIBLE
-  note: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
-  NOT converted:
-    - no reactions or rate rules could be converted
-    - nothing convertible
+  result: PASS[1,2]   pack: BIOMD0000000592.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1   0..960 (dynamics), sampling 1; 0 SBML reactions -> 1 Kintecus lines, 12 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 2 s, off by 0%
+  note: Kintecus matches the independent Python evaluation of the logical network within 0.1% (max 0% of peak, worst species TBET; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy deck checker does not run Lua scripts). Logical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (10 nodes, 5 external inputs: 32 experiments; 103 steady states in 9 patterns, the 9 stable states of the GINsim picture in the curation notes). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py). Before 2026-12-11: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000000593  Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional-signaling regulatory network
-  pack: (none)   folder: (no pack)   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status NOT_CONVERTIBLE
-  note: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
-  NOT converted:
-    - no reactions or rate rules could be converted
-    - nothing convertible
+  result: PASS[1,2]   pack: BIOMD0000000593.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1   0..1920 (dynamics), sampling 1; 0 SBML reactions -> 1 Kintecus lines, 20 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 2 s, off by 0%
+  note: Kintecus matches the independent Python evaluation of the logical network within 0.1% (max 0% of peak, worst species TBET; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy deck checker does not run Lua scripts). Logical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (18 nodes, 6 external inputs: 64 experiments; 302 steady states in 25 patterns, the 25 columns of the GINsim picture in the curation notes). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py). Before 2026-12-11: No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000000594  Capuani2015 - Binding of Cbl and Gbr2 to EGFR (Multisite Phosphorylation Model - MPM)
   result: PASS   pack: BIOMD0000000594.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4274,11 +4267,11 @@ BIOMD0000000607  PetelenzKuehn_osmoadaptation_fps1D1
   note: Kintecus matches the SBML within 0.1% (max 0.00046% of peak, worst species cin). Time is read as Kintecus TIME in 32 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000608  Palsson2013 - Fully-integrated immune response model (FIRM)
-  result: FAIL   pack: BIOMD0000000608.kintpack   folder: 2_deck_verified_kintecus_too_slow_or_differs   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: 4.3e-05%   (max |diff| / species peak)   status DECK_VERIFIED_KINTECUS_NUMERICS
-  run: -ig:mass -INT:1 -obeymaxint   0..100000 (dynamics), sampling 100; 140 SBML reactions -> 131 Kintecus lines, 54 species
-  Kintecus runs: -INT:1 on James's laptop 2026-12-10: STALLED, 2e-73% off (no new output row for 3600 s (simulated time 62758.8 of 100000); 89 min); -INT:1: too slow (projected 302 s at t=12600); -INT:5: too slow (projected 3337 s at t=300); -INT:5:10:0: too slow (projected 3337 s at t=300); -INT:1 on James's PC: projected 3600 s > cap 3600 s (at t=62758.8 of 100000)
-  note: Laptop run 2026-12-10 (-INT:1): STALLED, no new output row for 3600 s (simulated time 62758.8 of 100000). The deck reproduces the SBML to 4.3e-05% (independent SciPy run of the same deck), but Kintecus did not finish within the time limit: -INT:1: too slow (projected 302 s at t=12600); -INT:5: too slow (projected 3337 s at t=300); -INT:5:10:0: too slow (projected 3337 s at t=300); -INT:1 on James's PC: projected 3600 s > cap 3600 s (at t=62758.8 of 100000). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
+  result: PASS   pack: BIOMD0000000608.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00026%   deck vs SBML: 1.6e-05%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint   0..100000 (release setting), sampling 100; 140 SBML reactions -> 73 Kintecus lines, 54 species
+  Kintecus runs: -INT:1 (2026-12-08b build): finished in 7 s, off by 0.00026%; -INT:1 on James's laptop 2026-12-10: STALLED, 2e-73% off (no new output row for 3600 s (simulated time 62758.8 of 100000); 89 min); -INT:1: too slow (projected 302 s at t=12600); -INT:5: too slow (projected 3337 s at t=300); -INT:5:10:0: too slow (projected 3337 s at t=300); -INT:1 on James's PC: projected 3600 s > cap 3600 s (at t=62758.8 of 100000)
+  note: Kintecus matches the SBML within 0.1% (max 0.00026% of peak, worst species x_4; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:1). The SciPy run of the deck (Kintecus semantics): 1.6e-05% off. Converter fix 2026-12-11: 27 species stay exactly 0 in the SBML; fixed at 0 (variant +zeropin) Kintecus runs 0..100000 in 13 s (it had stalled at t = 62759 after 89 min on James's laptop). x_4 grows to 2.5e210 in the SBML too; kintcheck now reads Kintecus's 3-digit exponents written without the E (0.253420+211). Before 2026-12-11: Laptop run 2026-12-10 (-INT:1): STALLED, no new output row for 3600 s (simulated time 62758.8 of 100000). The deck reproduces the SBML to 4.3e-05% (independent SciPy run of the same deck), but Kintecus did not finish within the time limit: -INT:1: too slow (projected 302 s at t=12600); -INT:5: too slow (projected 3337 s at t=300); -INT:5:10:0: too slow (projected 3337 s at t=300); -INT:1 on James's PC: projected 3600 s > cap 3600 s (at t=62758.8 of 100000). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000609  Reddyhoff2015 - Acetaminophen metabolism and toxicity
   result: PASS   pack: BIOMD0000000609.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4295,11 +4288,11 @@ BIOMD0000000610  PetelenzKuehn_osmoadaptation_gpd1D
   note: Kintecus matches the SBML within 0.1% (max 0.0051% of peak, worst species F26DP) with native TIME on -INT:5 (2026-11-23e build): finished in 12801 s here with no time limit. Before 2026-11-24: Kintecus did not finish within the time limit (-INT:1: too slow (projected 304 s at t=3610); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): too slow (projected 466 s at t=645); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: projected 5987 s > cap 3600 s (at t=3610 of 30000)). The independent deck run also failed (All components of the initial state `y0` must be finite.). Duration 30000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: stalled (no new output row for 120 s (simulated time 3610 of 30000)); -INT:5: stopped at the 1-hour limit (simulated time 8515 of 30000); off by 0.0048% over the part that ran. Time is read as Kintecus TIME in 83 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000611  Nayak2015 - Blood Coagulation Network - Predicting the Effects of Various Therapies on Biomarkers
-  result: FAIL   pack: BIOMD0000000611.kintpack   folder: 2_deck_verified_kintecus_too_slow_or_differs   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 12889116%   deck vs SBML: 2.4e-07%   (max |diff| / species peak)   status DECK_VERIFIED_KINTECUS_NUMERICS
-  run: -ig:mass -INT:5 -obeymaxint   0..100000 (dynamics), sampling 100; 62 SBML reactions -> 86 Kintecus lines, 65 species
-  Kintecus runs: -INT:1: finished, off by 12899750%; -INT:5: finished, off by 12889116%
-  note: The deck reproduces the SBML to 2.4e-07% (independent SciPy run of the same deck), but Kintecus's output differs: -INT:1: finished, off by 12899750%; -INT:5: finished, off by 12889116%. The difference arises inside Kintecus (integration or evaluation). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
+  result: PASS   pack: BIOMD0000000611.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00049%   deck vs SBML: 4.9e-07%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint   0..100000 (release setting), sampling 100; 62 SBML reactions -> 71 Kintecus lines, 65 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 31 s, off by 0.00049%; -INT:1: finished, off by 12899750%; -INT:5: finished, off by 12889116%
+  note: Kintecus matches the SBML within 0.1% (max 0.00049% of peak, worst species TF_VIIa_Xa_TFPI; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). The SciPy run of the deck (Kintecus semantics): 4.9e-07% off. Converter fix 2026-12-11: 9 species stay exactly 0 in the SBML and feed each other autocatalytically; Kintecus raised them from 0 to 1E-55 and they took off (1.3e7% off). They are now fixed at 0 (variant +zeropin). Kintecus issue: repros/ZERO_FLOOR_SEEDS_0611. Before 2026-12-11: The deck reproduces the SBML to 2.4e-07% (independent SciPy run of the same deck), but Kintecus's output differs: -INT:1: finished, off by 12899750%; -INT:5: finished, off by 12889116%. The difference arises inside Kintecus (integration or evaluation). Duration 100000 chosen from the dynamics (no curated SED-ML time course).
 ====================================================================================================
 BIOMD0000000612  Proctor2016 - Circadian rhythm of PTH and the dynamics of signaling molecules on bone remodeling
   result: PASS[2]   pack: BIOMD0000000612.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4412,8 +4405,8 @@ BIOMD0000000627  Winter2017 - Brain Energy Metabolism with PPP
   result: FAIL[2]   pack: BIOMD0000000627.kintpack   folder: 3_off_partial_or_unverified   SUCCESS: NO   within 0.1%: NO
   Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status KINTECUS_FAILED_PARTIAL
   run: -ig:mass -INT:1 -obeymaxint   0..400 (SED-ML), sampling 0.4; 64 SBML reactions -> 197 Kintecus lines, 69 species
-  Kintecus runs: -INT:1 on James's laptop 2026-12-10: KINTECUS_FATAL (FATAL Error # 167; 1 min); -INT:1 (native TIME, 11-23e build): FATAL Error # 167 (underflows keep happening); -INT:5 (native TIME, 11-23e build): stalled (no new output row for 600 s (simulated time 0 of 400)); -INT:1 (TIME_ pseudo-species): too slow (projected 4171 s at t=0.96); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): too slow (projected 10007 s at t=0.4); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: projected 200012 s > cap 3600 s (at t=1.44 of 400)
-  note: Laptop run 2026-12-10 (-INT:1): KINTECUS_FATAL, FATAL Error # 167. Kintecus did not finish within the time limit (-INT:1: too slow (projected 4171 s at t=0.96); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): too slow (projected 10007 s at t=0.4); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: projected 200012 s > cap 3600 s (at t=1.44 of 400)). The independent deck run also failed (All components of the initial state `y0` must be finite.). Not converted (1): rate rule on compartment 'venous_balloon' (variable volume) not convertible Native TIME: -INT:1: FATAL Error # 167 (underflows keep happening); -INT:5: stalled (no new output row for 600 s (simulated time 0 of 400)). Time is read as Kintecus TIME in 46 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
+  Kintecus runs: -INT:1 (zero-pinned pack, 2026-12-11): 0% off to t = 55.7, projected 2372 s; -INT:1 on James's laptop 2026-12-10: KINTECUS_FATAL (FATAL Error # 167; 1 min); -INT:1 (native TIME, 11-23e build): FATAL Error # 167 (underflows keep happening); -INT:5 (native TIME, 11-23e build): stalled (no new output row for 600 s (simulated time 0 of 400)); -INT:1 (TIME_ pseudo-species): too slow (projected 4171 s at t=0.96); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): too slow (projected 10007 s at t=0.4); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: projected 200012 s > cap 3600 s (at t=1.44 of 400)
+  note: 2026-12-11 rebuild with 2 species that stay exactly 0 fixed at 0 (+zeropin): -INT:1 runs past t = 0 (FATAL #167 before) and is 0% off to t = 55.7, then too slow here (projected 2372 s); left for the laptop. Laptop run 2026-12-10 (-INT:1): KINTECUS_FATAL, FATAL Error # 167. Kintecus did not finish within the time limit (-INT:1: too slow (projected 4171 s at t=0.96); -INT:5: stalled (no output row for 30 s at t=0); -INT:5:10:0: stalled (no output row for 30 s at t=0); -INT:1 (deck before 11-01): too slow (projected 10007 s at t=0.4); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:1 on James's PC: projected 200012 s > cap 3600 s (at t=1.44 of 400)). The independent deck run also failed (All components of the initial state `y0` must be finite.). Not converted (1): rate rule on compartment 'venous_balloon' (variable volume) not convertible Native TIME: -INT:1: FATAL Error # 167 (underflows keep happening); -INT:5: stalled (no new output row for 600 s (simulated time 0 of 400)). Time is read as Kintecus TIME in 46 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
   NOT converted:
     - rate rule on compartment 'venous_balloon' (variable volume) not convertible
 ====================================================================================================
@@ -4683,11 +4676,11 @@ BIOMD0000000665  Fallon2000 - Interleukin-2 dynamics
   note: Kintecus matches the SBML within 0.1% (max 0.00035% of peak, worst species Rs_0).
 ====================================================================================================
 BIOMD0000000666  Pappalardo2016 - PI3K/AKT and MAPK Signaling Pathways in Melanoma Cancer
-  result: FAIL   pack: BIOMD0000000666.kintpack   folder: 2_deck_verified_kintecus_too_slow_or_differs   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: 99.2%   deck vs SBML: 1.2e-06%   (max |diff| / species peak)   status DECK_VERIFIED_KINTECUS_NUMERICS
-  run: -ig:mass -INT:1 -obeymaxint   0..180000 (SED-ML), sampling 180; 48 SBML reactions -> 49 Kintecus lines, 50 species
-  Kintecus runs: -INT:1: finished, off by 99.2%; -INT:5: too slow (projected 5005 s at t=360)
-  note: The deck reproduces the SBML to 1.2e-06% (independent SciPy run of the same deck), but Kintecus's output differs: -INT:1: finished, off by 99.2%; -INT:5: too slow (projected 5005 s at t=360). The difference arises inside Kintecus (integration or evaluation).
+  result: PASS   pack: BIOMD0000000666.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.0005%   deck vs SBML: 2.9e-06%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:1 -obeymaxint   0..180000 (release setting), sampling 180; 48 SBML reactions -> 49 Kintecus lines, 50 species
+  Kintecus runs: -INT:1 (2026-12-08b build): finished in 14 s, off by 0.0005%; -INT:1: finished, off by 99.2%; -INT:5: too slow (projected 5005 s at t=360)
+  note: Kintecus matches the SBML within 0.1% (max 0.0005% of peak, worst species species_14; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:1). The SciPy run of the deck (Kintecus semantics): 2.9e-06% off. Converter fix 2026-12-11: Dabrafenib (1.25e-10 M) catalyses a fast bRaf line; Kintecus lost its slow decay against that line's -r and +r and kept it constant (99.2% off). The 26 catalytic lines now carry the catalyst in the rate instead of on both sides (variant +catfold). Kintecus issue: repros/CATALYST_CANCEL_0666. Before 2026-12-11: The deck reproduces the SBML to 1.2e-06% (independent SciPy run of the same deck), but Kintecus's output differs: -INT:1: finished, off by 99.2%; -INT:5: too slow (projected 5005 s at t=360). The difference arises inside Kintecus (integration or evaluation).
 ====================================================================================================
 BIOMD0000000667  Hornberg2005 - MAPKsignalling
   result: PASS   pack: BIOMD0000000667.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -4732,14 +4725,11 @@ BIOMD0000000672  Brown1997 - Plasma Melatonin Levels
   note: Kintecus matches the SBML within 0.1% (max 0.00022% of peak, worst species p_H2). Time is read as Kintecus TIME in 1 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000000673  Lockwood2006 - Alzheimer's Disease PBPK model
-  pack:    folder: (no pack)   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status NOT_CONVERTIBLE
-  run:    0..1 (), sampling 0.01; 0 SBML reactions -> 0 Kintecus lines, 0 species
-  Kintecus runs: 
-  note: Diagnosis 2026-12-09: no time dependence: the model's 'time' is a constant parameter MODEL_TIME = 1 and every output is a formula of constants (a dose-response calculation, not a time course). No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
-  NOT converted:
-    - no reactions or rate rules could be converted
-    - nothing convertible
+  result: PASS[2]   pack: BIOMD0000000673.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 0.00041%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1   0..76 (SED-ML), sampling 1; 0 SBML reactions -> 1 Kintecus lines, 26 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 2 s, off by 0.00041%
+  note: Kintecus matches the libRoadRunner dose scan within 0.1% (max 0.00041% of peak, worst species p_Keq_P; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy deck checker does not run Lua scripts). Dose-response model 2026-12-11: no time course in the SBML (only assignment rules of constants), so it was not convertible. Now a dummy reaction dummyA ==> dummyB keeps Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan every second and calculates every assignment rule (static2kin.py). Before 2026-12-11: Diagnosis 2026-12-09: no time dependence: the model's 'time' is a constant parameter MODEL_TIME = 1 and every output is a formula of constants (a dose-response calculation, not a time course). No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000000674  Reyes-Palomares2012 - a combined model hepatic polyamine and sulfur aminoacid metabolism - version1
   result: PASS   pack: BIOMD0000000674.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
@@ -7083,14 +7073,11 @@ BIOMD0000001007  Zhang2007 - Mechanism of DNA damage response (Model1)
   note: Kintecus matches the SBML within 0.1% (max 0.0049% of peak, worst species MDM2cyt). Time is read as Kintecus TIME in 1 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
 ====================================================================================================
 BIOMD0000001008  Scaramellini1997 - Two-receptor:One-transducer (2R1T) model for analysis of interactions between agonists
-  pack:    folder: (no pack)   SUCCESS: NO   within 0.1%: NO
-  Kintecus vs SBML: n/a%   deck vs SBML: n/a%   (max |diff| / species peak)   status NOT_CONVERTIBLE
-  run:    0..1 (), sampling 0.0163934; 0 SBML reactions -> 0 Kintecus lines, 2 species
-  Kintecus runs: 
-  note: Diagnosis 2026-12-09: no time dependence: every output is a formula of constant agonist levels (a dose-response calculation, not a time course). No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
-  NOT converted:
-    - no reactions or rate rules could be converted
-    - nothing convertible
+  result: PASS[2]   pack: BIOMD0000001008.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES
+  Kintecus vs SBML: 5.5e-05%   deck vs SBML: n/a%   (max |diff| / species peak)   status PASS
+  run: -ig:mass -INT:5 -obeymaxint -LUA:DOSE.LUA:1   0..4004 (SED-ML), sampling 1; 0 SBML reactions -> 1 Kintecus lines, 9 species
+  Kintecus runs: -INT:5 (2026-12-08b build): finished in 2 s, off by 5.5e-05%
+  note: Kintecus matches the libRoadRunner dose scan within 0.1% (max 5.5e-05% of peak, worst species p_M_tot; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5). Independent check of this deck: not available (the SciPy deck checker does not run Lua scripts). Dose-response model 2026-12-11: no time course in the SBML (only assignment rules of constants), so it was not convertible. Now a dummy reaction dummyA ==> dummyB keeps Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan (4 x 1001 points) every second and calculates every assignment rule (static2kin.py). Before 2026-12-11: Diagnosis 2026-12-09: no time dependence: every output is a formula of constant agonist levels (a dose-response calculation, not a time course). No pack: no reactions or rate rules could be converted Not converted (2): no reactions or rate rules could be converted; nothing convertible
 ====================================================================================================
 BIOMD0000001009  Zhang2007 - Mechanism of DNA damage response (Model2)
   result: PASS   pack: BIOMD0000001009.kintpack   folder: 1_success_under_4pct   SUCCESS: YES   within 0.1%: YES

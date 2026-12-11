@@ -69,3 +69,7 @@ Run each with:  Kintecus -ig:mass -INT:1 -obeymaxint
 SLUA_RATES_20261208 (KINTECUS_ISSUES 39, build 2026-12-08b): S[LUA;n] rate constants from a Lua script (ex3_rates.lua);
    expected values in scipy_reference.csv; matches to 8.7e-05% of peak on -INT:1, -INT:2, -INT:4 and -INT:5.
 PRODUCTS_10 / PRODUCTS_11 (KINTECUS_ISSUES 40): A==>P1+...+P10 runs; with P11 Kintecus stops with FATAL #87.
+CATALYST_CANCEL_0666 (KINTECUS_ISSUES 43, build 2026-12-08b): three decks of the same chemistry; with the decay line first
+   the catalyst D never changes, with it last (or with D folded into the rate) D decays exactly. See its README.txt.
+ZERO_FLOOR_SEEDS_0611 (KINTECUS_ISSUES 44, build 2026-12-08b): A+E==>2E with E = 0 must stay at E = 0; Kintecus sets
+   E to 1E-55 after the first step and E takes off (-INT:5: E = 1 by t = 0.33 s). See its README.txt.

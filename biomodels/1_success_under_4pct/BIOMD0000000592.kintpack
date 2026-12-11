@@ -1,0 +1,532 @@
+{
+ "version": 3,
+ "created": "2026-12-11T04:57:16.807210+00:00",
+ "description": "Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional regulatory network\nBioModels BIOMD0000000592 (curated). SBML file: BIOMD0000000592_url.xml.\nSimulation: 0 to 960 time units (32 experiments x 30 synchronous updates; the output row at time k + 1 is state k), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1\nVerification against an independent Python evaluation of the SBML-qual transitions, same schedule (libRoadRunner cannot simulate SBML-qual): PASS, max |difference| = 0.00e+00 of species peak (worst: TBET; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua scripts).\nLogical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (10 nodes, 5 external inputs: 32 experiments; 103 steady states in 9 patterns, the 9 stable states of the GINsim picture in the curation notes). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py).\nLogical model (2026-12-11): the SBML-qual network (10 nodes, 10 transitions) has no kinetics. A dummy reaction dummyA ==> dummyB keeps Kintecus running, and LOGIC.LUA updates every node once per second (synchronous update). One experiment per combination of the external inputs (TH1e, TH2e, TREGe, TH17e, TFHe), the other nodes starting at 0. The model has 103 steady states in all (every one of the 2^10 states checked); the experiments reach 19 of them and 13 end in a cycle.\nSteady states (nodes in the order TBET, GATA3, FOXP3, RORGT, BCL6, TH1e, TH2e, TREGe, TH17e, TFHe): 0000000000; 0000100001; 0000100011; 0000101001; 0000101011; 0000110001; 0000110011; 0000111001; 0000111011; 0001000010; 0001000110; 0010000000; 0010000010; 0010000100; 0010000110; 0010100001; 0010100011; 0010100101; 0010100111; 0010101001; 0010101011; 0010101101; 0010101111; 0010110001; 0010110011; 0010110101; 0010110111; 0010111001; 0010111011; 0010111101; 0010111111; 0100000000; 0100000010; 0100001000; 0100001010; 0100010000; 0100010010; 0100011000; 0100011010; 0110000000; 0110000010; 0110000100; 0110000110; 0110001000; 0110001010; 0110001100; 0110001110; 0110010000; 0110010010; 0110010100; 0110010110; 0110011000; 0110011010; 0110011100; 0110011110; 1000000000; 1000000001; 1000000010; 1000000011; 1000001000; 1000001001; 1000001010; 1000001011; 1000010000; 1000010001; 1000010010; 1000010011; 1000011000; 1000011001; 1000011010; 1000011011; 1010000000; 1010000001; 1010000010; 1010000011; 1010000100; 1010000101; 1010000110; 1010000111; 1010001000; 1010001001; 1010001010; 1010001011; 1010001100; 1010001101; 1010001110; 1010001111; 1010010000; 1010010001; 1010010010; 1010010011; 1010010100; 1010010101; 1010010110; 1010010111; 1010011000; 1010011001; 1010011010; 1010011011; 1010011100; 1010011101; 1010011110; 1010011111\nlibRoadRunner cannot simulate SBML-qual models; the reference is an independent Python evaluation of the transitions with the same schedule.",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional regulatory network  (source file BIOMD0000000592_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Logical (SBML-qual) model: a dummy reaction keeps time moving; LOGIC.LUA updates the network",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "dummyA==>dummyB",
+     "dummy reaction (no effect on the nodes)"
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ]
+  },
+  "species": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "TBET",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TBET: level 0/1 (set by LOGIC.LUA) [TBET]",
+     ""
+    ],
+    [
+     "GATA3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node GATA3: level 0/1 (set by LOGIC.LUA) [GATA3]",
+     ""
+    ],
+    [
+     "FOXP3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node FOXP3: level 0/1 (set by LOGIC.LUA) [FOXP3]",
+     ""
+    ],
+    [
+     "RORGT",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node RORGT: level 0/1 (set by LOGIC.LUA) [RORGT]",
+     ""
+    ],
+    [
+     "BCL6",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node BCL6: level 0/1 (set by LOGIC.LUA) [BCL6]",
+     ""
+    ],
+    [
+     "TH1e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TH1e: level 0/1 (set by LOGIC.LUA) - external input [TH1e]",
+     ""
+    ],
+    [
+     "TH2e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TH2e: level 0/1 (set by LOGIC.LUA) - external input [TH2e]",
+     ""
+    ],
+    [
+     "TREGe",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TREGe: level 0/1 (set by LOGIC.LUA) - external input [TREGe]",
+     ""
+    ],
+    [
+     "TH17e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TH17e: level 0/1 (set by LOGIC.LUA) - external input [TH17e]",
+     ""
+    ],
+    [
+     "TFHe",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TFHe: level 0/1 (set by LOGIC.LUA) - external input [TFHe]",
+     ""
+    ],
+    [
+     "dummyA",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction: keeps the integrator running [__dummy__]",
+     ""
+    ],
+    [
+     "dummyB",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction product [__dummy__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ]
+  },
+  "parm": {
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "960",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ]
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "LOGIC.LUA",
+   "key": "O_LOGIC.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[[ LOGIC.LUA : Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional regulatory network (BIOMD0000000592), generated 2026-12-11."
+    ],
+    [
+     " A logical (Boolean) network from an SBML-qual file: every node is a species holding its level, 0 or 1."
+    ],
+    [
+     " Kintecus keeps time moving with a dummy reaction (dummyA ==> dummyB); this script (-LUA:LOGIC.LUA:1)"
+    ],
+    [
+     " is called every second and updates every node at once from the previous state (synchronous update)."
+    ],
+    [
+     " The run is 32 experiments, one for each combination of the external inputs"
+    ],
+    [
+     " (TH1e, TH2e, TREGe, TH17e, TFHe); each starts with all other nodes at 0 and lasts 30 updates. The call at"
+    ],
+    [
+     " t = k s sets state k, which shows in the output row at t = k + 1 s."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local STEPS = 30"
+    ],
+    [
+     "local NODES = { \"TBET\", \"GATA3\", \"FOXP3\", \"RORGT\", \"BCL6\", \"TH1e\", \"TH2e\", \"TREGe\", \"TH17e\", \"TFHe\" }"
+    ],
+    [
+     "local INPUTS = { \"TH1e\", \"TH2e\", \"TREGe\", \"TH17e\", \"TFHe\" }"
+    ],
+    [
+     "local L = {}                    -- the levels now, by node name"
+    ],
+    [
+     "local ix = {}"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function update()         -- one synchronous step: every node from the previous state"
+    ],
+    [
+     "  local N = {}"
+    ],
+    [
+     "  N[\"TBET\"] = (((L[\"TH1e\"] == 1) or (L[\"TBET\"] == 1)) and (not ((L[\"GATA3\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"GATA3\"] = (((L[\"TH2e\"] == 1) or (L[\"GATA3\"] == 1)) and (not ((L[\"TBET\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"FOXP3\"] = (((L[\"TREGe\"] == 1) or (L[\"FOXP3\"] == 1)) and (L[\"RORGT\"] == 0)) and 1 or 0"
+    ],
+    [
+     "  N[\"RORGT\"] = ((L[\"TH17e\"] == 1) and (not ((L[\"TBET\"] == 1) or (L[\"GATA3\"] == 1) or (L[\"FOXP3\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"BCL6\"] = ((L[\"TFHe\"] == 1) and (L[\"TBET\"] == 0)) and 1 or 0"
+    ],
+    [
+     "  N[\"TH1e\"] = (L[\"TH1e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"TH2e\"] = (L[\"TH2e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"TREGe\"] = (L[\"TREGe\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"TH17e\"] = (L[\"TH17e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"TFHe\"] = (L[\"TFHe\"] == 1) and 1 or 0"
+    ],
+    [
+     "  L = N"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function start(e)         -- experiment e (0, 1, ...): inputs from the bits of e, all else 0"
+    ],
+    [
+     "  for _, n in ipairs(NODES) do L[n] = 0 end"
+    ],
+    [
+     "  for j, n in ipairs(INPUTS) do"
+    ],
+    [
+     "    L[n] = (e // 2 ^ (#INPUTS - j)) % 2"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do"
+    ],
+    [
+     "    ix[j] = K.idx[n]"
+    ],
+    [
+     "    if not ix[j] then error('species ' .. n .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  local k = math.floor(K.time + 0.5)          -- state number to set"
+    ],
+    [
+     "  if k >= 960 then return 0 end"
+    ],
+    [
+     "  if k % STEPS == 0 then"
+    ],
+    [
+     "    start(k // STEPS)"
+    ],
+    [
+     "  else"
+    ],
+    [
+     "    if k == 1 then start(0) end               -- state 0 is the starting values"
+    ],
+    [
+     "    update()"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do K.conc[ix[j]] = L[n] end"
+    ],
+    [
+     "  return 1"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

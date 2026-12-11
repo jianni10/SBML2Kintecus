@@ -513,11 +513,11 @@ def main():
         K.LUA_EV = True
     if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
         K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
-    if ("zeropin" in vflags or os.environ.get("KIN_ZEROPIN") == "1") and rr is not None:
+    if ("zeropin" in vflags or "zeropinev" in vflags or os.environ.get("KIN_ZEROPIN") in ("1", "ev")) and rr is not None:
         import zeropin as _zp                # species that stay exactly 0 fixed at 0 (2026-12-10)
         zpath = os.path.join(out, f"{name}_zeropin.xml")
         os.makedirs(out, exist_ok=True)
-        zs = _zp.pin(mpath, zpath, init)
+        zs = _zp.pin(mpath, zpath, init, allow_events="zeropinev" in vflags or os.environ.get("KIN_ZEROPIN") == "ev")
         if zs:
             mpath = zpath
             rr, init = rr_load(mpath)
@@ -556,6 +556,12 @@ def main():
     title = conv.m.getName() or conv.m.getId() or name
     header = [f"{title}  (source file {os.path.basename(path)})", "Converted from SBML by sbml2kintpack.py"]
     model, species, parm = K.grids(conv, header, t_end, int(round(t_end / samp)), a.accuracy)
+    if "catfold" in vflags or os.environ.get("KIN_CATFOLD") == "1":   # catalysts folded into the rate (2026-12-11)
+        import catfold as _cf
+        nf = _cf.fold(model, species)
+        if nf:
+            notes.append(f"{nf} line(s) with a catalyst on both sides written with the catalyst folded into the rate "
+                         f"(Kintecus summation issue, repros/CATALYST_CANCEL_0666)")
     if conv.lua_rates and not conv.lua_events:
         # rate constants only (RATES.LUA): -LUA:RATES.LUA:EV (the script reports no events; Kintecus build 2026-12-08b)
         a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
