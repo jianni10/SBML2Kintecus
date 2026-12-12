@@ -4,8 +4,8 @@ Built 2026-11-13; updated 2026-11-24 (95 packs read Kintecus TIME) 2026-11-28 to
 (entries up to BIOMD0000001080, mirror dated June 2025).
 
 1072 curated models -> 1058 .kintpack files.
-SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1049 packs
-  (1020 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
+SUCCESS (Kintecus output under 4% of the original SBML; rule set 2026-10-30): 1050 packs
+  (1021 of them within 0.1%, the earlier rule; column within_0.1pct in the table).
 Packs shown to reproduce the SBML (SUCCESS, or folder 2 where an independent SciPy run of the deck matches
   within 0.1% but Kintecus is too slow or differs): 987.
 1072 entries (including every former #39/#999 pack) were rebuilt with the latest converter
@@ -15,8 +15,8 @@ START HERE: FINAL_RESULTS_TABLE.csv (open in Excel) or FINAL_RESULTS_TABLE.txt -
 match %, SUCCESS yes/no, and a note on why it failed or how far off it is.
 
 WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
-  1_success_under_4pct/                          1049  Kintecus output matches the SBML to under 4%
-  2_deck_verified_kintecus_too_slow_or_differs/     1  the deck reproduces the SBML (independent
+  1_success_under_4pct/                          1050  Kintecus output matches the SBML to under 4%
+  2_deck_verified_kintecus_too_slow_or_differs/     0  the deck reproduces the SBML (independent
                                                        check), but Kintecus is too slow, stops, or differs
   3_off_partial_or_unverified/                     8  off by 4% or more, too slow, parts not convertible,
                                                        or no SBML reference to check against
@@ -54,7 +54,7 @@ CHECKING THE PACKS ON YOUR OWN PC (RUN_ALL_CHECKS.bat)
      --stall 120 --cap 1800      more patience (seconds)            --tol 0.04                   threshold (4%)
      --switches "-ig:mass -INT:5:59:1e-20 -obeymaxint"  force other switches     --show  show Kintecus windows
   A full run of all packs takes hours (each stuck pack waits --stall seconds; slow ones up to --cap).
-  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1049 packs).
+  Start with  RUN_ALL_CHECKS.bat --folder 1_success  (about 1050 packs).
 
 FINISHING THE PACKS THAT RAN OUT OF TIME HERE (RUN_SLOW_JOBS.bat)
   SLOW_JOBS.csv lists every pack that ran out of time on all integrators tried here, with the integrator that
@@ -171,7 +171,7 @@ CONVERSION CONVENTIONS (also in each pack's description)
     reference by up to 99-110% there. Each counts as PASS (status PASS_REFERENCE_SPREAD) because every species is
     within 4% of the reference or within that libRoadRunner scatter; the slow variables agree to under 1%. 0373
     passes the same test with Accuracy 1e-10 (2026-12-11: V 60.0% against a 63.4% scatter; it missed at 1e-8).
-    Added 2026-12-11 (13 more SUCCESS, 1049 in all; libRoadRunner simulates 1,048 of the 1,072 entries):
+    Added 2026-12-11 (14 more SUCCESS, 1050 in all; libRoadRunner simulates 1,048 of the 1,072 entries):
     - Dose-response models 0673, 1008 (no time course, only assignment rules): a dummy reaction dummyA ==> dummyB keeps
       Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan every second and
       calculates every assignment rule; the output row at t = k + 1 is dose point k. Reference: the same scan by
@@ -192,11 +192,13 @@ CONVERSION CONVENTIONS (also in each pack's description)
       and g*(1/g + a) is written 1 + g*a in Lua rates (it was 0*inf at g = 0).
     - 0336: the reference now holds the 18 species; the SBML parameter I runs to -1e164 without affecting any of them.
     - 0373: Accuracy 1e-10, reference-spread PASS (above).
+    - 0137: -INT:5:10:0 (DASPK non-negativity enforcement off). After the insulin is removed the receptor
+      species decay toward 0; with enforcement on Kintecus crawled (projected 87 h); off, 440 s and 0.0002%.
     kintcheck.py reads Kintecus's 3-digit exponents written without the E (0.253420+211; KINTECUS_ISSUES 45).
     Marks (2026-12-10): every PASS/FAIL carries [1] when libRoadRunner fails on the SBML (cannot simulate it, or only at
     default tolerances), [2] when the SciPy run of the same deck cannot run or does not reproduce the SBML within 4%,
     [1,2] for both; COMPLETED[3] means Kintecus ran but there is nothing to compare. Counts (2026-12-11): PASS 917,
-    PASS[1] 8, PASS[2] 109, PASS[1,2] 15; FAIL[2] 6, FAIL[1,2] 3; no pack 14. Column 'result' in
+    PASS[1] 8, PASS[2] 110, PASS[1,2] 15; FAIL[2] 5, FAIL[1,2] 3; no pack 14. Column 'result' in
     FINAL_RESULTS_TABLE.csv / results_detail.csv; the note is at the bottom of each table and sheet.
     Laptop runs (James, 2026-12-10): -INT:1 at accuracy 1e-8 finishes 0469-0473, 0496, 0497 in 82-205 min and matches
     the SBML to 0.00046% (0496) and 0.0005% (0497), checked here against libRoadRunner over every output species; these

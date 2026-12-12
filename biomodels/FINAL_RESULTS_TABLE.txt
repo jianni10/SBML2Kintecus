@@ -72,14 +72,14 @@ changes over 0-10), so they count as 'runs, nothing changes'. A sweep of DVODE a
 63-65) on 0144, 0215, 0235, 0336, 0608, 0611, 0627, 0666 found no other pass; 0215 and 0235 are correct as far
 as they ran on -INT:4:1:23 and -INT:4:1:10 and are in SLOW_JOBS.csv with those switches.
 
-  SUCCESS (under 4%, or within the reference spread)  1049
-    of which within 0.1%                               1020
+  SUCCESS (under 4%, or within the reference spread)  1050
+    of which within 0.1%                               1021
   off by 4% or more                                     2
-  deck correct, Kintecus too slow / stops                1
+  deck correct, Kintecus too slow / stops                0
   Kintecus too slow / stops, deck not confirmed          6
   runs, SBML reference not simulable                     0
   runs, nothing changes to compare                      14
-  by mark (see the note at the bottom):  PASS 917, PASS[1] 8, PASS[2] 109, PASS[1,2] 15; FAIL[2] 6, FAIL[1,2] 3; NO PACK 14
+  by mark (see the note at the bottom):  PASS 917, PASS[1] 8, PASS[2] 110, PASS[1,2] 15; FAIL[2] 5, FAIL[1,2] 3; NO PACK 14
   no pack (nothing convertible / converter error)       14
   (of all packs, 17 have parts that could not be converted - listed in the notes)
   1072 entries were rebuilt with the latest converter (column built_with_latest_fixes); the rest keep their earlier build and result.
@@ -797,16 +797,23 @@ BIOMD0000000136  PASS[2]          Kintecus   0.0206%  deck  0.00034%  PASS
     'event_0000002' not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not
     converted (state-triggered (not a time >= t0 trigger)) ... Duration 300 chosen from the dynamics (no
     curated SED-ML time course).
-BIOMD0000000137  FAIL[2]          Kintecus        -%  deck  1.4e-05%  DECK_VERIFIED_KINTECUS_NUMERICS
+BIOMD0000000137  PASS[2]          Kintecus  0.00021%  deck        -%  PASS
     Sedaghat2002_InsulinSignalling_noFeedback
-    Lua events 2026-12-10: all events now converted (EVENTS.LUA, -LUA:EVENTS.LUA:EV); the deck with its Lua
-    events reproduces the SBML to 1.4e-05% (libRoadRunner run of the deck), and Kintecus -INT:5 is within
-    0.003% as far as it ran (t=115 of 100000 in 6 min), but is projected at about 87 h; -INT:1 and -INT:4
-    stall at t=0. In SLOW_JOBS.csv. Before 2026-12-10: Kintecus finishes but is off by 63.2% of peak (worst
-    species x6). The deck itself is also off (63.2% in the independent run), consistent with the unconverted
-    parts below. Not converted (2): event 'event_0000002' not converted (state-triggered (not a time >= t0
-    trigger)); event 'event_0000003' not converted (state-triggered (not a time >= t0 trigger)) Duration
-    100000 chosen from the dynamics (no curated SED-ML time course).
+    Kintecus matches the SBML within 0.1% (max 0.00021% of peak, worst species x2; Kintecus 2026-12-08b
+    build (md5 e93dddff...), -INT:5:10:0). Independent check of this deck: the SciPy deck checker does not
+    run Lua events; a libRoadRunner run of the deck with its events reproduces the SBML to 1.4e-05%
+    (2026-12-10). Integrator setting 2026-12-11: after the insulin is removed (t = 15) the receptor species
+    decay toward 0 (1e-15 to 1e-20 by t = 90). With DASPK's non-negativity enforcement on (the default)
+    Kintecus crawled there (projected 87 h); with it off (-INT:5:10:0) the whole run takes minutes and
+    matches libRoadRunner. Before 2026-12-11: Lua events 2026-12-10: all events now converted (EVENTS.LUA,
+    -LUA:EVENTS.LUA:EV); the deck with its Lua events reproduces the SBML to 1.4e-05% (libRoadRunner run of
+    the deck), and Kintecus -INT:5 is within 0.003% as far as it ran (t=115 of 100000 in 6 min), but is
+    projected at about 87 h; -INT:1 and -INT:4 stall at t=0. In SLOW_JOBS.csv. Before 2026-12-10: Kintecus
+    finishes but is off by 63.2% of peak (worst species x6). The deck itself is also off (63.2% in the
+    independent run), consistent with the unconverted parts below. Not converted (2): event 'event_0000002'
+    not converted (state-triggered (not a time >= t0 trigger)); event 'event_0000003' not converted (state-
+    triggered (not a time >= t0 trigger)) Duration 100000 chosen from the dynamics (no curated SED-ML time
+    course).
 BIOMD0000000138  PASS             Kintecus  0.00019%  deck  2.3e-05%  PASS
     Tabak2007_dopamine
     Kintecus matches the SBML within 0.1% (max 0.00019% of peak, worst species n). Duration 3000 chosen from
@@ -1215,16 +1222,21 @@ BIOMD0000000214  PASS             Kintecus  0.00047%  deck  1.7e-06%  PASS
     from the dynamics (no curated SED-ML time course).
 BIOMD0000000215  FAIL[2]          Kintecus        -%  deck        -%  KINTECUS_FAILED
     Schulz2009_Th1_differentiation
-    Laptop run 2026-12-10 (-INT:1): TOO_SLOW, projected 144010 s > cap 14400 s (at t=600 of 30000).
-    Integrator sweep 2026-12-09: DVODE (-INT:4, -INT:4:1:23) matches the reference exactly to t=570 of 30000
-    (-INT:5 gives NaN) but is slow; in SLOW_JOBS.csv. Kintecus did not finish within the time limit (-INT:1:
-    too slow (projected 911 s at t=330); -INT:5: reached the end time, but the output contains NaN;
-    -INT:5:10:0: reached the end time, but the output contains NaN; -INT:1 on James's PC: projected 40002 s
-    > cap 3600 s (at t=540 of 30000)). The independent deck run also failed (deck simulation over 180 s).
-    Duration 30000 chosen from the dynamics (no curated SED-ML time course). Native TIME: -INT:1: stalled
-    (no new output row for 120 s (simulated time 480 of 30000)); -INT:5: ran to the end, but the output
-    contains NaN or inf. Time is read as Kintecus TIME in 5 USER line(s) (needs the Kintecus 2026-11-23e
-    build (md5 88f7fe5e...) or later; earlier packs used a TIME_ pseudo-species).
+    Diagnosis 2026-12-11: not stiff (Jacobian eigenvalues 0.02-1.6 /time) but the SBML solution runs away:
+    the antigen switches off at t = 34 (Ag = 1 - t^10/(34^10 + t^10)) and Tbet/receptor feedback then grows
+    x2.4 every 50 time units, to 1e24 at t = 3000 and 1e229 at t = 30000. The 30000 duration was picked
+    automatically (no SED-ML); the % error is taken against the 1e229 peak, so the comparison says nothing
+    about the first 100 h, where the model is meant to be used. Laptop run 2026-12-10 (-INT:1): TOO_SLOW,
+    projected 144010 s > cap 14400 s (at t=600 of 30000). Integrator sweep 2026-12-09: DVODE (-INT:4,
+    -INT:4:1:23) matches the reference exactly to t=570 of 30000 (-INT:5 gives NaN) but is slow; in
+    SLOW_JOBS.csv. Kintecus did not finish within the time limit (-INT:1: too slow (projected 911 s at
+    t=330); -INT:5: reached the end time, but the output contains NaN; -INT:5:10:0: reached the end time,
+    but the output contains NaN; -INT:1 on James's PC: projected 40002 s > cap 3600 s (at t=540 of 30000)).
+    The independent deck run also failed (deck simulation over 180 s). Duration 30000 chosen from the
+    dynamics (no curated SED-ML time course). Native TIME: -INT:1: stalled (no new output row for 120 s
+    (simulated time 480 of 30000)); -INT:5: ran to the end, but the output contains NaN or inf. Time is read
+    as Kintecus TIME in 5 USER line(s) (needs the Kintecus 2026-11-23e build (md5 88f7fe5e...) or later;
+    earlier packs used a TIME_ pseudo-species).
 BIOMD0000000216  PASS             Kintecus  0.00035%  deck  1.3e-05%  PASS
     Hong2009_CircadianClock
     Kintecus matches the SBML within 0.1% (max 0.00035% of peak, worst species M). Duration 100 chosen from
@@ -2862,14 +2874,18 @@ BIOMD0000000540  PASS[1,2]        Kintecus     1.02%  deck     1.02%  PASS
     the dynamics (no curated SED-ML time course).
 BIOMD0000000541  FAIL[1,2]        Kintecus        -%  deck      100%  KINTECUS_FAILED
     Yugi2014 - Insulin induced signalling (PFKL phosphorylation) - model 2
-    Laptop run 2026-12-10 (-INT:5): TOO_SLOW, projected 14401 s > cap 14400 s (at t=602 of 3000). Kintecus
-    did not finish within the time limit (-INT:1: stalled (no output row for 30 s at t=602); -INT:5: too
-    slow (projected 349 s at t=86); -INT:1 (deck before 11-01): stalled (no output row for 30 s at t=920);
-    -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0 (deck before 11-01):
-    too slow (projected 362 s at t=83); -INT:1 (deck before 11-01): too slow (projected 25521 s at t=3);
-    -INT:5 (deck before 11-01): too slow (projected 1430 s at t=21); -INT:1 on James's PC: projected 3600 s
-    > cap 3600 s (at t=602 of 3000)). Independent run of the deck: off by 100%. Duration 3000 chosen from
-    the dynamics (no curated SED-ML time course).
+    Diagnosis 2026-12-11: the inputs are zero-order fluxes set by time events at t = 2..45 (fitted to 60 min
+    of data), some negative; after t = 45 they stay constant and drive metabolites linearly negative for
+    ever (s14 to -371, s5 crosses 0 at t = 601 and falls to -30). Kintecus matches to 0.0015% up to t = 602
+    and stalls where s5 crosses zero (-INT:5 and -INT:5:10:0 alike). The 3000 duration was picked
+    automatically (no SED-ML). Laptop run 2026-12-10 (-INT:5): TOO_SLOW, projected 14401 s > cap 14400 s (at
+    t=602 of 3000). Kintecus did not finish within the time limit (-INT:1: stalled (no output row for 30 s
+    at t=602); -INT:5: too slow (projected 349 s at t=86); -INT:1 (deck before 11-01): stalled (no output
+    row for 30 s at t=920); -INT:5 (deck before 11-01): stalled (no output row for 30 s at t=0); -INT:5:10:0
+    (deck before 11-01): too slow (projected 362 s at t=83); -INT:1 (deck before 11-01): too slow (projected
+    25521 s at t=3); -INT:5 (deck before 11-01): too slow (projected 1430 s at t=21); -INT:1 on James's PC:
+    projected 3600 s > cap 3600 s (at t=602 of 3000)). Independent run of the deck: off by 100%. Duration
+    3000 chosen from the dynamics (no curated SED-ML time course).
 BIOMD0000000542  PASS             Kintecus  0.00048%  deck  5.4e-07%  PASS
     Yuraszeck2010 - Vulnerabilities in the Tau Network in Tau Pathophysiology
     Kintecus matches the SBML within 0.1% (max 0.00048% of peak, worst species TauH4R).

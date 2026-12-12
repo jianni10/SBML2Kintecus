@@ -7,15 +7,15 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 |---|---|
 | Curated entries | 1,072 |
 | `.kintpack` files written | 1,058 |
-| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 5 bursting models) | **1049** |
-| … of which within 0.1% | 1020 |
-| Deck reproduces the SBML (independent check), Kintecus too slow | 1 |
+| **SUCCESS** — Kintecus within 4% of the SBML (or within libRoadRunner's own spread, 5 bursting models) | **1050** |
+| … of which within 0.1% | 1021 |
+| Deck reproduces the SBML (independent check), Kintecus too slow | 0 |
 | Off, partial, or no SBML reference to check against | 8 |
 | No pack (nothing convertible / converter error) | 14 |
 
-Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-11. libRoadRunner simulates 1,048 of the 1,072 entries; Kintecus now passes 1,049.
+Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-11. libRoadRunner simulates 1,048 of the 1,072 entries; Kintecus now passes 1,050.
 
-Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare. Breakdown: PASS 917, PASS[1] 8, PASS[2] 109, PASS[1,2] 15 · FAIL[2] 6, FAIL[1,2] 3 · no pack 14. See the `result` column and the note at the bottom of each table.
+Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare. Breakdown: PASS 917, PASS[1] 8, PASS[2] 110, PASS[1,2] 15 · FAIL[2] 5, FAIL[1,2] 3 · no pack 14. See the `result` column and the note at the bottom of each table.
 
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later
@@ -28,7 +28,7 @@ Kintecus `S[USER]` expression take those rate constants from a Lua script (`S[LU
 uses `delay()` (0024, 0025, 0034, 0154, 0155, 0196, 0841): each delayed rate is an `S[LUA;n]` line, and the Lua script
 keeps the solution at Kintecus's accepted steps and returns the delayed value by cubic interpolation.
 
-**Added 2026-12-11 (13 more SUCCESS, 1049 in all):**
+**Added 2026-12-11 (14 more SUCCESS, 1050 in all):**
 - *Dose-response models* (0673, 1008): no time course, only assignment rules. A dummy reaction `dummyA ==> dummyB`
   keeps Kintecus running and `DOSE.LUA` (`-LUA:DOSE.LUA:1`) sets the next dose of the SED-ML scan every second and
   calculates every assignment rule (`sbml2kintpack/static2kin.py`).
@@ -43,6 +43,8 @@ keeps the solution at Kintecus's accepted steps and returns the delayed value by
   (KINTECUS_ISSUES 43, `repros/CATALYST_CANCEL_0666`).
 - *Long Lua rate* (0246): `S[LUA;1]` after two converter fixes (`sqrt(x^2)` → `abs(x)`; `g*(1/g+a)` → `1+g*a`).
 - *Reference fixes* (0336: species only; 0373: Accuracy 1e-10, reference-spread PASS).
+- *Integrator setting* (0137): `-INT:5:10:0`, DASPK non-negativity enforcement off; species decaying toward 0 made it
+  crawl (projected 87 h), off it takes 440 s.
 
 **Added 2026-12-10 (17 more SUCCESS):**
 - *Variable volumes* (0429, 0570, 0856, 0338, 0339, 0342): a compartment whose size changes (rate rule, assignment
@@ -96,7 +98,7 @@ MAKE_KINTPACK.bat path\to\model.xml
 or `python sbml2kintpack.py model.xml --kintecus C:\Kintecus\Kintecus.exe`. Needs Python 3.8+ with
 `python-libsbml`, `libroadrunner`, `sympy`, `numpy`. For a BioModels entry the duration, sampling, switches,
 accuracy and deck variant of the verified pack are taken from `release_settings.csv`, so converting any of the
-1049 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
+1050 SUCCESS models from its original SBML gives the verified deck. Other SBML is converted the same way but is
 not verified — check the pack description's conversion notes and "NOT converted" list.
 
 ## Checking a Kintecus build
