@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Wodarz1999 CTL memory response HIV  (BIOMD0000000683, curated BioModels; source file BIOMD0000000683.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Degradation_of_w	
+0.01	0	0	w==>sink	
+#			Degradation_of_x	
+0.1	0	0	x==>sink	
+#			Degradation_of_y	
+0.2	0	0	y==>sink	
+#			Degradation_of_z	
+0.1	0	0	z==>sink	
+#			Differentiate_into_effectors	
+0.05	0	0	w+y==>z+y	
+#			Infection_of_x	
+1	0	0	x+y+S[USER;cSW1,cSW2:(1.5*cSW2+1.5*(1-cSW2)*(0.9958*cSW1+0.0042))]==>2y	
+#			Killed_by_CTL_effectors	
+1	0	0	y+z==>z	
+#			Production_of_x	
+1	0	0	source==>x	
+#			Proliferation_of_CTLp	
+0.1	0	0	w+x+y==>2w+x+y	
+END				

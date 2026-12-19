@@ -1,0 +1,85 @@
+#			Model Description SpreadSheet	
+#			Besozzi2012 - Oscillatory regimes in the Ras/cAMP/PKA pathway in S.cerevisiae  (BIOMD0000000478, curated BioModels; source file BIOMD0000000478_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R0	
+1	0	0	Cdc25+Ras2_GDP==>Ras2_GDP_Cdc25	
+#			R1	
+1	0	0	Ras2_GDP_Cdc25==>Cdc25+Ras2_GDP	
+#			R2	
+1.5	0	0	Ras2_GDP_Cdc25==>Ras2_Cdc25	
+#			R3	
+1500000	0	0	Ras2_Cdc25==>Ras2_GDP_Cdc25	
+#			R4	
+5000000	0	0	Ras2_Cdc25==>Ras2_GTP_Cdc25	
+#			R5	
+1	0	0	Ras2_GTP_Cdc25==>Ras2_Cdc25	
+#			R6	
+1	0	0	Ras2_GTP_Cdc25==>Cdc25+Ras2_GTP	
+#			R7	
+1	0	0	Cdc25+Ras2_GTP==>Ras2_GTP_Cdc25	
+#			R8	
+0.01	0	0	Ira2+Ras2_GTP==>Ras2_GTP_Ira2	
+#			R9	
+0.25	0	0	Ras2_GTP_Ira2==>Ira2+Ras2_GDP	
+#			R10	
+0.001	0	0	CYR1+Ras2_GTP==>Ras2_GTP_CYR1	
+#			R11	
+50.4	0	0	Ras2_GTP_CYR1==>Ras2_GTP_CYR1+cAMP	
+#			R12	
+0.001	0	0	Ira2+Ras2_GTP_CYR1==>CYR1+Ira2+Ras2_GDP	
+#			R13	
+1e-5	0	0	PKA+cAMP==>cAMP_PKA	
+#			R14	
+1e-5	0	0	cAMP+cAMP_PKA==>IIcAMP_PKA	
+#			R15	
+1e-5	0	0	IIcAMP_PKA+cAMP==>IIIcAMP_PKA	
+#			R16	
+1e-5	0	0	IIIcAMP_PKA+cAMP==>IVcAMP_PKA	
+#			R17	
+0.1	0	0	IVcAMP_PKA==>IIIcAMP_PKA+cAMP	
+#			R18	
+0.1	0	0	IIIcAMP_PKA==>IIcAMP_PKA+cAMP	
+#			R19	
+0.1	0	0	IIcAMP_PKA==>cAMP+cAMP_PKA	
+#			R20	
+0.1	0	0	cAMP_PKA==>PKA+cAMP	
+#			R21	
+1	0	0	IVcAMP_PKA==>2C+2R_2cAMP	
+#			R22	
+1	0	0	R_2cAMP==>R1+2cAMP	
+#			R23	
+0.75	0	0	C+R1==>R_C	
+#			R24	
+1	0	0	source+S[USER;cR_C:(0.5*cR_C*(cR_C-1))]==>PKA	
+#			R24 (consumes R_C)	
+1	0	0	R_C+S[USER;cR_C:(1*cR_C-1)]==>sink	
+#			R25	
+1e-6	0	0	C+Pde1==>C+Pde1f	
+#			R26	
+0.1	0	0	Pde1f+cAMP==>cAMP_Pde1f	
+#			R27	
+0.1	0	0	cAMP_Pde1f==>Pde1f+cAMP	
+#			R28	
+7.5	0	0	cAMP_Pde1f==>AMP+Pde1f	
+#			R29	
+0.4	0	0	Pde1f==>Pde1	
+#			R30	
+0.0001	0	0	Pde2+cAMP==>cAMP_Pde2	
+#			R31	
+1	0	0	cAMP_Pde2==>Pde2+cAMP	
+#			R32	
+1.7	0	0	cAMP_Pde2==>AMP+Pde2	
+#			R33	
+1	0	0	C+Cdc25==>C+Cdc25f	
+#			R34	
+40	0	0	Cdc25f==>Cdc25	
+#			R35	
+0.001	0	0	C+Ira2==>C+Ira2P	
+#			R36	
+1.25	0	0	Ira2P+Ras2_GTP==>Ras2_GTP_Ira2P	
+#			R37	
+2.5	0	0	Ras2_GTP_Ira2P==>Ira2P+Ras2_GDP	
+#			R38	
+10	0	0	Ira2P==>Ira2	
+END				

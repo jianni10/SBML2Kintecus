@@ -1,0 +1,35 @@
+#			Model Description SpreadSheet	
+#			Szymanska2009 - Mathematical modeling of heat shock protein synthesis in response to temperature change  (BIOMD0000000896, curated BioModels; source file Szymanska2009.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Hsp70_Substrate_Association	
+0.42	0	0	HSF+Hsp70==>Hsp70_HSF	
+#			Hsp70_Substrate_Dissociation	
+0.005	0	0	Hsp70_HSF==>HSF+Hsp70	
+#			Hsp70_S_Association	
+0.42	0	0	Hsp70+S1==>Hsp70_S	
+#			Hsp70_S_Dissociation	
+0.005	0	0	Hsp70_S==>Hsp70+S1	
+#			Trimer_Formation	
+0.023	0	0	HSF+HSF+HSF==>HSF_3	
+#			Trimer_Dissociation	
+0.00575	0	0	HSF_3+Hsp70==>2HSF+Hsp70_HSF	
+#			Hsp70_Synthesis	
+0.035	0	0	mRNA==>Hsp70	
+#			Hsp70_S_Substrate_Refolding	
+0.014	0	0	Hsp70_S==>Hsp70	
+#			Hsp70_Degradation	
+0.013	0	0	Hsp70==>sink	
+#			Hsp70_S_Formation	
+0.023	0	0	Hsp70_HSF+S1==>HSF+Hsp70_S	
+#			Hsp70_S_Substrate_Dissociation	
+0.00036	0	0	HSF+Hsp70_S==>Hsp70_HSF+S1	
+#			HSF_HSE_Association	
+0.035	0	0	HSE+HSF_3==>HSF_3_HSE	
+#			HSF_HSE_Dissociation	
+0.035	0	0	HSF_3_HSE==>HSE+HSF_3	
+#			mRNA_Transcription	
+0.035	0	0	HSF_3_HSE==>mRNA+HSF_3_HSE	
+#			Protein_Denaturation	
+1	0	0	source+S[USER;cSW1:(5.5*1.4^(5-5*cSW1)*(0.03-0.012/exp(5-5*cSW1)))]==>S1	
+END				

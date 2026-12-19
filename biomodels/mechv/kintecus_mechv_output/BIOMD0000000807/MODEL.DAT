@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Fassoni2019 - Oncogenesis encompassing mutations and genetic instability  (BIOMD0000000807, curated BioModels; source file model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			normal_cell_growth	
+0.01	0	0	source==>normalized_normal_cell_n	
+#			normal_cell_death	
+0.01	0	0	normalized_normal_cell_n==>sink	
+#			normal_cell_damage_A	
+0.034999999999999996	0	0	normalized_normal_cell_n+normalized_cancer_cell_a==>normalized_cancer_cell_a	
+#			pre_cancer_cell_logistic_growth	
+0.05	0	0	normalizedprecancercellg1==>2normalizedprecancercellg1	
+#			pre_cancer_cell_natural_death	
+0.01	0	0	normalizedprecancercellg1==>sink	
+#			pre_cancer_cell_death_tissue_repair_system	
+0.034999999999999996	0	0	normalizedprecancercellg1+normalized_normal_cell_n==>normalized_normal_cell_n	
+#			pre_cancer_cell_death_apoptosis	
+0.01	0	0	normalizedprecancercellg1==>sink	
+#			cancer_cell_natural_death	
+0.01	0	0	normalized_cancer_cell_a==>sink	
+#			cancer_cell_logistic_growth	
+1	0	0	normalized_cancer_cell_a+S[USER;cnormalized_cancer_cell_a:(0.05-0.5*cnormalized_cancer_cell_a)]==>2normalized_cancer_cell_a	
+#			cancer_cell_death_tissue_repair_system	
+0.034999999999999996	0	0	normalized_cancer_cell_a+normalized_normal_cell_n==>normalized_normal_cell_n	
+#			cancer_cell_death_apoptosis	
+0.006	0	0	normalized_cancer_cell_a==>sink	
+#			transition_to_cancer_cell	
+1	0	0	normalizedprecancercellg1+S[USER;cnormalizedprecancercellg1:(1e-5*cnormalizedprecancercellg1/(1*cnormalizedprecancercellg1+1e-5))]==>normalized_cancer_cell_a	
+END				

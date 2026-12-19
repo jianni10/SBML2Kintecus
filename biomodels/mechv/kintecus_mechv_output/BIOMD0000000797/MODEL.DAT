@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Hu2018 - Dynamics of tumor-CD4+-cytokine-host cells interactions with treatments  (BIOMD0000000797, curated BioModels; source file Hu2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	x_Tumor_Cells+S[USER;cx_Tumor_Cells:(0.514-5.2428e-10*cx_Tumor_Cells)]==>2x_Tumor_Cells	
+#			Tumor_Killing_Cytokine	
+1	0	0	x_Tumor_Cells+z_Cytokine+S[USER;cx_Tumor_Cells:(0.2/(1*cx_Tumor_Cells+100000))]==>z_Cytokine	
+#			Tumor_Competition_Normal_Cells	
+1.1e-10	0	0	x_Tumor_Cells+w_Healthy_Tissue==>w_Healthy_Tissue	
+#			CD4T_Production	
+1	0	0	x_Tumor_Cells+z_Cytokine+S[USER;cx_Tumor_Cells:(0.835/(cx_Tumor_Cells+1000))]==>y_CD4_T_Cells+x_Tumor_Cells+z_Cytokine	
+#			CD4T_Natural_Death	
+0.1	0	0	y_CD4_T_Cells==>sink	
+#			CD4T_Depletion	
+1e-7	0	0	y_CD4_T_Cells+x_Tumor_Cells==>x_Tumor_Cells	
+#			Cytokine_Production	
+1	0	0	x_Tumor_Cells+y_CD4_T_Cells+S[USER;cx_Tumor_Cells:(5.4/(cx_Tumor_Cells+1000))]==>z_Cytokine+x_Tumor_Cells+y_CD4_T_Cells	
+#			Cytokine_Decay	
+34	0	0	z_Cytokine==>sink	
+#			Normal_Tissue_Growth	
+1	0	0	w_Healthy_Tissue+S[USER;cw_Healthy_Tissue:(0.2822-2.822e-10*cw_Healthy_Tissue)]==>2w_Healthy_Tissue	
+#			Normal_Tissue_Competition_Tumor_Cells	
+5.8e-11	0	0	w_Healthy_Tissue+x_Tumor_Cells==>x_Tumor_Cells	
+END				

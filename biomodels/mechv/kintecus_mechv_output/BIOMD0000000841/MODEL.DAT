@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Dhawan2019 - Endogenous miRNA sponges mediate the generation of oscillatory dynamics for a non-coding RNA network  (source file Dhawan2019.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Sponge_Production_Basal	
+1	0	0	source==>C	
+#			miRNA_Production_Basal	
+1	0	0	source==>M1	
+#			TF_mRNA_Production_Basal	
+1	0	0	source==>F	
+#			Sponge_Degradation	
+0.01	0	0	C==>sink	
+#			miRNA_Degradation	
+1	0	0	M1==>sink	
+#			TF_mRNA_Degradation	
+0.1	0	0	F==>sink	
+#			Sponge_Inhibition_miRNA	
+10	0	0	C+M1==>sink	
+#			TF_mRNA_Inhibition_miRNA	
+0.1	0	0	F+M1==>sink	
+#			miRNA_Activation_Transcription_Factor (rate constant from the Lua script, S[LUA;1])	
+1	0	0	source+S[LUA;1]==>M1	
+#			TF_Protein_Degradation	
+0.1	0	0	P1==>sink	
+#			TF_Protein_Translation (rate constant from the Lua script, S[LUA;2])	
+1	0	0	source+S[LUA;2]==>P1	
+END				

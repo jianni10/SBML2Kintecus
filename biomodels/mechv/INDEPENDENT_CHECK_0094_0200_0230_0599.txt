@@ -1,0 +1,30 @@
+INDEPENDENT CHECK OF KINTECUS -MECHV (2026-12-15) - BIOMD0000000094, 0200, 0230, 0599
+Script: scripts/mechv_indep.py (Python with NumPy/SciPy and exact fractions; no Kintecus code). It reads each deck exactly
+as Kintecus ran it (kintecus_mechv_output/<ID>/MODEL.DAT) and Kintecus's report (VIEW.TXT). Species semantics follow
+-MECHV: every name in a reaction, including source and sink, is a species; S[...] and M[...] are not.
+
+CASES 2, 3, 4 (illegal irreversible loops). For every loop Kintecus printed: does the combination close (S x = 0, exact
+fractions), does every irreversible line in it run forward, and does it contain at least one irreversible line? Case 2
+prints only the lines ("all coefficients of the same sign"); for those the check is whether a closed loop with every
+listed line running forward exists (LP, x >= 1 on exactly those lines).
+
+            Kintecus loops printed (Case 2 / 3 / 4)   confirmed illegal   exact LP: irreversible lines on an illegal loop
+  0094        0 / 3 / 1                                 4 of 4              17 of 20 (Kintecus's loops use 14 of them)
+  0200        1 / 7 / 1                                 9 of 9              20 of 20 (15)
+  0230        2 / 6 / 1                                 9 of 9              15 of 26 (11)
+  0599        0 / 4 / 1                                 5 of 5              10 of 23 (10)
+Every irreversible line in Kintecus's loops is also on the exact LP's list. Kintecus prints example loops, not every
+loop, so the LP finds a few more lines in 0094, 0200 and 0230. No disagreement.
+
+CASE 1 (Wegscheider / rate-constant closure). For each cycle of reversible pairs Kintecus lists: the cycle coefficients
+v (S v = 0 on those pairs) and the closure error sum v*log10(kf/kr) (0 = consistent). Also the whole mechanism:
+ln(kf/kr) must lie in the row space of the reversible-pair stoichiometry.
+  0094  Kintecus: none.  Independent: consistent (5 cycles).                                  AGREE
+  0230  Kintecus: 3 cycles.  Independent: -0.915, -0.903, -0.891 decades (factor 8).          AGREE, real violation
+  0200  Kintecus: 5 cycles.  Independent: -0.0005 to +0.0005 decades (0.03-0.12%).            AGREE, at rounding level:
+        the published constants have 3 significant figures (e.g. 0.00365, 39.3, 727, 0.0676 with kr = 1e6)
+  0599  Kintecus: 2 cycles.  Independent: -8.9e-16 and +2.7e-15 decades: exact to machine     DISAGREE: Kintecus
+        precision. The constants were built to close (e.g. kf = 0.05492307692307692,           false positive
+        kr = 4.152823920265781e-7). Both cycles have kr = 8.5e-9 on two pairs, so the products of K around them are
+        large (about 1e12); a closure test on the difference of the products rather than their ratio or logarithm
+        would flag rounding noise here.

@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Ortega2013 - Interplay between secretases determines biphasic amyloid-beta level  (BIOMD0000000556, curated BioModels; source file BIOMD0000000556_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dAPP/dt term 1	
+1	0	0	source==>APP	
+#			rate rule dAPP/dt term 2	
+1	0	0	APP+S[USER;cAPP,cC99:(5.913978494623656/(5.376344086021505*cAPP+14.880952380952381*cC99+1))]==>sink	
+#			rate rule dAPP/dt term 3	
+1	0	0	APP+S[USER;cAPP:(0.09329268292682927/(0.6097560975609756*cAPP+1))]==>sink	
+#			rate rule dC83/dt term 1	
+1	0	0	APP+S[USER;cAPP,cC99:(5.913978494623656/(5.376344086021505*cAPP+14.880952380952381*cC99+1))]==>C83+APP	
+#			rate rule dC83/dt term 2	
+1	0	0	C99+S[USER;cAPP,cC99:(0.33184523809523814/(5.376344086021505*cAPP+14.880952380952381*cC99+1))]==>C83+C99	
+#			rate rule dC83/dt term 3	
+1	0	0	C83+S[USER;cC83,cC99:(0.5069444444444444/(0.034722222222222224*cC83+1.0928961748633879*cC99+1))]==>sink	
+#			rate rule dC99/dt term 1	
+1	0	0	APP+S[USER;cAPP:(0.09329268292682927/(0.6097560975609756*cAPP+1))]==>C99+APP	
+#			rate rule dC99/dt term 2	
+1	0	0	C99+S[USER;cC83,cC99:(1.8688524590163933/(0.034722222222222224*cC83+1.0928961748633879*cC99+1))]==>sink	
+#			rate rule dC99/dt term 3	
+1	0	0	C99+S[USER;cAPP,cC99:(0.33184523809523814/(5.376344086021505*cAPP+14.880952380952381*cC99+1))]==>sink	
+#			rate rule dAB/dt term 1	
+1	0	0	C99+S[USER;cC83,cC99:(1.8688524590163933/(0.034722222222222224*cC83+1.0928961748633879*cC99+1))]==>AB+C99	
+#			rate rule dp3/dt term 1	
+1	0	0	C83+S[USER;cC83,cC99:(0.5069444444444444/(0.034722222222222224*cC83+1.0928961748633879*cC99+1))]==>p3+C83	
+END				

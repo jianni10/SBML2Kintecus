@@ -1,0 +1,75 @@
+#			Model Description SpreadSheet	
+#			Li2008 - Caulobacter Cell Cycle  (source file Li2008.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			reaction	
+1	0	0	hctrA+S[USER;cCtrA:(0.073*cCtrA^2/(cCtrA^2+0.2025))]==>CtrA+hctrA	
+#			reaction_1	
+1	0	0	GcrA+hctrA+S[USER;cCtrA:(0.0013280000000000002/(cCtrA^2+0.16000000000000003))]==>CtrA+GcrA+hctrA	
+#			reaction_2	
+0.002	0	0	CtrA==>sink	
+#			reaction_3	
+1	0	0	CtrA+S[USER;cDivK_P_o:(0.15*(cDivK_P_o-0.1)^2/((cDivK_P_o-0.1)^2+0.30250000000000005))]==>sink	
+#			reaction_4	
+1	0	0	DnaA+S[USER;cCtrA:(0.0018000000000000002/(cCtrA^2+0.04000000000000001))]==>GcrA+DnaA	
+#			reaction_5	
+0.022	0	0	GcrA==>sink	
+#			reaction_6 term 1/2	
+1	0	0	source+S[USER;cCtrA,cGcrA:(0.00825*cCtrA^2/(cCtrA^2*cGcrA^2+0.25*cCtrA^2+0.09*cGcrA^2+0.0225))]==>DnaA	
+#			reaction_6 term 2/2 (consumes DnaA)	
+1	0	0	source+S[USER;cCtrA,cGcrA,chcori:((-1*0.004125*cCtrA^2*chcori/(cCtrA^2*cGcrA^2+0.25*cCtrA^2+0.09*cGcrA^2+0.0225)))]==>DnaA	
+#			reaction_7	
+0.007	0	0	DnaA==>sink	
+#			reaction_8	
+0.063	0	0	CtrA+hfts==>Fts+CtrA+hfts	
+#			reaction_9	
+0.035	0	0	Fts==>sink	
+#			reaction_10 term 1/2	
+1	0	0	source+S[USER;cZring:(0.8/(1.01-cZring))]==>Zring	
+#			reaction_10 term 2/2	
+1	0	0	Zring+S[USER;cZring:((-1*0.8/(1*cZring-1.01)))]==>sink	
+#			reaction_11	
+1	0	0	Zring+S[USER;cZring:(0.0001/(1*cZring+0.1))]==>sink	
+#			reaction_12	
+1	0	0	Zring+S[USER;cFts,cZring:(1.6209620215082206*cFts^4/(1*cZring+0.1))]==>sink	
+#			reaction_13	
+0.0054	0	0	CtrA==>DivK+CtrA	
+#			reaction_14 (shifted DivK_P_o)	
+1	0	0	source+S[USER;cDivK_P_o:((-1*0.0295*(cDivK_P_o-0.1)))]==>DivK_P_o	
+#			reaction_14	
+1	0	0	source+S[USER;cDivK_P_o:(0.0295*(cDivK_P_o-0.1))]==>DivK	
+#			reaction_15 term 1/2 (shifted DivK_P_o)	
+1	0	0	source+S[USER;cDivK:(0.5*cDivK)]==>DivK_P_o	
+#			reaction_15 term 1/2	
+0.5	0	0	DivK==>sink	
+#			reaction_15 term 2/2 (shifted DivK_P_o)	
+1	0	0	source+S[USER;cDivK,cZring:((-1*0.5*cDivK*cZring))]==>DivK_P_o	
+#			reaction_15 term 2/2	
+1	0	0	source+S[USER;cDivK,cZring:(0.5*cDivK*cZring)]==>DivK	
+#			reaction_16	
+0.002	0	0	DivK==>sink	
+#			reaction_17 (shifted DivK_P_o)	
+1	0	0	source+S[USER;cDivK:((-1*0.002*cDivK))]==>DivK_P_o	
+#			reaction_18	
+0.08	0	0	CtrA+hccrM==>I+CtrA+hccrM	
+#			reaction_19	
+0.04	0	0	I==>sink	
+#			reaction_20	
+0.072	0	0	I==>CcrM+I	
+#			reaction_21	
+0.07	0	0	CcrM==>sink	
+#			reaction_22	
+1	0	0	hcori+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink	
+#			reaction_23	
+1	0	0	hctrA+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink	
+#			reaction_24	
+1	0	0	hccrM+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink	
+#			reaction_25	
+1	0	0	hfts+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink	
+#			reaction_26	
+1	0	0	source+S[USER;cCtrA,cDnaA,cGcrA,chcori:(1.881676423158921*cDnaA^4*cGcrA^4/(624.9999999999999*cCtrA^4+7.716049382716051*cDnaA^4+24.386526444139612*cGcrA^4+5000*chcori+1))]==>Ini	
+#			reaction_27	
+1	0	0	source+S[USER;cElong,cp_Count:(0.006*cElong^4*cp_Count/(cElong^4+6.250000000000001e-6))]==>Elong	
+#			reaction_28	
+1	0	0	source+S[USER;cElong,cp_Count:(0.006*cElong^4*cp_Count/(cElong^4+6.250000000000001e-6))]==>DNA	
+END				

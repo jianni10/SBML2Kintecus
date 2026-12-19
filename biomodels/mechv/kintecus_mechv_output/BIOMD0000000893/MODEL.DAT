@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			GonzalezMiranda2013 - The effect of circadian oscillations on biochemical cell signaling by NF-?B  (BIOMD0000000893, curated BioModels; source file GonzalezMiranda2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			x_Formation term 1/2	
+1	0	0	source+S[USER;cz:(0.007/(cz+2e-5))]==>x	
+#			x_Formation term 2/2	
+1	0	0	x+S[USER;cz:(0.007/(cz+2e-5))]==>sink	
+#			x_Consumption	
+1	0	0	x+z+S[USER;cx:(954.5/(1*cx+0.029))]==>z	
+#			y_Formation	
+1	0	0	x+x==>y+2x	
+#			y_Consumption	
+1	0	0	y==>sink	
+#			z_Formation	
+1	0	0	y==>z+y	
+#			z_Consumption term 1/2	
+1	0	0	z+S[USER;cz:(0.035/(1*cz+2e-5))]==>sink	
+#			z_Consumption term 2/2	
+1	0	0	x+z+S[USER;cz:(0.035/(cz+2e-5))]==>2z+x	
+END				

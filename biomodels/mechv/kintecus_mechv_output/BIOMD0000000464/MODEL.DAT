@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Koo2013 - Shear stress induced calcium influx and eNOS activation - Model 1  (BIOMD0000000464, curated BioModels; source file BIOMD0000000464_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			re3 term 1/3	
+150	0	0	s4==>s3	
+#			re3 term 2/3	
+6000	0	0	s3==>s4	
+#			re3 term 3/3	
+0.05	0	0	s4+s3==>2s3	
+#			re5	
+1	0	0	source+S[USER;cs12:(0.004000606152447347*exp((-1*100*cs12))-26.404000606152444*exp((-1*0.015151515151515152*cs12))+26.4)]==>s6	
+#			re5 (consumes s7_o)	
+1	0	0	source+S[USER;cs12:(-0.004000606152447347*exp((-1*100*cs12))+26.404000606152444*exp((-1*0.015151515151515152*cs12))-26.4)]==>s7_o	
+#			re6	
+1	0	0	s6==>s8	
+#			re7 term 1/3	
+5e-11	0	0	s2+s2==>s3+s2	
+#			re7 term 2/3	
+1	0	0	s3+s3+S[USER;cs3:(2500/(300*cs3+1*(cs3+1e-30)^2+22500))]==>s2+s3	
+#			re7 term 3/3	
+1	0	0	s2+S[USER;cs6:(3.32*cs6^3/(1*cs6+200)^3)]==>s3	
+#			re8	
+1	0	0	s3+S[USER;cs3:(2380*cs3^3/(1*(cs3+1e-30)^4+20851360000))]==>s9	
+#			re9	
+1	0	0	s3+S[USER;cs3:(9165/(1*cs3+321))]==>s10	
+#			re10 (shifted s11_o)	
+-3000	0	0	source==>s11_o	
+#			re10	
+3000	0	0	source==>s3	
+#			re11 (shifted s13_o)	
+-1	0	0	source==>s13_o	
+#			re11	
+1	0	0	source==>s12	
+#			re12	
+1	0	0	s3+s3+S[USER;cs3:(815/(1*(cs3+1e-30)^2+6400))]==>s9+s3	
+END				

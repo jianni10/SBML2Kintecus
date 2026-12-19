@@ -1,0 +1,221 @@
+#			Model Description SpreadSheet	
+#			Bae2017 - Mathematical analysis of circadian disruption and metabolic re-entrainment of hepatic gluconeogenesis  (BIOMD0000001005, curated BioModels; source file Bae2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			CRH_Production	
+1	0	0	source+S[USER;cFGRN_HPA:(0.7965/(cFGRN_HPA+1.0577))]==>CRH	
+#			ACTH_Production term 1/2	
+1	0	0	CRH+S[USER;cFGRN_HPA:(0.6875/(cFGRN_HPA+1.0577))]==>ACTH+CRH	
+#			ACTH_Production term 2/2	
+1	0	0	CRH+Phpa+S[USER;cFGRN_HPA:(0.103125/(cFGRN_HPA+1.0577))]==>ACTH+CRH+Phpa	
+#			ACTH_Degradation	
+1	0	0	ACTH+S[USER;cACTH:(0.5129/(1*cACTH+0.3069))]==>sink	
+#			F_HPA__Production term 1/4	
+1.23624	0	0	ACTH==>F_HPA+ACTH	
+#			F_HPA__Production term 2/4	
+0.185436	0	0	ACTH+Phpa==>F_HPA+ACTH+Phpa	
+#			F_HPA__Production term 3/4	
+1	0	0	ACTH+EntF+S[USER;cEntF:(1.23624/(cEntF+1))]==>F_HPA+ACTH+EntF	
+#			F_HPA__Production term 4/4	
+1	0	0	ACTH+EntF+Phpa+S[USER;cEntF:(0.185436/(cEntF+1))]==>F_HPA+ACTH+EntF+Phpa	
+#			F_HPA__Degradation	
+1	0	0	F_HPA+S[USER;cF_HPA:(0.3618/(1*cF_HPA+0.4695))]==>sink	
+#			F__Cell term 1/2	
+4	0	0	F_HPA==>F_Cell+F_HPA	
+#			F__Cell term 2/2	
+4	0	0	F_Cell==>sink	
+#			PER_CRY_mRNA_Production_1 term 1/4	
+1	0	0	source+S[USER;cy3:(0.9/(103.39410636271847*cy3^8+1))]==>y1	
+#			PER_CRY_mRNA_Production_1 term 2/4	
+1	0	0	y7+S[USER;cy3:(9/(103.39410636271847*cy3^8+1))]==>y1+y7	
+#			PER_CRY_mRNA_Production_1 term 3/4	
+1	0	0	P1+S[USER;cy3:(0.108/(103.39410636271847*cy3^8+1))]==>y1+P1	
+#			PER_CRY_mRNA_Production_1 term 4/4	
+1	0	0	P1+y7+S[USER;cy3:(1.08/(103.39410636271847*cy3^8+1))]==>y1+P1+y7	
+#			PER_CRY_mRNA_Production_2	
+1	0	0	FGRN_Cell+S[USER;cy7:(9e-6/cy7)]==>y1+FGRN_Cell	
+#			PER_CRY_mRNA_Degradation	
+0.12	0	0	y1==>sink	
+#			PER_CRY_Cell_Translation	
+1	0	0	source+S[USER;cy1:(0.3*cy1^2)]==>y2	
+#			PER_CRY_Cell_Degradation	
+0.05	0	0	y2==>sink	
+#			PER_CRY__Cell_to_Nucleus	
+0.24	0	0	y2==>y3	
+#			PER_CRY__Nucleus_to_Cytoplasm	
+0.02	0	0	y3==>y2	
+#			PER_CRY_Nucleus_Degradation term 1/2	
+0.02	0	0	y3==>sink	
+#			PER_CRY_Nucleus_Degradation term 2/2	
+0.02	0	0	y3+SIRT1==>SIRT1	
+#			Bmal_mRNA_Production term 1/2	
+1	0	0	source+S[USER;cy3:(0.72*cy3^3/(cy3^3+10.077696000000001))]==>y4	
+#			Bmal_mRNA_Production term 2/2	
+1	0	0	PGC1aNact+S[USER;cy3:(0.216*cy3^3/(cy3^3+10.077696000000001))]==>y4+PGC1aNact	
+#			Bmal_mRNA_Degradation	
+0.75	0	0	y4==>sink	
+#			Bmal_Protein_Translation	
+0.24	0	0	y4==>y5+y4	
+#			Bmal_Translocation term 1/2	
+0.45	0	0	y5==>y6	
+#			Bmal_Translocation term 2/2	
+0.06	0	0	y6==>y5	
+#			Bmal_Clock_Association	
+1	0	0	y6==>y7	
+#			Bmal_Clock_Dissociation	
+0.1	0	0	y7==>y6	
+#			Bmal_Cell_Degradation	
+0.06	0	0	y5==>sink	
+#			Bmal_Nucleus_Degradation	
+0.12	0	0	y6==>sink	
+#			Bmal_Clock_Degradation	
+0.5	0	0	y7==>sink	
+#			CRH_Degradation term 1/2	
+1	0	0	CRH+S[USER;cCRH:(0.5084/(1*cCRH+1.9627))]==>sink	
+#			CRH_Degradation term 2/2	
+1	0	0	CRH+S[USER;cCRH,cSW1,TIME:(0.5084*(0.5+(-24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))+24*cSW1*floor(0.041666666666666664*TIME)+TIME-24*floor(0.041666666666666664*TIME)-6)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+6)+1e-300)))*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)+1e-300)))/(1*cCRH+1*(cCRH+1e-30)*(0.5+(-24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))+24*cSW1*floor(0.041666666666666664*TIME)+TIME-24*floor(0.041666666666666664*TIME)-6)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+6)+1e-300)))*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)+1e-300)))+1.9627*(0.5+(-24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))+24*cSW1*floor(0.041666666666666664*TIME)+TIME-24*floor(0.041666666666666664*TIME)-6)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+6)+1e-300)))*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)+1e-300)))+1.9627))]==>sink	
+#			NAD_Production	
+1	0	0	source+S[USER;cNAD:(1*(5-5*cNAD)/(3-cNAD))]==>NAD	
+#			NMN_to_NAD	
+1	0	0	NMN+S[USER;cNMN:(40/(1*cNMN+1))]==>NAD	
+#			NAD_Inhibition	
+1	0	0	NAD+feed3+S[USER;cNAD:(5/(1*cNAD+1))]==>feed3	
+#			NAD_to_NAM	
+1	0	0	NAD+S[USER;cNAD:(20/(1*cNAD+20))]==>NAM	
+#			NAM_to_NMN	
+1	0	0	NAM+NAMPT+S[USER;cNAM:(40/(1*cNAM+5))]==>NMN+NAMPT	
+#			EntF_Production	
+1	0	0	NAD+S[USER;cNAD:(5/(cNAD+2))]==>EntF+NAD	
+#			EntF_Degradation	
+1	0	0	EntF==>sink	
+#			SIRT1_Prod	
+1	0	0	NAD+S[USER;cSIRT1:(5*(5-cSIRT1)/(6-cSIRT1))]==>SIRT1+NAD	
+#			SIRT1_Degradation	
+1	0	0	SIRT1+S[USER;cSIRT1:(2/(1*cSIRT1+1))]==>sink	
+#			Bmal_Clock___Sirt1_Association term 1/2	
+20	0	0	y8==>SIRT1+y7	
+#			Bmal_Clock___Sirt1_Association term 2/2	
+10	0	0	SIRT1+y7==>y8	
+#			Bmal_Clock___Sirt1_Degradation	
+0.1	0	0	y8==>sink	
+#			NAMPT_Production	
+2	0	0	y8==>NAMPT+y8	
+#			NAMPT_Degradation	
+2	0	0	NAMPT==>sink	
+#			Feed_2 term 1/2	
+0.3333333333333333	0	0	feed2==>sink	
+#			Feed_2 term 2/2	
+1	0	0	source+S[USER;cSW1,TIME:(0.3333333333333333*(0.5+(-24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))+24*cSW1*floor(0.041666666666666664*TIME)+TIME-24*floor(0.041666666666666664*TIME)-6)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+6)+1e-300)))*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+18)+1e-300))))]==>feed2	
+#			Feed_3 term 1/2	
+0.3333333333333333	0	0	feed2==>feed3+feed2	
+#			Feed_3 term 2/2	
+0.3333333333333333	0	0	feed3==>sink	
+#			PGC1a_mRNA_Production term 1/2	
+0.002	0	0	source==>PGC1amRNA	
+#			PGC1a_mRNA_Production term 2/2	
+0.002	0	0	FOXO1==>PGC1amRNA+FOXO1	
+#			PGC1a_mRNA_Degradation	
+0.2	0	0	PGC1amRNA==>sink	
+#			PGC1a_Protein_Degraadation	
+3	0	0	PGC1a==>sink	
+#			PGC1a_Cell_to_Nucleus	
+2	0	0	PGC1a==>PGC1aN	
+#			PGC1a_Nucleus_to_Cell	
+0.2	0	0	PGC1aN==>PGC1a	
+#			PGC1aNactive_to_PGC1aN	
+0.5	0	0	PGC1aNact==>PGC1aN	
+#			PGC1aN_to_PGC1aNactive (consumes PGC1aN)	
+1	0	0	source+S[USER;cPGC1aNact,cSIRT1:((-1*0.1*cPGC1aNact*cSIRT1))]==>PGC1aN	
+#			PGCNactive_Degradation	
+0.8	0	0	PGC1aNact==>sink	
+#			FOXO1_Production	
+3	0	0	PGC1aNact==>FOXO1+PGC1aNact	
+#			FOXO1_Degradation	
+5	0	0	FOXO1==>sink	
+#			Pck1_G6pc_Degradation	
+3	0	0	PckG6p==>sink	
+#			PGC1a_Translation	
+3	0	0	PGC1amRNA==>PGC1a+PGC1amRNA	
+#			PGC1aNactivation term 1/2	
+0.1	0	0	PGC1aN==>PGC1aNact+PGC1aN	
+#			PGC1aNactivation term 2/2	
+0.1	0	0	PGC1aN+SIRT1==>PGC1aNact+PGC1aN+SIRT1	
+#			Phpa_0 term 1/2	
+4	0	0	P1==>Phpa+P1	
+#			Phpa_0 term 2/2	
+4	0	0	Phpa==>sink	
+#			MR_Production term 1/2	
+1	0	0	source+S[USER;cMR:(1*(0.493-0.34*cMR)/(1.66-cMR))]==>MR	
+#			MR_Production term 2/2	
+1	0	0	F_Cell+S[USER;cF_Cell,cMR:(1*(0.49842299999999995-0.34374*cMR)/(-cF_Cell*cMR+1.66*cF_Cell-0.5*cMR+0.83))]==>MR+F_Cell	
+#			GR_Production term 1/2	
+1	0	0	source+S[USER;cGR_Cell:(1*(2.1358-1.18*cGR_Cell)/(2.55-cGR_Cell))]==>GR_Cell	
+#			GR_Production term 2/2	
+1	0	0	F_Cell+S[USER;cF_Cell,cGR_Cell:(1*(32.037-17.7*cGR_Cell)/(-cF_Cell*cGR_Cell+2.55*cF_Cell-30*cGR_Cell+76.5))]==>GR_Cell+F_Cell	
+#			MR_Degradation	
+1	0	0	MR+S[USER;cMR:(0.7/(1*cMR+1.65))]==>sink	
+#			GR_Degradation	
+1	0	0	GR_Cell+S[USER;cGR_Cell:(1.52/(1*cGR_Cell+1.05))]==>sink	
+#			F_MR_Binding	
+3.29	0	0	MR+F_Cell==>FMR+F_Cell	
+#			F_GR_Binding	
+3.29	0	0	GR_Cell+F_Cell==>FGR_Cell+F_Cell	
+#			FMR_Translocation	
+1	0	0	FMR==>FMRN	
+#			FGR_Translocation	
+1	0	0	FGR_Cell==>FGRN_Cell	
+#			FMRN_Recycling	
+1	0	0	FMRN==>MR	
+#			FGRN_Recycling	
+1	0	0	FGRN_Cell==>GR_Cell	
+#			P_cyt_mRNA_Production term 1/8	
+0.61	0	0	source==>mRNAP	
+#			P_cyt_mRNA_Production term 2/8	
+0.61	0	0	PR==>mRNAP+PR	
+#			P_cyt_mRNA_Production term 3/8 (consumes mRNAP)	
+1	0	0	source+S[USER;cFGRN_Cell:((-1*0.488*cFGRN_Cell/(cFGRN_Cell+0.5)))]==>mRNAP	
+#			P_cyt_mRNA_Production term 4/8 (consumes mRNAP)	
+1	0	0	source+S[USER;cy6:((-1*0.183*cy6/(cy6+25)))]==>mRNAP	
+#			P_cyt_mRNA_Production term 5/8	
+1	0	0	FGRN_Cell+y6+S[USER;cFGRN_Cell,cy6:(0.1464/(cFGRN_Cell*cy6+25*cFGRN_Cell+0.5*cy6+12.5))]==>mRNAP+FGRN_Cell+y6	
+#			P_cyt_mRNA_Production term 6/8 (consumes mRNAP)	
+1	0	0	source+S[USER;cFGRN_Cell,cPR:((-1*0.488*cFGRN_Cell*cPR/(cFGRN_Cell+0.5)))]==>mRNAP	
+#			P_cyt_mRNA_Production term 7/8 (consumes mRNAP)	
+1	0	0	source+S[USER;cPR,cy6:((-1*0.183*cPR*cy6/(cy6+25)))]==>mRNAP	
+#			P_cyt_mRNA_Production term 8/8	
+1	0	0	FGRN_Cell+PR+y6+S[USER;cFGRN_Cell,cy6:(0.1464/(cFGRN_Cell*cy6+25*cFGRN_Cell+0.5*cy6+12.5))]==>mRNAP+FGRN_Cell+PR+y6	
+#			P_cyt_mRNA_Degradation	
+0.19	0	0	mRNAP==>sink	
+#			P_cyt_Translation	
+0.29	0	0	mRNAP==>P1+mRNAP	
+#			P_cyt_Degradation	
+1.06	0	0	P1==>sink	
+#			P_cyt_Receptor_mRNA_Production term 1/2	
+0.61	0	0	source==>mRNARP	
+#			P_cyt_Receptor_mRNA_Production term 2/2 (consumes mRNARP)	
+1	0	0	source+S[USER;cFMRN:((-1*0.488*cFMRN/(cFMRN+0.5)))]==>mRNARP	
+#			P_cyt_Receptor_mRNA_Degradation	
+0.19	0	0	mRNARP==>sink	
+#			P_cyt_Receptor_Translation	
+1.11	0	0	mRNARP==>Rp+mRNARP	
+#			P_cyt_Receptor_Degradation	
+0.26	0	0	Rp==>sink	
+#			P_R_Binding	
+0.14	0	0	Rp+P1==>PR+P1	
+#			GR_Degradation_copy	
+1	0	0	GR_HPA+S[USER;cGR_HPA:(1.52/(1*cGR_HPA+1.05))]==>sink	
+#			GR_Production_copy term 1/2	
+1	0	0	source+S[USER;cGR_HPA:(1*(2.1358-1.18*cGR_HPA)/(2.55-cGR_HPA))]==>GR_HPA	
+#			GR_Production_copy term 2/2	
+1	0	0	F_HPA+S[USER;cF_HPA,cGR_HPA:(1*(32.037-17.7*cGR_HPA)/(-cF_HPA*cGR_HPA+2.55*cF_HPA-30*cGR_HPA+76.5))]==>GR_HPA+F_HPA	
+#			F_GR_Binding_copy	
+3.29	0	0	GR_HPA+F_HPA==>FGR_HPA+F_HPA	
+#			FGR_Translocation_copy	
+1	0	0	FGR_HPA==>FGRN_HPA	
+#			FGRN_Recycling_copy	
+1	0	0	FGRN_HPA==>GR_HPA	
+#			PR_Degradation	
+1.3	0	0	PR==>sink	
+#			PckG6p_Production	
+1	0	0	FGRN_Cell+FOXO1+S[USER;cy3:(70/(1*cy3^8+1))]==>PckG6p+FGRN_Cell+FOXO1	
+END				

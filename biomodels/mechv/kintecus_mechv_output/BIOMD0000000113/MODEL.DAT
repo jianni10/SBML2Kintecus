@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Dupont1992_Ca_dpt_protein_phospho  (BIOMD0000000113, curated BioModels; source file BIOMD0000000113_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R0	
+1	0	0	source==>Z	
+#			R1	
+2.7	0	0	source==>Z	
+#			R2	
+1	0	0	Z+S[USER;cZ:(65*cZ/(1*(cZ+1e-30)^2+1))]==>Y	
+#			R3	
+1	0	0	Y+S[USER;cY,cZ:(500*cY*cZ^4/(1*cZ^4*(cY+1e-30)^2+4*cZ^4+0.6561*(cY+1e-30)^2+2.6244))]==>Z	
+#			Rf	
+1	0	0	Y==>Z	
+#			R_eff	
+10	0	0	Z==>sink	
+#			Protein_Phosphorylation term 1/2	
+1	0	0	source+S[USER;cW_star,cZ:(20*cZ*(1-cW_star)/(-cW_star*cZ-2.5*cW_star+1.01*cZ+2.525))]==>W_star	
+#			Protein_Phosphorylation term 2/2	
+1	0	0	W_star+S[USER;cW_star:(2.5/(1*cW_star+0.01))]==>sink	
+END				

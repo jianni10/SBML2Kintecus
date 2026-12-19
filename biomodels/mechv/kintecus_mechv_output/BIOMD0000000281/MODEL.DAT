@@ -1,0 +1,53 @@
+#			Model Description SpreadSheet	
+#			Chance1960_Glycolysis_Respiration  (BIOMD0000000281, curated BioModels; source file BIOMD0000000281_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			r_1	
+3000	0	0	ENZ+GLU==>ENG	
+#			r_2	
+10000	0	0	ENG+TP1==>ADP+ENZ+GLP	
+#			r_3	
+40000	0	0	ETZ+GLP==>ETG	
+#			r_4	
+40000	0	0	ETG+TP1==>ADP+ETZ+GPP	
+#			r_5	
+0.09999999999999999	0	0	GPP==>DHA+GAP	
+#			r_6	
+2000	0	0	DHA+DPH==>AGP+DPN	
+#			r_7	
+80	0	0	AGP+DPN==>DHA+DPH	
+#			r_8	
+600000	0	0	GAP+MOD==>DPH+MOB	
+#			r_9	
+400	0	0	MOB+PID==>DGA+MOX	
+#			r_10	
+6000	0	0	DPN+MOX==>MOD	
+#			r_11	
+10000	0	0	ADP+DGA==>PGA+TP1	
+#			r_12	
+5000	0	0	ADP+PGA==>PYR+TP1	
+#			r_13	
+500	0	0	DPH+PYR==>DPN+LAC	
+#			r_14	
+10	0	0	DPN+LAC==>DPH+PYR	
+#			r_15	
+1	0	0	PYR+S[USER;cDIN:(20*cDIN)]==>4DIH	
+#			r_15 (consumes DIN)	
+1	0	0	DIN+S[USER;cPYR:(80*cPYR)]==>sink	
+#			r_16	
+1	0	0	DIH+OXY+S[USER;cXI:(7500000*cXI)]==>DIN+3XSI	
+#			r_16 (consumes XI)	
+1	0	0	XI+S[USER;cDIH,cOXY:(22500000*cDIH*cOXY)]==>sink	
+#			r_17	
+400	0	0	PID+XSI==>XSP	
+#			r_18	
+15000	0	0	ADP+XSP==>TP2+XI	
+#			r_19	
+1	0	0	XSI+S[USER;cDBP:(120*cDBP)]==>XI	
+#			r_20	
+1	0	0	TP2+S[USER;cDBP:(4*cDBP)]==>TP1	
+#			r_21	
+3000	0	0	PUE+TP1==>PPP	
+#			r_22	
+2	0	0	PPP==>ADP+PID+PUE	
+END				

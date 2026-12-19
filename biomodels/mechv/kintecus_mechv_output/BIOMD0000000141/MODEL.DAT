@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Izhikevich2004_SpikingNeurons_Class1Excitable  (BIOMD0000000141, curated BioModels; source file BIOMD0000000141_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dv/dt term 1 (shifted p_v_o)	
+1	0	0	source+S[USER;cSW1,TIME:(-0.075*cSW1*TIME+2.25*cSW1+0.075*TIME+105.75)]==>p_v_o	
+#			rate rule dv/dt term 2 (shifted p_v_o)	
+1	0	0	source+S[USER;cp_u:((-1*cp_u))]==>p_v_o	
+#			rate rule dv/dt term 3 (shifted p_v_o)	
+1	0	0	source+S[USER;cp_v_o:(4.1*(cp_v_o-200))]==>p_v_o	
+#			rate rule dv/dt term 4 (shifted p_v_o)	
+1	0	0	source+S[USER;cp_v_o:(0.04*(cp_v_o-200)^2)]==>p_v_o	
+#			rate rule du/dt term 1	
+0.02	0	0	p_u==>sink	
+#			rate rule du/dt term 2 (consumes p_u)	
+1	0	0	source+S[USER;cp_v_o:((-1*0.002*(cp_v_o-200)))]==>p_u	
+END				

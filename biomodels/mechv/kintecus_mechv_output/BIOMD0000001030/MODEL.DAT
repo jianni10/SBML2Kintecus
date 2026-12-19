@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Sontag2017 - Dynamic model of immune responses to antigen presentation by tumor or pathogen  (BIOMD0000001030, curated BioModels; source file Sontag2017.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			regulatory_production	
+1	0	0	source+S[USER;cSW1,TIME:(1*cSW1*(TIME-99)-1*cSW1+1)]==>Regulatory_cells	
+#			regulatory_consumption	
+1	0	0	Regulatory_cells==>sink	
+#			effector_production	
+1	0	0	source+S[USER;cRegulatory_cells,cSW1,TIME:(1*(cSW1*(TIME-99)-1*cSW1+1)/cRegulatory_cells)]==>Effector_cells	
+#			effector_consumption	
+1	0	0	Effector_cells==>sink	
+END				

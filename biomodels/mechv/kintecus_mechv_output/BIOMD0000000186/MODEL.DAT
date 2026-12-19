@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Ibrahim2008 - Mitotic Spindle Assembly Checkpoint - Dissociation variant  (BIOMD0000000186, curated BioModels; source file BIOMD0000000186_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1 term 1/2	
+0.2	0	0	Mad1_CMad2_OMad2==>Mad1_CMad2+OMad2	
+#			R1 term 2/2	
+1	0	0	Mad1_CMad2+OMad2+S[USER;cp_u:(200000*cp_u)]==>Mad1_CMad2_OMad2	
+#			R2	
+1	0	0	Cdc20+Mad1_CMad2_OMad2+S[USER;cp_u:(100000000*cp_u)]==>Cdc20_CMad2+Mad1_CMad2	
+#			R3	
+0.01	0	0	Cdc20_CMad2==>Cdc20+OMad2	
+#			R4 term 1/2	
+0.02	0	0	MCC==>Bub3_BubR1+Cdc20_CMad2	
+#			R4 term 2/2	
+1	0	0	Bub3_BubR1+Cdc20_CMad2+S[USER;cp_u:(10000000*cp_u)]==>MCC	
+#			R5 term 1/2	
+0.2	0	0	Bub3_BubR1_Cdc20==>Bub3_BubR1+Cdc20	
+#			R5 term 2/2	
+1	0	0	Bub3_BubR1+Cdc20+S[USER;cp_u:(10000*cp_u)]==>Bub3_BubR1_Cdc20	
+#			R6	
+1000	0	0	Cdc20+OMad2==>Cdc20_CMad2	
+#			R7	
+1	0	0	APC+MCC+S[USER;cp_u:(100000000*cp_u)]==>MCC_APC	
+#			R7a	
+1	0	0	MCC_APC+S[USER;cp_u_prime:(0.08*cp_u_prime)]==>APC+MCC	
+#			R8 term 1/2	
+0.08	0	0	APC_Cdc20==>APC+Cdc20	
+#			R8 term 2/2	
+5000000	0	0	APC+Cdc20==>APC_Cdc20	
+END				

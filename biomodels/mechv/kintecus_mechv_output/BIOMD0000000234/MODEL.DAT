@@ -1,0 +1,11 @@
+#			Model Description SpreadSheet	
+#			Tham2008 - PDmodel, Tumour shrinkage by gemcitabine and carboplatin  (BIOMD0000000234, curated BioModels; source file GemcitabineCorrected.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dCe/dt term 1	
+0.09037120998173989	0	0	p_Ce==>sink	
+#			rate rule dTumorSize/dt term 1	
+1	0	0	source+S[USER;cp_TumorSize:(cp_TumorSize*(0.3055045871559633-0.04587155963302752*cp_TumorSize))]==>p_TumorSize	
+#			rate rule dTumorSize/dt term 2	
+1	0	0	p_TumorSize+S[USER;cp_Ce:(0.3055045871559633*cp_Ce/(cp_Ce+10600))]==>sink	
+END				

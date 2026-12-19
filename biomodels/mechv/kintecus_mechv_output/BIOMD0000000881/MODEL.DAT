@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Kogan2013 - A mathematical model for the immunotherapeutic control of the TH1 TH2 imbalance in melanoma  (BIOMD0000000881, curated BioModels; source file Kogan2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Th1_Recruitment	
+1	0	0	source+S[USER;cI:(350/(cI+0.35))]==>T_1	
+#			Th1_Elimination	
+0.001	0	0	T_1==>sink	
+#			Th2_Recruitment	
+1	0	0	source+S[USER;cG:(180/(cG+0.18))]==>T_2	
+#			Th2_Elimination	
+0.001	0	0	T_2==>sink	
+#			IFN_gamma_Production_NK_CTL	
+0.016	0	0	source==>G	
+#			IFN_gamma_Production_Th2 term 1/2	
+5.899999999999999e-8	0	0	T_1==>G+T_1	
+#			IFN_gamma_Production_Th2 term 2/2	
+1	0	0	T_1+S[USER;cI:(5.33e-9/(cI+0.13))]==>G+T_1	
+#			IFN_gamma_Elimination	
+0.6	0	0	G==>sink	
+#			IL_10_Production_DC term 1/2	
+0.06	0	0	source==>I	
+#			IL_10_Production_DC term 2/2	
+1	0	0	source+S[USER;cG:(0.011000000000000001/(cG+0.025))]==>I	
+#			IL_10_Production_Th1	
+1e-7	0	0	T_2==>I+T_2	
+#			IL_10_Elimination	
+0.36	0	0	I==>sink	
+END				

@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Abernathy2016 - glioblastoma treatment  (BIOMD0000000757, curated BioModels; source file Abernathy2016.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	Tumor+S[USER;cTumor:(0.001-1.0000000000000001e-11*cTumor)]==>2Tumor	
+#			tumor_transformation	
+1	0	0	CancerStemCell+Tumor+S[USER;cTumor:(6e-10-6.0000000000000004e-18*cTumor)]==>2Tumor	
+#			tumor_killing term 1/2	
+1	0	0	Tumor+CytotoxicTcell+MHC1+S[USER;cMHC1,cTumor:(0.08279999999999998/(1*cMHC1*(cTumor+1e-30)+500000000*cMHC1+10000*cTumor+5000000000000))]==>CytotoxicTcell+MHC1	
+#			tumor_killing term 2/2	
+1	0	0	Tumor+CytotoxicTcell+MHC1+S[USER;cMHC1,cTGFb,cTumor:(372.00000000000006/(1*cMHC1*cTGFb*(cTumor+1e-30)+500000000*cMHC1*cTGFb+10000*cMHC1*(cTumor+1e-30)+5000000000000*cMHC1+10000*cTGFb*(cTumor+1e-30)+5000000000000*cTGFb+100000000*cTumor+5e16))]==>CytotoxicTcell+MHC1	
+#			csc_growth	
+1	0	0	CancerStemCell+S[USER;cCancerStemCell:(0.1-1e-8*cCancerStemCell)]==>2CancerStemCell	
+#			csc_killing term 1/2	
+1	0	0	CancerStemCell+CytotoxicTcell+MHC1+S[USER;cCancerStemCell,cMHC1,cTGFb:(37.20000000000001/(100000000*cCancerStemCell+1*cMHC1*cTGFb*(cCancerStemCell+1e-30)+500000000*cMHC1*cTGFb+10000*cMHC1*(cCancerStemCell+1e-30)+5000000000000*cMHC1+10000*cTGFb*(cCancerStemCell+1e-30)+5000000000000*cTGFb+5e16))]==>CytotoxicTcell+MHC1	
+#			csc_killing term 2/2	
+1	0	0	CancerStemCell+CytotoxicTcell+MHC1+S[USER;cCancerStemCell,cMHC1:(0.00828/(10000*cCancerStemCell+1*cMHC1*(cCancerStemCell+1e-30)+500000000*cMHC1+5000000000000))]==>CytotoxicTcell+MHC1	
+#			ctl_death	
+0.007	0	0	CytotoxicTcell==>sink	
+#			tgfb_source	
+63945	0	0	source==>TGFb	
+#			tgfb_by_tumor	
+5.75e-6	0	0	Tumor==>TGFb+Tumor	
+#			tgfb_by_csc	
+5.75e-6	0	0	CancerStemCell==>TGFb+CancerStemCell	
+#			tgfb_decay	
+7	0	0	TGFb==>sink	
+#			ifny_production	
+0.000102	0	0	CytotoxicTcell==>IFNy+CytotoxicTcell	
+#			ifny_decay	
+0.102	0	0	IFNy==>sink	
+#			mhc1_source	
+1.44	0	0	source==>MHC1	
+#			mhc1_decay	
+0.0144	0	0	MHC1==>sink	
+#			mhc1_stimulation	
+1	0	0	IFNy+S[USER;cIFNy:(2.88/(cIFNy+338000))]==>MHC1+IFNy	
+#			mhc2_production term 1/2	
+1	0	0	IFNy+S[USER;cIFNy,cTGFb:(855608000/(cIFNy*cTGFb+100000*cIFNy+1420*cTGFb+142000000))]==>MHC2+IFNy	
+#			mhc2_production term 2/2	
+1	0	0	IFNy+S[USER;cIFNy:(103.92/(cIFNy+1420))]==>MHC2+IFNy	
+#			mhc2_decay	
+0.0144	0	0	MHC2==>sink	
+END				

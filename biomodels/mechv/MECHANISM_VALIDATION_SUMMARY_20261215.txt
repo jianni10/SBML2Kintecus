@@ -1,0 +1,44 @@
+MECHANISM VALIDATION (Kintecus -MECHV) - all kinetic BioModels packs with more than one reaction line   (2026-12-15)
+
+Kintecus -ig:mass -MECHV (defaults), run on every pack in 1_success_under_4pct and 3_off_partial_or_unverified with
+more than one reaction line: 1,044 packs (848 with USER rate lines). Not run: 14 packs with one reaction line, the 5
+linear programs (no kinetics) and the 9 entries without a pack. The models were not changed; species held constant
+or given a Constant File were released for this test only, because -MECHV refuses decks with constants.
+
+Case types (Kintecus manual, chapter 10, Mechanism Validation):
+  Case 1  Microscopic reversibility / rate-constant consistency (Wegscheider's condition)
+  Case 2  First rho-reduction: one or more illegal irreversible loops
+  Case 3  Second rho-reduction: one or more illegal irreversible loops
+  Case 4  Linear programming: one or more illegal irreversible loops
+
+  validation completed                           1039 of 1044
+    no violation                                  460
+    one or more violations                        579
+  Case 1                                           70
+    every Case 1 loop includes USER-rate lines     20
+    some Case 1 loops include USER-rate lines       4
+  Case 2                                          440
+  Case 3                                          524
+  Case 4                                          538
+  case combinations: none = 460, 2,3,4 = 393, 3,4 = 70, 4 = 36, 1,2,3,4 = 25, 1 = 15, 1,3,4 = 12, 1,2,3 = 10, 2,3 = 8, 1,3 = 5, 2,4 = 2, 1,2 = 2, 3 = 1
+
+Incomplete (Kintecus stopped before the end of the validation):
+  BIOMD0000000145     13 lines  Kintecus message "sz=0, should i stop here with reaction network that has all loops?"
+  BIOMD0000000175    266 lines  out of memory (killed at about 6 GB)
+  BIOMD0000000470    890 lines  Kintecus message "sz=0, should i stop here with reaction network that has all loops?" (in the full-mechanism analysis)
+  BIOMD0000000595   4090 lines  did not finish within 900 s; Case 1 found before it stopped
+  BIOMD0000000834    358 lines  out of memory (killed at about 6 GB)
+
+USER-rate lines and Case 1: on a line with a USER rate the rate-constant column is usually 1 (or a scale factor) and the
+rest of the rate is in the USER expression, so a Case 1 loop through such a line compares column values that are not
+the full rate constants. Columns case1_loops / case1_loops_with_user_lines count these. Cases 2-4 depend only on the
+stoichiometry and on which lines are reversible, so they apply to every pack.
+
+Against the 2026-11-01 run (233 packs without USER rates): 219 give the same cases. 0457 and 0595 did not finish then
+(0457 now completes: 3,4; 0595 still stops, at the 900 s limit, after Case 1). 8 packs changed since then (0521, 0759,
+0769, 0770, 0777, 0845, 0988, 1048: converter updates). 4 packs with identical decks (0094, 0200, 0230, 0599) now also
+get Case 4 from the LP step; the 2026-11-01 independent check (SciPy LP) had found illegal irreversible loops in all four.
+
+FILES  mechv_results_20261215.csv (one row per pack); kintecus_mechv_output/<ID>/ (MODEL.DAT, SPECIES.DAT, PARM.DAT as
+run, VIEW.TXT = the Kintecus -MECHV report); scripts/ (deck.py writes the deck, run1.sh runs Kintecus, analyze.py
+classifies the reports, mechv_parse.py from the 2026-11-01 run).

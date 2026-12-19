@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Mayya2005_STATmodule  (BIOMD0000000167, curated BioModels; source file BIOMD0000000167_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PstatDimerisation term 1/2	
+0.6	0	0	Pstat_sol+Pstat_sol==>PstatDimer_sol	
+#			PstatDimerisation term 2/2	
+0.03	0	0	PstatDimer_sol==>2Pstat_sol	
+#			statDephosphorylation	
+1	0	0	Pstat_nuc+S[USER;cPstat_nuc:(0.05/(1*cPstat_nuc+2))]==>stat_nuc	
+#			statPhosphorylation	
+1	0	0	stat_sol+S[USER;cSW1,cSW2,TIME,cstat_sol:(0.01*cSW1*cSW2*sin(0.001571*TIME-0.7855)/(1*cstat_sol+4))]==>Pstat_sol+species_test	
+#			PstatDimerisationNuc term 1/2	
+0.6	0	0	Pstat_nuc+Pstat_nuc==>PstatDimer_nuc	
+#			PstatDimerisationNuc term 2/2	
+0.03	0	0	PstatDimer_nuc==>2Pstat_nuc	
+#			PstatDimer__import (volume 14.625)	
+1	0	0	PstatDimer_sol+S[USER;cPstatDimer_sol:(0.003076923076923077/(1*cPstatDimer_sol+0.3))]==>sink	
+#			PstatDimer__import (volume 1)	
+1	0	0	source+S[USER;cPstatDimer_sol:(0.045*cPstatDimer_sol/(cPstatDimer_sol+0.3))]==>PstatDimer_nuc	
+#			stat_export (volume 14.625)	
+1	0	0	source+S[USER;cstat_nuc:(0.0041025641025641026*cstat_nuc/(cstat_nuc+0.6))]==>stat_sol	
+#			stat_export (volume 1)	
+1	0	0	stat_nuc+S[USER;cstat_nuc:(0.06/(1*cstat_nuc+0.6))]==>sink	
+#			stat_import (volume 14.625)	
+1	0	0	stat_sol+S[USER;cstat_sol:(0.00020512820512820514/(1*cstat_sol+3))]==>sink	
+#			stat_import (volume 1)	
+1	0	0	source+S[USER;cstat_sol:(0.003*cstat_sol/(cstat_sol+3))]==>stat_nuc	
+END				

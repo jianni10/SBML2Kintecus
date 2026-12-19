@@ -1,0 +1,1371 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:32:26.484262+00:00",
+ "description": "Gupta2009 - Eicosanoid Metabolism\nSBML events: 7 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nBioModels BIOMD0000000436 (curated). SBML file: BIOMD0000000436_url.xml.\nSimulation: 0 to 1000 time units (release setting (BIOMD0000000436)), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.27e-06 of species peak (worst: PGJ2; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'timevalue', which changes continuously)\n  [info] 'LPSslope' goes below zero in the SBML: integrated as p_LPSslope_o = value + 2, output as p_LPSslope = OUTC[p_LPSslope_o;-2*source]\n  [info] 'DGslope' goes below zero in the SBML: integrated as p_DGslope_o = value + 0.2, output as p_DGslope = OUTC[p_DGslope_o;-0.2*source]\n  [info] 'GPChoslope' goes below zero in the SBML: integrated as p_GPChoslope_o = value + 500, output as p_GPChoslope = OUTC[p_GPChoslope_o;-500*source]\n  [info] r3: rate not proportional to its reactants; written once as signed lines (source+S[USER;...]) for DG\n  [info] time read as Kintecus TIME in 12 USER line(s) (no TIME_ pseudo-species)\n  [info] 7 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000436: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 3 state(s) go below zero in the SBML: written shifted, true value as OUTC[] output\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_LPSslope_o = __shifted__LPSslope; p_LPSint = LPSint; p_DGint = DGint; p_DGslope_o = __shifted__DGslope; p_GPChoint = GPChoint; p_GPChoslope_o = __shifted__GPChoslope; source = __source__; sink = __sink__; p_LPSslope = LPSslope; p_DGslope = DGslope; p_GPChoslope = GPChoslope",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Gupta2009 - Eicosanoid Metabolism  (source file BIOMD0000000436_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r2",
+     ""
+    ],
+    [
+     "1e-15",
+     "0",
+     "0",
+     "source==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME,cp_DGint,cp_DGslope_o:(1e-15*TIME*(cp_DGslope_o-0.2)+1e-15*cp_DGint)]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r3 (consumes DG)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME,cp_DGint,cp_DGslope_o:(-1e-15*TIME*(cp_DGslope_o-0.2)-1e-15*cp_DGint)]==>DG",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r7 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;cp_GPChoint:(3.1714448182873125e-18*cp_GPChoint)]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r7 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_GPChoslope_o:(3.1714448182873125e-18*TIME*(cp_GPChoslope_o-500))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r5 term 1/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;cp_DGint,cp_GPChoint:(3.1714448182873125e-18*cp_DGint*cp_GPChoint)]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r5 term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_DGint,cp_GPChoslope_o:(3.1714448182873125e-18*TIME*cp_DGint*(cp_GPChoslope_o-500))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r5 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_DGslope_o,cp_GPChoint:(3.1714448182873125e-18*TIME*cp_GPChoint*(cp_DGslope_o-0.2))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r5 term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_DGslope_o,cp_GPChoslope_o:(3.1714448182873125e-18*TIME^2*(cp_DGslope_o-0.2)*(cp_GPChoslope_o-500))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r11",
+     ""
+    ],
+    [
+     "0.111",
+     "0",
+     "0",
+     "AA==>PGH2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r10 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "AA+S[USER;cp_DGint:(0.024*cp_DGint)]==>PGH2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r10 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "AA+S[USER;TIME,cp_DGslope_o:(0.024*TIME*(cp_DGslope_o-0.2))]==>PGH2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r8",
+     ""
+    ],
+    [
+     "0.007",
+     "0",
+     "0",
+     "AA==>HETE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r4",
+     ""
+    ],
+    [
+     "1e-15",
+     "0",
+     "0",
+     "AA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r9",
+     ""
+    ],
+    [
+     "0.187",
+     "0",
+     "0",
+     "HETE==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r13",
+     ""
+    ],
+    [
+     "0.204",
+     "0",
+     "0",
+     "PGH2==>PGE2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r14",
+     ""
+    ],
+    [
+     "1e-15",
+     "0",
+     "0",
+     "PGE2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r15",
+     ""
+    ],
+    [
+     "0.061",
+     "0",
+     "0",
+     "PGH2==>PGF2a",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r16",
+     ""
+    ],
+    [
+     "1e-15",
+     "0",
+     "0",
+     "PGF2a==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r17",
+     ""
+    ],
+    [
+     "3.116",
+     "0",
+     "0",
+     "PGH2==>PGD2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r18",
+     ""
+    ],
+    [
+     "0.054",
+     "0",
+     "0",
+     "PGD2==>PGJ2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r19",
+     ""
+    ],
+    [
+     "0.029",
+     "0",
+     "0",
+     "PGD2==>dPGD2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r20",
+     ""
+    ],
+    [
+     "0.014",
+     "0",
+     "0",
+     "dPGD2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r21",
+     ""
+    ],
+    [
+     "0.034",
+     "0",
+     "0",
+     "PGJ2==>dPGJ2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r22",
+     ""
+    ],
+    [
+     "0.116",
+     "0",
+     "0",
+     "dPGJ2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_LPSint:(355.637*cp_LPSint)]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME,cp_LPSslope_o:(355.637*TIME*(cp_LPSslope_o-2))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r6 term 1/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;cp_GPChoint,cp_LPSint:(0.001046576790034813*cp_GPChoint*cp_LPSint)]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r6 term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_GPChoint,cp_LPSslope_o:(0.001046576790034813*TIME*cp_GPChoint*(cp_LPSslope_o-2))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r6 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_GPChoslope_o,cp_LPSint:(0.001046576790034813*TIME*cp_LPSint*(cp_GPChoslope_o-500))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r6 term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GPCho+S[USER;TIME,cp_GPChoslope_o,cp_LPSslope_o:(0.001046576790034813*TIME^2*(cp_GPChoslope_o-500)*(cp_LPSslope_o-2))]==>AA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r12 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "AA+S[USER;cp_LPSint:(0.098*cp_LPSint)]==>PGH2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "r12 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "AA+S[USER;TIME,cp_LPSslope_o:(0.098*TIME*(cp_LPSslope_o-2))]==>PGH2",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "FA",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "FA [FA]",
+     ""
+    ],
+    [
+     "HETE",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "HETE [HETE]",
+     ""
+    ],
+    [
+     "PGH2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PGH2 [PGH2]",
+     ""
+    ],
+    [
+     "PGE2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PGE2 [PGE2]",
+     ""
+    ],
+    [
+     "PGF2a",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PGF2a [PGF2a]",
+     ""
+    ],
+    [
+     "PGD2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PGD2 [PGD2]",
+     ""
+    ],
+    [
+     "PGJ2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PGJ2 [PGJ2]",
+     ""
+    ],
+    [
+     "dPGJ2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "dPGJ2 [dPGJ2]",
+     ""
+    ],
+    [
+     "AA",
+     "0",
+     "25",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Arachidonic acid [AA]",
+     ""
+    ],
+    [
+     "LPS",
+     "0",
+     "0.5",
+     "Y",
+     "0",
+     "No",
+     "0.5",
+     "LPS [LPS]",
+     ""
+    ],
+    [
+     "DG",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "DG [DG]",
+     ""
+    ],
+    [
+     "GPCho",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "GPCho [GPCho]",
+     ""
+    ],
+    [
+     "dPGD2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "dPGD2 [dPGD2]",
+     ""
+    ],
+    [
+     "p_LPSslope_o",
+     "0",
+     "2",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter LPSslope + 2 (shifted state) [__shifted__LPSslope]",
+     ""
+    ],
+    [
+     "p_LPSint",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter LPSint [LPSint]",
+     ""
+    ],
+    [
+     "p_DGint",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter DGint [DGint]",
+     ""
+    ],
+    [
+     "p_DGslope_o",
+     "0",
+     "1.2",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter DGslope + 0.2 (shifted state) [__shifted__DGslope]",
+     ""
+    ],
+    [
+     "p_GPChoint",
+     "0",
+     "315.3137",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GPChoint [GPChoint]",
+     ""
+    ],
+    [
+     "p_GPChoslope_o",
+     "0",
+     "341.57",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter GPChoslope + 500 (shifted state) [__shifted__GPChoslope]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "p_LPSslope",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_LPSslope_o;-2*source]",
+     "No",
+     "parameter LPSslope (= p_LPSslope_o - 2) [LPSslope]",
+     ""
+    ],
+    [
+     "p_DGslope",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_DGslope_o;-0.2*source]",
+     "No",
+     "parameter DGslope (= p_DGslope_o - 0.2) [DGslope]",
+     ""
+    ],
+    [
+     "p_GPChoslope",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[p_GPChoslope_o;-500*source]",
+     "No",
+     "parameter GPChoslope (= p_GPChoslope_o - 500) [GPChoslope]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1.000000001",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1.000000001",
+     "0",
+     "1e-10",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of BIOMD0000000436 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"p_LPSint\", \"p_LPSslope_o\", \"p_DGint\", \"p_DGslope_o\", \"p_GPChoint\", \"p_GPChoslope_o\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, false, false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: event1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (((t + 0.0)) > 0.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0, 2.0, 1.0, 0.3014, 315.3137, (-158.43) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[1]] = v[1]; C[ix[2]] = v[2] + 2.0; C[ix[3]] = v[3]; C[ix[4]] = v[4] + 0.2; C[ix[5]] = v[5]; C[ix[6]] = v[6] + 500.0 end"
+    ],
+    [
+     " -- event 2: event2"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (((t + 0.0)) >= 0.5) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.3335, (-0.6667), 1.2292, (-0.1572), 179.96, 112.28 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[1]] = v[1]; C[ix[2]] = v[2] + 2.0; C[ix[3]] = v[3]; C[ix[4]] = v[4] + 0.2; C[ix[5]] = v[5]; C[ix[6]] = v[6] + 500.0 end"
+    ],
+    [
+     " -- event 3: event3"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (((t + 0.0)) >= 1.0) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 1.0282, 0.0439, 267.93, 24.31 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[3]] = v[1]; C[ix[4]] = v[2] + 0.2; C[ix[5]] = v[3]; C[ix[6]] = v[4] + 500.0 end"
+    ],
+    [
+     " -- event 4: event4"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return (((t + 0.0)) >= 2.0) end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 0.0, 0.0, 1.2987, (-0.0913), 396.41, (-39.93) } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[1]] = v[1]; C[ix[2]] = v[2] + 2.0; C[ix[3]] = v[3]; C[ix[4]] = v[4] + 0.2; C[ix[5]] = v[5]; C[ix[6]] = v[6] + 500.0 end"
+    ],
+    [
+     " -- event 5: event5"
+    ],
+    [
+     "EV[5] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[5].trig = function(t, C) return (((t + 0.0)) >= 4.0) end"
+    ],
+    [
+     "EV[5].vals = function(t, C) return { 0.543, 0.0976, 214.77, 5.48 } end"
+    ],
+    [
+     "EV[5].apply = function(C, v) C[ix[3]] = v[1]; C[ix[4]] = v[2] + 0.2; C[ix[5]] = v[3]; C[ix[6]] = v[4] + 500.0 end"
+    ],
+    [
+     " -- event 6: event6"
+    ],
+    [
+     "EV[6] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[6].trig = function(t, C) return (((t + 0.0)) >= 8.0) end"
+    ],
+    [
+     "EV[6].vals = function(t, C) return { 0.7549, 0.0711, 41.93, 27.08 } end"
+    ],
+    [
+     "EV[6].apply = function(C, v) C[ix[3]] = v[1]; C[ix[4]] = v[2] + 0.2; C[ix[5]] = v[3]; C[ix[6]] = v[4] + 500.0 end"
+    ],
+    [
+     " -- event 7: event7"
+    ],
+    [
+     "EV[7] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[7].trig = function(t, C) return (((t + 0.0)) >= 12.0) end"
+    ],
+    [
+     "EV[7].vals = function(t, C) return { 0.5927, 0.0846, 425.43, (-4.874) } end"
+    ],
+    [
+     "EV[7].apply = function(C, v) C[ix[3]] = v[1]; C[ix[4]] = v[2] + 0.2; C[ix[5]] = v[3]; C[ix[6]] = v[4] + 500.0 end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

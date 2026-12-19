@@ -1,0 +1,2208 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:26:29 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:SW1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW3 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     36
+
+ Total Species in this model:     36
+
+ Total Reactions in this model:    368
+
+ Total Reactions in this model:    368
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+
+
+
+
+ Adding in an additional          354  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   66 [  138 ]
+
+   67 [  140 ]
+
+  [G6P+Pfk2627a+S[USER;cG6P:(4.99507e-5/(1*cG6P+6.95877))]==>F26DP+Pfk2627a]
+
+  [F26DP+S[USER;cF26DP:(1.84829e-7/(1*cF26DP+3.3187e-5))]==>G6P]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  355 [  726 ]
+
+  361 [  738 ]
+
+  [
+
+ Q2+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  356 [  728 ]
+
+  361 [  738 ]
+
+  [
+
+ Q2+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R51-(1)R338
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   51 [  108 ]
+
+-  338 [  690 ] [  694 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Stl1+S[USER;cglycerol_e:(0.0005080039999999999*cglycerol_e/(cglycerol_e+3.69196
+
+ e-7))]==>glycerol_i+Stl1]
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R66+(1)R67
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   66 [  138 ]
+
++   67 [  140 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [G6P+Pfk2627a+S[USER;cG6P:(4.99507e-5/(1*cG6P+6.95877))]==>F26DP+Pfk2627a]
+
+  [F26DP+S[USER;cF26DP:(1.84829e-7/(1*cF26DP+3.3187e-5))]==>G6P]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R74+(1)R77
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   74 [  154 ] [  160 ]
+
++   77 [  162 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Hog1+S[USER;cQ1,cSW1,TIME:(2.602383936981992e-52*cSW1*TIME*(1/(cQ1+0.00024))^14
+
+ .9448)]==>Q2]
+
+ -=> Reverse [Q2+S[USER;cSW3:(0.444296*cSW3)]==>Hog1]
+
+  [Q2+S[USER;TIME:(4.017433449074074e-12*TIME^3)]==>Hog1]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R132+(1)R135
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  132 [  274 ] [  278 ]
+
++  135 [  282 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ cin+S[USER;cQ1:(7.536500337083067e-7*3.141592653589793^0.3333333333333333*(cQ1+
+
+ 0.00024)^0.6666666666666666/(2*cQ1*abs(cQ1-0.00023500000000000002)+2e-300*cQ1))
+
+ ]==>2cin]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R132+(1)R137
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  132 [  274 ] [  278 ]
+
++  137 [  286 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ cin+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333
+
+ 333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R132+(1)R139
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  132 [  274 ] [  278 ]
+
++  139 [  290 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ Q1+cin+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.3333333333333333*(cQ1
+
+ +0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]==>2ci
+
+ n+Q1]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R132+(1)R140
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  132 [  274 ] [  278 ]
+
++  140 [  292 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ cin+S[USER;cQ1,cglycerol_e:(0.0003402323187265933*3.141592653589793^0.333333333
+
+ 3333333*cglycerol_e*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2cin]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R132+(1)R141
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  132 [  274 ] [  278 ]
+
++  141 [  294 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ cin+S[USER;cQ1,cSW1,TIME:(5.4437170996254924e-5*3.141592653589793^0.33333333333
+
+ 33333*cSW1*TIME*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2cin]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R132+(1)R142
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  132 [  274 ] [  278 ]
+
++  142 [  296 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ1+0.0
+
+ 0024)^0.6666666666666666)]==>2cin]
+
+ -=> Reverse [
+
+ cin+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ cin+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.333333333333333
+
+ 3*cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2cin]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R74+(1)R227+(1)R361
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   74 [  154 ] [  160 ]
+
++  227 [  466 ]
+
++  361 [  738 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Hog1+S[USER;cQ1,cSW1,TIME:(2.602383936981992e-52*cSW1*TIME*(1/(cQ1+0.00024))^14
+
+ .9448)]==>Q2]
+
+ -=> Reverse [Q2+S[USER;cSW3:(0.444296*cSW3)]==>Hog1]
+
+  [
+
+ Hog1+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333
+
+ *(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R74+(1)R228+(1)R361
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   74 [  154 ] [  160 ]
+
++  228 [  468 ]
+
++  361 [  738 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Hog1+S[USER;cQ1,cSW1,TIME:(2.602383936981992e-52*cSW1*TIME*(1/(cQ1+0.00024))^14
+
+ .9448)]==>Q2]
+
+ -=> Reverse [Q2+S[USER;cSW3:(0.444296*cSW3)]==>Hog1]
+
+  [
+
+ Hog1+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333333333
+
+ 3333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R237-(1)R243
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  237 [  486 ]
+
+-  243 [  498 ] [  500 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*(cQ1
+
+ +0.00024)^0.6666666666666666)]==>Q1+cin]
+
+  [
+
+ Q1+S[USER;cQ1:(0.006414042840070695*3.141592653589793^0.3333333333333333*(cQ1+0
+
+ .00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]==>2Q1]
+
+ -=> Reverse [
+
+ Q1+Q1+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.3333333333333333*(cQ1+
+
+ 0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]==>Q1]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R238-(1)R243
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  238 [  488 ]
+
+-  243 [  498 ] [  500 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333333
+
+ 33*(cQ1+0.00024)^0.6666666666666666)]==>Q1+glycerol_i]
+
+  [
+
+ Q1+S[USER;cQ1:(0.006414042840070695*3.141592653589793^0.3333333333333333*(cQ1+0
+
+ .00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]==>2Q1]
+
+ -=> Reverse [
+
+ Q1+Q1+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.3333333333333333*(cQ1+
+
+ 0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]==>Q1]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R338+(1)R341
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  338 [  690 ] [  694 ]
+
++  341 [  698 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ glycerol_i+S[USER;cQ1:(7.536500337083067e-7*3.141592653589793^0.333333333333333
+
+ 3*(cQ1+0.00024)^0.6666666666666666/(2*cQ1*abs(cQ1-0.00023500000000000002)+2e-30
+
+ 0*cQ1))]==>2glycerol_i]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R338+(1)R343
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  338 [  690 ] [  694 ]
+
++  343 [  702 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ glycerol_i+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333
+
+ 333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R338+(1)R345
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  338 [  690 ] [  694 ]
+
++  345 [  706 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ Q1+glycerol_i+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.33333333333333
+
+ 33*(cQ1+0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))
+
+ ]==>2glycerol_i+Q1]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R338+(1)R346
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  338 [  690 ] [  694 ]
+
++  346 [  708 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ glycerol_i+S[USER;cQ1,cglycerol_e:(0.0003402323187265933*3.141592653589793^0.33
+
+ 33333333333333*cglycerol_e*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glycerol_i
+
+ ]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R338+(1)R347
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  338 [  690 ] [  694 ]
+
++  347 [  710 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ glycerol_i+S[USER;cQ1,cSW1,TIME:(5.4437170996254924e-5*3.141592653589793^0.3333
+
+ 333333333333*cSW1*TIME*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glycerol_i]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R338+(1)R348
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-  338 [  690 ] [  694 ]
+
++  348 [  712 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+ -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ glycerol_i+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.33333333
+
+ 33333333*cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glycerol_i]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R355+(1)R361
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  355 [  726 ]
+
++  361 [  738 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Q2+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R356+(1)R361
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  356 [  728 ]
+
++  361 [  738 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ Q2+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  [
+
+ Q2+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333333333
+
+ *cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     31      32      33      34      35      36      37      38      39      40
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     41      42      43      44      45      46      47      48      49      50
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     51      52      53      54      55      56      57      58      59      60
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     61      62      63      64      65      66      67      68      69      70
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     71      72      73      74      75      76      77      78      79      80
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00   14.69    0.00    0.00
+
+
+
+     81      82      83      84      85      86      87      88      89      90
+
+   0.00    2.45    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     91      92      93      94      95      96      97      98      99     100
+
+   0.00    0.00    0.00    0.00    0.00    0.00   14.69    0.00    4.90    0.00
+
+
+
+    101     102     103     104     105     106     107     108     109     110
+
+   0.00    0.00    9.80    3.67    3.67    0.00    0.00    0.00    0.00    0.00
+
+
+
+    111     112     113     114     115     116     117     118     119     120
+
+   1.84    1.84    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    121     122     123     124     125     126     127     128     129     130
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    131     132     133     134     135     136     137     138     139     140
+
+   0.00    0.00    0.00    1.84    1.84    0.00    0.00    0.00    0.00    0.00
+
+
+
+    141     142     143     144     145     146     147     148     149     150
+
+   0.00    0.00    0.00    0.00    0.00    9.80    0.00    0.00    0.00    0.00
+
+
+
+    151     152     153     154     155     156     157     158     159     160
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    161     162     163     164     165     166     167     168     169     170
+
+   0.00    0.00    0.00    0.00    2.45    0.00    0.00    2.45    0.00    0.00
+
+
+
+    171     172     173     174     175     176     177     178     179     180
+
+   0.00    0.00    2.45    2.45    2.45    2.45    0.00    0.00    0.00    0.00
+
+
+
+    181     182     183     184     185     186     187     188     189     190
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    191     192     193     194     195     196     197     198     199     200
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    201     202     203     204     205     206     207     208     209     210
+
+   0.00    0.00    0.00    0.00    0.00    1.22    1.22    0.00    0.00    0.00
+
+
+
+    211     212     213     214     215     216     217     218     219     220
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    221     222     223     224     225     226     227     228     229     230
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    231     232     233     234     235     236     237     238     239     240
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    241     242     243     244     245     246     247     248     249     250
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    251     252     253     254     255     256     257     258     259     260
+
+   0.00    0.00    1.22    1.22    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    261     262     263     264     265     266     267     268     269     270
+
+   0.00    0.00    0.00    0.00    1.22    1.22    0.00    0.00    0.00    0.00
+
+
+
+    271     272     273     274     275     276     277     278     279     280
+
+   0.00    1.22    0.00    0.00    1.22    0.00    0.00    7.35    0.00    1.22
+
+
+
+    281     282     283     284     285     286     287     288     289     290
+
+   1.22    1.22    1.22    2.45    0.00    0.00    0.00    0.00    1.22    1.22
+
+
+
+    291     292     293     294     295     296     297     298     299     300
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    301     302     303     304     305     306     307     308     309     310
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    311     312     313     314     315     316     317     318     319     320
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+    321     322     323     324     325     326     327     328     329
+
+   0.00    0.00    0.00    1.22    1.22    0.00    0.00    0.00    4.90
+
+******************************************************************************
+
+ IERR=           1
+
+  ===============================================================
+
+  First LP algorithm has detected more than one solution..
+
+  Will try and find those extra solutions for this test:
+
+===============================================================
+
+WARNING: Although a solution has been found for the
+
+linear programming part, it may be incomplete
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 14.7  0.0  0.
+
+0  0.0  2.4  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0 14.7  0.0  4.9  0.0  0.0  0.0  9.8  3.7  3.7  0.0  0.0  0.0  0.0  0.0  1.8  1.
+
+8  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  1.8  1.8  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  9.8  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  2.4  0.0  0.0  2.4  0.0  0.0  0.0  0.0  2.4  2.4  2.4  2.
+
+4  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.2  1.2  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.2  1.2  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  1.2  1.2  0.0  0.0  0.0  0.0  0.0  1.
+
+2  0.0  0.0  1.2  0.0  0.0  7.3  0.0  1.2  1.2  1.2  1.2  2.4  0.0  0.0  0.0  0.
+
+0  1.2  1.2  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  1.2  1.2  0.0  0.0  0.0  4.9
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
+-(2)R74+(14)R89+(2)R93+(14)R110+(4)R112+(9)R116+(3)R117+(3)R118+(1)R124+(1)R125+
+
+(1)R149+(1)R150+(9)R162+(2)R183+(2)R186+(2)R191+(2)R192+(2)R193+(2)R194+(1)R227+
+
+(1)R228+(1)R278+(1)R279+(1)R291+(1)R292+(1)R299+(1)R302+(7)R305+(1)R307+(1)R308+
+
+(1)R309+(1)R310+(2)R312+(1)R317+(1)R318+(1)R355+(1)R356+(4)R360
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
+-   74 [  154 ] [  160 ]
+
++   89 [  186 ]
+
++   93 [  194 ]
+
++  110 [  230 ]
+
++  112 [  234 ]
+
++  116 [  242 ]
+
++  117 [  244 ]
+
++  118 [  246 ]
+
++  124 [  258 ]
+
++  125 [  260 ]
+
++  149 [  310 ]
+
++  150 [  312 ]
+
++  162 [  336 ]
+
++  183 [  378 ]
+
++  186 [  384 ]
+
++  191 [  394 ]
+
++  192 [  396 ]
+
++  193 [  398 ]
+
++  194 [  400 ]
+
++  227 [  466 ]
+
++  228 [  468 ]
+
++  278 [  570 ]
+
++  279 [  572 ]
+
++  291 [  596 ]
+
++  292 [  598 ]
+
++  299 [  612 ]
+
++  302 [  618 ]
+
++  305 [  624 ]
+
++  307 [  628 ]
+
++  308 [  630 ]
+
++  309 [  632 ]
+
++  310 [  634 ]
+
++  312 [  638 ]
+
++  317 [  648 ]
+
++  318 [  650 ]
+
++  355 [  726 ]
+
++  356 [  728 ]
+
++  360 [  736 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  - [
+
+ Hog1+S[USER;cQ1,cSW1,TIME:(2.602383936981992e-52*cSW1*TIME*(1/(cQ1+0.00024))^14
+
+ .9448)]==>Q2]
+
+  -=> Reverse [Q2+S[USER;cSW3:(0.444296*cSW3)]==>Hog1]
+
+  + [glucose_i+S[USER;cglucose_i:(0.00303855/(1*cglucose_i+0.40864))]==>G6P]
+
+  + [stl1mRNA==>Stl1+stl1mRNA]
+
+  + [
+
+ G6P+S[USER;cG6P:(0.0003232855932144351*cG6P/(0.1401239600606964*(cG6P+1e-30)^2+
+
+ 1))]==>F16DP]
+
+  + [
+
+ F16DP+S[USER;cF16DP:(0.0021971134280621106/(0.5731874380241083*cF16DP+1))]==>2t
+
+ rioseP]
+
+  + [trioseP+S[USER;ctrioseP:(0.00983997/(1*ctrioseP+0.317879))]==>pyruvate]
+
+  + [pyruvate+S[USER;cpyruvate:(0.0135676/(1*cpyruvate+1.50827))]==>acetate_i]
+
+  + [pyruvate+S[USER;cpyruvate:(0.214937/(1*cpyruvate+0.923665))]==>ethanol_i]
+
+  + [
+
+ acetate_i+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ acetate_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333
+
+ 333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ ethanol_i+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ ethanol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333
+
+ 333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ F16DP+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333333333333333
+
+ 3*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ glucose_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(c
+
+ Q1+0.00024)^0.6666666666666666)]==>2glucose_i]
+
+  + [
+
+ glucose_i+S[USER;cQ1:(7.536500337083067e-7*3.141592653589793^0.3333333333333333
+
+ *(cQ1+0.00024)^0.6666666666666666/(2*cQ1*abs(cQ1-0.00023500000000000002)+2e-300
+
+ *cQ1))]==>2glucose_i]
+
+  + [
+
+ Q1+glucose_i+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.333333333333333
+
+ 3*(cQ1+0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]
+
+ ==>2glucose_i+Q1]
+
+  + [
+
+ glucose_i+S[USER;cQ1,cglycerol_e:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*cglycerol_e*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glucose_i]
+
+  + [
+
+ glucose_i+S[USER;cQ1,cSW1,TIME:(5.4437170996254924e-5*3.141592653589793^0.33333
+
+ 33333333333*cSW1*TIME*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glucose_i]
+
+  + [
+
+ glucose_i+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.333333333
+
+ 3333333*cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2glucose_i]
+
+  + [
+
+ Hog1+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333
+
+ *(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ Hog1+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333333333
+
+ 3333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ pyruvate+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333333333333
+
+ 3333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ pyruvate+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333
+
+ 33333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ Stl1+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333
+
+ *(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ Stl1+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333333333
+
+ 3333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ stl1mRNA+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(cQ
+
+ 1+0.00024)^0.6666666666666666)]==>2stl1mRNA]
+
+  + [
+
+ stl1mRNA+S[USER;cQ1:(7.536500337083067e-7*3.141592653589793^0.3333333333333333*
+
+ (cQ1+0.00024)^0.6666666666666666/(2*cQ1*abs(cQ1-0.00023500000000000002)+2e-300*
+
+ cQ1))]==>2stl1mRNA]
+
+  + [
+
+ stl1mRNA+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333
+
+ 33333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ Q1+stl1mRNA+S[USER;cQ1:(13.646899659724884*3.141592653589793^0.3333333333333333
+
+ *(cQ1+0.00024)^0.6666666666666666/(2*abs(cQ1-0.00023500000000000002)+2e-300))]=
+
+ =>2stl1mRNA+Q1]
+
+  + [
+
+ stl1mRNA+S[USER;cQ1,cglycerol_e:(0.0003402323187265933*3.141592653589793^0.3333
+
+ 333333333333*cglycerol_e*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2stl1mRNA]
+
+  + [
+
+ stl1mRNA+S[USER;cQ1,cSW1,TIME:(5.4437170996254924e-5*3.141592653589793^0.333333
+
+ 3333333333*cSW1*TIME*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2stl1mRNA]
+
+  + [
+
+ stl1mRNA+S[USER;cQ1,cSW1,cSW2:(0.196246001441499*3.141592653589793^0.3333333333
+
+ 333333*cSW1*cSW2*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2stl1mRNA]
+
+  + [
+
+ trehalose+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(c
+
+ Q1+0.00024)^0.6666666666666666)]==>2trehalose]
+
+  + [
+
+ trehalose+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ trehalose+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333
+
+ 333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ Q2+cin+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666/cQ1)]==>cin]
+
+  + [
+
+ Q2+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.33333333333
+
+ 33333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+  + [
+
+ Q2+S[USER;cQ1,cSW1,TIME:(5.4437170996254924e-5*3.141592653589793^0.333333333333
+
+ 3333*cSW1*TIME*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>2Q2]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 12.
+
+0 24.0  0.0 24.0  0.0  0.0 48.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 12.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R109+(2)R110+(2)R112+(4)R115+(1)R312-(4)R338
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++  109 [  228 ]
+
++  110 [  230 ]
+
++  112 [  234 ]
+
++  115 [  240 ]
+
++  312 [  638 ]
+
+-  338 [  690 ] [  694 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [
+
+ trehalose+S[USER;cG6P,ctrehalose:(0.004418117799228724/(1.232832803215228*cG6P+
+
+ 5.988167381254641*ctrehalose+1))]==>2G6P]
+
+  + [
+
+ G6P+S[USER;cG6P:(0.0003232855932144351*cG6P/(0.1401239600606964*(cG6P+1e-30)^2+
+
+ 1))]==>F16DP]
+
+  + [
+
+ F16DP+S[USER;cF16DP:(0.0021971134280621106/(0.5731874380241083*cF16DP+1))]==>2t
+
+ rioseP]
+
+  + [
+
+ trioseP+S[USER;ctrioseP:(0.004498786168056946*ctrioseP/(3.417319659498269*(ctri
+
+ oseP+1e-30)^2+1))]==>glycerol_i]
+
+  + [
+
+ trehalose+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(c
+
+ Q1+0.00024)^0.6666666666666666)]==>2trehalose]
+
+  - [
+
+ glycerol_i+S[USER;cQ1:(6.823449829862442*3.141592653589793^0.3333333333333333*(
+
+ cQ1+0.00024)^0.6666666666666666)]==>2glycerol_i]
+
+  -=> Reverse [
+
+ glycerol_i+glycerol_i+S[USER;cQ1:(0.0003402323187265933*3.141592653589793^0.333
+
+ 3333333333333*(cQ1+0.00024)^0.6666666666666666/cQ1)]==>glycerol_i]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:26:36 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  7 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

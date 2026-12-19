@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Liò2012_Modelling osteomyelitis_Control Model  (BIOMD0000000923, curated BioModels; source file Lio2012_Modelling osteomyelitis_Control Model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_fo_z term 1/2	
+1	0	0	source+S[USER;cOsteoblasts__O_b:(0.0006395*(cOsteoblasts__O_b/2+abs(cOsteoblasts__O_b-177.91)/2-88.955))]==>Bone_Density__z	
+#			reaction_fo_z term 2/2 (consumes Bone_Density__z)	
+1	0	0	source+S[USER;cOsteoclasts__O_c:((-1*0.0748*(cOsteoclasts__O_c/2+abs(cOsteoclasts__O_c-1.78)/2-0.89)))]==>Bone_Density__z	
+#			reaction_for_O_b term 1/2	
+0.02	0	0	Osteoblasts__O_b==>sink	
+#			reaction_for_O_b term 2/2	
+1	0	0	source+S[USER;cB,cOsteoblasts__O_b,cOsteoclasts__O_c:(4*cOsteoclasts__O_c/cOsteoblasts__O_b^(0.002*cB))]==>Osteoblasts__O_b	
+#			reaction_for_O_c term 1/2	
+0.2	0	0	Osteoclasts__O_c==>sink	
+#			reaction_for_O_c term 2/2	
+1	0	0	source+S[USER;cB,cOsteoblasts__O_b,cOsteoclasts__O_c:(3*cOsteoblasts__O_b^(-2.5e-5*cB-0.5)*cOsteoclasts__O_c^(5.500000000000001e-5*cB+1.1))]==>Osteoclasts__O_c	
+#			reaction_for_B	
+1	0	0	B+S[USER;cB:(0.002*log(100/cB)/log(10))]==>sink	
+END				

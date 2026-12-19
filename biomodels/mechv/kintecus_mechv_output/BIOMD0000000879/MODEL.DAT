@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Rodrigues2019 - A mathematical model for chemoimmunotherapy of chronic lymphocytic leukemia  (BIOMD0000000879, curated BioModels; source file Rodrigues2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Cancer_Growth	
+1	0	0	N+S[USER;cN:(0.01-1e-14*cN)]==>2N	
+#			Cancer_Death_Immune	
+5e-11	0	0	N+I==>I	
+#			Cancer_Death_Chemotherapy	
+1	0	0	N+Q+S[USER;cQ:(8/(cQ+2000))]==>Q	
+#			Immune_Growth_Constant	
+700000	0	0	source==>I	
+#			Immune_Death_Natural	
+0.001	0	0	I==>sink	
+#			Immune_Growth_Cancer_Stimulation	
+1	0	0	I+N+S[USER;cN:(1e-12/(cN+100))]==>2I+N	
+#			Immune_Death_Cancer	
+1e-13	0	0	I+N==>N	
+#			Immune_Death_Chemotherapy	
+1	0	0	I+Q+S[USER;cQ:(10000/(cQ+5000000))]==>Q	
+#			Chemotherapy_Decay	
+4.16	0	0	Q==>sink	
+#			Chemotherapy	
+1	0	0	source+S[USER;cSW1,cSW10,cSW11,cSW12,cSW13,cSW2,cSW3,cSW4,cSW5,cSW6,cSW7,cSW8,cSW9:(8640*cSW13+1*(1-cSW13)*(8640*cSW11*cSW12+(8640*cSW10*cSW9+(-cSW10*cSW9+1)*(8640*cSW7*cSW8+(8640*cSW5*cSW6+(-cSW5*cSW6+1)*(8640*cSW1*cSW2*(-cSW3*cSW4+1)+8640*cSW3*cSW4))*(-cSW7*cSW8+1)))*(-cSW11*cSW12+1)))]==>Q	
+END				

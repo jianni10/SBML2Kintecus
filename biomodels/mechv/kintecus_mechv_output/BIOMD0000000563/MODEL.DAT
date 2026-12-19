@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Pritchard2014 - plant-microbe interaction  (BIOMD0000000563, curated BioModels; source file BIOMD0000000563_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PAMP_recognition term 1/2	
+0.1	0	0	PRR==>PAMP+PRR_0	
+#			PAMP_recognition term 2/2	
+0.1	0	0	PAMP+PRR_0==>PRR	
+#			Effector_recognition term 1/2	
+0.1	0	0	R_0==>E_int+R1	
+#			Effector_recognition term 2/2	
+0.1	0	0	E_int+R1==>R_0	
+#			Effector_removal	
+0.1	0	0	E1==>sink	
+#			PAMP_removal	
+0.1	0	0	PAMP==>sink	
+#			Pathogen_arrival	
+0.1	0	0	Path_bulk==>Path+Path_bulk	
+#			Pathogen_removal	
+0.1	0	0	Path==>sink	
+#			PAMP_production	
+0.1	0	0	Path==>PAMP+Path	
+#			Effector_production	
+0.1	0	0	Path==>E1+Path	
+#			E_int_removal	
+0.1	0	0	E_int==>sink	
+#			ETI	
+0.1	0	0	Path+R_0==>R_0	
+#			Effector_translocation	
+1	0	0	E1+S[USER;cCallose,cE1:(0.1/(1*cCallose+1*cE1+0.1))]==>E_int	
+#			Callose_production	
+0.1	0	0	PRR==>Callose+PRR	
+#			Callose_removal	
+0.1	0	0	Callose==>sink	
+#			PTI	
+0.1	0	0	Callose+Path==>Callose	
+#			Callose_suppression	
+0.1	0	0	Callose+E_int==>E_int	
+END				

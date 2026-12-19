@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Revilla2003 - Controlling HIV infection using recombinant viruses  (BIOMD0000000707, curated BioModels; source file MODEL1006230047.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Production_of_Normal_cells	
+2	0	0	source==>Normal_Th_cells	
+#			Degradation_of_Normal_cells	
+0.01	0	0	Normal_Th_cells==>sink	
+#			Infection_of_Normal_cells_with_Pathogen	
+0.004	0	0	Normal_Th_cells+Pathogen_Virus==>Single_Infected_Th_Cells+Pathogen_Virus	
+#			Degradation_of_Single_Infected_Cells	
+0.33	0	0	Single_Infected_Th_Cells==>sink	
+#			Infection_of_Single_Infeced_Cells_with_Recombinant_Virus	
+0.004	0	0	Single_Infected_Th_Cells+Recombinant_Virus==>Double_Infected_Th_Cells+Recombinant_Virus	
+#			Release_of_Pathogen	
+50	0	0	Single_Infected_Th_Cells==>Pathogen_Virus+Single_Infected_Th_Cells	
+#			Degradation_of_Double_Infected_Cells	
+2	0	0	Double_Infected_Th_Cells==>sink	
+#			Release_of_Recombinant_Virus	
+2000	0	0	Double_Infected_Th_Cells==>Recombinant_Virus+Double_Infected_Th_Cells	
+#			Degradation_of_Pathogen_Virus	
+2	0	0	Pathogen_Virus==>sink	
+#			Degradation_of_Recombinant_Virus	
+2	0	0	Recombinant_Virus==>sink	
+END				

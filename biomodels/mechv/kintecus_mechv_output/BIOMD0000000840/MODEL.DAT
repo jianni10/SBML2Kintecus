@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Caldwell2019 - The Vicodin abuse problem  (BIOMD0000000840, curated BioModels; source file Caldwell2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			New_Vicodin_Prescriptions	
+1	0	0	source+S[USER;cA:(3000000/(1e-6*cA+1))]==>M1	
+#			Vicodin_Use_Transition_Acute_Chronic	
+0.22	0	0	M1==>C1	
+#			Vicodin_Use_Transition_Cessation	
+0.45	0	0	M1==>sink	
+#			Vicodin_Use_Transition_Chronic_Abuse	
+0.05	0	0	C2==>A	
+#			Vicodin_Use_Transition_Chronic_Exit	
+0.14	0	0	C1==>sink	
+#			Vicodin_Use_Transition_Chronic	
+0.05	0	0	C1==>C2	
+#			Vicodin_Use_Transition_Chronic2_Exit	
+0.14	0	0	C2==>sink	
+#			Vicodin_Use_Transition_Abuse_Treatment_Exit	
+0.03	0	0	A==>T1	
+#			Vicodin_Use_Transition_Abuse_Relapse_Linear	
+0.24	0	0	T1==>A	
+#			Vicodin_Use_Transition_Abuse_Relapse_Nonlinear	
+8e-10	0	0	T1+A==>2A	
+#			Vicodin_Use_Transition_Treatment_Succesful	
+0.293	0	0	T1==>sink	
+END				

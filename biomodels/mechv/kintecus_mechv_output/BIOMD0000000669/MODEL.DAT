@@ -1,0 +1,47 @@
+#			Model Description SpreadSheet	
+#			Zhu2015 - Combined gemcitabine and birinapant in pancreatic cancer cells - mechanistic PD model  (BIOMD0000000669, curated BioModels; source file BIOMD0000000669_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dG1/dt term 1	
+0.3839174311926606	0	0	G2==>G1+G2	
+#			rate rule dG1/dt term 2	
+0.31374413200011475	0	0	G1==>sink	
+#			rate rule dG1/dt term 3	
+1	0	0	source+S[USER;cG1,cG2,cS1:((0.30869036697247704*cG1^2+0.019600541284403653*cG1*cG2+0.30869036697247704*cG1*cS1-0.2890898256880734*cG2^2-0.2890898256880734*cG2*cS1)/(cG1+cG2+cS1+123000))]==>G1	
+#			rate rule dS/dt term 1	
+0.30869036697247704	0	0	G1==>S1+G1	
+#			rate rule dS/dt term 2	
+1	0	0	S1+S[USER;cSW1,cSW2,TIME:(-0.0996648468521739*cSW1*cSW2*exp(2.465649462507362-0.030318750000000002*TIME)+0.0996648468521739*cSW1*exp(2.465649462507362-0.030318750000000002*TIME)+0.0996648468521739*cSW2-0.11905376502763772)]==>2S1	
+#			rate rule dS/dt term 3 (consumes S1)	
+1	0	0	source+S[USER;cG1,cG2,cS1:((-1*0.30869036697247704*cG1^2/(cG1+cG2+cS1+123000)))]==>S1	
+#			rate rule dS/dt term 4 (consumes S1)	
+1	0	0	source+S[USER;cG1,cG2,cS1:((-1*0.30869036697247704*cG1*cG2/(cG1+cG2+cS1+123000)))]==>S1	
+#			rate rule dS/dt term 5	
+1	0	0	S1+G1+S[USER;cG1,cG2,cS1:(0.30869036697247704/(1*cG1+1*cG2+1*cS1+123000))]==>G1	
+#			rate rule dG2/dt term 1	
+1	0	0	S1+S[USER;cSW1,cSW2,TIME:(0.0996648468521739*cSW1*cSW2*exp(2.465649462507362-0.030318750000000002*TIME)-0.0996648468521739*cSW1*exp(2.465649462507362-0.030318750000000002*TIME)-0.0996648468521739*cSW2+0.114)]==>G2+S1	
+#			rate rule dG2/dt term 2	
+0.197012480623968	0	0	G2==>sink	
+#			rate rule dG2/dt term 3	
+1	0	0	G2+G2+S[USER;cG1,cG2,cS1:(0.1445449128440367/(cG1+cG2+cS1+123000))]==>3G2	
+#			rate rule dG2/dt term 4	
+1	0	0	G1+G2+S[USER;cG1,cG2,cS1:(0.1445449128440367/(cG1+cG2+cS1+123000))]==>2G2+G1	
+#			rate rule dG2/dt term 5	
+1	0	0	G2+S1+S[USER;cG1,cG2,cS1:(0.1445449128440367/(cG1+cG2+cS1+123000))]==>2G2+S1	
+#			rate rule dR_apo/dt term 1	
+0.00394	0	0	G1==>R_apo+G1	
+#			rate rule dR_apo/dt term 2	
+0.00394	0	0	G2==>R_apo+G2	
+#			rate rule dR_apo/dt term 3	
+0.00394	0	0	S1==>R_apo+S1	
+#			rate rule dR_apo/dt term 4	
+0.0018399800000000002	0	0	R_apo==>sink	
+#			rate rule dR_other/dt term 1	
+0.001113765027637716	0	0	G1==>R_other+G1	
+#			rate rule dR_other/dt term 2	
+0.001113765027637716	0	0	G2==>R_other+G2	
+#			rate rule dR_other/dt term 3	
+0.001113765027637716	0	0	S1==>R_other+S1	
+#			rate rule dR_other/dt term 4	
+0.000297	0	0	R_other==>sink	
+END				

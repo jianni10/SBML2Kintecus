@@ -1,0 +1,1435 @@
+{
+ "version": 3,
+ "created": "2026-12-09T15:44:56.757176+00:00",
+ "description": "Potassium balance in lactating and non-lactating dairy cows\nBioModels BIOMD0000000849 (curated). SBML file: MODEL1710230000_url.xml.\nSimulation: 0 to 200 time units (SED-ML Berg2017.sedml), sampling 2.\nRun switches: -ig:mass -INT:5 -obeymaxint\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 3.38e-06 of species peak (worst: K_urin; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 2.72e-06 of species peak.\nConverter fix 2026-12-09: Constant parameter p55 = 0 divides SBML expressions ((p64/p55)^10, x/p55); the converter now evaluates x/0 as IEEE inf like libRoadRunner (1/(1+inf) = 0) instead of crashing.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] species 'K_ECF_mmol' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'K_ICF_mmol' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] re38 term 1/2 (volume 1): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re43: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re4 term 1/4 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re4 term 2/4 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re4 term 3/4 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re4 term 4/4 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re9 term 2/5 (volume 22.8): rate order differs from the stoichiometry; consumed on separate line(s) - K_ECF: zero order, signed\n  [info] re9 term 3/5 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re9 term 4/5 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re9 term 5/5 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 1/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 2/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 3/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 4/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 5/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 6/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 7/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re3 term 8/8 (volume 10.2): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re8 term 1/2 (volume 1): rate order differs from the stoichiometry; consumed on separate line(s) - K_tiss: zero order, signed\n  [info] re40 term 1/2 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] re40 term 2/2 (volume 22.8): rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] time read as Kintecus TIME in 13 USER line(s) (no TIME_ pseudo-species)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Potassium balance in lactating and non-lactating dairy cows  (source file MODEL1710230000_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re20 term 1/2",
+     ""
+    ],
+    [
+     "3",
+     "0",
+     "0",
+     "source==>met_act",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re20 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME:(4.5*(487.5-487.5*sin(3.141592653589793*TIME/12))^2/((487.5-487.5*sin(3.141592653589793*TIME/12))^2+100))]==>met_act",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re37 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_b+ins_b+S[USER;cGluc_prod,cGluc_stor,TIME:(2.8912817720998403e32*cGluc_prod*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10/(1*cGluc_stor^10*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10+1.1582802497751788e16*cGluc_stor^10+6.278211847988224e35*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10+7.271928787429287e51))]==>ins_b",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re37 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_prod+S[USER;cGluc_b,cGluc_stor,TIME,cins_b:(6.592122440387636e33*cGluc_b*cins_b*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10/(1*cGluc_stor^10*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10+1.1582802497751788e16*cGluc_stor^10+6.278211847988224e35*(41.6325-41.6325*sin(3.141592653589793*TIME/12))^10+7.271928787429287e51))]==>Gluc_stor+Gluc_prod",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re41 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGluc_b,cGluc_prod:(1.3157894736842104*cGluc_prod/(9536.743164062495*cGluc_b^10+1))]==>Gluc_b",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re41 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_prod+S[USER;cGluc_b:(30/(9536.743164062495*cGluc_b^10+1))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re39",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_prod+S[USER;cGluc_stor:(6.278211847988224e34/(1*cGluc_stor^10+6.278211847988224e35))]==>Gluc_stor",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re38 term 1/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGluc_stor,TIME:(0.6491228070175439*cGluc_stor^10/(1*cGluc_stor^10*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1*cGluc_stor^10+1e20*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1e20))]==>Gluc_b",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re38 term 2/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_b+S[USER;cGluc_stor,TIME:(0.7017543859649122*cGluc_stor^10/(1*cGluc_stor^10*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1*cGluc_stor^10+1e20*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1e20))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re38 term 1/2 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_stor+S[USER;cGluc_stor,TIME:(14.8*cGluc_stor^9/(1.350552*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^10-13.50552*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^9+60.77483*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^8-162.0662*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^7+283.6159*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^6-340.3391*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^5+283.6159*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^4-162.0662*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^3+60.77483*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^2-13.50552*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)+2.350552*(cGluc_stor+1e-30)^10+1.350552e20*sin(3.141592653589793*TIME/12)^10-1.350552e21*sin(3.141592653589793*TIME/12)^9+6.077483e21*sin(3.141592653589793*TIME/12)^8-1.620662e22*sin(3.141592653589793*TIME/12)^7+2.836159e22*sin(3.141592653589793*TIME/12)^6-3.403391e22*sin(3.141592653589793*TIME/12)^5+2.836159e22*sin(3.141592653589793*TIME/12)^4-1.620662e22*sin(3.141592653589793*TIME/12)^3+6.077483e21*sin(3.141592653589793*TIME/12)^2-1.350552e21*sin(3.141592653589793*TIME/12)+2.350552e20))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re38 term 2/2 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGluc_b,cGluc_stor,TIME:(16*cGluc_b*cGluc_stor^10/(1*cGluc_stor^10*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1*cGluc_stor^10+1e20*(1.0305074257425744-1.0305074257425744*sin(3.141592653589793*TIME/12))^10+1e20))]==>Gluc_stor",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re43",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_stor+S[USER;cGluc_stor,TIME:((-1*2*cGluc_stor^9/(40023.25739810718*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^5-200116.28699053588*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^4+400232.57398107176*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^3-400232.57398107176*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)^2+200116.28699053588*(cGluc_stor+1e-30)^10*sin(3.141592653589793*TIME/12)-40024.25739810718*(cGluc_stor+1e-30)^10+4.0023257398107173e24*sin(3.141592653589793*TIME/12)^5-2.0011628699053585e25*sin(3.141592653589793*TIME/12)^4+4.002325739810717e25*sin(3.141592653589793*TIME/12)^3-4.002325739810717e25*sin(3.141592653589793*TIME/12)^2+2.0011628699053585e25*sin(3.141592653589793*TIME/12)-4.002425739810717e24)))]==>Gluc_prod",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 1/4 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+K_ECF+S[USER;cK_ECF:(0.026289473684210526/(1*(cK_ECF+1e-30)^2+0.0061151868241156))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 2/4 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+K_ECF+S[USER;cK_ECF,cins_b:(0.017614035087719297*cins_b^8/(1*cins_b^8*(cK_ECF+1e-30)^2+0.0061151868241156*cins_b^8+54875873536*(cK_ECF+1e-30)^2+335576218.80918115))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 3/4 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_ECF,cmet_act:((2.7202681491249504e-19*cK_ECF*exp(10*log(cmet_act))-8.160804447374849e-16*cK_ECF*exp(9*log(cmet_act))+1.1017086003956047e-12*cK_ECF*exp(8*log(cmet_act))-8.813668803164837e-10*cK_ECF*exp(7*log(cmet_act))+4.6271761216615395e-7*cK_ECF*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)-0.0001665783403798154*cK_ECF*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)+0.04164458509495385*cK_ECF*(cmet_act*cmet_act*cmet_act*cmet_act)-7.139071730563517*cK_ECF*(cmet_act*cmet_act*cmet_act)+803.1455696883957*cK_ECF*(cmet_act*cmet_act)-53543.03797922637*cK_ECF*cmet_act+1606291.139376791*cK_ECF)/(9.536743164062505e-17*exp(10*log(cmet_act))*((cK_ECF+1e-30)*(cK_ECF+1e-30))+5.831896614184956e-19*exp(10*log(cmet_act))-2.8610229492187514e-13*exp(9*log(cmet_act))*((cK_ECF+1e-30)*(cK_ECF+1e-30))-1.7495689842554866e-15*exp(9*log(cmet_act))+3.8623809814453144e-10*exp(8*log(cmet_act))*((cK_ECF+1e-30)*(cK_ECF+1e-30))+2.361918128744907e-12*exp(8*log(cmet_act))-3.089904785156251e-7*exp(7*log(cmet_act))*((cK_ECF+1e-30)*(cK_ECF+1e-30))-1.8895345029959253e-9*exp(7*log(cmet_act))+0.00016222000122070317*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ECF+1e-30)*(cK_ECF+1e-30))+9.920056140728607e-7*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)-0.05839920043945314*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ECF+1e-30)*(cK_ECF+1e-30))-0.00035712202106622984*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)+14.599800109863285*(cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ECF+1e-30)*(cK_ECF+1e-30))+0.08928050526655745*(cmet_act*cmet_act*cmet_act*cmet_act)-2502.822875976563*(cmet_act*cmet_act*cmet_act)*((cK_ECF+1e-30)*(cK_ECF+1e-30))-15.305229474266993*(cmet_act*cmet_act*cmet_act)+281567.57354736334*(cmet_act*cmet_act)*((cK_ECF+1e-30)*(cK_ECF+1e-30))+1721.8383158550366*(cmet_act*cmet_act)-18771171.56982422*cmet_act*((cK_ECF+1e-30)*(cK_ECF+1e-30))-114789.22105700242*cmet_act+1042386798.705113*((cK_ECF+1e-30)*(cK_ECF+1e-30))+6374390.017073548))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 4/4 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+K_ECF+S[USER;cK_ECF,cins_b,cmet_act:(0.0019111228070175438*cins_b^8*(7.5-0.025*cmet_act)^10/(cins_b^8*(7.5-0.025*cmet_act)^10*(cK_ECF+1e-30)^2+0.0061151868241156*cins_b^8*(7.5-0.025*cmet_act)^10+479251651.6103865*cins_b^8*(cK_ECF+1e-30)^2+2930713.385363476*cins_b^8+54875873536*(7.5-0.025*cmet_act)^10*(cK_ECF+1e-30)^2+335576218.80918115*(7.5-0.025*cmet_act)^10+2.62993530256907e19*(cK_ECF+1e-30)^2+1.608254571054685e17))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 1/4 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF:(0.05876470588235295*cK_ECF^2/(cK_ECF^2+0.0061151868241156))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 2/4 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cins_b:(0.03937254901960785*cK_ECF^2*cins_b^8/(cK_ECF^2*cins_b^8+54875873536*cK_ECF^2+0.0061151868241156*cins_b^8+335576218.80918115))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 3/4 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cmet_act:(0.006375970588235295*cK_ECF^2*(7.5-0.025*cmet_act)^10/(cK_ECF^2*(7.5-0.025*cmet_act)^10+479251651.6103865*cK_ECF^2+0.0061151868241156*(7.5-0.025*cmet_act)^10+2930713.385363476))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4 term 4/4 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cins_b,cmet_act:(0.004271921568627451*cK_ECF^2*cins_b^8*(7.5-0.025*cmet_act)^10/(cK_ECF^2*cins_b^8*(7.5-0.025*cmet_act)^10+479251651.6103865*cK_ECF^2*cins_b^8+54875873536*cK_ECF^2*(7.5-0.025*cmet_act)^10+2.62993530256907e19*cK_ECF^2+0.0061151868241156*cins_b^8*(7.5-0.025*cmet_act)^10+2930713.385363476*cins_b^8+335576218.80918115*(7.5-0.025*cmet_act)^10+1.608254571054685e17))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re5 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;TIME:(0.4768092105263158-0.4768092105263158*sin(3.141592653589793*TIME/12))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re5 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,TIME:(0.0223*cK_ECF*(487.5-487.5*sin(3.141592653589793*TIME/12)))]==>K_sal",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re7 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_git,cK_tiss:(2.9680280701754386e22*cK_git^10/(1*cK_git^10*(1*cK_tiss-1400)^10+1.024e23*cK_git^10+1125899906842624.0*(1*cK_tiss-1400)^10+1.152921504606847e38))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re7 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_git,cK_tiss:(6.767104000000001e23*cK_ECF*cK_git^10/(1*cK_git^10*(1*cK_tiss-1400)^10+1.024e23*cK_git^10+1125899906842624.0*(1*cK_tiss-1400)^10+1.152921504606847e38))]==>K_tiss",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 1/5 (volume 22.8)",
+     ""
+    ],
+    [
+     "0.0004385964912280702",
+     "0",
+     "0",
+     "K_ECF==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 2/5 (volume 22.8) (consumes K_ECF)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_git:((-1*0.0022368421052631577*cK_git))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 3/5 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_ECF,cK_git:(0.022368421052631576*cK_ECF^9*cK_git/(1*(cK_ECF+1e-30)^10+9.5367431640625e-7))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 4/5 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_ECF,cK_git:(0.0136*cK_ECF^4*cK_git/(1*(cK_ECF+1e-30)^5+0.000291335180498352))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 5/5 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_ECF,cK_git:(0.13599999999999998*cK_ECF^14*cK_git/(1*(cK_ECF+1e-30)^15+0.000291335180498352*(cK_ECF+1e-30)^10+9.5367431640625e-7*(cK_ECF+1e-30)^5+2.778388791068573e-10))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 1/5 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF:(0.01*cK_ECF)]==>K_urin",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 2/5 (volume 1)",
+     ""
+    ],
+    [
+     "0.051",
+     "0",
+     "0",
+     "K_git==>K_urin+K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 3/5 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_git+S[USER;cK_ECF:(0.51*cK_ECF^10/(cK_ECF^10+9.5367431640625e-7))]==>K_urin+K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 4/5 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_git+S[USER;cK_ECF:(0.31007999999999997*cK_ECF^5/(cK_ECF^5+0.000291335180498352))]==>K_urin+K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9 term 5/5 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_git+S[USER;cK_ECF:(3.1008*cK_ECF^15/(cK_ECF^15+0.000291335180498352*cK_ECF^10+9.5367431640625e-7*cK_ECF^5+2.778388791068573e-10))]==>K_urin+K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re6",
+     ""
+    ],
+    [
+     "7.820175438596491e-6",
+     "0",
+     "0",
+     "K_ECF==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re34",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME:(5.26573125-5.26573125*sin(3.141592653589793*TIME/12))]==>K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re10 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_git:(0.015482456140350875*cK_git)]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re10 (volume 1)",
+     ""
+    ],
+    [
+     "0.353",
+     "0",
+     "0",
+     "K_git==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 1/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ICF:(0.024692982456140346*cK_ICF^2/(cK_ICF^2+0.3439792588565025))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 2/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_ICF:(0.024692982456140346*cK_ICF^2/(2027863700.4840944*cK_ECF^10*cK_ICF^2+697543052.7545233*cK_ECF^10+cK_ICF^2+0.3439792588565025))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 3/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ICF,cmet_act:(0.024692982456140346*cK_ICF^2/(cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+cK_ICF^2+0.3439792588565025*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.3439792588565025))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 4/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_ICF,cmet_act:(0.024692982456140346*cK_ICF^2/(2027863700.4840944*cK_ECF^10*cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+2027863700.4840944*cK_ECF^10*cK_ICF^2+697543052.7545233*cK_ECF^10*(1.016260162601626-0.0033875338753387536*cmet_act)^10+697543052.7545233*cK_ECF^10+cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+cK_ICF^2+0.3439792588565025*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.3439792588565025))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 5/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ICF:(0.0033903464912280698*cK_ICF^4/(cK_ICF^4+0.36844000615296485*cK_ICF^2+0.008413989726113335))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 6/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_ICF:(0.0033903464912280698*cK_ICF^4/(2027863700.4840944*cK_ECF^10*cK_ICF^4+747146114.2837338*cK_ECF^10*cK_ICF^2+17062424.341831338*cK_ECF^10+cK_ICF^4+0.36844000615296485*cK_ICF^2+0.008413989726113335))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 7/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ICF,cmet_act:(0.0033903464912280698*cK_ICF^4/(cK_ICF^4*(1.016260162601626-0.0033875338753387536*cmet_act)^10+cK_ICF^4+0.36844000615296485*cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.36844000615296485*cK_ICF^2+0.008413989726113335*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.008413989726113335))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 8/8 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_ICF,cmet_act:(0.0033903464912280698*cK_ICF^4/(2027863700.4840944*cK_ECF^10*cK_ICF^4*(1.016260162601626-0.0033875338753387536*cmet_act)^10+2027863700.4840944*cK_ECF^10*cK_ICF^4+747146114.2837338*cK_ECF^10*cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+747146114.2837338*cK_ECF^10*cK_ICF^2+17062424.341831338*cK_ECF^10*(1.016260162601626-0.0033875338753387536*cmet_act)^10+17062424.341831338*cK_ECF^10+cK_ICF^4*(1.016260162601626-0.0033875338753387536*cmet_act)^10+cK_ICF^4+0.36844000615296485*cK_ICF^2*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.36844000615296485*cK_ICF^2+0.008413989726113335*(1.016260162601626-0.0033875338753387536*cmet_act)^10+0.008413989726113335))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 1/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+K_ICF+S[USER;cK_ICF:(0.055196078431372544/(1*(cK_ICF+1e-30)^2+0.3439792588565025))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 2/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+K_ICF+S[USER;cK_ECF,cK_ICF:(0.055196078431372544/(2027863700.4840944*cK_ECF^10*(cK_ICF+1e-30)^2+697543052.7545233*cK_ECF^10+1*(cK_ICF+1e-30)^2+0.3439792588565025))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 3/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+K_ICF+S[USER;cK_ICF,cmet_act:(0.055196078431372544/(1.9899239015696743e-25*exp(10*log(cmet_act))*((cK_ICF+1e-30)*(cK_ICF+1e-30))+6.844925488427764e-26*exp(10*log(cmet_act))-5.969771704709023e-22*exp(9*log(cmet_act))*((cK_ICF+1e-30)*(cK_ICF+1e-30))-2.053477646528329e-22*exp(9*log(cmet_act))+8.05919180135718e-19*exp(8*log(cmet_act))*((cK_ICF+1e-30)*(cK_ICF+1e-30))+2.772194822813244e-19*exp(8*log(cmet_act))-6.447353441085743e-16*exp(7*log(cmet_act))*((cK_ICF+1e-30)*(cK_ICF+1e-30))-2.217755858250595e-16*exp(7*log(cmet_act))+3.384860556570015e-13*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ICF+1e-30)*(cK_ICF+1e-30))+1.1643218255815624e-13*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)-1.2185498003652054e-10*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ICF+1e-30)*(cK_ICF+1e-30))-4.191558572093624e-11*(cmet_act*cmet_act*cmet_act*cmet_act*cmet_act)+3.046374500913013e-8*(cmet_act*cmet_act*cmet_act*cmet_act)*((cK_ICF+1e-30)*(cK_ICF+1e-30))+1.047889643023406e-8*(cmet_act*cmet_act*cmet_act*cmet_act)-5.222356287279451e-6*(cmet_act*cmet_act*cmet_act)*((cK_ICF+1e-30)*(cK_ICF+1e-30))-1.7963822451829815e-6*(cmet_act*cmet_act*cmet_act)+0.0005875150823189382*(cmet_act*cmet_act)*((cK_ICF+1e-30)*(cK_ICF+1e-30))+0.00020209300258308542*(cmet_act*cmet_act)-0.03916767215459588*cmet_act*((cK_ICF+1e-30)*(cK_ICF+1e-30))-0.013472866838872359*cmet_act+2.1750301646378762*((cK_ICF+1e-30)*(cK_ICF+1e-30))+0.7481652640226732))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 4/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+K_ICF+S[USER;cK_ECF,cK_ICF,cmet_act:(0.05519608/(4.035294e-16*cK_ECF^10*cmet_act^10*(cK_ICF+1e-30)^2+1.388058e-16*cK_ECF^10*cmet_act^10-1.210588e-12*cK_ECF^10*cmet_act^9*(cK_ICF+1e-30)^2-4.164173e-13*cK_ECF^10*cmet_act^9+1.634294e-9*cK_ECF^10*cmet_act^8*(cK_ICF+1e-30)^2+5.621633e-10*cK_ECF^10*cmet_act^8-1.307435e-6*cK_ECF^10*cmet_act^7*(cK_ICF+1e-30)^2-4.497307e-7*cK_ECF^10*cmet_act^7+0.0006864036*cK_ECF^10*cmet_act^6*(cK_ICF+1e-30)^2+0.0002361086*cK_ECF^10*cmet_act^6-0.2471053*cK_ECF^10*cmet_act^5*(cK_ICF+1e-30)^2-0.08499909*cK_ECF^10*cmet_act^5+61.77632*cK_ECF^10*cmet_act^4*(cK_ICF+1e-30)^2+21.24977*cK_ECF^10*cmet_act^4-10590.23*cK_ECF^10*cmet_act^3*(cK_ICF+1e-30)^2-3642.818*cK_ECF^10*cmet_act^3+1191401*cK_ECF^10*cmet_act^2*(cK_ICF+1e-30)^2+409817.1*cK_ECF^10*cmet_act^2-7.94267e7*cK_ECF^10*cmet_act*(cK_ICF+1e-30)^2-2.732114e7*cK_ECF^10*cmet_act+4.410665e9*cK_ECF^10*(cK_ICF+1e-30)^2+1.517177e9*cK_ECF^10+1.989924e-25*cmet_act^10*(cK_ICF+1e-30)^2+6.844925e-26*cmet_act^10-5.969772e-22*cmet_act^9*(cK_ICF+1e-30)^2-2.053478e-22*cmet_act^9+8.059192e-19*cmet_act^8*(cK_ICF+1e-30)^2+2.772195e-19*cmet_act^8-6.447353e-16*cmet_act^7*(cK_ICF+1e-30)^2-2.217756e-16*cmet_act^7+3.384861e-13*cmet_act^6*(cK_ICF+1e-30)^2+1.164322e-13*cmet_act^6-1.21855e-10*cmet_act^5*(cK_ICF+1e-30)^2-4.191559e-11*cmet_act^5+3.046375e-8*cmet_act^4*(cK_ICF+1e-30)^2+1.04789e-8*cmet_act^4-5.222356e-6*cmet_act^3*(cK_ICF+1e-30)^2-1.796382e-6*cmet_act^3+0.0005875151*cmet_act^2*(cK_ICF+1e-30)^2+0.000202093*cmet_act^2-0.03916767*cmet_act*(cK_ICF+1e-30)^2-0.01347287*cmet_act+2.17503*(cK_ICF+1e-30)^2+0.7481653))]==>K_ICF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 5/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+S[USER;cK_ICF:(0.007578421568627451*cK_ICF^3/(1*(cK_ICF+1e-30)^4+0.36844000615296485*(cK_ICF+1e-30)^2+0.008413989726113335))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 6/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+S[USER;cK_ECF,cK_ICF:(0.007578421568627451*cK_ICF^3/(2027863700.4840944*cK_ECF^10*(cK_ICF+1e-30)^4+747146114.2837338*cK_ECF^10*(cK_ICF+1e-30)^2+17062424.341831338*cK_ECF^10+1*(cK_ICF+1e-30)^4+0.36844000615296485*(cK_ICF+1e-30)^2+0.008413989726113335))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 7/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+S[USER;cK_ICF,cmet_act:(0.007578422*cK_ICF^3/(1.989924e-25*cmet_act^10*(cK_ICF+1e-30)^4+7.331676e-26*cmet_act^10*(cK_ICF+1e-30)^2+1.67432e-27*cmet_act^10-5.969772e-22*cmet_act^9*(cK_ICF+1e-30)^4-2.199503e-22*cmet_act^9*(cK_ICF+1e-30)^2-5.02296e-24*cmet_act^9+8.059192e-19*cmet_act^8*(cK_ICF+1e-30)^4+2.969329e-19*cmet_act^8*(cK_ICF+1e-30)^2+6.780996e-21*cmet_act^8-6.447353e-16*cmet_act^7*(cK_ICF+1e-30)^4-2.375463e-16*cmet_act^7*(cK_ICF+1e-30)^2-5.424797e-18*cmet_act^7+3.384861e-13*cmet_act^6*(cK_ICF+1e-30)^4+1.247118e-13*cmet_act^6*(cK_ICF+1e-30)^2+2.848018e-15*cmet_act^6-1.21855e-10*cmet_act^5*(cK_ICF+1e-30)^4-4.489625e-11*cmet_act^5*(cK_ICF+1e-30)^2-1.025287e-12*cmet_act^5+3.046375e-8*cmet_act^4*(cK_ICF+1e-30)^4+1.122406e-8*cmet_act^4*(cK_ICF+1e-30)^2+2.563216e-10*cmet_act^4-5.222356e-6*cmet_act^3*(cK_ICF+1e-30)^4-1.924125e-6*cmet_act^3*(cK_ICF+1e-30)^2-4.394085e-8*cmet_act^3+0.0005875151*cmet_act^2*(cK_ICF+1e-30)^4+0.0002164641*cmet_act^2*(cK_ICF+1e-30)^2+4.943346e-6*cmet_act^2-0.03916767*cmet_act*(cK_ICF+1e-30)^4-0.01443094*cmet_act*(cK_ICF+1e-30)^2-0.0003295564*cmet_act+2.17503*(cK_ICF+1e-30)^4+0.8013681*(cK_ICF+1e-30)^2+0.01830068))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3 term 8/8 (volume 10.2)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ICF+S[USER;cK_ECF,cK_ICF,cmet_act:(0.007578421568627451*cK_ICF^3/(2027863700.4840944*cK_ECF^10*(1.016260162601626-0.0033875338753387536*cmet_act)^10*(cK_ICF+1e-30)^4+747146114.2837338*cK_ECF^10*(1.016260162601626-0.0033875338753387536*cmet_act)^10*(cK_ICF+1e-30)^2+17062424.341831338*cK_ECF^10*(1.016260162601626-0.0033875338753387536*cmet_act)^10+2027863700.4840944*cK_ECF^10*(cK_ICF+1e-30)^4+747146114.2837338*cK_ECF^10*(cK_ICF+1e-30)^2+17062424.341831338*cK_ECF^10+(1.016260162601626-0.0033875338753387536*cmet_act)^10*(cK_ICF+1e-30)^4+0.36844000615296485*(1.016260162601626-0.0033875338753387536*cmet_act)^10*(cK_ICF+1e-30)^2+0.008413989726113335*(1.016260162601626-0.0033875338753387536*cmet_act)^10+(cK_ICF+1e-30)^4+0.36844000615296485*(cK_ICF+1e-30)^2+0.008413989726113335))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re11",
+     ""
+    ],
+    [
+     "1.31",
+     "0",
+     "0",
+     "K_sal==>K_git",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re8 term 1/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_git,cK_tiss:(0.5002456086969956*(1*cK_tiss-1400)^10/(8.881784197001252e-16*cK_git^10*(1*cK_tiss-1400)^10+50466.37684487785*cK_git^10+(1*cK_tiss-1400)^10+5.682008898833273e19))]==>K_ECF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re8 term 2/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "K_ECF+S[USER;cK_git,cK_tiss:(2.15034649122807*(1*cK_tiss-1400)^10/(8.881784197001252e-16*cK_git^10*(1*cK_tiss-1400)^10+50466.37684487785*cK_git^10+(1*cK_tiss-1400)^10+5.682008898833273e19))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re8 term 1/2 (volume 1) (consumes K_tiss)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_git,cK_tiss:((-1*11.4055998782915*(1*cK_tiss-1400)^10/(8.881784197001252e-16*cK_git^10*(1*cK_tiss-1400)^10+50466.37684487785*cK_git^10+(1*cK_tiss-1400)^10+5.682008898833273e19)))]==>K_tiss",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re8 term 2/2 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cK_ECF,cK_git,cK_tiss:(49.0279*cK_ECF*(1*cK_tiss-1400)^10/(8.881784197001252e-16*cK_git^10*(1*cK_tiss-1400)^10+50466.37684487785*cK_git^10+(1*cK_tiss-1400)^10+5.682008898833273e19))]==>K_tiss",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re21",
+     ""
+    ],
+    [
+     "1.2",
+     "0",
+     "0",
+     "met_act==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re40 term 1/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_b+S[USER;cGluc_b:(1.0964912280701755*cGluc_b^10/(1*(cGluc_b+1e-30)^10+1.0000000000000002e-20))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re40 term 2/2 (volume 22.8)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_b+S[USER;cGluc_b,cGluc_prod:(0.043859649122807015*cGluc_b^9*cGluc_prod/(1*(cGluc_b+1e-30)^10+1.0000000000000002e-20))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re40 term 1/2 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cGluc_b:(25*cGluc_b^11/(cGluc_b^10+1.0000000000000002e-20))]==>s24",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re40 term 2/2 (volume 1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Gluc_prod+S[USER;cGluc_b:(1*cGluc_b^10/(cGluc_b^10+1.0000000000000002e-20))]==>s24+Gluc_prod",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re32",
+     ""
+    ],
+    [
+     "0.8771929824561403",
+     "0",
+     "0",
+     "ins_b==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re33",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME:(0.14607894736842106-0.14607894736842106*sin(3.141592653589793*TIME/12))]==>Gluc_b",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re36",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;TIME:(38.3019-38.3019*sin(3.141592653589793*TIME/12))]==>Gluc_prod",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re31",
+     ""
+    ],
+    [
+     "35.08771929824562",
+     "0",
+     "0",
+     "Gluc_b==>ins_b+Gluc_b",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "K_ECF",
+     "0",
+     "0.175136827769812",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_ECF [K_ECF]",
+     ""
+    ],
+    [
+     "K_ICF",
+     "0",
+     "0.8973259919033609",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_ICF [K_ICF]",
+     ""
+    ],
+    [
+     "K_urin",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_urin [K_urin]",
+     ""
+    ],
+    [
+     "K_tiss",
+     "0",
+     "1509.6",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_tiss [K_tiss]",
+     ""
+    ],
+    [
+     "K_sal",
+     "0",
+     "4.53818901679345",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_sal [K_sal]",
+     ""
+    ],
+    [
+     "met_act",
+     "0",
+     "6.24885128313371",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "met_act [met_act]",
+     ""
+    ],
+    [
+     "K_milk",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_milk [K_milk]",
+     ""
+    ],
+    [
+     "K_git",
+     "0",
+     "43.1365559451142",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "K_git [K_git]",
+     ""
+    ],
+    [
+     "Gluc_b",
+     "0",
+     "0.546566462071036",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Gluc_b [Gluc_b]",
+     ""
+    ],
+    [
+     "ins_b",
+     "0",
+     "21.8532954203392",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "ins_b [ins_b]",
+     ""
+    ],
+    [
+     "Gluc_stor",
+     "0",
+     "3647.74674176755",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Gluc_stor [Gluc_stor]",
+     ""
+    ],
+    [
+     "Gluc_prod",
+     "0",
+     "34.0337183015116",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Gluc_prod [Gluc_prod]",
+     ""
+    ],
+    [
+     "src_metact",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "src_metact [src_metact]",
+     ""
+    ],
+    [
+     "snk_metact",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "snk_metact [snk_metact]",
+     ""
+    ],
+    [
+     "src_Kgit",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "src_Kgit [src_Kgit]",
+     ""
+    ],
+    [
+     "src_Glucblood",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "src_Glucb [src_Glucblood]",
+     ""
+    ],
+    [
+     "s23",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "src_Gprod [s23]",
+     ""
+    ],
+    [
+     "sa4_degraded",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "snk_Kecf [sa4_degraded]",
+     ""
+    ],
+    [
+     "s24",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Gluc_use [s24]",
+     ""
+    ],
+    [
+     "src_insnew",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "src_ins [src_insnew]",
+     ""
+    ],
+    [
+     "snk_insnew",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "snk_ins [snk_insnew]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "2",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "200",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "2",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": []
+}

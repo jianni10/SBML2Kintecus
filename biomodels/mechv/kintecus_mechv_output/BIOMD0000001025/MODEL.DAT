@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Chaudhury2020 - EC50 expansion and killing mathematical model of CAR-T cell and tumour kinetics  (BIOMD0000001025, curated BioModels; source file Chaudhury2020 Eq 7-9.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_cell_growth	
+1	0	0	Tumor_cells+S[USER;cTumor_cells:(0.02895296546021679*(-log(cTumor_cells)/log(10)+6.907755278982137/log(10))*log(10)/(0.0010000000000000002*(1/cTumor_cells)^3+1))]==>2Tumor_cells	
+#			Tumor_cell_death	
+1	0	0	Tumor_cells+Expanding_CAR_T_cells+S[USER;cExpanding_CAR_T_cells,cTumor_cells:(0.35/(1*cExpanding_CAR_T_cells+1*cTumor_cells+10))]==>Expanding_CAR_T_cells	
+#			rate rule dExpanding_CAR_T_cells/dt term 1	
+1	0	0	Expanding_CAR_T_cells+S[USER;cSW1:(0.1612*cSW1-0.1612)]==>2Expanding_CAR_T_cells	
+#			rate rule dExpanding_CAR_T_cells/dt term 2	
+1	0	0	Expanding_CAR_T_cells+Tumor_cells+S[USER;cExpanding_CAR_T_cells,cSW1,cTumor_cells:(8.8*cSW1/(cExpanding_CAR_T_cells+cTumor_cells+1))]==>2Expanding_CAR_T_cells+Tumor_cells	
+#			rate rule dPersistent_CAR_T_cells/dt term 1	
+1	0	0	Expanding_CAR_T_cells+S[USER;cSW1:(0.0012-0.0012*cSW1)]==>Persistent_CAR_T_cells+Expanding_CAR_T_cells	
+#			rate rule dPersistent_CAR_T_cells/dt term 2	
+1	0	0	Persistent_CAR_T_cells+S[USER;cSW1:(0.0032*cSW1-0.0032)]==>2Persistent_CAR_T_cells	
+END				

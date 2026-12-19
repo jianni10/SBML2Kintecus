@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Lenbury2001_InsulinKineticsModel_A  (BIOMD0000000878, curated BioModels; source file Lenbury2001.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Production_of_insulin term 1/2	
+0.1	0	0	z==>x+z	
+#			Production_of_insulin term 2/2	
+0.2	0	0	y+z==>x+y+z	
+#			Utilisation_of_insulin	
+0.1	0	0	x+z==>z	
+#			Production_of_glucose term 1/2	
+0.010000000000000002	0	0	source==>y	
+#			Production_of_glucose term 2/2	
+1	0	0	source+S[USER;cz:(0.010000000000000002/cz)]==>y	
+#			utilisation_of_glucose (consumes y)	
+1	0	0	source+S[USER;cx:((-1*0.010000000000000002*cx))]==>y	
+#			Production_of_Beta_cell term 1/4 (consumes z)	
+-0.31872907706333864	0	0	source==>z	
+#			Production_of_Beta_cell term 2/4	
+0.257039578276886	0	0	y==>z+y	
+#			Production_of_Beta_cell term 3/4	
+1	0	0	z+S[USER;cz:(0.381039578276886-0.1*cz)]==>2z	
+#			Production_of_Beta_cell term 4/4	
+0.1	0	0	z+y==>y	
+#			Removal_of_Beta_Cell	
+0.05	0	0	z==>sink	
+END				

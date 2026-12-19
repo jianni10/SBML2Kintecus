@@ -1,0 +1,129 @@
+#			Model Description SpreadSheet	
+#			Valero2016 - Ascorbate-Glutathione cycle in chloroplasts under light/dark conditions  (BIOMD0000000589, curated BioModels; source file BIOMD0000000589_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dNADPH/dt term 1	
+1	0	0	NADPplus+S[USER;cMDA,cNADPplus,cSW1:(8800000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>NADPH+NADPplus	
+#			rate rule dNADPH/dt term 2	
+1	0	0	NADPH+GSSG+S[USER;cGSSG,cNADPH:(2998800/(1*cGSSG*(cNADPH+1e-30)+3*cGSSG+200*cNADPH+2.0000000000000002e-28))]==>GSSG	
+#			rate rule dNADPH/dt term 3	
+1	0	0	NADPplus+S[USER;cMDA,cNADPplus,cSW1,TIME:(8800000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>NADPH+NADPplus	
+#			rate rule dNADPH/dt term 4	
+1	0	0	NADPH+NADPplus+S[USER;cMDA,cNADPplus,cSW1:(88000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>NADPplus	
+#			rate rule dNADPH/dt term 5	
+1	0	0	NADPH+NADPplus+S[USER;cMDA,cNADPplus,cSW1,TIME:(88000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>NADPplus	
+#			rate rule dNADPplus/dt term 1	
+1	0	0	GSSG+NADPH+S[USER;cGSSG,cNADPH:(2998800/(cGSSG*cNADPH+3*cGSSG+200*cNADPH))]==>NADPplus+GSSG+NADPH	
+#			rate rule dNADPplus/dt term 2	
+1	0	0	NADPplus+S[USER;cMDA,cNADPplus,cSW1:(8800000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>sink	
+#			rate rule dNADPplus/dt term 3	
+1	0	0	NADPH+NADPplus+S[USER;cMDA,cNADPplus,cSW1:(88000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>2NADPplus+NADPH	
+#			rate rule dNADPplus/dt term 4	
+1	0	0	NADPplus+S[USER;cMDA,cNADPplus,cSW1,TIME:(8800000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>sink	
+#			rate rule dNADPplus/dt term 5	
+1	0	0	NADPH+NADPplus+S[USER;cMDA,cNADPplus,cSW1,TIME:(88000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>2NADPplus+NADPH	
+#			rate rule dGSH/dt term 1	
+5040	0	0	GSH+O2neg==>O2neg	
+#			rate rule dGSH/dt term 2	
+0.02	0	0	GSH+DHA==>DHA	
+#			rate rule dGSH/dt term 3	
+1	0	0	GSSG+NADPH+S[USER;cGSSG,cNADPH:(5997600/(cGSSG*cNADPH+3*cGSSG+200*cNADPH))]==>GSH+GSSG+NADPH	
+#			rate rule dGSH/dt term 4	
+1	0	0	GSH+DHA+S[USER;cDHA,cGSH:(1738080/(1*cDHA*(cGSH+1e-30)+2500*cDHA+70*cGSH+500))]==>DHA	
+#			rate rule dGSSG/dt term 1	
+2520	0	0	GSH+O2neg==>GSSG+GSH+O2neg	
+#			rate rule dGSSG/dt term 2	
+0.01	0	0	DHA+GSH==>GSSG+DHA+GSH	
+#			rate rule dGSSG/dt term 3	
+1	0	0	DHA+GSH+S[USER;cDHA,cGSH:(869040/(cDHA*cGSH+2500*cDHA+70*cGSH+500))]==>GSSG+DHA+GSH	
+#			rate rule dGSSG/dt term 4	
+1	0	0	GSSG+NADPH+S[USER;cGSSG,cNADPH:(2998800/(3*cGSSG+1*cNADPH*(cGSSG+1e-30)+200*cNADPH+3.0000000000000003e-30))]==>NADPH	
+#			rate rule dASC/dt term 1	
+1	0	0	source+S[USER;cMDA:(1800*cMDA^2)]==>ASC	
+#			rate rule dASC/dt term 2	
+0.01	0	0	DHA+GSH==>ASC+DHA+GSH	
+#			rate rule dASC/dt term 3	
+720	0	0	ASC+O2neg==>O2neg	
+#			rate rule dASC/dt term 4	
+7560	0	0	ASC+CoII==>CoII	
+#			rate rule dASC/dt term 5	
+180000	0	0	ASC+CoI==>CoI	
+#			rate rule dASC/dt term 6	
+0.0144	0	0	ASC+H2O2==>H2O2	
+#			rate rule dASC/dt term 7	
+1	0	0	MDA+S[USER;cMDA,cNADPplus,cSW1:(60000000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>ASC+MDA	
+#			rate rule dASC/dt term 8	
+1	0	0	DHA+GSH+S[USER;cDHA,cGSH:(869040/(cDHA*cGSH+2500*cDHA+70*cGSH+500))]==>ASC+DHA+GSH	
+#			rate rule dASC/dt term 9	
+1	0	0	MDA+S[USER;cMDA,cNADPplus,cSW1,TIME:(60000000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>ASC+MDA	
+#			rate rule dDHA/dt term 1	
+1	0	0	source+S[USER;cMDA:(1800*cMDA^2)]==>DHA	
+#			rate rule dDHA/dt term 2	
+0.01	0	0	DHA+GSH==>GSH	
+#			rate rule dDHA/dt term 3	
+1	0	0	DHA+GSH+S[USER;cDHA,cGSH:(869040/(2500*cDHA+1*cGSH*(cDHA+1e-30)+70*cGSH+500))]==>GSH	
+#			rate rule dMDA/dt term 1	
+1	0	0	MDA+S[USER;cMDA:(3600*cMDA)]==>sink	
+#			rate rule dMDA/dt term 2	
+720	0	0	ASC+O2neg==>MDA+ASC+O2neg	
+#			rate rule dMDA/dt term 3	
+7560	0	0	ASC+CoII==>MDA+ASC+CoII	
+#			rate rule dMDA/dt term 4	
+180000	0	0	ASC+CoI==>MDA+ASC+CoI	
+#			rate rule dMDA/dt term 5	
+0.0144	0	0	ASC+H2O2==>MDA+ASC+H2O2	
+#			rate rule dMDA/dt term 6	
+1	0	0	MDA+S[USER;cMDA,cNADPplus,cSW1:(60000000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>sink	
+#			rate rule dMDA/dt term 7	
+1	0	0	MDA+S[USER;cMDA,cNADPplus,cSW1,TIME:(60000000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>sink	
+#			rate rule dH2O2/dt term 1	
+1	0	0	source+S[USER;cO2neg:(720*cO2neg^2)]==>H2O2	
+#			rate rule dH2O2/dt term 2	
+36000000	0	0	O2neg==>H2O2+O2neg	
+#			rate rule dH2O2/dt term 3	
+720	0	0	ASC+O2neg==>H2O2+ASC+O2neg	
+#			rate rule dH2O2/dt term 4	
+2520	0	0	GSH+O2neg==>H2O2+GSH+O2neg	
+#			rate rule dH2O2/dt term 5	
+2520	0	0	H2O2+CoI==>CoI	
+#			rate rule dH2O2/dt term 6	
+43200	0	0	H2O2+APX==>APX	
+#			rate rule dH2O2/dt term 7	
+0.0072	0	0	H2O2+ASC==>ASC	
+#			rate rule dAPX/dt term 1	
+40	0	0	source==>APX	
+#			rate rule dAPX/dt term 2	
+1	0	0	APX==>sink	
+#			rate rule dAPX/dt term 3 (consumes APX)	
+1	0	0	source+S[USER;cCoI:((-1*1*cCoI))]==>APX	
+#			rate rule dAPX/dt term 4 (consumes APX)	
+1	0	0	source+S[USER;cCoII:((-1*1*cCoII))]==>APX	
+#			rate rule dAPX/dt term 5	
+7560	0	0	ASC+CoII==>APX+ASC+CoII	
+#			rate rule dAPX/dt term 6	
+43200	0	0	APX+H2O2==>H2O2	
+#			rate rule dCoI/dt term 1	
+43200	0	0	APX+H2O2==>CoI+APX+H2O2	
+#			rate rule dCoI/dt term 2	
+2520	0	0	CoI+H2O2==>H2O2	
+#			rate rule dCoI/dt term 3	
+180000	0	0	CoI+ASC==>ASC	
+#			rate rule dCoII/dt term 1	
+180000	0	0	ASC+CoI==>CoII+ASC+CoI	
+#			rate rule dCoII/dt term 2	
+7560	0	0	CoII+ASC==>ASC	
+#			rate rule dAPXi/dt term 1	
+2520	0	0	CoI+H2O2==>APXi+CoI+H2O2	
+#			rate rule dO2neg/dt term 1	
+1	0	0	O2neg+S[USER;cO2neg:(1440*cO2neg)]==>sink	
+#			rate rule dO2neg/dt term 2	
+72000000	0	0	O2neg==>sink	
+#			rate rule dO2neg/dt term 3	
+1	0	0	source+S[USER;cMDA,cNADPplus,cSW1:(120000000000*cSW1/(15000*cMDA+4400*cNADPplus+30000))]==>O2neg	
+#			rate rule dO2neg/dt term 4	
+720	0	0	O2neg+ASC==>ASC	
+#			rate rule dO2neg/dt term 5	
+2520	0	0	O2neg+GSH==>GSH	
+#			rate rule dO2neg/dt term 6	
+1	0	0	source+S[USER;cMDA,cNADPplus,cSW1,TIME:(120000000000*cSW1*sin(2*3.141592653589793*TIME/(0.25*floor(0.041666666666666664*TIME)+11)+4.712389-48*3.141592653589793*floor(0.041666666666666664*TIME)/(0.25*floor(0.041666666666666664*TIME)+11))/(15000*cMDA+4400*cNADPplus+30000))]==>O2neg	
+END				

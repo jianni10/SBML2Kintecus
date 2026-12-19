@@ -1,0 +1,1177 @@
+{
+ "version": 3,
+ "created": "2026-12-10T19:59:06.841956+00:00",
+ "description": "Srividhya2006_CellCycle\nBioModels BIOMD0000000196 (curated). SBML file: BIOMD0000000196_url.xml.\nSimulation: 0 to 500 time units (release setting (BIOMD0000000196)), sampling 0.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against the SBML delay-equation reference (ddesim.py; libRoadRunner cannot simulate delay()): PASS, max |difference| = 1.54e-05 of species peak (worst: x3; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent deck check not available (the deck emulator runs Lua rates or Lua events, not both); its cell-division event runs in EVENTS.LUA.\ndelay() 2026-12-10: delay(e, tau) is now converted: each rate that uses it is an S[LUA;n] line, and the Lua script keeps the solution at Kintecus's accepted steps (step(K,5,0)) and returns e at t - tau by cubic interpolation of that history (the initial state before t = 0). Duration set to 500 (about 10 oscillation periods; the SED-ML's 10 is an auto-generated placeholder). libRoadRunner cannot simulate delays, so the reference is ddesim.py (method of steps, scipy DOP853 rtol 1e-11; agrees with Radau rtol 1e-10 to 6.3e-07%; with the delays removed it matches libRoadRunner to 3.3e-07%). (Kintecus ran before, with nothing to compare.)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'x3', which changes continuously)\n  [info] species 'x2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'x4' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'y5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'y6' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] cyclincdkcomplexformation term 3/3: rate order differs from the stoichiometry; consumed on separate line(s) - Pre_MPF: zero order, signed\n  [info] PreMPFMPFtransition term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] PreMPFMPFtransition term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] MPFPreMPFtransition term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] MPFPreMPFtransition term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] cdc25phosphorylation term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] cdc25phosphorylation term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] wee1phosphorylation term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] wee1phosphorylation term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] _2 term 2/2: USER rate uses delay(); written as S[LUA;1] (rate constant computed by the Lua script during the integration, Kintecus build 2026-12-08b or later)\n  [info] APCdephosphorylation: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 1 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [info] 1 S[LUA;n] rate constant(s) also in EVENTS.LUA\n  [note] libRoadRunner could not load the model (Unable to support delay differential equations.  The function 'delay(x3, tau)' is not supported., at llvm::Value* rrllvm); SBML values used\n  [note] BIOMD0000000196: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): m1 = m; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Srividhya2006_CellCycle  (source file BIOMD0000000196_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclinsythesis",
+     ""
+    ],
+    [
+     "0.215",
+     "0",
+     "0",
+     "source==>x1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclincdkcomplexformation term 1/3",
+     ""
+    ],
+    [
+     "1.1",
+     "0",
+     "0",
+     "x1==>Pre_MPF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclincdkcomplexformation term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Pre_MPF+x1==>2x1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclincdkcomplexformation term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx1,cx3:(1*cx1*cx3)]==>x1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclincdkcomplexformation term 3/3 (consumes Pre_MPF)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx1,cx3:((-1*1*cx1*cx3))]==>Pre_MPF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclindegradation term 1/2",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "x1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cyclindegradation term 2/2",
+     ""
+    ],
+    [
+     "3.5",
+     "0",
+     "0",
+     "x1+x6==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MPFdissociation term 1/2",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "x3==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MPFdissociation term 2/2",
+     ""
+    ],
+    [
+     "0.66",
+     "0",
+     "0",
+     "x3+x6==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "PreMPFMPFtransition term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Pre_MPF+S[USER;cPre_MPF:(0.7/(1*cPre_MPF+0.01))]==>x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "PreMPFMPFtransition term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Pre_MPF+S[USER;cPre_MPF,cy4:((0.84*cy4-0.84)/(-1.5*cPre_MPF+1*cy4*(cPre_MPF+1e-30)+0.01*cy4-0.015))]==>x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MPFPreMPFtransition term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x3+S[USER;cx3:(0.55/(1*cx3+0.01))]==>Pre_MPF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MPFPreMPFtransition term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x3+x5+S[USER;cx3,cx5:(2.75/(0.5*cx3+1*cx5*(cx3+1e-30)+0.01*cx5+0.005))]==>Pre_MPF+x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cdc25phosphorylation term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "y4+S[USER;cy4:(0.41/(1*cy4+0.01))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cdc25phosphorylation term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "y4+m1+x3+S[USER;cm1,cx3,cy4:(0.41/(1*cm1*cx3*(cy4+1e-30)+0.01*cm1*cx3+0.5*cy4+0.005))]==>m1+x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cdc25dephosphorylation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cy4:(1*(1-1*cy4)/(1.01-cy4))]==>y4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wee1dephosphorylation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx5:(1*(1-cx5)/(1.01-cx5))]==>x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wee1phosphorylation term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x5+S[USER;cx5:(1/(1*cx5+0.01))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wee1phosphorylation term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x5+m1+x3+S[USER;cm1,cx3,cx5:(1/(1*cm1*cx3*(cx5+1e-30)+0.01*cm1*cx3+0.5*cx5+0.005))]==>m1+x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_2 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx6:(0.7*(1-cx6)/(1.01-cx6))]==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_2 term 2/2 (rate constant from the Lua script, S[LUA;1])",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "m1+S[LUA;1]==>x6+m1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "APCdephosphorylation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x6+S[USER;cx6:(1/(1*cx6+0.01))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "cellmass",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "m1+S[USER;cm1:(0.01-0.001*cm1)]==>2m1",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "x1",
+     "0",
+     "0.01",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cyclin [x1]",
+     ""
+    ],
+    [
+     "x3",
+     "0",
+     "0.1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MPF [x3]",
+     ""
+    ],
+    [
+     "x5",
+     "0",
+     "0.1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wee1 [x5]",
+     ""
+    ],
+    [
+     "x6",
+     "0",
+     "0.1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "APC_P [x6]",
+     ""
+    ],
+    [
+     "m1",
+     "0",
+     "0.473",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cell_mass [m]",
+     ""
+    ],
+    [
+     "y4",
+     "0",
+     "0.9",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cdc25 [y4]",
+     ""
+    ],
+    [
+     "Pre_MPF",
+     "0",
+     "0.2",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Pre_MPF [Pre_MPF]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.5000000005",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "500",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.5000000005",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Srividhya2006_CellCycle for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     " --"
+    ],
+    [
+     " Rate constants: for each model line with S[LUA;n] Kintecus calls step(K, 2, n) at every derivative"
+    ],
+    [
+     " evaluation and multiplies the returned value by the line's reactant concentrations. These are the"
+    ],
+    [
+     " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later)."
+    ],
+    [
+     " K.conc then holds the integrator's trial values: they are read, never changed."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"x3\", \"m1\", \"x6\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { true }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     "local ixok = false"
+    ],
+    [
+     "local function setix(K)       -- species numbers from the names (first call)"
+    ],
+    [
+     "  if ixok then return end"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  ixok = true"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local HT, HC = {}, {}           -- solution history for delay(): times and copies of the concentrations"
+    ],
+    [
+     "local function rec(K)           -- store the accepted state (a later time replaces any stored at or after it)"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  while n > 0 and HT[n] >= K.time do HT[n] = nil; HC[n] = nil; n = n - 1 end"
+    ],
+    [
+     "  local c = {}"
+    ],
+    [
+     "  for k = 1, #NAMES do c[ix[k]] = K.conc[ix[k]] end"
+    ],
+    [
+     "  HT[n + 1] = K.time; HC[n + 1] = c"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function D(fn, s, t, C)   -- delay: fn (an expression of time and concentrations) at time s"
+    ],
+    [
+     "  local n = #HT"
+    ],
+    [
+     "  if n == 0 then return fn(t, C) end"
+    ],
+    [
+     "  if s <= HT[1] then return fn(HT[1], HC[1]) end      -- before the start: the initial state"
+    ],
+    [
+     "  if s >= HT[n] then                                  -- after the last stored point: towards the trial point"
+    ],
+    [
+     "    if t <= HT[n] then return fn(HT[n], HC[n]) end"
+    ],
+    [
+     "    local w = (s - HT[n]) / (t - HT[n])"
+    ],
+    [
+     "    return (1 - w) * fn(HT[n], HC[n]) + w * fn(t, C)"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local lo, hi = 1, n                                 -- HT[lo] <= s < HT[hi]"
+    ],
+    [
+     "  while hi - lo > 1 do"
+    ],
+    [
+     "    local mid = (lo + hi) // 2"
+    ],
+    [
+     "    if HT[mid] <= s then lo = mid else hi = mid end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  local a = math.max(1, math.min(lo - 1, n - 3))      -- cubic through 4 stored points around s"
+    ],
+    [
+     "  local b = math.min(n, a + 3)"
+    ],
+    [
+     "  local v = 0.0"
+    ],
+    [
+     "  for i = a, b do"
+    ],
+    [
+     "    local w = 1.0"
+    ],
+    [
+     "    for j = a, b do if j ~= i then w = w * (s - HT[j]) / (HT[i] - HT[j]) end end"
+    ],
+    [
+     "    v = v + w * fn(HT[i], HC[i])"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return v"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor"
+    ],
+    [
+     "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan"
+    ],
+    [
+     "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end"
+    ],
+    [
+     "local function tanh(x) if x > 20 then return 1 end if x < -20 then return -1 end local a, b = math.exp(x), math.exp(-x) return (a - b) / (a + b) end"
+    ],
+    [
+     "local RATE = {}               -- RATE[n](t, C) = rate constant of the model line with S[LUA;n]"
+    ],
+    [
+     " -- S[LUA;1]: _2 term 2/2"
+    ],
+    [
+     "RATE[1] = function(t, C) return"
+    ],
+    [
+     "    1.4*(1.0-C[ix[3]])*D(function(t, C) return C[ix[1]] end, t - 5.0, t, C)/(-C[ix[2]]*C[ix[3]]*D(function(t, C) return C[ix[1]] end, t - 5.0, t, C)+1.01*C[ix[2]]*D("
+    ],
+    [
+     "    function(t, C) return C[ix[1]] end, t - 5.0, t, C)-0.5*C[ix[3]]+0.505)"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values"
+    ],
+    [
+     "  setix(K)"
+    ],
+    [
+     "  if #HT == 0 then rec(K) end   -- the first call is at t = 0 with the initial values"
+    ],
+    [
+     "  local f = RATE[n]"
+    ],
+    [
+     "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end"
+    ],
+    [
+     "  return f(K.time, K.conc)"
+    ],
+    [
+     "end"
+    ],
+    [
+     " -- event 1: event1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (C[ix[1]] < 0.2) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { (C[ix[2]] / 2.0) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then return rate(K, irxn) end   -- S[LUA;n] rate constant (K is not changed)"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      rec(K)                            -- accepted state: kept for delay()"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  rec(K)                                -- state after any events: kept for delay()"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

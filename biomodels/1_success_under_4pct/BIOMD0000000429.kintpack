@@ -1,0 +1,1277 @@
+{
+ "version": 3,
+ "created": "2026-12-10T19:58:38.376311+00:00",
+ "description": "Schaber2012 - Hog pathway in yeast\nBioModels BIOMD0000000429 (curated). SBML file: BIOMD0000000429_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000429)), sampling 100.0000002.\nRun switches: -ig:mass -INT:5 -obeymaxint\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 5.55e-06 of species peak (worst: species_11; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 3.47e-09 of species peak.\nVariable volume 2026-12-10: the compartment volume changes during the run; the SBML is rewritten with constant volumes (vvol.py: the volume becomes a parameter, its species are integrated as concentrations with the dilution term -[S](dV/dt)/V, events that change the volume keep the amounts) and the rewritten model is converted; previously the volume was frozen at its t=0 value (98% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] species 'species_12' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] reaction_15 term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - species_15: zero order, signed\n  [info] rate rule dcompartment_1/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_compartment_1: zero order, signed\n  [info] time read as Kintecus TIME in 12 USER line(s) (no TIME_ pseudo-species)\n  [note] variable volume: compartment(s) compartment_1, compartment_3 written as parameters; their 12 species integrated as concentrations in a constant unit volume (12 amount species written as concentration x volume); 1 reaction(s) split by compartment; 11 dilution term(s) -[S](dV/dt)/V\n  [note] BIOMD0000000429: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\nRenamed species (Kintecus name = SBML id): p_compartment_1 = compartment_1; source = __source__; sink = __sink__; SW1 = __switch__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Schaber2012 - Hog pathway in yeast  (source file BIOMD0000000429_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_4+S[USER;cp_compartment_1,cspecies_3:(0.075474*(-0.0251539799580218*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666+abs(0.0503079599160436*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666-1.0007105395610532)/2+0.5003552697805266)/(5.0187837233212065*cspecies_3^0.345701+1))]==>species_5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_2",
+     ""
+    ],
+    [
+     "0.607124",
+     "0",
+     "0",
+     "species_5+species_6==>species_4+species_6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_3 term 1/2",
+     ""
+    ],
+    [
+     "42.6396538263077",
+     "0",
+     "0",
+     "species_2+species_5==>species_9+species_5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_3 term 2/2",
+     ""
+    ],
+    [
+     "48.0003902091319",
+     "0",
+     "0",
+     "species_2+species_11==>species_9+species_11",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_4",
+     ""
+    ],
+    [
+     "1.78587",
+     "0",
+     "0",
+     "species_9+species_6==>species_2+species_6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_5",
+     ""
+    ],
+    [
+     "9.06781e-5",
+     "0",
+     "0",
+     "species_8==>species_7+species_8",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_6",
+     ""
+    ],
+    [
+     "6.786886106004959e-5",
+     "0",
+     "0",
+     "species_7==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_7 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_7+S[USER;cspecies_3,cspecies_7:(680.818/(46.8363*cspecies_3*cspecies_7+1*cspecies_7+0.420741))]==>species_1+species_7",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_7 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_3+species_7+S[USER;cspecies_3,cspecies_7:(31886.9960934/(46.8363*cspecies_3*cspecies_7+1*cspecies_7+0.420741))]==>species_1+species_3+species_7",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_8 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_compartment_1,cspecies_1,cspecies_14:(5.538519540538263e-7*3.141592653589793^0.3333333333333333*cspecies_1*cspecies_14*(cp_compartment_1+20.5)^0.6666666666666666)]==>species_13",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_8 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_13+S[USER;cp_compartment_1,cspecies_14:(5.538519540538263e-7*3.141592653589793^0.3333333333333333*cspecies_14*(cp_compartment_1+20.5)^0.6666666666666666)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_9",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_3+S[USER;cspecies_3:(18.1824/(1*cspecies_3+0.506878))]==>species_8+species_3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_10",
+     ""
+    ],
+    [
+     "7.096449650051112",
+     "0",
+     "0",
+     "species_8==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_11 term 1/2",
+     ""
+    ],
+    [
+     "42.6396538263077",
+     "0",
+     "0",
+     "species_9+species_5==>species_3+species_5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_11 term 2/2",
+     ""
+    ],
+    [
+     "48.0003902091319",
+     "0",
+     "0",
+     "species_9+species_11==>species_3+species_11",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_12",
+     ""
+    ],
+    [
+     "1.78587",
+     "0",
+     "0",
+     "species_3+species_6==>species_9+species_6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_13",
+     ""
+    ],
+    [
+     "0.00226722",
+     "0",
+     "0",
+     "species_11==>species_10+species_4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_14",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_10+species_4+S[USER;cp_compartment_1,cspecies_3:(0.00459138*(-0.0251539799580218*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666+abs(0.0503079599160436*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666-1.003606540354978)/2+0.501803270177489)/(12.436715417585452*cspecies_3^2.0793+1))]==>species_11",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 1/2",
+     ""
+    ],
+    [
+     "0.00529124",
+     "0",
+     "0",
+     "species_14==>species_15",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_compartment_1,cspecies_14:(1.0820056676*cspecies_14*(log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5))^2/(204.49*(log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5))^2+0.3721))]==>species_14",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 2/2 (consumes species_15)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_compartment_1,cspecies_14:((-1*1.0820056676*cspecies_14*(log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5))^2/(204.49*(log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5))^2+0.3721)))]==>species_15",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_16",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_15+S[USER;cspecies_3:(0.0032032709309365065/(4.851859401546872*cspecies_3^0.628719+1))]==>species_14",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_8_vv_compartment_1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_1+species_14+S[USER;cp_compartment_1:(0.027692597702691314*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_14",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_8_vv_compartment_1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_14+S[USER;cp_compartment_1,cspecies_13:(0.027692597702691314*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1+species_14",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_1 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_1+S[USER;cSW1,TIME,cp_compartment_1,cspecies_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1+1.0818783881239104e-7*cspecies_1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_1+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_2 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_2+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_2 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_2+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_2 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_2+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_3 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_3+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_3 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_3+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_3 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_3+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_4 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_4+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_4 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_4+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_4 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_4+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_5 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_5+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_5 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_5+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_5 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_5+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_6 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_6+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_6 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_6+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_6 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_6+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_7 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_7+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_7 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_7+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_7 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_7+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_7",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_8 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_8+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_8 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_8+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_8 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_8+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_8",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_9 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_9+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_9 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_9+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_9 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_9+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_9",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_10 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_10+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_10 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_10+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_10 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_10+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_10",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_11 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_11+S[USER;cSW1,TIME,cp_compartment_1:(1*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1)/cp_compartment_1)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_11 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_11+species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_species_11 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_11+S[USER;cp_compartment_1,cspecies_13:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666/cp_compartment_1)]==>2species_11",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dcompartment_1/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cSW1,TIME,cp_compartment_1:(3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666*(0.08049175207641895*cSW1*exp(60-0.1*TIME)-0.08049175207641895*cSW1-0.6138282755695111*log(0.02087160486290309*cp_compartment_1+0.4278678996895134)*((cp_compartment_1-27.41198408405031)/(2*(abs(cp_compartment_1-27.41198408405031)+1e-300))+0.5)-0.02793409998135937+1.0277596505674076/cp_compartment_1))]==>p_compartment_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dcompartment_1/dt term 2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "species_1+S[USER;cp_compartment_1:(1.0818783881239104e-7*3.141592653589793^0.3333333333333333*(cp_compartment_1+20.5)^0.6666666666666666)]==>p_compartment_1+species_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dcompartment_1/dt term 3 (consumes p_compartment_1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_compartment_1,cspecies_13:((-1*1.0818783881239104e-7*3.141592653589793^0.3333333333333333*cspecies_13*(cp_compartment_1+20.5)^0.6666666666666666))]==>p_compartment_1",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "species_1",
+     "0",
+     "180000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Glyin [species_1]",
+     ""
+    ],
+    [
+     "species_2",
+     "0",
+     "0.328000033710413",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Hog1 [species_2]",
+     ""
+    ],
+    [
+     "species_3",
+     "0",
+     "0.00681669584405203",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Hog1PP [species_3]",
+     ""
+    ],
+    [
+     "species_4",
+     "0",
+     "0.121341303804294",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Pbs2 [species_4]",
+     ""
+    ],
+    [
+     "species_5",
+     "0",
+     "0.000130683200706902",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Pbs2P [species_5]",
+     ""
+    ],
+    [
+     "species_6",
+     "0",
+     "0.0432876064599294",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphatase [species_6]",
+     ""
+    ],
+    [
+     "species_7",
+     "0",
+     "0.0454266559338921",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Protein [species_7]",
+     ""
+    ],
+    [
+     "species_8",
+     "0",
+     "0.034",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RNA [species_8]",
+     ""
+    ],
+    [
+     "species_9",
+     "0",
+     "0.0472850554260297",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Hog1P [species_9]",
+     ""
+    ],
+    [
+     "species_10",
+     "0",
+     "0.131041418862202",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Sho1 [species_10]",
+     ""
+    ],
+    [
+     "species_11",
+     "0",
+     "0.000116088357089982",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Sho1Pbs2P [species_11]",
+     ""
+    ],
+    [
+     "species_13",
+     "0",
+     "1800",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Glyex [species_13]",
+     ""
+    ],
+    [
+     "species_14",
+     "0",
+     "0.02552786674847592",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Fps1 [species_14]",
+     ""
+    ],
+    [
+     "species_15",
+     "0",
+     "0.02552786674847592",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Fps1P [species_15]",
+     ""
+    ],
+    [
+     "p_compartment_1",
+     "0",
+     "29.500000000000004",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter compartment_1 [compartment_1]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "SW1",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "SW1.TXT-SET",
+     "time switch at 600 (off->on) [__switch__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "100.0000002",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "100.0000002",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "SW1.TXT",
+   "key": "O_SW1.TXT",
+   "cols": [
+    "Col1",
+    "Col2"
+   ],
+   "rows": [
+    [
+     "Time(s)",
+     "Concentrations"
+    ],
+    [
+     "600",
+     "1"
+    ],
+    [
+     "END",
+     ""
+    ]
+   ]
+  }
+ ]
+}

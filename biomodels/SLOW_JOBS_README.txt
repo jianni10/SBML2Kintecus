@@ -1,12 +1,12 @@
 SLOW JOBS - BioModels packs that did not finish within the time limits used here, and how to finish them
-=====================================================================================================  (2026-11-06)
+=====================================================================================================  (2026-11-13)
 
 WHICH PACKS
-  SLOW_JOBS.csv lists 33 packs. Each one ran out of time (too slow, or no new output row for the stall
+  SLOW_JOBS.csv lists 3 packs. Each one ran out of time (too slow, or no new output row for the stall
   window) on -INT:1 and -INT:5, 300 s each. -INT:2 (explicit Cash-Karp Runge-Kutta) is no longer used: it
   cannot integrate stiff systems (runs end with NaN/Inf), so only -INT:1 and -INT:5 are suggested. Kept run
   folders have VIEW.TXT / KWARN.OUT over 20 MB cut to their first and last 1,000 lines (*_head_tail.txt).
-    - 2 have a verified deck: an independent SciPy run of the same pack matches the SBML, so the pack is right
+    - 1 has a verified deck: an independent SciPy run of the same pack matches the SBML, so the pack is right
       and only Kintecus's run time stands in the way. These come first in the list.
     - the rest are not confirmed (the independent run was also off or could not finish), so a finished run may
       still differ from the SBML.
@@ -20,7 +20,8 @@ WHAT TO DO ON YOUR PC
   3. Open RUN_SLOW_JOBS.bat in Notepad and set the Kintecus.exe path on the line
          if "%KINTECUS_EXE%"=="" set "KINTECUS_EXE=C:\Kintecus\Kintecus.exe"
      (use the 2026-11-05 08:40:46 build or later: earlier builds misapply Time/value-pair Constant Files and
-     fail on packs with reaction lines over 897 characters or more than 52 variables on a USER line).
+     fail on packs with reaction lines over 897 characters or more than 52 variables on a USER line; packs that
+     use time in their rates need the 2026-11-23e build, md5 88f7fe5e..., which evaluates TIME in USER functions).
   4. Double-click RUN_SLOW_JOBS.bat. It runs the jobs one after another, fastest estimate first, each with the
      switches in SLOW_JOBS.csv, with NO time limit and NO stall limit, prints progress every minute, and compares
      each finished run with the SBML reference (PASS = under 4% of peak; --tol 0.001 for the strict 0.1% check).
@@ -61,7 +62,7 @@ THE COLUMNS OF SLOW_JOBS.csv
   if_it_stalls_try    the other integrators to try (with --only ID --switches "...")
   previous_attempts   what each integrator did here
 
-  Estimates here: 27 of 33 have one; 18 are estimated at under 1 hour and 9 more at
+  Estimates here: 11 of 11 have one; 6 are estimated at under 1 hour and 5 more at
   1-24 hours. Linear extrapolation is rough: stiff systems often speed up or slow down part-way through.
   The Gear integrator (-INT:3) is deliberately not suggested.
 

@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Dunster2016 - Nondimensional Coagulation Model  (BIOMD0000000925, curated BioModels; source file Dunster2016_Nondimensional_Model_Curated.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Reaction_for_Generation_of_Xa	
+1	0	0	source+S[USER;TIME:(115.5*exp((-1*0.77*TIME)))]==>Factor_Xa	
+#			Reaction_for_Generation_of_Va term 1/4	
+0.038	0	0	Prothrombinase__Va_Xa==>Factor_Va+Prothrombinase__Va_Xa	
+#			Reaction_for_Generation_of_Va term 2/4	
+1	0	0	Factor_Va+Factor_Xa==>Factor_Xa	
+#			Reaction_for_Generation_of_Va term 3/4	
+1	0	0	Factor_V+Thrombin__IIa+S[USER;cFactor_V,cFibrinogen:(1/(cFactor_V+7.2*cFibrinogen+7.2))]==>Factor_Va+Factor_V+Thrombin__IIa	
+#			Reaction_for_Generation_of_Va term 4/4	
+1	0	0	Factor_V+Factor_Xa+S[USER;cFactor_V,cProthrombin__II:(0.013/(cFactor_V+cProthrombin__II+1))]==>Factor_Va+Factor_V+Factor_Xa	
+#			Reaction_for_Inactivation_of_Xa	
+0.19	0	0	Factor_Xa==>sink	
+#			Reaction_for_Inactivation_of_Va	
+1	0	0	Factor_Va+APC+S[USER;cFactor_Va:(1/(1*cFactor_Va+1))]==>VInactive+APC	
+#			Reaction_for_Formation_of_Prothrombinase term 1/2	
+150	0	0	Factor_Xa+Factor_Va==>Factor_Va	
+#			Reaction_for_Formation_of_Prothrombinase term 2/2	
+1	0	0	APC+Prothrombinase__Va_Xa+S[USER;cProthrombinase__Va_Xa:(150/(cProthrombinase__Va_Xa+1))]==>Factor_Xa+APC+Prothrombinase__Va_Xa	
+#			Reaction_for_Inactivation_of_prothrombinase_1 term 1/2	
+0.038	0	0	Prothrombinase__Va_Xa==>sink	
+#			Reaction_for_Inactivation_of_prothrombinase_1 term 2/2	
+1	0	0	Factor_Va+Factor_Xa==>Prothrombinase__Va_Xa+Factor_Va+Factor_Xa	
+#			reaction_for_Inactivation_of_prothrombinase_2	
+1	0	0	Prothrombinase__Va_Xa+APC+S[USER;cProthrombinase__Va_Xa:(1/(1*cProthrombinase__Va_Xa+1))]==>VInactive+APC	
+#			reaction_for_Generation_of_thrombin term 1/2	
+1	0	0	Prothrombin__II+S[USER;cFactor_V,cProthrombin__II:(0.78538/(1*cFactor_V+1*cProthrombin__II+1))]==>Thrombin__IIa	
+#			reaction_for_Generation_of_thrombin term 2/2	
+1	0	0	Prothrombin__II+S[USER;cFactor_V,cFactor_Xa,cProthrombin__II:((0.002*cFactor_Xa-0.002*(-30.76*cFactor_Xa+(cFactor_Xa+392.69)^2)^0.5)/(1*cFactor_V+1*cProthrombin__II+1))]==>Thrombin__IIa	
+#			reaction_for_Generation_of_protein_C	
+0.0011	0	0	Protein_C==>APC	
+#			Reaction_for_Inactivation_of_protein_C	
+0.27	0	0	APC==>Inactive_protein_C	
+#			reaction_for_Generation_of__Fibrin	
+1500	0	0	Fibrinogen==>Fibrin	
+#			Reaction_of_V_Inactivation term 1/2	
+1	0	0	Factor_V+Thrombin__IIa+S[USER;cFactor_V,cFibrinogen:(2/(1*cFactor_V+14.4*cFibrinogen+14.4))]==>Thrombin__IIa	
+#			Reaction_of_V_Inactivation term 2/2	
+1	0	0	Factor_V+Factor_Xa+S[USER;cFactor_V,cProthrombinase__Va_Xa:(0.026/(1*cFactor_V+1*cProthrombinase__Va_Xa+1))]==>Factor_Xa	
+#			Reaction_for_Thrombin_Generation	
+1	0	0	Thrombin__IIa==>Inactive_Thrombin	
+#			Reaction_for_Thrombin_Inactivation term 1/2	
+1	0	0	Prothrombin__II+S[USER;cProthrombin__II:(0.05353/(0.004*cProthrombin__II+0.014400000000000001))]==>Thrombin__IIa+Prothrombin__II	
+#			Reaction_for_Thrombin_Inactivation term 2/2	
+1	0	0	Prothrombin__II+S[USER;cProthrombin__II,cProthrombinase__Va_Xa:(1.06*(cProthrombinase__Va_Xa-(-0.2*cProthrombinase__Va_Xa+(cProthrombinase__Va_Xa+0.0505)^2)^0.5)/(0.004*cProthrombin__II+0.014400000000000001))]==>Thrombin__IIa+Prothrombin__II	
+#			Reaction_for_Prothrombin_inactivation term 1/2	
+1	0	0	Prothrombin__II+S[USER;cProthrombin__II:(13.3825/(1*cProthrombin__II+3.6))]==>sink	
+#			Reaction_for_Prothrombin_inactivation term 2/2	
+1	0	0	Prothrombin__II+S[USER;cProthrombin__II,cProthrombinase__Va_Xa:((265*cProthrombinase__Va_Xa-265*(-0.2*cProthrombinase__Va_Xa+(cProthrombinase__Va_Xa+0.0505)^2)^0.5)/(1*cProthrombin__II+3.6))]==>sink	
+#			Reaction_for_Inactive_Xa term 1/2	
+0.19	0	0	Factor_Xa==>Factor_Xi+Factor_Xa	
+#			Reaction_for_Inactive_Xa term 2/2	
+0.076	0	0	Prothrombinase__Va_Xa==>Factor_Xi+Prothrombinase__Va_Xa	
+END				

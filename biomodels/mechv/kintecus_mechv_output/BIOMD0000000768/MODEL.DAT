@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Eftimie2010 - immunity to melanoma  (BIOMD0000000768, curated BioModels; source file Eftimie2010.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Th_stimulation	
+1	0	0	C+T1+S[USER;cCp,cT1:(0.008/(1*cCp*cT1+1000*cCp+1*cT1+1000))]==>Th+C+T1	
+#			Th_growth	
+1	0	0	Th+S[USER;cCp,cTh:(0.09*(1-1e-8*cTh)/(1*cCp+1))]==>2Th	
+#			Th_death	
+0.1	0	0	Th==>sink	
+#			Th_exhaustion	
+1e-7	0	0	Th+T1==>T1	
+#			tumor_growth term 1/2	
+1	0	0	T1+S[USER;cCs,cT1:(1*(0.514-5.2428e-10*cT1)/(cCs+1))]==>2T1	
+#			tumor_growth term 2/2	
+1	0	0	Cp+T1+S[USER;cCs,cT1:(1*(0.514-5.2428e-10*cT1)/(cCs+1))]==>2T1+Cp	
+#			tumor_death	
+1	0	0	T1+Cs+S[USER;cT1:(0.2/(1*cT1+100000))]==>Cs	
+#			cytokine_decay	
+34	0	0	C==>sink	
+#			Th_cytokine_secretion term 1/2	
+1	0	0	T1+S[USER;cCp,cT1:(1/(1*cCp*cT1+1000*cCp+1*cT1+1000))]==>C+T1	
+#			Th_cytokine_secretion term 2/2	
+1	0	0	T1+Th+S[USER;cCp,cT1:(5.4/(1*cCp*cT1+1000*cCp+1*cT1+1000))]==>C+T1+Th	
+#			TS_cytokine_decay	
+34	0	0	Cs==>sink	
+#			TS_cytokine_secretion term 1/2	
+1	0	0	T1+S[USER;cCp,cT1:(1/(1*cCp*cT1+1000*cCp+1*cT1+1000))]==>Cs+T1	
+#			TS_cytokine_secretion term 2/2	
+1	0	0	T1+Th+S[USER;cCp,cT1:(8.6/(1*cCp*cT1+1000*cCp+1*cT1+1000))]==>Cs+T1+Th	
+#			TP_cytokine_decay	
+34	0	0	Cp==>sink	
+#			TP_cytokine_secretion term 1/2	
+1	0	0	T1+S[USER;cT1:(1/(cT1+1000))]==>Cp+T1	
+#			TP_cytokine_secretion term 2/2	
+1	0	0	T1+Th+S[USER;cT1:(0.00038/(cT1+1000))]==>Cp+T1+Th	
+#			TP_cytokine_by_tumor	
+1	0	0	source+S[USER;cT1:(10*cT1^2/(cT1^2+1000000000000))]==>Cp	
+END				

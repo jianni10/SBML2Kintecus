@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Sotolongo-Costa2003 - Behavior of tumors under nonstationary therapy  (BIOMD0000000785, curated BioModels; source file Sotolongo-Costa2003.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Malignant_Cells_Growth	
+2	0	0	x_Malignant_Cells==>2x_Malignant_Cells	
+#			Malignant_Cells_Death_Lymphocytes	
+1	0	0	x_Malignant_Cells+y_Lymphocytes==>2y_Lymphocytes	
+#			Lymphocytes_Production	
+0.25	0	0	source==>y_Lymphocytes	
+#			Lymphocyte_Death	
+0.5	0	0	y_Lymphocytes==>sink	
+#			Lymphocyte_Elimination_Malignant_Cells (consumes y_Lymphocytes)	
+1	0	0	source+S[USER;cx_Malignant_Cells:((-1*0.2*cx_Malignant_Cells))]==>y_Lymphocytes	
+END				

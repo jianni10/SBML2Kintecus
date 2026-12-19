@@ -1,0 +1,2093 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:32:29.965369+00:00",
+ "description": "Proctor2016 - Circadian rhythm of PTH and the dynamics of signaling molecules on bone remodeling\nSBML events: 4 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nBioModels BIOMD0000000612 (curated). SBML file: BIOMD0000000612_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000612)), sampling 100.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 1.52e-05 of species peak (worst: Wnt_A; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'X', which changes continuously)\n  [info] Ocy_I_bound_by_PTH: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Inactivation_of_Wnt_by_Sost: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] MSC_differentiation_to_Ob_pro: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] Osteoblast_progenitor_differentiation_by_Tgfb: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ob_p_binding_by_PTH: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ob_maturation_to_Ocy_by_Tgfb: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ob_m_bound_by_PTH: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ob_m_apoptosis: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] Ob_m_PTH_apoptosis: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] HSC_differentiation_to_Ocl_p: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] MCSF_secretion_by_MSC: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] RANKL_secretion_by_MSCs: rate order differs from the stoichiometry; consumed on separate line(s) - \n  [info] CREB_activation: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 4 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000612: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): Source1 = Source; Sink1 = Sink; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Proctor2016 - Circadian rhythm of PTH and the dynamics of signaling molecules on bone remodeling  (source file BIOMD0000000612_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Unloading",
+     ""
+    ],
+    [
+     "0.00035",
+     "0",
+     "0",
+     "LOAD==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteocyte_activation",
+     ""
+    ],
+    [
+     "0.004",
+     "0",
+     "0",
+     "LOAD+Ocy_I==>LOAD+Ocy_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteocyte_activation_by_PTH",
+     ""
+    ],
+    [
+     "0.08",
+     "0",
+     "0",
+     "Ocy_I_PTH==>Ocy_A+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteocyte_inactivation",
+     ""
+    ],
+    [
+     "2e-5",
+     "0",
+     "0",
+     "Ocy_A==>Ocy_I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocy_I_bound_by_PTH",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ocy_I+PTH+PTH+S[USER;cPTH:(0.008/(1*(cPTH+1e-30)^2+10000))]==>Ocy_I_PTH+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocy_I_PTH_release",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "Ocy_I_PTH==>Ocy_I+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocy_apoptosis",
+     ""
+    ],
+    [
+     "1e-8",
+     "0",
+     "0",
+     "Ocy_I==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sost_secretion",
+     ""
+    ],
+    [
+     "0.00075",
+     "0",
+     "0",
+     "Ocy_I==>Ocy_I+Sost",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sost_degradation",
+     ""
+    ],
+    [
+     "0.004",
+     "0",
+     "0",
+     "Sost==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Wnt_activation",
+     ""
+    ],
+    [
+     "0.03",
+     "0",
+     "0",
+     "Wnt_I==>Wnt_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Wnt_activation_by_PTH",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "Ob_m_PTH+Wnt_I==>Ob_m_PTH+Wnt_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Inactivation_of_Wnt_by_Sost",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sost+Sost+Wnt_A+S[USER;cSost:(0.8/(1*(cSost+1e-30)^2+2500))]==>2Sost+Wnt_I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MSC_differentiation_to_Ob_pro",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cWnt_A:(0.065*cWnt_A^2/(1*cWnt_A^2+2500))]==>Ob_pro",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteoblast_progenitor_differentiation_by_Tgfb",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ob_pro+Tgfb_A+Tgfb_A+S[USER;cTgfb_A:(0.05/(1*(cTgfb_A+1e-30)^2+2500))]==>Ob_p+2Tgfb_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_precursor_differentiation",
+     ""
+    ],
+    [
+     "0.0001",
+     "0",
+     "0",
+     "Ob_p==>Ob_m",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_p_binding_by_PTH",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ob_p+PTH+PTH+S[USER;cPTH:(0.0003/(1*(cPTH+1e-30)^2+10000))]==>Ob_p_PTH+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_p_PTH_release",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "Ob_p_PTH==>Ob_p+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_p_Tgfb_binding",
+     ""
+    ],
+    [
+     "0.0002",
+     "0",
+     "0",
+     "Ob_p+Tgfb_A==>Ob_p_Tgfb_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_p_Tgfb_release",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Ob_p_Tgfb_A==>Ob_p+Tgfb_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_maturation_to_Ocy",
+     ""
+    ],
+    [
+     "2e-9",
+     "0",
+     "0",
+     "Ob_m==>Ocy_I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_maturation_to_Ocy_by_Tgfb",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ob_m+Tgfb_A+Tgfb_A+S[USER;cTgfb_A:(1e-8/(1*(cTgfb_A+1e-30)^2+2500))]==>Ocy_I+2Tgfb_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_m_bound_by_PTH",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Ob_m+PTH+PTH+S[USER;cPTH:(0.02/(1*(cPTH+1e-30)^2+10000))]==>Ob_m_PTH+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_m_PTH_release",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "Ob_m_PTH==>Ob_m+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_m_apoptosis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Bax+Bax+Ob_m+S[USER;cBax:(0.00024/(1*(cBax+1e-30)^2+2500))]==>2Bax",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ob_m_PTH_apoptosis",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Bax+Bax+Ob_m_PTH+S[USER;cBax:(0.00024/(1*(cBax+1e-30)^2+2500))]==>2Bax+PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "HSC_differentiation_to_Ocl_p",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cMCSF:(0.0055000000000000005*cMCSF^2/(1*cMCSF^2+2500))]==>Ocl_p",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocl_p_apoptosis",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ocl_p==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocl_p_RANKL_binding",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "Ocl_p+RANKL==>Ocl_p_RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Ocl_p_RANKL_release",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "Ocl_p_RANKL==>Ocl_p+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteoclast_precursor_differentiation",
+     ""
+    ],
+    [
+     "8e-5",
+     "0",
+     "0",
+     "Ocl_p_RANKL==>Ocl_m",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_inhibition",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "OPG+RANKL==>OPG_RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_RANKL_dissociation",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "OPG_RANKL==>OPG+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_RANKL_degradation",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "OPG_RANKL==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Osteoclast_apoptosis",
+     ""
+    ],
+    [
+     "6.5e-5",
+     "0",
+     "0",
+     "Ocl_m==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_degradation",
+     ""
+    ],
+    [
+     "3e-5",
+     "0",
+     "0",
+     "RANKL==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_degradation",
+     ""
+    ],
+    [
+     "4e-6",
+     "0",
+     "0",
+     "OPG==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_MSC",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "source==>MCSF",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_Ob_pro",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_pro==>MCSF+Ob_pro",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_Ob_p",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_p==>MCSF+Ob_p",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_Ob_p_PTH",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_p_PTH==>MCSF+Ob_p_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_Ob_m",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_m==>MCSF+Ob_m",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_secretion_by_Ob_m_PTH",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_m_PTH==>MCSF+Ob_m_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "MCSF_degradation",
+     ""
+    ],
+    [
+     "0.0001",
+     "0",
+     "0",
+     "MCSF==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_secretion_by_Ob_p",
+     ""
+    ],
+    [
+     "2e-6",
+     "0",
+     "0",
+     "Ob_p==>OPG+Ob_p",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_secretion_by_Ob_p_PTH",
+     ""
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "Ob_p_PTH==>OPG+Ob_p_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "OPG_secretion_by_Ob_m",
+     ""
+    ],
+    [
+     "1e-5",
+     "0",
+     "0",
+     "Ob_m==>OPG+Ob_m",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ocy_A",
+     ""
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "Ocy_A==>Ocy_A+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ocy_I",
+     ""
+    ],
+    [
+     "1e-7",
+     "0",
+     "0",
+     "Ocy_I==>Ocy_I+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_MSCs",
+     ""
+    ],
+    [
+     "9.999999999999999e-5",
+     "0",
+     "0",
+     "source==>RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_p",
+     ""
+    ],
+    [
+     "3e-6",
+     "0",
+     "0",
+     "Ob_p==>Ob_p+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_p_Tgfb_A",
+     ""
+    ],
+    [
+     "4e-6",
+     "0",
+     "0",
+     "Ob_p_Tgfb_A==>Ob_p_Tgfb_A+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_p_PTH",
+     ""
+    ],
+    [
+     "2e-5",
+     "0",
+     "0",
+     "Ob_p_PTH==>Ob_p_PTH+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_pro",
+     ""
+    ],
+    [
+     "7e-6",
+     "0",
+     "0",
+     "Ob_pro==>Ob_pro+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_m",
+     ""
+    ],
+    [
+     "1e-7",
+     "0",
+     "0",
+     "Ob_m==>Ob_m+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "RANKL_secretion_by_Ob_m_PTH_enhanced",
+     ""
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "Ob_m_PTH==>Ob_m_PTH+RANKL",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Tgfb_secretion_by_Obm",
+     ""
+    ],
+    [
+     "5e-5",
+     "0",
+     "0",
+     "Ob_m==>Ob_m+Tgfb_I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Tgfb_activation",
+     ""
+    ],
+    [
+     "2e-7",
+     "0",
+     "0",
+     "Ocl_m+Tgfb_I==>Ocl_m+Tgfb_A",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Tgfb_degradation",
+     ""
+    ],
+    [
+     "5e-5",
+     "0",
+     "0",
+     "Tgfb_A==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Tgfb_degradation_by_PTH",
+     ""
+    ],
+    [
+     "1.7e-5",
+     "0",
+     "0",
+     "Ob_m_PTH+Tgfb_A==>Ob_m_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "PTH_production",
+     ""
+    ],
+    [
+     "0.02",
+     "0",
+     "0",
+     "source==>PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "PTH_degradation",
+     ""
+    ],
+    [
+     "0.002",
+     "0",
+     "0",
+     "PTH==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "CREB_activation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CREB+Ob_m_PTH+Ob_m_PTH+S[USER;cOb_m_PTH:(0.009/(1*(cOb_m_PTH+1e-30)^2+10000))]==>CREB_P+2Ob_m_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "CREB_inactivation",
+     ""
+    ],
+    [
+     "0.0001",
+     "0",
+     "0",
+     "CREB_P==>CREB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "CREB_Runx2_binding",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "CREB_P+Runx2==>CREB_Runx2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "CREB_Runx2_release",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "CREB_Runx2==>CREB_P+Runx2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bcl2_synthesis",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "CREB_Runx2==>Bcl2+CREB_Runx2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bcl2_degradation",
+     ""
+    ],
+    [
+     "0.0025",
+     "0",
+     "0",
+     "Bcl2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bax_Bcl2_binding",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Bax+Bcl2==>Bax_Bcl2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bax_Bcl2_release",
+     ""
+    ],
+    [
+     "0.5",
+     "0",
+     "0",
+     "Bax_Bcl2==>Bax+Bcl2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Runx2_synthesis",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "source==>Runx2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Runx2_degradation_via_PTH",
+     ""
+    ],
+    [
+     "0.003",
+     "0",
+     "0",
+     "Ob_m_PTH+Runx2==>Ob_m_PTH",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Runx2_degradation",
+     ""
+    ],
+    [
+     "0.0001",
+     "0",
+     "0",
+     "Runx2==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bone_formation",
+     ""
+    ],
+    [
+     "3.07e-6",
+     "0",
+     "0",
+     "Ob_m==>Bone+Ob_m+newbone",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bone_formation_Obm_PTH",
+     ""
+    ],
+    [
+     "3.07e-6",
+     "0",
+     "0",
+     "Ob_m_PTH==>Bone+Ob_m_PTH+newbone",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Bone_degradation",
+     ""
+    ],
+    [
+     "6.5e-9",
+     "0",
+     "0",
+     "Bone+Ocl_m==>Ocl_m",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Xsynthesis",
+     ""
+    ],
+    [
+     "0.01157",
+     "0",
+     "0",
+     "source==>X",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "Bone",
+     "0",
+     "2000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Bone [Bone]",
+     ""
+    ],
+    [
+     "HSC",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "100",
+     "HSC [HSC]",
+     ""
+    ],
+    [
+     "Ob_m",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_m [Ob_m]",
+     ""
+    ],
+    [
+     "Ob_p",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_p [Ob_p]",
+     ""
+    ],
+    [
+     "Ob_p_Tgfb_A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_p_Tgfb_A [Ob_p_Tgfb_A]",
+     ""
+    ],
+    [
+     "Ob_pro",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_pro [Ob_pro]",
+     ""
+    ],
+    [
+     "Ocl_m",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocl_m [Ocl_m]",
+     ""
+    ],
+    [
+     "Ocl_p",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocl_p [Ocl_p]",
+     ""
+    ],
+    [
+     "Ocl_p_RANKL",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocl_p_RANKL [Ocl_p_RANKL]",
+     ""
+    ],
+    [
+     "Ocy_A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocy_A [Ocy_A]",
+     ""
+    ],
+    [
+     "Ocy_I",
+     "0",
+     "1800",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocy_I [Ocy_I]",
+     ""
+    ],
+    [
+     "Ocy_I_PTH",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ocy_I_PTH [Ocy_I_PTH]",
+     ""
+    ],
+    [
+     "MSC",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "100",
+     "MSC [MSC]",
+     ""
+    ],
+    [
+     "LOAD",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "LOAD [LOAD]",
+     ""
+    ],
+    [
+     "MCSF",
+     "0",
+     "5",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MCSF [MCSF]",
+     ""
+    ],
+    [
+     "Ob_m_PTH",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_m_PTH [Ob_m_PTH]",
+     ""
+    ],
+    [
+     "Ob_p_PTH",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ob_p_PTH [Ob_p_PTH]",
+     ""
+    ],
+    [
+     "OPG",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "OPG [OPG]",
+     ""
+    ],
+    [
+     "OPG_RANKL",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "OPG_RANKL [OPG_RANKL]",
+     ""
+    ],
+    [
+     "PTH",
+     "0",
+     "170",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PTH [PTH]",
+     ""
+    ],
+    [
+     "RANKL",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "RANKL [RANKL]",
+     ""
+    ],
+    [
+     "Sost",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Sost [Sost]",
+     ""
+    ],
+    [
+     "Tgfb_A",
+     "0",
+     "5",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Tgfb_A [Tgfb_A]",
+     ""
+    ],
+    [
+     "Tgfb_I",
+     "0",
+     "500",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Tgfb_I [Tgfb_I]",
+     ""
+    ],
+    [
+     "Wnt_A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wnt_A [Wnt_A]",
+     ""
+    ],
+    [
+     "Wnt_I",
+     "0",
+     "200",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wnt_I [Wnt_I]",
+     ""
+    ],
+    [
+     "Source1",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "Source [Source]",
+     ""
+    ],
+    [
+     "Sink1",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "Sink [Sink]",
+     ""
+    ],
+    [
+     "X",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "X [X]",
+     ""
+    ],
+    [
+     "newbone",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "newbone [newbone]",
+     ""
+    ],
+    [
+     "Bax",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Bax [Bax]",
+     ""
+    ],
+    [
+     "Bax_Bcl2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Bax_Bcl2 [Bax_Bcl2]",
+     ""
+    ],
+    [
+     "Bcl2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Bcl2 [Bcl2]",
+     ""
+    ],
+    [
+     "CREB",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CREB [CREB]",
+     ""
+    ],
+    [
+     "CREB_P",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CREB_P [CREB_P]",
+     ""
+    ],
+    [
+     "CREB_Runx2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CREB_Runx2 [CREB_Runx2]",
+     ""
+    ],
+    [
+     "Runx2",
+     "0",
+     "10",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Runx2 [Runx2]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "100.0000002",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "100.0000002",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of MODEL1602290000 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"X\", \"LOAD\", \"PTH\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: AddLOAD1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((C[ix[1]] * 1.0) > 300.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1] / 1.0 end"
+    ],
+    [
+     " -- event 2: AddLOAD2"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return ((C[ix[1]] * 1.0) > 600.0) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[2]] = v[1] / 1.0 end"
+    ],
+    [
+     " -- event 3: AddPTH1"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return ((C[ix[1]] * 1.0) > 625.0) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 150.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[3]] = v[1] / 1.0 end"
+    ],
+    [
+     " -- event 4: AddPTH2"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return ((C[ix[1]] * 1.0) > 1000.0) end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 170.0, 0.0 } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[3]] = v[1] / 1.0; C[ix[1]] = v[2] / 1.0 end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

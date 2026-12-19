@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Araujo2016 - Positive feedback in Cdk1 signalling keeps mitotic duration short and constant  (BIOMD0000000657, curated BioModels; source file BIOMD0000000657.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1 term 1/7	
+0.1	0	0	source==>Cdk1CycB	
+#			R1 term 2/7	
+0.5	0	0	CycB==>Cdk1CycB+CycB	
+#			R1 term 3/7	
+1.001	0	0	Cdk1CycB==>sink	
+#			R1 term 4/7	
+1	0	0	Cdk1CycB+S[USER;cCdk1CycB:(1.5*cCdk1CycB^10/(1*(cCdk1CycB+1e-30)^10+590490000000000))]==>sink	
+#			R1 term 5/7	
+1	0	0	Cdk1CycB+S[USER;cCdk1CycB:(590490000000000/(1*(cCdk1CycB+1e-30)^10+590490000000000))]==>sink	
+#			R1 term 6/7	
+1	0	0	CycB+S[USER;cCdk1CycB:(1.5*cCdk1CycB^10/(cCdk1CycB^10+590490000000000))]==>Cdk1CycB+CycB	
+#			R1 term 7/7	
+1	0	0	Cdk1CycB+S[USER;cAPC:(0.02*cAPC^10/(cAPC^10+0.0009765625))]==>sink	
+#			R2 term 1/3	
+0.1	0	0	source==>CycB	
+#			R2 term 2/3	
+0.001	0	0	CycB==>sink	
+#			R2 term 3/3	
+1	0	0	CycB+S[USER;cAPC:(0.02*cAPC^10/(cAPC^10+0.0009765625))]==>sink	
+#			R3 term 1/4	
+0.025	0	0	APC==>sink	
+#			R3 term 2/4	
+1	0	0	source+S[USER;cCdk1CycB:(7.8125e-13*cCdk1CycB^5/(3.125e-12*cCdk1CycB^5+0.00018895679999999997))]==>APC	
+#			R3 term 3/4	
+1	0	0	APC+S[USER;cAPC:(9.447839999999999e-5/(1*(cAPC+1e-30)^5+0.00018895679999999997))]==>sink	
+#			R3 term 4/4	
+1	0	0	APC+S[USER;cCdk1CycB:(7.8125e-13*cCdk1CycB^5/(3.125e-12*cCdk1CycB^5+0.00018895679999999997))]==>sink	
+END				

@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Ferrel2011 - Cdk1 and APC regulation in cell cycle in Xenopus laevis  (BIOMD0000000935, curated BioModels; source file Ferrel2011.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1_Cdk1_activation_by_cyclin_synthesis	
+0.1	0	0	source==>CDK1_active	
+#			R2_Cdk1_inactivation_by_APC_active	
+1	0	0	CDK1_active+S[USER;cAPC_active:(3*cAPC_active^8/(cAPC_active^8+0.00390625))]==>sink	
+#			R3_APC_activation_by_Cdk1_active term 1/2	
+1	0	0	source+S[USER;cCDK1_active:(3*cCDK1_active^8/(cCDK1_active^8+0.00390625))]==>APC_active	
+#			R3_APC_activation_by_Cdk1_active term 2/2	
+1	0	0	APC_active+S[USER;cCDK1_active:(3*cCDK1_active^8/(cCDK1_active^8+0.00390625))]==>sink	
+#			R4_APC_Inactivation	
+1	0	0	APC_active==>sink	
+END				

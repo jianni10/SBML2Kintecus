@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Owen1998 - tumour growth model  (BIOMD0000000670, curated BioModels; source file BIOMD0000000670_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dl/dt term 1	
+0.01	0	0	source==>l	
+#			rate rule dl/dt term 2	
+0.625	0	0	m1==>l+m1	
+#			rate rule dl/dt term 3	
+0.1	0	0	l==>sink	
+#			rate rule dl/dt term 4	
+17.857	0	0	l+m1+m1==>2m1	
+#			rate rule dl/dt term 5	
+1	0	0	l+m1+S[USER;cl,cm1,cn:(0.05/(cl+cm1+cn+1))]==>2l+m1	
+#			rate rule dn/dt term 1	
+1	0	0	n==>sink	
+#			rate rule dn/dt term 2	
+1	0	0	n+S[USER;cl,cm1,cn:(2/(cl+cm1+cn+1))]==>2n	
+#			rate rule dm/dt term 1	
+1	0	0	m1==>sink	
+#			rate rule dm/dt term 2	
+1	0	0	m1+S[USER;cl,cm1,cn:(4/(cl+cm1+cn+1))]==>2m1	
+#			rate rule dm/dt term 3	
+25	0	0	m1+m1+l==>l+m1	
+END				

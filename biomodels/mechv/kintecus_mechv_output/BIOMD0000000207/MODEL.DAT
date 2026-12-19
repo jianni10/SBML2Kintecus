@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Romond1999_CellCycle  (BIOMD0000000207, curated BioModels; source file BIOMD0000000207_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1	
+1	0	0	source+S[USER;cM2:(0.0015/(1*cM2+0.03))]==>C1	
+#			R2	
+1	0	0	C1+X1+S[USER;cC1:(0.025/(1*cC1+0.02))]==>X1	
+#			R3	
+0.001	0	0	C1==>sink	
+#			R8	
+1	0	0	source+S[USER;cM1:(0.0015/(1*cM1+0.03))]==>C2	
+#			R9	
+1	0	0	C2+X2+S[USER;cC2:(0.025/(1*cC2+0.02))]==>X2	
+#			R10	
+0.001	0	0	C2==>sink	
+#			rate rule dM1/dt term 1	
+1	0	0	C1+S[USER;cC1,cM1:(0.3*(1-cM1)/(-1*cC1*cM1+1.01*cC1-0.5*cM1+0.505))]==>M1+C1	
+#			rate rule dM1/dt term 2	
+1	0	0	M1+S[USER;cM1:(0.15/(1*cM1+0.01))]==>sink	
+#			rate rule dX1/dt term 1	
+1	0	0	M1+S[USER;cX1:(0.1*(1-cX1)/(1.01-1*cX1))]==>X1+M1	
+#			rate rule dX1/dt term 2	
+1	0	0	X1+S[USER;cX1:(0.05/(1*cX1+0.01))]==>sink	
+#			rate rule dM2/dt term 1	
+1	0	0	C2+S[USER;cC2,cM2:(0.3*(1-cM2)/(-1*cC2*cM2+1.01*cC2-0.5*cM2+0.505))]==>M2+C2	
+#			rate rule dM2/dt term 2	
+1	0	0	M2+S[USER;cM2:(0.15/(1*cM2+0.01))]==>sink	
+#			rate rule dX2/dt term 1	
+1	0	0	M2+S[USER;cX2:(0.1*(1-cX2)/(1.01-1*cX2))]==>X2+M2	
+#			rate rule dX2/dt term 2	
+1	0	0	X2+S[USER;cX2:(0.05/(1*cX2+0.01))]==>sink	
+END				

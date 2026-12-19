@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Alharbi2019 - Tumor-normal model (TNM) of the development of tumor cells and their impact on normal cell dynamics  (BIOMD0000001037, curated BioModels; source file Alharbi2019 TNM.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Normal_cell_growth	
+1	0	0	Normal_cells+S[USER;cNormal_cells:(0.4312-1.2892880000000002e-6*cNormal_cells)]==>2Normal_cells	
+#			Normal_cell_death_inhibition	
+0.9314	0	0	Normal_cells+Tumor_cells==>Tumor_cells	
+#			Tumor_cell_growth term 1/2	
+1	0	0	Tumor_cells+S[USER;cTumor_cells:(0.4426-0.17704*cTumor_cells)]==>2Tumor_cells	
+#			Tumor_cell_growth term 2/2	
+1.1891	0	0	Normal_cells+Tumor_cells==>2Tumor_cells+Normal_cells	
+END				

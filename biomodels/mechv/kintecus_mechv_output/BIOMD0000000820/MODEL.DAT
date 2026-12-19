@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			West2019 - Cellular interactions constrain tumor growth  (BIOMD0000000820, curated BioModels; source file West2019 - Cellular interactions constrain tumor growth.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			exponential_linear_growth term 1/2	
+1	0	0	source+S[USER;cp_alpha_1_variable:(1*cp_alpha_1_variable)]==>tumor_at_Exp_Lin_growth	
+#			exponential_linear_growth term 2/2	
+1	0	0	tumor_at_Exp_Lin_growth+S[USER;cp_alpha_0_variable:(1*cp_alpha_0_variable)]==>2tumor_at_Exp_Lin_growth	
+#			generalized_logistic_growth	
+1	0	0	tumoratGenlogisticgrowth1+S[USER;ctumoratGenlogisticgrowth1:(1-0.251188643150958*ctumoratGenlogisticgrowth1^0.3)]==>2tumoratGenlogisticgrowth1	
+#			Gompertz_growth	
+1	0	0	source+S[USER;ctumor_at_Gomp__growth:(-1*ctumor_at_Gomp__growth*log(ctumor_at_Gomp__growth)+4.605170185988092*ctumor_at_Gomp__growth)]==>tumor_at_Gomp__growth	
+#			power_law_model	
+1	0	0	source+S[USER;ctumor_at_Power_growth:(4*ctumor_at_Power_growth^0.6666666666666666)]==>tumor_at_Power_growth	
+#			Von_Bertalanffy_equation	
+1	0	0	source+S[USER;ctumor_at_Von_Bert__growth:(4*ctumor_at_Von_Bert__growth^0.6666666666666666-0.2*ctumor_at_Von_Bert__growth)]==>tumor_at_Von_Bert__growth	
+#			exponential_growth	
+1	0	0	tumor_at_Exp_growth==>2tumor_at_Exp_growth	
+#			logistic_growth	
+1	0	0	tumor_at_Logistic_growth+S[USER;ctumor_at_Logistic_growth:(1-0.01*ctumor_at_Logistic_growth)]==>2tumor_at_Logistic_growth	
+END				

@@ -1,0 +1,115 @@
+#			Model Description SpreadSheet	
+#			Barr2017 - Dynamics of p21 in hTert-RPE1 cells  (BIOMD0000000660, curated BioModels; source file BIOMD0000000660_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Synthesis_of_p21_mRNAs	
+0.02	0	0	source==>MrnaP21	
+#			Synthesis_of_p21_mRNAs_by_p53	
+0.08	0	0	P53==>MrnaP21+P53	
+#			Synthesis_of_cyclin_mRNAs	
+0.02	0	0	source==>MrnaCy	
+#			Synthesis_of_p53_mRNAs	
+0.02	0	0	source==>MrnaP53	
+#			Degradation_of_p21_mRNAs	
+0.02	0	0	MrnaP21==>sink	
+#			Degradation_of_cyclin_mRNAs	
+0.02	0	0	MrnaCy==>sink	
+#			Degradation_of_p53_mRNAs	
+0.02	0	0	MrnaP53==>sink	
+#			Synthesis_of_p21	
+0.0018	0	0	MrnaP21==>MrnaP21+P21	
+#			Degradation_of_p21 term 1/3	
+0.0025	0	0	P21==>sink	
+#			Degradation_of_p21 term 2/3	
+1	0	0	P21+aRc==>aRc	
+#			Degradation_of_p21 term 3/3	
+0.007	0	0	P21+Cy==>Cy	
+#			Synthesis_of_cyclins	
+0.005	0	0	MrnaCy==>Cy+MrnaCy	
+#			Degradation_of_cyclins term 1/2	
+0.002	0	0	Cy==>sink	
+#			Degradation_of_cyclins term 2/2	
+0.0002	0	0	Cy+Cy==>Cy	
+#			Association_and_dissociation_of_CDK2_Cyclin_and_p21 term 1/2	
+0.05	0	0	CyP21==>Cy+P21	
+#			Association_and_dissociation_of_CDK2_Cyclin_and_p21 term 2/2	
+1	0	0	Cy+P21==>CyP21	
+#			Degradation_of_cyclin_in_CDK2_Cyclin_p21_complexes term 1/2	
+0.002	0	0	CyP21==>P21	
+#			Degradation_of_cyclin_in_CDK2_Cyclin_p21_complexes term 2/2	
+0.0002	0	0	CyP21+Cy==>P21+Cy	
+#			Degradation_of_p21_in_CDK2_Cyclin_p21_complexes term 1/3	
+0.0025	0	0	CyP21==>Cy	
+#			Degradation_of_p21_in_CDK2_Cyclin_p21_complexes term 2/3	
+1	0	0	CyP21+aRc==>Cy+aRc	
+#			Degradation_of_p21_in_CDK2_Cyclin_p21_complexes term 3/3	
+0.007	0	0	CyP21+Cy==>2Cy	
+#			Import_of_active_PCNA	
+0.003	0	0	source==>aPcna	
+#			Export_of_active_PCNA	
+0.006	0	0	aPcna==>sink	
+#			Export_of_inactive_PCNA	
+0.006	0	0	iPcna==>P21	
+#			Association_and_dissociation_of_PCNA_and_p21 term 1/2	
+0.01	0	0	iPcna==>P21+aPcna	
+#			Association_and_dissociation_of_PCNA_and_p21 term 2/2	
+100	0	0	P21+aPcna==>iPcna	
+#			Degradation_of_p21_in_PCNA_p21_complexes term 1/3	
+0.0025	0	0	iPcna==>aPcna	
+#			Degradation_of_p21_in_PCNA_p21_complexes term 2/3	
+1	0	0	iPcna+aRc==>aPcna+aRc	
+#			Degradation_of_p21_in_PCNA_p21_complexes term 3/3	
+0.007	0	0	iPcna+Cy==>aPcna+Cy	
+#			Phosphorylation_priming_of_replication_complexes	
+1	0	0	Rc+S[USER;cCy:(0.1*cCy^6/(cCy^6+34.012224))]==>pRc	
+#			Dephosphorylation_of_replication_complexes	
+0.01	0	0	pRc==>Rc	
+#			Association_and_dissociation_of_active_PCNA_and_replication_complexes term 1/2	
+0.001	0	0	aRc==>aPcna+pRc	
+#			Association_and_dissociation_of_active_PCNA_and_replication_complexes term 2/2	
+0.01	0	0	aPcna+pRc==>aRc	
+#			Association_and_dissociation_of_inactive_PCNA_and_replication_complexes term 1/2	
+0.001	0	0	iRc==>iPcna+pRc	
+#			Association_and_dissociation_of_inactive_PCNA_and_replication_complexes term 2/2	
+0.01	0	0	iPcna+pRc==>iRc	
+#			Association_and_dissociation_of_p21_and_replication_complexes term 1/2	
+0.01	0	0	iRc==>P21+aRc	
+#			Association_and_dissociation_of_p21_and_replication_complexes term 2/2	
+100	0	0	P21+aRc==>iRc	
+#			Degradation_of_p21_in_inactive_replication_complexes term 1/3	
+0.0025	0	0	iRc==>aRc	
+#			Degradation_of_p21_in_inactive_replication_complexes term 2/3	
+1	0	0	iRc+aRc==>2aRc	
+#			Degradation_of_p21_in_inactive_replication_complexes term 3/3	
+0.007	0	0	iRc+Cy==>aRc+Cy	
+#			Synthesis_of_DNA	
+0.007	0	0	aRc==>Dna+aRc	
+#			Dissassembly_of_RC term 1/2	
+1	0	0	Rc+S[USER;cDna:(1*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5)^2)]==>sink	
+#			Dissassembly_of_RC term 2/2	
+1	0	0	Rc+S[USER;cDna:(0.5*((1-cDna)/(2*(abs(cDna-1)+1e-300))+0.5)*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5))]==>sink	
+#			Dissassembly_of_pRC term 1/2	
+1	0	0	pRc+S[USER;cDna:(1*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5)^2)]==>sink	
+#			Dissassembly_of_pRC term 2/2	
+1	0	0	pRc+S[USER;cDna:(0.5*((1-cDna)/(2*(abs(cDna-1)+1e-300))+0.5)*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5))]==>sink	
+#			Dissassembly_of_aRC term 1/2	
+1	0	0	aRc+S[USER;cDna:(1*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5)^2)]==>aPcna	
+#			Dissassembly_of_aRC term 2/2	
+1	0	0	aRc+S[USER;cDna:(0.5*((1-cDna)/(2*(abs(cDna-1)+1e-300))+0.5)*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5))]==>aPcna	
+#			Dissassembly_of_iRC term 1/2	
+1	0	0	iRc+S[USER;cDna:(1*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5)^2)]==>iPcna	
+#			Dissassembly_of_iRC term 2/2	
+1	0	0	iRc+S[USER;cDna:(0.5*((1-cDna)/(2*(abs(cDna-1)+1e-300))+0.5)*((cDna-1)/(2*(abs(cDna-1)+1e-300))+0.5))]==>iPcna	
+#			Synthesis_of_p53	
+0.05	0	0	MrnaP53==>MrnaP53+P53	
+#			Degradation_of_p53	
+1	0	0	P53+S[USER;cDam:(0.05/(cDam+0.01))]==>sink	
+#			Induction_of_DNA_damage	
+0.001	0	0	source==>Dam	
+#			Induction_of_DNA_damage_by_replication	
+0.005	0	0	aRc==>Dam+aRc	
+#			Repair_of_DNA_damage term 1/2	
+0.001	0	0	Dam==>sink	
+#			Repair_of_DNA_damage term 2/2	
+1	0	0	Dam+P53+S[USER;cDam:(0.005/(1*cDam+0.5))]==>P53	
+END				

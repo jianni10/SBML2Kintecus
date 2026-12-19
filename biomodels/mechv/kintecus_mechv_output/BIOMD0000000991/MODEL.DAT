@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Okuonghae2020 - SEAIR model of COVID-19 transmission in Lagos, Nigeria  (BIOMD0000000991, curated BioModels; source file Okuonghae2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			susceptible_to_exposed term 1/2	
+1	0	0	susceptible+asymptomatic+S[USER;casymptomatic,cexposed,crecovered,csusceptible,csymptomatic:(0.2118/(1*casymptomatic+1*cexposed+1*crecovered+1*csusceptible+1*csymptomatic+1e-30))]==>exposed+asymptomatic	
+#			susceptible_to_exposed term 2/2	
+1	0	0	susceptible+symptomatic+S[USER;casymptomatic,cexposed,crecovered,csusceptible,csymptomatic:(0.4236/(1*casymptomatic+1*cexposed+1*crecovered+1*csusceptible+1*csymptomatic+1e-30))]==>exposed+symptomatic	
+#			exposed_to_symptomatic	
+0.09615384615384615	0	0	exposed==>symptomatic	
+#			exposed_to_asymptopmatic	
+0.09615384615384615	0	0	exposed==>asymptomatic	
+#			symptomatic_to_detected	
+0.0135	0	0	symptomatic==>detected_cumulative+detected	
+#			asymptomatic_to_detected	
+1.8999e-12	0	0	asymptomatic==>detected_cumulative+detected	
+#			symptomatic_to_recovered	
+0.13978	0	0	symptomatic==>recovered	
+#			asymptomatic_to_recovered	
+0.13978	0	0	asymptomatic==>recovered	
+#			detected_to_recovered	
+0.06666666666666667	0	0	detected==>recovered	
+#			symptomatic_to_deceased	
+0.015	0	0	symptomatic==>deceased	
+#			detected_to_deceased	
+0.015	0	0	detected==>deceased	
+END				

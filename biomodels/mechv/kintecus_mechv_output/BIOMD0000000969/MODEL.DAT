@@ -1,0 +1,77 @@
+#			Model Description SpreadSheet	
+#			Cuadros2020 - SIHRD spatiotemporal model of COVID-19 transmission in Ohio  (BIOMD0000000969, curated BioModels; source file Cuadros2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Infected_Counties_with_airports	
+1	0	0	SusceptibleCountieswithai1+InfectedCountieswithairpo1+S[USER;cp_epsilon:(1.0116198105754242e-7*cp_epsilon)]==>2InfectedCountieswithairpo1	
+#			Infected_to_Hospitalised_Counties_with_airports	
+0.05	0	0	InfectedCountieswithairpo1==>HospitalisedCountieswitha1	
+#			Infected_to_Deceased_Counties_with_airports	
+0.01	0	0	InfectedCountieswithairpo1==>DeceasedCountieswithairpo1	
+#			Infected_to_Recovered_Counties_with_airports	
+0.229885	0	0	InfectedCountieswithairpo1==>RecoveredCountieswithairp1	
+#			Hospitalised_to_ICU_Counties_with_airports	
+0.04	0	0	HospitalisedCountieswitha1==>ICU_Counties_with_airports	
+#			Hospitalised_to_Discharged_Counties_with_airports	
+0.08	0	0	HospitalisedCountieswitha1==>DischargedCountieswithair1	
+#			ICU_to_Hospitalised_Counties_with_airports	
+0.06	0	0	ICU_Counties_with_airports==>HospitalisedCountieswitha1	
+#			ICU_to_Deceased_Counties_with_airports	
+0.22	0	0	ICU_Counties_with_airports==>DeceasedCountieswithairpo1	
+#			Susceptible_to_Infected_Counties_neighbouring_counties_with_airports term 1/2	
+9.869461566589504e-9	0	0	SusceptibleCountiesneighb1+InfectedCountieswithairpo1==>InfectedCountiesneighbour1+InfectedCountieswithairpo1	
+#			Susceptible_to_Infected_Counties_neighbouring_counties_with_airports term 2/2	
+1	0	0	SusceptibleCountiesneighb1+InfectedCountiesneighbour1+S[USER;cp_epsilon:(7.672001189611479e-8*cp_epsilon)]==>2InfectedCountiesneighbour1	
+#			Infected_to_Hospitalised_Counties_neighbouring_counties_with_airports	
+0.07	0	0	InfectedCountiesneighbour1==>HospitalisedCountiesneigh1	
+#			Infected_to_Deceased_Counties_neighbouring_counties_with_airports	
+0.01	0	0	InfectedCountiesneighbour1==>DeceasedCountiesneighbour1	
+#			Infected_to_Recovered_Counties_neighbouring_counties_with_airports	
+0.229885	0	0	InfectedCountiesneighbour1==>RecoveredCountiesneighbou1	
+#			Hospitalised_to_ICU_Counties_neighbouring_counties_with_airports	
+0.06	0	0	HospitalisedCountiesneigh1==>ICUCountiesneighbouringco1	
+#			Hospitalised_to_Discharged_Counties_neighbouring_counties_with_airports	
+0.08	0	0	HospitalisedCountiesneigh1==>DischargedCountiesneighbo1	
+#			ICU_to_Hospitalised_Counties_neighbouring_counties_with_airports	
+0.06	0	0	ICUCountiesneighbouringco1==>HospitalisedCountiesneigh1	
+#			ICU_to_Deceased_Counties_neighbouring_counties_with_airports	
+0.17	0	0	ICUCountiesneighbouringco1==>DeceasedCountiesneighbour1	
+#			Susceptible_to_Infected_Counties_with_highways term 1/2	
+1.8051767504968185e-8	0	0	SusceptibleCountieswithhi1+InfectedCountiesneighbour1==>InfectedCountieswithhighw1+InfectedCountiesneighbour1	
+#			Susceptible_to_Infected_Counties_with_highways term 2/2	
+1	0	0	SusceptibleCountieswithhi1+InfectedCountieswithhighw1+S[USER;cp_epsilon:(1.2699681790147144e-7*cp_epsilon)]==>2InfectedCountieswithhighw1	
+#			Infected_to_Hospitalised_Counties_with_highways	
+0.07	0	0	InfectedCountieswithhighw1==>HospitalisedCountieswithh1	
+#			Infected_to_Deceased_Counties_with_highways	
+0.01	0	0	InfectedCountieswithhighw1==>DeceasedCountieswithhighw1	
+#			Infected_to_Recovered_Counties_with_highways	
+0.229885	0	0	InfectedCountieswithhighw1==>RecoveredCountieswithhigh1	
+#			Hospitalised_to_ICU_Counties_with_highways	
+0.04	0	0	HospitalisedCountieswithh1==>ICU_Counties_with_highways	
+#			Hospitalised_to_Discharged_Counties_with_highways	
+0.08	0	0	HospitalisedCountieswithh1==>DischargedCountieswithhig1	
+#			ICU_to_Hospitalised_Counties_with_highways	
+0.06	0	0	ICU_Counties_with_highways==>HospitalisedCountieswithh1	
+#			ICU_to_Deceased_Counties_with_highways	
+0.05	0	0	ICU_Counties_with_highways==>DeceasedCountieswithhighw1	
+#			Susceptible_to_Infected_Low_risk_counties term 1/3	
+1.6564802334974538e-8	0	0	SusceptibleLowriskcountie1+InfectedCountieswithhighw1==>Infected_Low_risk_counties+InfectedCountieswithhighw1	
+#			Susceptible_to_Infected_Low_risk_counties term 2/3	
+4.512941876242046e-9	0	0	SusceptibleLowriskcountie1+InfectedCountiesneighbour1==>Infected_Low_risk_counties+InfectedCountiesneighbour1	
+#			Susceptible_to_Infected_Low_risk_counties term 3/3	
+1	0	0	SusceptibleLowriskcountie1+Infected_Low_risk_counties+S[USER;cp_epsilon:(1.0236639610440742e-7*cp_epsilon)]==>2Infected_Low_risk_counties	
+#			Infected_to_Hospitalised_Low_risk_counties	
+0.14	0	0	Infected_Low_risk_counties==>HospitalisedLowriskcounti1	
+#			Infected_to_Deceased_Low_risk_counties	
+0.01	0	0	Infected_Low_risk_counties==>Deceased_Low_risk_counties	
+#			Infected_to_Recovered_Low_risk_counties	
+0.229885	0	0	Infected_Low_risk_counties==>RecoveredLowriskcounties1	
+#			Hospitalised_to_ICU_Low_risk_counties	
+0.07	0	0	HospitalisedLowriskcounti1==>ICU_Low_risk_counties	
+#			Hospitalised_to_Discharged_Low_risk_counties	
+0.08	0	0	HospitalisedLowriskcounti1==>DischargedLowriskcounties1	
+#			ICU_to_Hospitalised_Low_risk_counties	
+0.06	0	0	ICU_Low_risk_counties==>HospitalisedLowriskcounti1	
+#			ICU_to_Deceased_Low_risk_counties	
+0.25	0	0	ICU_Low_risk_counties==>Deceased_Low_risk_counties	
+END				

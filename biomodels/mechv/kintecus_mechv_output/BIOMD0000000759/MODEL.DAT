@@ -1,0 +1,63 @@
+#			Model Description SpreadSheet	
+#			den Breems2015 - macrophage in cancer  (BIOMD0000000759, curated BioModels; source file denBreems2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tn_growth term 1/2	
+1	0	0	Tn+S[USER;cTn:(0.565-2.8249999999999996e-10*cTn)]==>2Tn	
+#			Tn_growth term 2/2	
+2.8249999999999996e-10	0	0	Tn+Ts==>Ts	
+#			Ts_Tn_transition	
+0.1	0	0	Ts==>Tn	
+#			Tn_killing	
+2e-6	0	0	Tn+M1==>M1	
+#			Tn_stimulation	
+1e-7	0	0	M2+Tn==>2Tn+M2	
+#			Ts_growth term 1/2	
+1	0	0	Ts+S[USER;cTs:(0.565-2.8249999999999996e-10*cTs)]==>2Ts	
+#			Ts_growth term 2/2	
+2.8249999999999996e-10	0	0	Ts+Tn==>Tn	
+#			Ts_killing_M1	
+2e-6	0	0	Ts+M1==>M1	
+#			Ts_killing_Th1	
+5.3e-8	0	0	Ts+Th1==>Th1	
+#			M1_growth term 1/4	
+1	0	0	M1+Th1+S[USER;cM1:(5e-8-5e-13*cM1)]==>2M1+Th1	
+#			M1_growth term 2/4	
+1	0	0	M1+Ts+S[USER;cM1:(1e-6-1e-11*cM1)]==>2M1+Ts	
+#			M1_growth term 3/4	
+5e-13	0	0	M1+M2+Th1==>M2+Th1	
+#			M1_growth term 4/4	
+1e-11	0	0	M1+M2+Ts==>M2+Ts	
+#			M1_death	
+0.2	0	0	M1==>sink	
+#			M1_M2_transition	
+5e-5	0	0	M1+M2==>2M2	
+#			M2_M1_transition	
+4e-5	0	0	M2+M1==>2M1	
+#			M2_growth term 1/4	
+1	0	0	M2+Th2+S[USER;cM2:(5e-8-5e-13*cM2)]==>2M2+Th2	
+#			M2_growth term 2/4	
+1	0	0	M2+Tn+S[USER;cM2:(5e-8-5e-13*cM2)]==>2M2+Tn	
+#			M2_growth term 3/4	
+5e-13	0	0	M2+M1+Th2==>M1+Th2	
+#			M2_growth term 4/4	
+5e-13	0	0	M2+M1+Tn==>M1+Tn	
+#			M2_death	
+0.2	0	0	M2==>sink	
+#			Th1_growth term 1/2	
+1	0	0	M1+Th1+S[USER;cTh1:(9e-6-9.000000000000001e-14*cTh1)]==>2Th1+M1	
+#			Th1_growth term 2/2	
+9.000000000000001e-14	0	0	Th1+M1+Th2==>M1+Th2	
+#			Th1_death	
+0.05	0	0	Th1==>sink	
+#			Th1_stimulation	
+0.008	0	0	M1==>Th1+M1	
+#			Th2_growth term 1/2	
+1	0	0	M2+Th2+S[USER;cTh2:(9e-6-9.000000000000001e-14*cTh2)]==>2Th2+M2	
+#			Th2_growth term 2/2	
+9.000000000000001e-14	0	0	Th2+M2+Th1==>M2+Th1	
+#			Th2_death	
+0.05	0	0	Th2==>sink	
+#			Th2_stimulation	
+0.008	0	0	M2==>Th2+M2	
+END				

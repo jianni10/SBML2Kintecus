@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Bier2000_GlycolyticOscillation  (BIOMD0000000254, curated BioModels; source file BIOMD0000000254_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dG1/dt term 1	
+0.36	0	0	source==>G1	
+#			rate rule dG1/dt term 2	
+0.02	0	0	G1+T1==>T1	
+#			rate rule dG2/dt term 1	
+0.36	0	0	source==>G2	
+#			rate rule dG2/dt term 2	
+0.02	0	0	G2+T2==>T2	
+#			rate rule dT1/dt term 1	
+0.01	0	0	T2==>T1+T2	
+#			rate rule dT1/dt term 2	
+0.01	0	0	T1==>sink	
+#			rate rule dT1/dt term 3	
+0.04	0	0	G1+T1==>2T1+G1	
+#			rate rule dT1/dt term 4	
+1	0	0	T1+S[USER;cT1:(6/(1*cT1+13))]==>sink	
+#			rate rule dT2/dt term 1	
+0.01	0	0	T1==>T2+T1	
+#			rate rule dT2/dt term 2	
+0.01	0	0	T2==>sink	
+#			rate rule dT2/dt term 3	
+0.04	0	0	G2+T2==>2T2+G2	
+#			rate rule dT2/dt term 4	
+1	0	0	T2+S[USER;cT2:(6/(1*cT2+13))]==>sink	
+END				

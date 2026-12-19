@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Marwan2003 - Genetics, regulatory hierarchy between genes  (BIOMD0000000037, curated BioModels; source file BIOMD0000000037_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Photoreceptor_activation	
+0.1	0	0	Pfr==>Pr	
+#			Transducer_activation	
+0.1	0	0	Xi+Pr==>Xa+Pr	
+#			Transducer_inactivation	
+0.8	0	0	Xa==>Xi	
+#			preS_formation	
+0.2	0	0	prepreS+Xa==>preS+Xa	
+#			S_generation	
+1	0	0	preS+Ya==>S1+Ya	
+#			S_formation	
+1	0	0	source+S[USER;cV:(30/(cV^3+1))]==>S1	
+#			V_formation	
+1	0	0	source+S[USER;cS1:(50/(cS1^3+1))]==>V	
+#			S_degradation	
+1	0	0	S1==>sink	
+#			V_degradation	
+1	0	0	V==>sink	
+#			Photoreceptor_decay	
+0.1	0	0	Pr==>Pi	
+END				

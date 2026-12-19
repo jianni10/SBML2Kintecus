@@ -1,0 +1,1308 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:30:23 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     11
+
+ Total Species in this model:     11
+
+ Total Reactions in this model:     55
+
+ Total Reactions in this model:     55
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+
+
+
+
+ Adding in an additional           41  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM All reactions have valid loops!
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R5+(1)R7+(1)R16
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    5 [   14 ] [   24 ]
+
++    7 [   18 ]
+
++   16 [   44 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Human==>2Susceptible_Human]
+
+ -=> Reverse [Susceptible_Human+Susceptible_Human==>Susceptible_Human]
+
+  [
+
+ Susceptible_Human+Infected_Mosquito+Infected_Mosquito+S[USER;cExposed_Human,cEx
+
+ posed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human
+
+ ,cSusceptible_Mosquito:(0.031218/(4.3*cExposed_Human*cExposed_Mosquito+4.3*cExp
+
+ osed_Human*cInfected_Mosquito+4.3*cExposed_Human*cSusceptible_Mosquito+0.33*cEx
+
+ posed_Mosquito^2+4.3*cExposed_Mosquito*cInfected_Human+0.66*cExposed_Mosquito*c
+
+ Infected_Mosquito+4.3*cExposed_Mosquito*cRecovered+0.66*cExposed_Mosquito*cSusc
+
+ eptible_Mosquito+4.3*cExposed_Mosquito*(cSusceptible_Human+1e-30)+4.3*cInfected
+
+ _Human*cInfected_Mosquito+4.3*cInfected_Human*cSusceptible_Mosquito+0.33*cInfec
+
+ ted_Mosquito^2+4.3*cInfected_Mosquito*cRecovered+0.66*cInfected_Mosquito*cSusce
+
+ ptible_Mosquito+4.3*cInfected_Mosquito*(cSusceptible_Human+1e-30)+4.3*cRecovere
+
+ d*cSusceptible_Mosquito+0.33*cSusceptible_Mosquito^2+4.3*cSusceptible_Mosquito*
+
+ (cSusceptible_Human+1e-30)))]==>Exposed_Human+2Infected_Mosquito]
+
+  [Exposed_Human+Susceptible_Human==>Susceptible_Human]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R5+(1)R8+(1)R16
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    5 [   14 ] [   24 ]
+
++    8 [   20 ]
+
++   16 [   44 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Human==>2Susceptible_Human]
+
+ -=> Reverse [Susceptible_Human+Susceptible_Human==>Susceptible_Human]
+
+  [
+
+ Susceptible_Human+Exposed_Mosquito+Infected_Mosquito+S[USER;cExposed_Human,cExp
+
+ osed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,
+
+ cSusceptible_Mosquito:(0.031218/(4.3*cExposed_Human*cExposed_Mosquito+4.3*cExpo
+
+ sed_Human*cInfected_Mosquito+4.3*cExposed_Human*cSusceptible_Mosquito+0.33*cExp
+
+ osed_Mosquito^2+4.3*cExposed_Mosquito*cInfected_Human+0.66*cExposed_Mosquito*cI
+
+ nfected_Mosquito+4.3*cExposed_Mosquito*cRecovered+0.66*cExposed_Mosquito*cSusce
+
+ ptible_Mosquito+4.3*cExposed_Mosquito*(cSusceptible_Human+1e-30)+4.3*cInfected_
+
+ Human*cInfected_Mosquito+4.3*cInfected_Human*cSusceptible_Mosquito+0.33*cInfect
+
+ ed_Mosquito^2+4.3*cInfected_Mosquito*cRecovered+0.66*cInfected_Mosquito*cSuscep
+
+ tible_Mosquito+4.3*cInfected_Mosquito*(cSusceptible_Human+1e-30)+4.3*cRecovered
+
+ *cSusceptible_Mosquito+0.33*cSusceptible_Mosquito^2+4.3*cSusceptible_Mosquito*(
+
+ cSusceptible_Human+1e-30)))]==>Exposed_Human+Exposed_Mosquito+Infected_Mosquito
+
+ ]
+
+  [Exposed_Human+Susceptible_Human==>Susceptible_Human]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R5+(1)R9+(1)R16
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    5 [   14 ] [   24 ]
+
++    9 [   22 ]
+
++   16 [   44 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Human==>2Susceptible_Human]
+
+ -=> Reverse [Susceptible_Human+Susceptible_Human==>Susceptible_Human]
+
+  [
+
+ Susceptible_Human+Infected_Mosquito+Susceptible_Mosquito+S[USER;cExposed_Human,
+
+ cExposed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Hu
+
+ man,cSusceptible_Mosquito:(0.031218/(4.3*cExposed_Human*cExposed_Mosquito+4.3*c
+
+ Exposed_Human*cInfected_Mosquito+4.3*cExposed_Human*cSusceptible_Mosquito+0.33*
+
+ cExposed_Mosquito^2+4.3*cExposed_Mosquito*cInfected_Human+0.66*cExposed_Mosquit
+
+ o*cInfected_Mosquito+4.3*cExposed_Mosquito*cRecovered+0.66*cExposed_Mosquito*cS
+
+ usceptible_Mosquito+4.3*cExposed_Mosquito*(cSusceptible_Human+1e-30)+4.3*cInfec
+
+ ted_Human*cInfected_Mosquito+4.3*cInfected_Human*cSusceptible_Mosquito+0.33*cIn
+
+ fected_Mosquito^2+4.3*cInfected_Mosquito*cRecovered+0.66*cInfected_Mosquito*cSu
+
+ sceptible_Mosquito+4.3*cInfected_Mosquito*(cSusceptible_Human+1e-30)+4.3*cRecov
+
+ ered*cSusceptible_Mosquito+0.33*cSusceptible_Mosquito^2+4.3*cSusceptible_Mosqui
+
+ to*(cSusceptible_Human+1e-30)))]==>Exposed_Human+Infected_Mosquito+Susceptible_
+
+ Mosquito]
+
+  [Exposed_Human+Susceptible_Human==>Susceptible_Human]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R32+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   32 [   76 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Infected_Human+Infected_Human+S[USER;cExposed_Human,cExpos
+
+ ed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cS
+
+ usceptible_Mosquito:(0.34056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed
+
+ _Mosquito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosq
+
+ uito+8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*c
+
+ Exposed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Hu
+
+ man+0.33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human
+
+ +4.3*cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Hu
+
+ man*cRecovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSu
+
+ sceptible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mos
+
+ quito*cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.3
+
+ 3*cRecovered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSusce
+
+ ptible_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+2Infected_Huma
+
+ n]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R33+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   33 [   78 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Recovered+Recovered+S[USER;cExposed_Human,cExposed_Mosquit
+
+ o,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cSusceptible
+
+ _Mosquito:(0.034056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed_Mosquito
+
+ +8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosquito+8.6*
+
+ cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*cExposed_H
+
+ uman*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Human+0.33*
+
+ cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human+4.3*cInf
+
+ ected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Human*cReco
+
+ vered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSusceptible
+
+ _Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mosquito*cSu
+
+ sceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.33*cRecove
+
+ red*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSusceptible_Hu
+
+ man*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+2Recovered]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R34+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   34 [   80 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Exposed_Human+Infected_Human+S[USER;cExposed_Human,cExpose
+
+ d_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cSu
+
+ sceptible_Mosquito:(0.34056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed_
+
+ Mosquito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosqu
+
+ ito+8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*cE
+
+ xposed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Hum
+
+ an+0.33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human+
+
+ 4.3*cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Hum
+
+ an*cRecovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSus
+
+ ceptible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mosq
+
+ uito*cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.33
+
+ *cRecovered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSuscep
+
+ tible_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+Exposed_Human+I
+
+ nfected_Human]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R35+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   35 [   82 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Infected_Human+Susceptible_Human+S[USER;cExposed_Human,cEx
+
+ posed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human
+
+ ,cSusceptible_Mosquito:(0.34056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExpo
+
+ sed_Mosquito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_M
+
+ osquito+8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.3
+
+ 3*cExposed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected
+
+ _Human+0.33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Hu
+
+ man+4.3*cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected
+
+ _Human*cRecovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(
+
+ cSusceptible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_
+
+ Mosquito*cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+
+
+ 0.33*cRecovered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSu
+
+ sceptible_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+Infected_Hu
+
+ man+Susceptible_Human]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R36+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   36 [   84 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Exposed_Human+Recovered+S[USER;cExposed_Human,cExposed_Mos
+
+ quito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cSuscept
+
+ ible_Mosquito:(0.034056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed_Mosq
+
+ uito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosquito+
+
+ 8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*cExpos
+
+ ed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Human+0
+
+ .33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human+4.3*
+
+ cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Human*c
+
+ Recovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSuscept
+
+ ible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mosquito
+
+ *cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.33*cRe
+
+ covered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSusceptibl
+
+ e_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+Exposed_Human+Recov
+
+ ered]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R37+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   37 [   86 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Recovered+Susceptible_Human+S[USER;cExposed_Human,cExposed
+
+ _Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cSus
+
+ ceptible_Mosquito:(0.034056/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed_
+
+ Mosquito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosqu
+
+ ito+8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*cE
+
+ xposed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Hum
+
+ an+0.33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human+
+
+ 4.3*cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Hum
+
+ an*cRecovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSus
+
+ ceptible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mosq
+
+ uito*cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.33
+
+ *cRecovered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSuscep
+
+ tible_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+Recovered+Susce
+
+ ptible_Human]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R38+(1)R44
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   74 ] [   92 ]
+
++   38 [   88 ]
+
++   44 [  106 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Susceptible_Mosquito==>2Susceptible_Mosquito]
+
+ -=> Reverse [Susceptible_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+  [
+
+ Susceptible_Mosquito+Infected_Human+Recovered+S[USER;cExposed_Human,cExposed_Mo
+
+ squito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human,cSuscep
+
+ tible_Mosquito:(0.374616/(4.3*cExposed_Human^2+0.33*cExposed_Human*cExposed_Mos
+
+ quito+8.6*cExposed_Human*cInfected_Human+0.33*cExposed_Human*cInfected_Mosquito
+
+ +8.6*cExposed_Human*cRecovered+8.6*cExposed_Human*cSusceptible_Human+0.33*cExpo
+
+ sed_Human*(cSusceptible_Mosquito+1e-30)+0.33*cExposed_Mosquito*cInfected_Human+
+
+ 0.33*cExposed_Mosquito*cRecovered+0.33*cExposed_Mosquito*cSusceptible_Human+4.3
+
+ *cInfected_Human^2+0.33*cInfected_Human*cInfected_Mosquito+8.6*cInfected_Human*
+
+ cRecovered+8.6*cInfected_Human*cSusceptible_Human+0.33*cInfected_Human*(cSuscep
+
+ tible_Mosquito+1e-30)+0.33*cInfected_Mosquito*cRecovered+0.33*cInfected_Mosquit
+
+ o*cSusceptible_Human+4.3*cRecovered^2+8.6*cRecovered*cSusceptible_Human+0.33*cR
+
+ ecovered*(cSusceptible_Mosquito+1e-30)+4.3*cSusceptible_Human^2+0.33*cSusceptib
+
+ le_Human*(cSusceptible_Mosquito+1e-30)))]==>Exposed_Mosquito+Infected_Human+Rec
+
+ overed]
+
+  [Exposed_Mosquito+Susceptible_Mosquito==>Susceptible_Mosquito]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+
+
+ *** WARNING  ERROR 1 from D_DENSE_LP.  Some constraints were discarded
+
+ ***          because they were too linearly dependent on other active
+
+ ***          constraints.
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+   8.73   41.45    0.00    0.00    0.00   28.36    4.36    0.00    4.36    4.36
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+   8.73    0.00    6.55    0.00    6.55    6.55    0.00    0.00    0.00    0.00
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     31      32      33      34
+
+   0.00    0.00    0.00    0.00
+
+******************************************************************************
+
+ IERR=           3
+
+WARNING: There were problems finding a solution to the LP
+
+linear programming part, it may be incomplete.
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   8.7 41.5  0.0  0.0  0.0 28.4  4.4  0.0  4.4  4.4  8.7  0.0  6.5  0.0  6.5  6.
+
+5  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(7)R5+(2)R6+(9)R7+(6)R11+(1)R12+(1)R14+(1)R15+(2)R17+(1)R19+(1)R21+(1)R22
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    5 [   14 ] [   24 ]
+
++    6 [   16 ]
+
++    7 [   18 ]
+
++   11 [   34 ]
+
++   12 [   36 ]
+
++   14 [   40 ]
+
++   15 [   42 ]
+
++   17 [   46 ]
+
++   19 [   50 ]
+
++   21 [   54 ]
+
++   22 [   56 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [Susceptible_Human==>2Susceptible_Human]
+
+  -=> Reverse [Susceptible_Human+Susceptible_Human==>Susceptible_Human]
+
+  + [Recovered==>Susceptible_Human]
+
+  + [
+
+ Susceptible_Human+Infected_Mosquito+Infected_Mosquito+S[USER;cExposed_Human,cEx
+
+ posed_Mosquito,cInfected_Human,cInfected_Mosquito,cRecovered,cSusceptible_Human
+
+ ,cSusceptible_Mosquito:(0.031218/(4.3*cExposed_Human*cExposed_Mosquito+4.3*cExp
+
+ osed_Human*cInfected_Mosquito+4.3*cExposed_Human*cSusceptible_Mosquito+0.33*cEx
+
+ posed_Mosquito^2+4.3*cExposed_Mosquito*cInfected_Human+0.66*cExposed_Mosquito*c
+
+ Infected_Mosquito+4.3*cExposed_Mosquito*cRecovered+0.66*cExposed_Mosquito*cSusc
+
+ eptible_Mosquito+4.3*cExposed_Mosquito*(cSusceptible_Human+1e-30)+4.3*cInfected
+
+ _Human*cInfected_Mosquito+4.3*cInfected_Human*cSusceptible_Mosquito+0.33*cInfec
+
+ ted_Mosquito^2+4.3*cInfected_Mosquito*cRecovered+0.66*cInfected_Mosquito*cSusce
+
+ ptible_Mosquito+4.3*cInfected_Mosquito*(cSusceptible_Human+1e-30)+4.3*cRecovere
+
+ d*cSusceptible_Mosquito+0.33*cSusceptible_Mosquito^2+4.3*cSusceptible_Mosquito*
+
+ (cSusceptible_Human+1e-30)))]==>Exposed_Human+2Infected_Mosquito]
+
+  + [Exposed_Human==>Infected_Human]
+
+  + [Exposed_Human+Exposed_Human==>Exposed_Human]
+
+  + [Exposed_Human+Infected_Human==>Infected_Human]
+
+  + [Exposed_Human+Recovered==>Recovered]
+
+  + [Infected_Human==>Recovered]
+
+  + [Infected_Human+Infected_Human==>Infected_Human]
+
+  + [Infected_Human+Exposed_Human==>Exposed_Human]
+
+  + [Infected_Human+Recovered==>Recovered]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:30:23 PM
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

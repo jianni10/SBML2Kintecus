@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Khajanchi2017 - Uniform Persistence and Global Stability for a Brain Tumor and Immune System Interaction  (BIOMD0000000921, curated BioModels; source file khajanchi2017.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			The_rate_of_change_of_glioma_whose_growth_follows_the_logistic_fashion_without_any_immune_intervention	
+1	0	0	G+S[USER;cG:(0.01-1.1329519061915822e-8*cG)]==>2G	
+#			Elimination_of_glioma_due_to_interaction_with_CTL_and_macrophage term 1/2	
+1	0	0	G+M1+S[USER;cG,cT_beta:(1.5/(10000*cG+1*cT_beta*(cG+1e-30)+27000*cT_beta+270000000))]==>M1	
+#			Elimination_of_glioma_due_to_interaction_with_CTL_and_macrophage term 2/2	
+1	0	0	G+C_T+S[USER;cG,cT_beta:(0.12/(10000*cG+1*cT_beta*(cG+1e-30)+27000*cT_beta+270000000))]==>C_T	
+#			Logistic_growth_term_for_macrophage	
+1	0	0	M1+S[USER;cM1:(0.3307-0.3307*cM1)]==>2M1	
+#			The_proliferative_enhancement_effect_of_macrophagesby_IFN_gama_and_negative_effect_of_TGF_beta	
+1	0	0	I_gamma+S[USER;cI_gamma,cT_beta:(0.1163/(cI_gamma*cT_beta+10000*cI_gamma+10500*cT_beta+105000000))]==>M1+I_gamma	
+#			The_limited_interaction_between_glioma_and_macrophage	
+1	0	0	M1+G+S[USER;cG:(0.0194/(cG+27000))]==>G	
+#			The_natural_death_of_CTL	
+0.007	0	0	C_T==>sink	
+#			Clearance_of_CTL_due_to_their_interaction_with_glioma_cells	
+1	0	0	C_T+G+S[USER;cG:(0.1694/(cG+334450))]==>G	
+#			Natural_production_of_bioactive_TGF__beta_in_the_central_nervous_system	
+63305	0	0	source==>T_beta	
+#			Glioma_secrete_the_cytokine_TGF_beta_to_suppress_the_immune_activity	
+5.75e-6	0	0	G==>T_beta+G	
+#			The_degradation_of_TGF_beta	
+6.93	0	0	T_beta==>sink	
+#			Linear_production_of_interferon_gamma_by_CTL	
+0.000102	0	0	C_T==>I_gamma+C_T	
+#			Decay_term_of_IFN_gamma	
+0.102	0	0	I_gamma==>sink	
+END				

@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Smith2011 - Three Stage Innate Immune Response to a Pneumococcal Lung Infection  (BIOMD0000000924, curated BioModels; source file Smith2011_V1.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_for__P_production	
+1	0	0	Pneumococci___P+S[USER;cPneumococci___P:(1.13-3.30636357217947e-9*cPneumococci___P)]==>2Pneumococci___P	
+#			reaction_for_P_Decay term 1/2	
+1e-5	0	0	Pneumococci___P+Neutrophils__N==>Neutrophils__N	
+#			reaction_for_P_Decay term 2/2	
+1	0	0	Pneumococci___P+S[USER;cDebris__D,cPneumococci___P:(140000000/(0.005*cDebris__D*(cPneumococci___P+1e-30)^2+125000*cDebris__D+1*(cPneumococci___P+1e-30)^2+25000000))]==>sink	
+#			reaction_for__EU_decay	
+2.1e-8	0	0	Susceptibleepithelialcell1+Pneumococci___P==>Pneumococci___P	
+#			reaction_for_Ea_production	
+2.1e-8	0	0	Pneumococci___P+Susceptibleepithelialcell1==>Epithelialcellswithbacter1+Pneumococci___P+Susceptibleepithelialcell1	
+#			reaction_for_Ea_decay	
+0.167	0	0	Epithelialcellswithbacter1==>sink	
+#			reaction_for_C_production term 1/2	
+1	0	0	Epithelialcellswithbacter1+S[USER;cNeutrophils__N:(0.021/(1.4e-5*cNeutrophils__N+1))]==>proinflammatorycytokineC1+Epithelialcellswithbacter1	
+#			reaction_for_C_production term 2/2	
+1	0	0	Pneumococci___P+S[USER;cNeutrophils__N,cPneumococci___P:(0.0012180000000000001/(5.88e-13*cNeutrophils__N*cPneumococci___P+4.2e-8*cPneumococci___P+0.043000000000000003))]==>proinflammatorycytokineC1+Pneumococci___P	
+#			reaction_for_C_decay	
+0.83	0	0	proinflammatorycytokineC1==>sink	
+#			reaction_for_N_production term 1/2	
+1.33	0	0	proinflammatorycytokineC1==>Neutrophils__N+proinflammatorycytokineC1	
+#			reaction_for_N_production term 2/2	
+7.388888888888889e-6	0	0	Neutrophils__N+proinflammatorycytokineC1==>proinflammatorycytokineC1	
+#			reaction_for_N_decay term 1/2	
+0.063	0	0	Neutrophils__N==>sink	
+#			reaction_for_N_decay term 2/2	
+1.76e-7	0	0	Neutrophils__N+Pneumococci___P==>Pneumococci___P	
+#			reaction_for_D_production term 1/3	
+6.3e-5	0	0	Neutrophils__N==>Debris__D+Neutrophils__N	
+#			reaction_for_D_production term 2/3	
+1.6700000000000003e-6	0	0	Epithelialcellswithbacter1==>Debris__D+Epithelialcellswithbacter1	
+#			reaction_for_D_production term 3/3	
+2.6399999999999998e-8	0	0	Neutrophils__N+Pneumococci___P==>Debris__D+Neutrophils__N+Pneumococci___P	
+#			reaction_for_D_decay	
+0.14	0	0	Debris__D==>sink	
+END				

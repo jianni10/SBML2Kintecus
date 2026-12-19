@@ -1,0 +1,47 @@
+#			Model Description SpreadSheet	
+#			Arnold2011_Hahn1986_CalvinCycle_Starch_Sucrose  (BIOMD0000000389, curated BioModels; source file BIOMD0000000389_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			RuBisCO	
+0.186	0	0	RuBP==>2PGA	
+#			PGA_red	
+0.0207	0	0	ATP+PGA==>Pi+ADP+TP	
+#			FBP_A_ase	
+4	0	0	TP+TP==>Pi+HeP	
+#			F6P_TK1	
+0.031	0	0	HeP==>E4P+TPGA	
+#			SBP_A_ase	
+3.1	0	0	TP+E4P==>Pi+S7P	
+#			S7P_TK1_R5P_I	
+0.31	0	0	S7P==>Ru5P+TPGA	
+#			TK2_Ru5P_E	
+6.2	0	0	TPGA+TP==>Ru5P	
+#			Ru5P_K	
+0.031	0	0	ATP+Ru5P==>RuBP+ADP	
+#			ATP_S	
+0.279	0	0	Pi+ADP==>ATP	
+#			Starch_S	
+0.002	0	0	ATP+HeP==>2Pi+ADP+GG	
+#			Starch_P	
+4e-5	0	0	Pi+GG==>HeP	
+#			TPT	
+0.5	0	0	TP+Pic==>Pi+TPc	
+#			FBPc_A_ase	
+1.55	0	0	TPc+TPc==>HePc+Pic	
+#			Suc_S	
+1	0	0	UTP+S[USER;cHePc:(0.0258*cHePc)]==>Suc+UDP+3Pic	
+#			Suc_S (consumes HePc)	
+1	0	0	HePc+S[USER;cUTP:(0.0516*cUTP)]==>sink	
+#			UTP_S	
+0.00755	0	0	UDP+Pic==>UTP	
+#			Respi	
+3e-5	0	0	Suc==>sink	
+#			Diffu term 1/2	
+0.0001	0	0	Suc==>SucV	
+#			Diffu term 2/2	
+0.0001	0	0	SucV==>Suc	
+#			Transl term 1/2	
+5e-5	0	0	source==>Suc	
+#			Transl term 2/2	
+0.0001	0	0	Suc==>sink	
+END				

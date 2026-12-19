@@ -1,0 +1,1817 @@
+{
+ "version": 3,
+ "created": "2026-12-10T17:31:38.239879+00:00",
+ "description": "Tseng2012 - Circadian clock of N.crassa\nBioModels BIOMD0000000437 (curated). SBML file: BIOMD0000000437_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000437)), sampling 62.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 1.34e-02 of species peak (worst: hyperWCCn; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE) against the SBML: max |difference| = 6.21e-06 of species peak.\nLua events 2026-12-10: the model's 6 state-triggered events (some with delays) are now written to EVENTS.LUA and located by Kintecus during the integration (-LUA:EVENTS.LUA:EV); previously they were not converted and the run was 100% off.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (event with delay)\n  [info] species 'Period' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'c_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'n_hypoFRQ_to_hyperFRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQc' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_FRQn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_VVD' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WC2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_WCCn' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyper_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypoWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hypo_FRQ' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'total_hyperWCC' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 's61' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] 6 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000437: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): T1 = T; p_kact_L_WCC = kact_L_WCC; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Tseng2012 - Circadian clock of N.crassa  (source file BIOMD0000000437_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re45",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source==>T1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "frq_transcription term 1/2",
+     ""
+    ],
+    [
+     "320",
+     "0",
+     "0",
+     "L_WCC==>frq_mRNA+L_WCC",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "frq_transcription term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cactive_hypoWCCn:(7.3*cactive_hypoWCCn^4/(cactive_hypoWCCn^4+0.00010000000000000002))]==>frq_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc1_transcription term 1/3",
+     ""
+    ],
+    [
+     "1.19",
+     "0",
+     "0",
+     "source==>wc1_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc1_transcription term 2/3",
+     ""
+    ],
+    [
+     "90",
+     "0",
+     "0",
+     "L_WCC==>wc1_mRNA+L_WCC",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc1_transcription term 3/3",
+     ""
+    ],
+    [
+     "1.2",
+     "0",
+     "0",
+     "active_hypoWCCn==>wc1_mRNA+active_hypoWCCn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc2_transcription term 1/2",
+     ""
+    ],
+    [
+     "0.03",
+     "0",
+     "0",
+     "hypoFRQn==>wc2_mRNA+hypoFRQn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc2_transcription term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;chypoWCCn:(1.6/(0.03*chypoWCCn+1))]==>wc2_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvd_transcription",
+     ""
+    ],
+    [
+     "800",
+     "0",
+     "0",
+     "L_WCC==>vvd_mRNA+L_WCC",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "frq_translation",
+     ""
+    ],
+    [
+     "0.19",
+     "0",
+     "0",
+     "frq_mRNA==>hypoFRQc+frq_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc1_translation",
+     ""
+    ],
+    [
+     "0.226",
+     "0",
+     "0",
+     "wc1_mRNA==>WC1c+wc1_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc2_translation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "wc2_mRNA==>WC2c+wc2_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvd_translation",
+     ""
+    ],
+    [
+     "0.68",
+     "0",
+     "0",
+     "vvd_mRNA==>VVDc+vvd_mRNA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "frq_mRNA_degradation term 1/2",
+     ""
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "frq_mRNA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "frq_mRNA_degradation term 2/2",
+     ""
+    ],
+    [
+     "0.356",
+     "0",
+     "0",
+     "frq_mRNA+hypoFRQc==>hypoFRQc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc1_mRNA_degradation",
+     ""
+    ],
+    [
+     "2.4",
+     "0",
+     "0",
+     "wc1_mRNA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "wc2_mRNA_degradation",
+     ""
+    ],
+    [
+     "2.5",
+     "0",
+     "0",
+     "wc2_mRNA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvd_mRNA_degradation",
+     ""
+    ],
+    [
+     "6.2",
+     "0",
+     "0",
+     "vvd_mRNA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoWCCc_formation",
+     ""
+    ],
+    [
+     "0.472",
+     "0",
+     "0",
+     "WC1c+WC2c==>hypoWCCc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoFRQc_translocation_in_nucleus",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "hypoFRQc==>hypoFRQn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoWCCc_translocation_in_nucleus",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "hypoWCCc==>hypoWCCn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "VVD_nuclear_localisation",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "VVDc==>VVDn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoFRQn_translocation_out_nucleus",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "hypoFRQn==>hypoFRQc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperFRQn_translocation_out_nucleus",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "hyperFRQn==>hyperFRQc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperWCCn_translocation_out_nucleus",
+     ""
+    ],
+    [
+     "0.29",
+     "0",
+     "0",
+     "hyperWCCn==>hyperWCCc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoFRQc_phosphorylation",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "hypoFRQc==>hyperFRQc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoFRQn_phosphorylation",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "hypoFRQn==>hyperFRQn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoWCCc_phosphorylation",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "hypoWCCc==>hyperWCCc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoWCCn_phosphorylation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hypoWCCn+S[USER;chypoFRQn:(0.6*chypoFRQn^12/(chypoFRQn^12+0.0001319238495270109))]==>hyperWCCn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperWCCc_dephosphorylation",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "hyperWCCc==>hypoWCCc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hypoWCCn_activation",
+     ""
+    ],
+    [
+     "0.15",
+     "0",
+     "0",
+     "hypoWCCn==>active_hypoWCCn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "L_WCC_formation",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hypoWCCn+S[USER;cp_kact_L_WCC:(1*cp_kact_L_WCC)]==>L_WCC",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "WCCVVD_complex_formation",
+     ""
+    ],
+    [
+     "20",
+     "0",
+     "0",
+     "L_WCC+VVDn==>L_WCCVVDn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "WCCVVD_complex_disassociation",
+     ""
+    ],
+    [
+     "1.8",
+     "0",
+     "0",
+     "L_WCCVVDn==>VVDn+hypoWCCn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperFRQc_degradation",
+     ""
+    ],
+    [
+     "0.27",
+     "0",
+     "0",
+     "hyperFRQc==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperFFCn_degradation",
+     ""
+    ],
+    [
+     "0.27",
+     "0",
+     "0",
+     "hyperFRQn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "WC1c_degradation",
+     ""
+    ],
+    [
+     "0.135",
+     "0",
+     "0",
+     "WC1c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "WC2c_degradation",
+     ""
+    ],
+    [
+     "0.085",
+     "0",
+     "0",
+     "WC2c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperWCCc_degradation",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "hyperWCCc==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "hyperWCCn_degradation",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "hyperWCCn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "active_hypoWCCn_degradation",
+     ""
+    ],
+    [
+     "1.29",
+     "0",
+     "0",
+     "active_hypoWCCn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "L_WCC_degradation",
+     ""
+    ],
+    [
+     "6",
+     "0",
+     "0",
+     "L_WCC==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "VVDc_degradation",
+     ""
+    ],
+    [
+     "0.24",
+     "0",
+     "0",
+     "VVDc==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "VVDn_degradation",
+     ""
+    ],
+    [
+     "0.24",
+     "0",
+     "0",
+     "VVDn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "L_WCCVVD_degradation",
+     ""
+    ],
+    [
+     "0.75",
+     "0",
+     "0",
+     "L_WCCVVDn==>sink",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "L_WCC",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "L_WCC [L_WCC]",
+     ""
+    ],
+    [
+     "L_WCCVVDn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "L_WCCVVDn [L_WCCVVDn]",
+     ""
+    ],
+    [
+     "T1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "T [T]",
+     ""
+    ],
+    [
+     "VVDc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "VVDc [VVDc]",
+     ""
+    ],
+    [
+     "VVDn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "VVDn [VVDn]",
+     ""
+    ],
+    [
+     "WC1c",
+     "0",
+     "0.039",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WC1c [WC1c]",
+     ""
+    ],
+    [
+     "WC2c",
+     "0",
+     "6.11815",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "WC2c [WC2c]",
+     ""
+    ],
+    [
+     "X",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "X [X]",
+     ""
+    ],
+    [
+     "Y",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Y [Y]",
+     ""
+    ],
+    [
+     "active_hypoWCCn",
+     "0",
+     "0.05281",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "active_hypoWCCn [active_hypoWCCn]",
+     ""
+    ],
+    [
+     "cycle",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cycle [cycle]",
+     ""
+    ],
+    [
+     "degraded_L_WCCCVVDn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_L_WCCCVVDn [degraded_L_WCCCVVDn]",
+     ""
+    ],
+    [
+     "degraded_VVDc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_VVDc [degraded_VVDc]",
+     ""
+    ],
+    [
+     "degraded_VVDn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_VVDn [degraded_VVDn]",
+     ""
+    ],
+    [
+     "degraded_WC1c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_WC1c [degraded_WC1c]",
+     ""
+    ],
+    [
+     "degraded_WC2c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_WC2c [degraded_WC2c]",
+     ""
+    ],
+    [
+     "degraded_active_hypoWCCn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_active_hypoWCCn [degraded_active_hypoWCCn]",
+     ""
+    ],
+    [
+     "degraded_frq_mRNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_frq_mRNA [degraded_frq_mRNA]",
+     ""
+    ],
+    [
+     "degraded_hyperFFCn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_hyperFFCn [degraded_hyperFFCn]",
+     ""
+    ],
+    [
+     "degraded_hyperFRQc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_hyperFRQc [degraded_hyperFRQc]",
+     ""
+    ],
+    [
+     "degraded_hyperWCCc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_hyperWCCc [degraded_hyperWCCc]",
+     ""
+    ],
+    [
+     "degraded_hyperWCCn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_hyperWCCn [degraded_hyperWCCn]",
+     ""
+    ],
+    [
+     "degraded_vvd_mRNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_vvd_mRNA [degraded_vvd_mRNA]",
+     ""
+    ],
+    [
+     "degraded_wc1_mRNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_wc1_mRNA [degraded_wc1_mRNA]",
+     ""
+    ],
+    [
+     "degraded_wc2_mRNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "degraded_wc2_mRNA [degraded_wc2_mRNA]",
+     ""
+    ],
+    [
+     "frq_gene",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "frq_gene [frq_gene]",
+     ""
+    ],
+    [
+     "frq_level_A",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "frq_level_A [frq_level_A]",
+     ""
+    ],
+    [
+     "frq_mRNA",
+     "0",
+     "0.22321",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "frq_mRNA [frq_mRNA]",
+     ""
+    ],
+    [
+     "hyperFRQc",
+     "0",
+     "0.368117",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hyperFRQc [hyperFRQc]",
+     ""
+    ],
+    [
+     "hyperFRQn",
+     "0",
+     "0.07298",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hyperFRQn [hyperFRQn]",
+     ""
+    ],
+    [
+     "hyperWCCc",
+     "0",
+     "0.496374",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hyperWCCc [hyperWCCc]",
+     ""
+    ],
+    [
+     "hyperWCCn",
+     "0",
+     "0.1573204",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hyperWCCn [hyperWCCn]",
+     ""
+    ],
+    [
+     "hypoFRQc",
+     "0",
+     "0.619449",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hypoFRQc [hypoFRQc]",
+     ""
+    ],
+    [
+     "hypoFRQn",
+     "0",
+     "0.394774",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hypoFRQn [hypoFRQn]",
+     ""
+    ],
+    [
+     "hypoWCCc",
+     "0",
+     "0.4285",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hypoWCCc [hypoWCCc]",
+     ""
+    ],
+    [
+     "hypoWCCn",
+     "0",
+     "0.47086",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hypoWCCn [hypoWCCn]",
+     ""
+    ],
+    [
+     "time",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "time [time]",
+     ""
+    ],
+    [
+     "vvd_gene",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "vvd_gene [vvd_gene]",
+     ""
+    ],
+    [
+     "vvd_mRNA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "vvd_mRNA [vvd_mRNA]",
+     ""
+    ],
+    [
+     "wc1_gene",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "wc1_gene [wc1_gene]",
+     ""
+    ],
+    [
+     "wc1_mRNA",
+     "0",
+     "0.5218",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "wc1_mRNA [wc1_mRNA]",
+     ""
+    ],
+    [
+     "wc2_gene",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "wc2_gene [wc2_gene]",
+     ""
+    ],
+    [
+     "wc2_mRNA",
+     "0",
+     "0.636098",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "wc2_mRNA [wc2_mRNA]",
+     ""
+    ],
+    [
+     "line",
+     "0",
+     "1.8728",
+     "Y",
+     "0",
+     "No",
+     "1.8728",
+     "line [line]",
+     ""
+    ],
+    [
+     "line2",
+     "0",
+     "0.985",
+     "Y",
+     "0",
+     "No",
+     "0.985",
+     "line2 [line2]",
+     ""
+    ],
+    [
+     "line3",
+     "0",
+     "1.67",
+     "Y",
+     "0",
+     "No",
+     "1.67",
+     "line3 [line3]",
+     ""
+    ],
+    [
+     "p_kact_L_WCC",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter kact_L_WCC [kact_L_WCC]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "62.50000007",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "62.50000007",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of MODEL1212150000 for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"frq_mRNA\", \"frq_level_A\", \"cycle\", \"p_kact_L_WCC\", \"Y\", \"X\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: n_CYCLE"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((t > 125.0) and (C[ix[1]] > C[ix[2]])) end"
+    ],
+    [
+     "EV[1].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { (C[ix[3]] + 1.0) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[3]] = v[1] end"
+    ],
+    [
+     " -- event 2: light_on"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (t > 10000000.0) end"
+    ],
+    [
+     "EV[2].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 5.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[4]] = v[1] end"
+    ],
+    [
+     " -- event 3: light_off"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (t > (10000000.0 + 60.0)) end"
+    ],
+    [
+     "EV[3].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[4]] = v[1] end"
+    ],
+    [
+     " -- event 4: calculate_period_find_frq_level_A"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return (t > 125.0) end"
+    ],
+    [
+     "EV[4].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { C[ix[1]] } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[2]] = v[1] end"
+    ],
+    [
+     " -- event 5: calculate_period_find_Y"
+    ],
+    [
+     "EV[5] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[5].trig = function(t, C) return (((t > 125.0) and (C[ix[1]] > C[ix[2]])) and (C[ix[3]] < 3.0)) end"
+    ],
+    [
+     "EV[5].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[5].vals = function(t, C) return { t } end"
+    ],
+    [
+     "EV[5].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 6: calculate_period_find_X"
+    ],
+    [
+     "EV[6] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[6].trig = function(t, C) return (((t > 125.0) and (C[ix[1]] > C[ix[2]])) and (C[ix[3]] < 2.0)) end"
+    ],
+    [
+     "EV[6].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[6].vals = function(t, C) return { t } end"
+    ],
+    [
+     "EV[6].apply = function(C, v) C[ix[6]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Parra_Guillen2013 -  Mathematical model approach to describe tumour response in mice after vaccine administration_model1  (BIOMD0000000914, curated BioModels; source file Parra_Guillen2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Removal_of_CyaA_E7_vaccine	
+0.0907	0	0	VAC==>sink	
+#			Triggering_of_intermediate_transit_compartment_TRAN	
+0.0907	0	0	VAC==>TRAN+VAC	
+#			Elimination_of_intermeidate_transit_compartment	
+0.0907	0	0	TRAN==>sink	
+#			Increase_in_vaccine_signal_to_reduce_tumor_size	
+0.0907	0	0	TRAN==>SVAC+TRAN	
+#			Reduction_of_vaccine_signal	
+0.0907	0	0	SVAC==>sink	
+#			Increase_in_tumor_size	
+5.24	0	0	source==>Ts	
+#			Reduction_of_tumor_size	
+1	0	0	Ts+SVAC+S[USER;cREG:(463.59833144219016/(cREG^5.24+429.2577142983242))]==>SVAC	
+#			REguilator_compartment_to_decrease_vaccine_response	
+0.039	0	0	Ts==>REG+Ts	
+#			Decrease_in_the_regulator_comparment	
+0.039	0	0	REG==>sink	
+END				

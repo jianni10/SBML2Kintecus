@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Varusai2018 - Dynamic modelling of the mTOR signalling network reveals complex emergent behaviours conferred by DEPTOR  (BIOMD0000000823, curated BioModels; source file Varusai2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			v1	
+1	0	0	IR+S[USER;cIR:(1/(1*cIR+95))]==>pIR	
+#			v2	
+1	0	0	pIR+S[USER;cpIR:(1/(1*cpIR+35))]==>IR	
+#			v3	
+1	0	0	IRS+pIR+S[USER;cIRS:(0.1/(1*cIRS+50))]==>pIRS+pIR	
+#			v4	
+1	0	0	pIRS+S[USER;cpIRS:(1/(1*cpIRS+50))]==>IRS	
+#			v5 term 1/2	
+1	0	0	Akt+pmTORC2+S[USER;cAkt:(1.5/(1*cAkt+4))]==>pAkt+pmTORC2	
+#			v5 term 2/2	
+1	0	0	Akt+pIRS+S[USER;cAkt:(0.05/(1*cAkt+7))]==>pAkt+pIRS	
+#			v6	
+1	0	0	pAkt+S[USER;cpAkt:(2/(1*cpAkt+34))]==>Akt	
+#			v7	
+1	0	0	mTORC1+pAkt+S[USER;cmTORC1:(0.1/(1*cmTORC1+2))]==>pmTORC1+pAkt	
+#			v8	
+1	0	0	pmTORC1+S[USER;cpmTORC1:(6/(1*cpmTORC1+1))]==>mTORC1	
+#			v9	
+1	0	0	mTORC2+pIR+S[USER;cmTORC2:(0.3/(1*cmTORC2+160))]==>pmTORC2+pIR	
+#			v10	
+1	0	0	pmTORC2+S[USER;cpmTORC2:(3/(1*cpmTORC2+7))]==>mTORC2	
+#			v11 term 1/2	
+1	0	0	DEPTOR+pmTORC2+S[USER;cDEPTOR:(0.13/(1*cDEPTOR+11))]==>pDEPTOR+pmTORC2	
+#			v11 term 2/2	
+1	0	0	DEPTOR+pmTORC1+S[USER;cpDEPTOR:(0.1/(cpDEPTOR+120))]==>pDEPTOR+pmTORC1	
+#			v12	
+1	0	0	pDEPTOR+S[USER;cpDEPTOR:(4/(1*cpDEPTOR+7))]==>DEPTOR	
+#			v13 term 1/2	
+0.006	0	0	mTORC1_DEPTOR==>mTORC1+DEPTOR	
+#			v13 term 2/2	
+0.001	0	0	mTORC1+DEPTOR==>mTORC1_DEPTOR	
+#			v14 term 1/2	
+0.006	0	0	mTORC2_DEPTOR==>mTORC2+DEPTOR	
+#			v14 term 2/2	
+0.007	0	0	mTORC2+DEPTOR==>mTORC2_DEPTOR	
+#			v15	
+1	0	0	IRS+pmTORC1+S[USER;cIRS:(0.1/(1*cIRS+50))]==>iIRS+pmTORC1	
+#			v16	
+1	0	0	iIRS+S[USER;ciIRS:(1/(1*ciIRS+50))]==>IRS	
+END				

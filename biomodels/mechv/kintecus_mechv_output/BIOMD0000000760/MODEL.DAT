@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Feizabadi2011/1 - immunodeficiency in cancer core model  (BIOMD0000000760, curated BioModels; source file Feizabadi2011_1.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	T1+S[USER;cT1:(0.3-2.5e-7*cT1)]==>2T1	
+#			normal_cell_growth	
+1	0	0	N+S[USER;cN:(0.4-4.0000000000000003e-7*cN)]==>2N	
+#			tumor_inhibition (consumes T1)	
+1	0	0	source+S[USER;cN:((-1*1*cN/(cN+1000)))]==>T1	
+#			normal_cell_stimulation	
+1	0	0	T1+S[USER;cT1:(0.028-9.333333333333334e-8*cT1)]==>N+T1	
+END				

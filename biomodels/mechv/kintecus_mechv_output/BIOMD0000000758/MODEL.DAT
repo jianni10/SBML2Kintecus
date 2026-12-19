@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Babbs2012 - immunotherapy  (BIOMD0000000758, curated BioModels; source file Babbs2012.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth (shifted T1_o)	
+1	0	0	source+S[USER;cT1_o:(0.004*(cT1_o-10))]==>T1_o	
+#			tumor_killing (shifted T1_o)	
+1	0	0	source+S[USER;cI:((-1*4*cI))]==>T1_o	
+#			immune_stimulation	
+1	0	0	I+S[USER;cT1_o:(0.09*(cT1_o-10))]==>2I	
+#			immune_death	
+0.1	0	0	I==>sink	
+END				

@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Wei2017 - tumor, T cell and cytokine interaction  (BIOMD0000000778, curated BioModels; source file Wei2017.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	T1+S[USER;cT1:(0.01-1e-5*cT1)]==>2T1	
+#			tumor_killing	
+1	0	0	T1+C+S[USER;cT1:(0.1/(1*cT1+50))]==>C	
+#			immune_cell_growth	
+1	0	0	I+T1+S[USER;cT1:(0.1/(cT1+1000))]==>2I+T1	
+#			immune_cell_death	
+0.03	0	0	I==>sink	
+#			cytokine_production	
+1	0	0	I+T1+S[USER;cT1:(0.01/(cT1+100))]==>C+I+T1	
+#			cytokine_decay	
+50	0	0	C==>sink	
+END				

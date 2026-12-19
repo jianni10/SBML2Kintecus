@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Ibrahim2008_Cdc20_Sequestring_Template_Model  (BIOMD0000000194, curated BioModels; source file BIOMD0000000194_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R6 term 1/2 (shifted Mad1_CMad2_OMad2_o)	
+1	0	0	source+S[USER;cMad1_CMad2_OMad2_o:((-1*0.2*(cMad1_CMad2_OMad2_o-5e-14)))]==>Mad1_CMad2_OMad2_o	
+#			R6 term 1/2	
+1	0	0	source+S[USER;cMad1_CMad2_OMad2_o:(0.2*(cMad1_CMad2_OMad2_o-5e-14))]==>Mad1_CMad2+OMad2	
+#			R6 term 2/2 (shifted Mad1_CMad2_OMad2_o)	
+1	0	0	source+S[USER;cMad1_CMad2,cOMad2,cp_u:(200000*cMad1_CMad2*cOMad2*cp_u)]==>Mad1_CMad2_OMad2_o	
+#			R6 term 2/2	
+1	0	0	Mad1_CMad2+OMad2+S[USER;cp_u:(200000*cp_u)]==>sink	
+#			R7 (shifted Mad1_CMad2_OMad2_o)	
+1	0	0	source+S[USER;cCdc20,cMad1_CMad2_OMad2_o,cp_u:((-1*1000000000*cCdc20*cp_u*(cMad1_CMad2_OMad2_o-5e-14)))]==>Mad1_CMad2_OMad2_o	
+#			R7	
+1	0	0	Cdc20+S[USER;cMad1_CMad2_OMad2_o,cp_u:(1000000000*cp_u*(cMad1_CMad2_OMad2_o-5e-14))]==>Cdc20_CMad2+Mad1_CMad2	
+#			R8	
+0.01	0	0	Cdc20_CMad2==>Cdc20+OMad2	
+END				

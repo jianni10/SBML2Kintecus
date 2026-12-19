@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Rovers1995_Photsynthetic_Oscillations  (BIOMD0000000292, curated BioModels; source file BIOMD0000000292_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			v4 term 1/2	
+0.7368	0	0	source==>NADPH	
+#			v4 term 2/2	
+0.614	0	0	NADPH==>sink	
+#			v3 term 1/4	
+0.8999999999999999	0	0	source==>2ATP	
+#			v3 term 2/4 (consumes ATP)	
+1	0	0	source+S[USER;cNADPH:((-1*1.5*cNADPH))]==>ATP	
+#			v3 term 3/4 (consumes ATP)	
+0.72	0	0	ATP==>sink	
+#			v3 term 4/4	
+0.3	0	0	ATP+NADPH==>3ATP+NADPH	
+#			v2	
+0.625	0	0	ATP==>X	
+#			v2 (consumes NADPH)	
+1	0	0	source+S[USER;cATP:((-1*0.625*cATP))]==>NADPH	
+#			v1	
+0.123	0	0	X==>sink	
+#			v1 (consumes ATP)	
+1	0	0	source+S[USER;cX:((-1*0.123*cX))]==>ATP	
+END				

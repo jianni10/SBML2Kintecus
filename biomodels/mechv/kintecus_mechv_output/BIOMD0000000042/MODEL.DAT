@@ -1,0 +1,73 @@
+#			Model Description SpreadSheet	
+#			Nielsen1998_Glycolysis  (BIOMD0000000042, curated BioModels; source file BIOMD0000000042_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			ATPflow term 1/2	
+0.0385	0	0	source==>ATP	
+#			ATPflow term 2/2	
+0.011	0	0	ATP==>sink	
+#			ADPflow term 1/2	
+0.0121	0	0	source==>ADP	
+#			ADPflow term 2/2	
+0.011	0	0	ADP==>sink	
+#			NADHflow term 1/2	
+0.0026399999999999996	0	0	source==>NADH	
+#			NADHflow term 2/2	
+0.011	0	0	NADH==>sink	
+#			NADflow term 1/2	
+0.044	0	0	source==>NAD	
+#			NADflow term 2/2	
+0.011	0	0	NAD==>sink	
+#			GLCflow term 1/2	
+0.5499999999999999	0	0	source==>GLC	
+#			GLCflow term 2/2	
+0.011	0	0	GLC==>sink	
+#			F6Pflow	
+0.011	0	0	F6P==>sink	
+#			FBPflow	
+0.011	0	0	FBP==>sink	
+#			GAPflow	
+0.011	0	0	GAP==>sink	
+#			DPGflow	
+0.011	0	0	DPG==>sink	
+#			PEPflow	
+0.011	0	0	PEP==>sink	
+#			PYRflow	
+0.011	0	0	PYR==>sink	
+#			ACAflow	
+0.011	0	0	ACA==>sink	
+#			EtOHflow	
+0.011	0	0	EtOH==>sink	
+#			AMPflow	
+0.011	0	0	AMP==>sink	
+#			Pflow	
+0.011	0	0	P1==>sink	
+#			reaction_1	
+1	0	0	ATP+GLC+S[USER;cATP,cGLC:(0.5/(0.1*cATP+0.063*cGLC+1*(cATP+1e-30)*(cGLC+1e-30)+0.0063))]==>F6P+ADP	
+#			reaction_2	
+1	0	0	ATP+F6P+F6P+S[USER;cAMP,cATP,cF6P:(1.5*cAMP^2/(1*cAMP^2*(cATP+1e-30)*(cF6P+1e-30)^2+0.0016*cAMP^2*(cATP+1e-30)+0.01*cAMP^2*(cF6P+1e-30)^2+1.6000000000000003e-5*cAMP^2+2.7200000000000004e-5*(cATP+1e-30)^3+2.7200000000000005e-7*(cATP+1e-30)^2))]==>FBP+ADP+F6P	
+#			reaction_3 term 1/2	
+1	0	0	FBP==>2GAP	
+#			reaction_3 term 2/2	
+50	0	0	GAP+GAP==>FBP	
+#			reaction_4	
+1	0	0	NAD+GAP+S[USER;cGAP,cNAD:(10/(1*cGAP+1*cNAD+1*(cGAP+1e-30)*(cNAD+1e-30)+1))]==>NADH+DPG	
+#			reaction_5 term 1/2	
+1	0	0	ADP+DPG==>ATP+PEP	
+#			reaction_5 term 2/2	
+0.5	0	0	ATP+PEP==>ADP+DPG	
+#			reaction_6	
+1	0	0	PEP+ADP+S[USER;cADP,cPEP:(10/(0.2*cADP+0.3*cPEP+1*(cADP+1e-30)*(cPEP+1e-30)+0.06))]==>ATP+PYR	
+#			reaction_7	
+1	0	0	PYR+S[USER;cPYR:(2/(1*cPYR+0.3))]==>ACA	
+#			reaction_8 term 1/2	
+1	0	0	NADH+ACA==>EtOH+NAD	
+#			reaction_8 term 2/2	
+0.000143	0	0	EtOH+NAD==>NADH+ACA	
+#			reaction_9 term 1/2	
+10	0	0	ADP+ADP==>ATP+AMP	
+#			reaction_9 term 2/2	
+10	0	0	ATP+AMP==>2ADP	
+#			reaction_10	
+0.05	0	0	F6P==>P1	
+END				

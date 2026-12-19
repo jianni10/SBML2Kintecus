@@ -30,6 +30,33 @@ that set initial values by rules may start wrong (a warning is printed).
 --kintecus: Kintecus V2027 mis-reads some long USER expressions (see KINTECUS_ISSUES.txt #2). With this option
 every USER expression longer than 180 characters is evaluated by Kintecus in a probe deck and compared with the
 intended value; mis-read lines are re-padded with redundant parentheses until Kintecus reads them correctly.
+
+Time: SBML time in rate laws is written as Kintecus TIME in the USER functions, which needs the 2026-11-23e build
+(md5 88f7fe5e...) or later. For an older build set KIN_NATIVE_TIME=0 before running: time is then the pseudo-species
+TIME_ (source==>TIME_ at k=1, so [TIME_] = t), as in packs built before 2026-11-24.
+
+Events: with KIN_LUA_EVENTS=1 a model whose events cannot all be written as time events gets every event in a Lua
+script EVENTS.LUA (triggers checked at each call, values taken at trigger time, delays queued), and the switch
+-LUA:EVENTS.LUA:<h> is added: Kintecus calls the script every h = sampling/m (m = 20 calls per output interval, fewer
+if that would make more than 200,000 output rows; KIN_LUA_M=NN or the variant flag +luamNN sets m). Needs the
+Kintecus Lua build of 2026-11-29c (md5 dbd1f663...) or later; do not run on -INT:4 (it ignores the script's changes in
+that build). KIN_LUA_EVENTS=all sends the events of every model to Lua. The release settings carry these as variant
+flags +lua and +luaall.
+
+Long rate laws: with KIN_LUA_RATES=1 (variant flag +luarate) a rate law that fits no Kintecus S[USER] expression,
+even with short species names (too long, or more than 92 variables), is written as the model line 'A+S[LUA;n]==>B';
+Kintecus calls the Lua script (step(K, 2, n)) for its rate constant at every derivative evaluation. The script is
+EVENTS.LUA when the model also has Lua events, otherwise RATES.LUA with the switch -LUA:RATES.LUA:EV. Needs Kintecus
+build 2026-12-08b (md5 e93dddff...) or later.
+
+Square roots: with KIN_KEEP_ROOT=1 (variant flag +keeproot, 2026-12-14) each x^(p/q) of a sum is kept as one factor
+while rates are cancelled and expanded. Otherwise sympy also multiplies out the radicand; for the Goldbeter-Koshland
+root((Vi - Va + Ja*Vi + Ji*Va)^2 - 4*(Vi - Va)*Ji*Va), never negative as written, the expanded polynomial rounded
+below 0 near a switch (sqrt -> NaN; BIOMD0000000056 at t = 4.45). Off unless named, so other decks are unchanged.
+
+Explicit formulas of time: a model with no reactions or rate rules to convert whose outputs are assignment rules of
+time and constants only (y = f(t), e.g. fitted aggregation curves) is converted with y as a state, dy/dt = f'(t)
+(exact sympy derivative), y(0) = f(0). KIN_TIME_RULES=0 turns this off.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
@@ -276,6 +303,40 @@ def check_long_lines(conv, exe, runner=None, log=print):
 
 
 # ------------------------------------------------------------------ main
+def lua_target_shifts(rr, path, t_end, n=1000):
+    """KIN_LUA_EVENTS: sid -> shift for every event target the SBML run (with its events) takes below zero.
+    The Lua bridge rejects negative concentrations, so such targets are written shifted (value + shift)."""
+    import libsbml as _ls, numpy as _np
+    m = _ls.readSBMLFromFile(path).getModel()
+    tg = sorted({a.getVariable() for e in m.getListOfEvents() for a in e.getListOfEventAssignments()})
+    fl = set(rr.model.getFloatingSpeciesIds()) | set(rr.model.getBoundarySpeciesIds())
+    sel = [t for t in tg if t in fl or m.getParameter(t) is not None]
+    if not sel:
+        return {}
+    try:
+        rr.resetToOrigin()
+        rr.timeCourseSelections = ["time"] + [f"[{i}]" if i in fl else i for i in sel]
+        a = _np.asarray(rr.simulate(0, t_end, n + 1))
+    except Exception:
+        return {}
+    finally:
+        try:
+            rr.resetToOrigin()
+        except Exception:
+            pass
+    out = {}
+    for j, sid in enumerate(sel, 1):
+        col = a[:, j]
+        fin = col[_np.isfinite(col)]
+        lo = float(fin.min()) if fin.size else 0.0
+        pk = float(_np.abs(fin).max()) if fin.size else 0.0
+        if lo < -1e-6 * pk and abs(lo) < 1e15:          # below that: integration noise of a ~zero variable
+            need = 2 * abs(lo)
+            p = 10 ** math.floor(math.log10(need))
+            out[sid] = next(k * p for k in (1, 2, 5, 10) if k * p >= need)
+    return out
+
+
 def negative_shifts(rr, path, t_end, n=1000):
     """sid -> shift for every state the SBML run takes below zero by more than 0.1% of its peak: species and
     parameters with rate rules. shift = 1-2-5 step at or above 2 x |min| (so state = value + shift stays > 0)."""
@@ -384,6 +445,29 @@ def main():
                          "(models that set them by rules may start wrong)")
         except Exception as ex:
             notes.append(f"libRoadRunner could not load the model ({str(ex)[:120]}); SBML values used")
+    # variable compartment volumes (2026-12-10): the model is rewritten with constant volumes (vvol.py) and the
+    # rewritten SBML is converted; the original file name stays in the description
+    mpath = path
+    import libsbml as _ls, rateof as _ro
+    _m = _ls.readSBMLFromFile(path).getModel()
+    if _m is not None and _ro.needed(_m):      # rateOf(x) -> the rate expression of x (2026-12-10)
+        os.makedirs(out, exist_ok=True)
+        mpath = os.path.join(out, f"{name}_rateof.xml")
+        notes += _ro.rewrite(path, mpath)
+        if rr is not None:
+            rr, init = rr_load(mpath)
+    if os.environ.get("KIN_VVOL", "1") != "0":
+        import vvol as _vv
+        _m = _ls.readSBMLFromFile(mpath).getModel()
+        if _m is not None and _vv.needed(_m):
+            if rr is None:
+                sys.exit("variable compartment volumes need libRoadRunner (initial concentrations)")
+            txt, vnotes = _vv.transform(mpath, init)
+            os.makedirs(out, exist_ok=True)
+            mpath = os.path.join(out, f"{name}_vvol.xml")
+            open(mpath, "w").write(txt)
+            rr, init = rr_load(mpath)
+            notes += vnotes
     # release settings: a BioModels entry converted with the same duration, sampling, switches and accuracy as the
     # verified pack in biomodels_kintpacks_final.zip (release_settings.csv next to this file; also the deck variant: shifted states, unshifted, or legacy)
     rel = None if a.no_release_settings else release_setting(path)
@@ -413,17 +497,55 @@ def main():
         notes.append("duration defaulted to 100; pass --t-end")
     # states the SBML takes below zero are written shifted (state + shift > 0) with an OUTC[] output of the true value
     variant = rel["variant"] if rel and rel.get("variant") else "plain"
+    variant, *vflags = variant.split("+")
+    if "luarate" in vflags:                 # over-long rate laws as S[LUA;n] lines (Kintecus build 2026-12-08b)
+        K.LUA_RATES = True
+    if "luadelay" in vflags:                # delay(): S[LUA;n] rates with the solution history in Lua (2026-12-10)
+        K.LUA_DELAY = True
+    if K.LUA_DELAY:
+        K.LUA_RATES = True
+    if "keeproot" in vflags:                # square roots kept whole when rates are cancelled (2026-12-14, 0056)
+        K.KEEP_ROOT = True
+    if "lua" in vflags or "luaall" in vflags:   # SBML events as the Lua script EVENTS.LUA (2026-11-28 build)
+        K.LUA_EVENTS = True
+        K.LUA_ALL = "luaall" in vflags
+        for f in vflags:                            # +luamNN: NN Lua calls per output interval
+            if re.fullmatch(r"luam\d+", f):
+                K.LUA_M = int(f[4:])
+            if f == "luaev":
+                K.LUA_EV = True
+    if os.environ.get("KIN_LUA_M"):
+        K.LUA_M = int(os.environ["KIN_LUA_M"])
+    if os.environ.get("KIN_LUA_EV") == "1":           # -LUA:EVENTS.LUA:EV (Kintecus locates the events)
+        K.LUA_EV = True
+    if "pre1107" in vflags:                 # pack kept from before the 2026-11-07 converter changes (its deck is
+        K.ATOMIC_STEP = K.MERGE_OPPOSITE = K.TIME_SWITCH = K.WHOLE_EXP = K.PRINT_NEG_FIX = False     # written as it was then)
+    if ("zeropin" in vflags or "zeropinev" in vflags or os.environ.get("KIN_ZEROPIN") in ("1", "ev")) and rr is not None:
+        import zeropin as _zp                # species that stay exactly 0 fixed at 0 (2026-12-10)
+        zpath = os.path.join(out, f"{name}_zeropin.xml")
+        os.makedirs(out, exist_ok=True)
+        zs = _zp.pin(mpath, zpath, init, allow_events="zeropinev" in vflags or os.environ.get("KIN_ZEROPIN") == "ev")
+        if zs:
+            mpath = zpath
+            rr, init = rr_load(mpath)
+            notes.append(f"{len(zs)} species stay exactly 0 in the SBML (every reaction that changes them has zero "
+                         f"rate while they are 0): fixed at 0 so rounding cannot start them ({', '.join(zs)})")
     if rel and variant == "shifted":
         shifts = {k: float(v) for k, v in json.loads(rel["offsets"] or "{}").items()}
     elif rel or rr is None or a.no_shift:
         shifts = {}
     else:
-        shifts = negative_shifts(rr, path, t_end)
+        shifts = negative_shifts(rr, mpath, t_end)
+    if K.LUA_EVENTS and rr is not None:
+        extra = {k: v for k, v in lua_target_shifts(rr, mpath, t_end).items() if k not in shifts}
+        if extra:
+            shifts.update(extra)
+            notes.append(f"{len(extra)} event target(s) go below zero: written shifted for the Lua script")
     if shifts:
         notes.append(f"{len(shifts)} state(s) go below zero in the SBML: written shifted, true value as OUTC[] output")
     if variant == "legacy":                  # deck written as by the converter before 2026-11-01
         K.DIV_MODE, K.ARULE_SWITCH = "eps", False
-    conv = K.convert(path, init, t_end, offsets=shifts) if shifts else K.convert(path, init, t_end)
+    conv = K.convert(mpath, init, t_end, offsets=shifts) if shifts else K.convert(mpath, init, t_end)
     ev = sorted({e["t"] for e in conv.events} | set(getattr(conv, "switch_times", [])))
     samp = float(rel["sampling"]) if rel and not a.t_end and not a.points else choose_sampling(t_end, n_pts, ev)
     if t_end / samp > 100000:
@@ -441,6 +563,37 @@ def main():
     title = conv.m.getName() or conv.m.getId() or name
     header = [f"{title}  (source file {os.path.basename(path)})", "Converted from SBML by sbml2kintpack.py"]
     model, species, parm = K.grids(conv, header, t_end, int(round(t_end / samp)), a.accuracy)
+    if "catfold" in vflags or os.environ.get("KIN_CATFOLD") == "1":   # catalysts folded into the rate (2026-12-11)
+        import catfold as _cf
+        nf = _cf.fold(model, species)
+        if nf:
+            notes.append(f"{nf} line(s) with a catalyst on both sides written with the catalyst folded into the rate "
+                         f"(Kintecus summation issue, repros/CATALYST_CANCEL_0666)")
+    if conv.lua_rates and not conv.lua_events:
+        # rate constants only (RATES.LUA): -LUA:RATES.LUA:EV (the script reports no events; Kintecus build 2026-12-08b)
+        a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+        a.switches = f"{a.switches} -LUA:{conv.lua_file}:EV"
+        notes.append(f"{len(conv.lua_rates)} rate constant(s) from the Lua script {conv.lua_file} (S[LUA;n] lines)")
+    elif conv.lua_events:
+        # Lua event script: Kintecus calls it every h = sampling/m (switch -LUA:EVENTS.LUA:<h>, Kintecus Lua build of
+        # 2026-11-29c or later). Kintecus then writes an output row at every call (output interval = h), so m is
+        # limited to K.LUA_MAX_ROWS output rows in all.
+        # h = t_end/(n_out*m), so every m-th call (and output row) is a reference time k*t_end/n_out
+        n_out = max(int(round(t_end / samp)), 1)
+        m = max(1, min(K.LUA_M, K.LUA_MAX_ROWS // n_out))
+        if K.LUA_EV:                                # -LUA:EVENTS.LUA:EV: Kintecus locates each event itself
+            a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+            a.switches = f"{a.switches} -LUA:{K.LUA_FILE}:EV"
+            notes.append("Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)")
+        else:
+            h = t_end / (n_out * m)
+            hs = f"{h:.16g}"
+            if "e" in hs:
+                hs = f"{h:.25f}".rstrip("0")
+            lua_sw = f"-LUA:{K.LUA_FILE}:{hs}"
+            a.switches = " ".join(x for x in a.switches.split() if not x.upper().startswith("-LUA:"))
+            a.switches = f"{a.switches} {lua_sw}"
+            notes.append(f"Lua event script called every {hs} ({m} time(s) per output interval, {n_out * m:,} calls)")
     deck = os.path.join(out, f"{name}_deck")
     shutil.rmtree(deck, ignore_errors=True); os.makedirs(deck)
     K.write_deck(deck, model, species, parm, conv.ofiles)
@@ -460,7 +613,8 @@ def main():
     json.dump(pack, open(kp, "w"), indent=1)
     blockers = [t for s, t in conv.flags if s == "blocker"]
     print(f"{title}\n  {conv.m.getNumReactions()} SBML reactions -> {len(conv.lines)} Kintecus lines "
-          f"({sum('S[USER;' in rx for _, rx, _ in conv.lines)} USER), {len(conv.species_rows)} species")
+          f"({sum('S[USER;' in rx for _, rx, _ in conv.lines)} USER"
+          f"{', %d LUA' % len(conv.lua_rates) if conv.lua_rates else ''}), {len(conv.species_rows)} species")
     print(f"  0..{K.num(t_end)} ({dur_src}), sampling {K.num(samp)}")
     print(f"  wrote {kp}\n  wrote {deck}{os.sep}  (MODEL.DAT, SPECIES.DAT, PARM.DAT"
           f"{', ' + ', '.join(o['filename'] for o in conv.ofiles) if conv.ofiles else ''})")

@@ -1,0 +1,201 @@
+#			Model Description SpreadSheet	
+#			Proctor2007 - Age related decline of proteolysis, ubiquitin-proteome system  (BIOMD0000000105, curated BioModels; source file BIOMD0000000105_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			ProteinSynthesis	
+0.01	0	0	source==>NatP	
+#			Misfolding	
+1.9999999999999998e-5	0	0	NatP==>MisP+totMisP	
+#			Refolding	
+4e-6	0	0	MisP==>NatP+refNatP	
+#			MisPE3Binding	
+1.7e-5	0	0	E3+MisP==>E3_MisP	
+#			MisPE3Release	
+0.0002	0	0	E3_MisP==>E3+MisP	
+#			E1UbBinding	
+0.00013333333333333334	0	0	E1+Ub==>E1_Ub	
+#			E2UbBinding	
+0.001	0	0	E1_Ub+E2==>E1+E2_Ub	
+#			Monoubiquitination	
+0.001	0	0	E2_Ub+E3_MisP==>E2+E3+MisP_Ub	
+#			Polyubiquitination1	
+0.01	0	0	E2_Ub+MisP_Ub==>E2+MisP_Ub2	
+#			Polyubiquitination2	
+0.01	0	0	E2_Ub+MisP_Ub2==>E2+MisP_Ub3	
+#			Polyubiquitination3	
+0.01	0	0	E2_Ub+MisP_Ub3==>E2+MisP_Ub4	
+#			Polyubiquitination4	
+0.01	0	0	E2_Ub+MisP_Ub4==>E2+MisP_Ub5	
+#			Polyubiquitination5	
+0.01	0	0	E2_Ub+MisP_Ub5==>E2+MisP_Ub6	
+#			Polyubiquitination6	
+0.01	0	0	E2_Ub+MisP_Ub6==>E2+MisP_Ub7	
+#			Polyubiquitination7	
+0.01	0	0	E2_Ub+MisP_Ub7==>E2+MisP_Ub8	
+#			Deubiqutination1	
+0.002	0	0	MisP_Ub8==>MisP_Ub7+Ub	
+#			Deubiqutination2	
+0.002	0	0	MisP_Ub7==>MisP_Ub6+Ub	
+#			Deubiqutination3	
+0.002	0	0	MisP_Ub6==>MisP_Ub5+Ub	
+#			Deubiqutination4	
+0.002	0	0	MisP_Ub5==>MisP_Ub4+Ub	
+#			Deubiqutination5	
+0.002	0	0	MisP_Ub4==>MisP_Ub3+Ub	
+#			Deubiqutination6	
+0.002	0	0	MisP_Ub3==>MisP_Ub2+Ub	
+#			Deubiqutination7	
+0.002	0	0	MisP_Ub2==>MisP_Ub+Ub	
+#			Deubiqutination8	
+0.002	0	0	MisP_Ub==>MisP+Ub	
+#			ProteasomeBinding1	
+1e-5	0	0	MisP_Ub4+Proteasome==>MisP_Ub4_Proteasome	
+#			ProteasomeBinding2	
+1e-5	0	0	MisP_Ub5+Proteasome==>MisP_Ub5_Proteasome	
+#			ProteasomeBinding3	
+1e-5	0	0	MisP_Ub6+Proteasome==>MisP_Ub6_Proteasome	
+#			ProteasomeBinding4	
+1e-5	0	0	MisP_Ub7+Proteasome==>MisP_Ub7_Proteasome	
+#			ProteasomeBinding5	
+1e-5	0	0	MisP_Ub8+Proteasome==>MisP_Ub8_Proteasome	
+#			DeubiquitinationBoundMisP5	
+0.002	0	0	MisP_Ub8_Proteasome==>MisP_Ub7_Proteasome+Ub	
+#			DeubiquitinationBoundMisP4	
+0.002	0	0	MisP_Ub7_Proteasome==>MisP_Ub6_Proteasome+Ub	
+#			DeubiquitinationBoundMisP3	
+0.002	0	0	MisP_Ub6_Proteasome==>MisP_Ub5_Proteasome+Ub	
+#			DeubiquitinationBoundMisP2	
+0.002	0	0	MisP_Ub5_Proteasome==>MisP_Ub4_Proteasome+Ub	
+#			DeubiquitinationBoundMisP1	
+0.002	0	0	MisP_Ub4_Proteasome==>MisP_Ub3+Proteasome+Ub	
+#			Aggregation1	
+1	0	0	source+S[USER;cMisP:(5e-9*cMisP*(1*cMisP-1))]==>AggP	
+#			Aggregation1 (consumes MisP)	
+1	0	0	MisP+S[USER;cMisP:(1e-8*cMisP-1e-8)]==>sink	
+#			Aggregation2	
+1e-8	0	0	AggP+MisP==>2AggP	
+#			Aggregation3	
+1	0	0	source+S[USER;cMisP_Ub:(5e-9*cMisP_Ub*(1*cMisP_Ub-1))]==>AggP	
+#			Aggregation3 (consumes MisP_Ub)	
+1	0	0	MisP_Ub+S[USER;cMisP_Ub:(1e-8*cMisP_Ub-1e-8)]==>sink	
+#			Aggregation4	
+1	0	0	source+S[USER;cMisP_Ub2:(5e-9*cMisP_Ub2*(1*cMisP_Ub2-1))]==>AggP	
+#			Aggregation4 (consumes MisP_Ub2)	
+1	0	0	MisP_Ub2+S[USER;cMisP_Ub2:(1e-8*cMisP_Ub2-1e-8)]==>sink	
+#			Aggregation5	
+1	0	0	source+S[USER;cMisP_Ub3:(5e-9*cMisP_Ub3*(1*cMisP_Ub3-1))]==>AggP	
+#			Aggregation5 (consumes MisP_Ub3)	
+1	0	0	MisP_Ub3+S[USER;cMisP_Ub3:(1e-8*cMisP_Ub3-1e-8)]==>sink	
+#			Aggregation6	
+1	0	0	source+S[USER;cMisP_Ub4:(5e-9*cMisP_Ub4*(1*cMisP_Ub4-1))]==>AggP	
+#			Aggregation6 (consumes MisP_Ub4)	
+1	0	0	MisP_Ub4+S[USER;cMisP_Ub4:(1e-8*cMisP_Ub4-1e-8)]==>sink	
+#			Aggregation7	
+1	0	0	source+S[USER;cMisP_Ub5:(5e-9*cMisP_Ub5*(1*cMisP_Ub5-1))]==>AggP	
+#			Aggregation7 (consumes MisP_Ub5)	
+1	0	0	MisP_Ub5+S[USER;cMisP_Ub5:(1e-8*cMisP_Ub5-1e-8)]==>sink	
+#			Aggregation8	
+1	0	0	source+S[USER;cMisP_Ub6:(5e-9*cMisP_Ub6*(1*cMisP_Ub6-1))]==>AggP	
+#			Aggregation8 (consumes MisP_Ub6)	
+1	0	0	MisP_Ub6+S[USER;cMisP_Ub6:(1e-8*cMisP_Ub6-1e-8)]==>sink	
+#			Aggregation9	
+1	0	0	source+S[USER;cMisP_Ub7:(5e-9*cMisP_Ub7*(1*cMisP_Ub7-1))]==>AggP	
+#			Aggregation9 (consumes MisP_Ub7)	
+1	0	0	MisP_Ub7+S[USER;cMisP_Ub7:(1e-8*cMisP_Ub7-1e-8)]==>sink	
+#			Aggregation10	
+1	0	0	source+S[USER;cMisP_Ub8:(5e-9*cMisP_Ub8*(1*cMisP_Ub8-1))]==>AggP	
+#			Aggregation10 (consumes MisP_Ub8)	
+1	0	0	MisP_Ub8+S[USER;cMisP_Ub8:(1e-8*cMisP_Ub8-1e-8)]==>sink	
+#			Aggregation11	
+1e-8	0	0	MisP+MisP_Ub==>AggP	
+#			Aggregation12	
+1e-8	0	0	MisP+MisP_Ub2==>AggP	
+#			Aggregation13	
+1e-8	0	0	MisP+MisP_Ub3==>AggP	
+#			Aggregation14	
+1e-8	0	0	MisP+MisP_Ub4==>AggP	
+#			Aggregation15	
+1e-8	0	0	MisP+MisP_Ub5==>AggP	
+#			Aggregation16	
+1e-8	0	0	MisP+MisP_Ub6==>AggP	
+#			Aggregation17	
+1e-8	0	0	MisP+MisP_Ub7==>AggP	
+#			Aggregation18	
+1e-8	0	0	MisP+MisP_Ub8==>AggP	
+#			Aggregation19	
+1e-8	0	0	AggP+MisP_Ub==>2AggP	
+#			Aggregation20	
+1e-8	0	0	AggP+MisP_Ub2==>2AggP	
+#			Aggregation21	
+1e-8	0	0	AggP+MisP_Ub3==>2AggP	
+#			Aggregation22	
+1e-8	0	0	AggP+MisP_Ub4==>2AggP	
+#			Aggregation23	
+1e-8	0	0	AggP+MisP_Ub5==>2AggP	
+#			Aggregation24	
+1e-8	0	0	AggP+MisP_Ub6==>2AggP	
+#			Aggregation25	
+1e-8	0	0	AggP+MisP_Ub7==>2AggP	
+#			Aggregation26	
+1e-8	0	0	AggP+MisP_Ub8==>2AggP	
+#			Aggregation27	
+1e-8	0	0	MisP_Ub+MisP_Ub2==>AggP	
+#			Aggregation28	
+1e-8	0	0	MisP_Ub+MisP_Ub3==>AggP	
+#			Aggregation29	
+1e-8	0	0	MisP_Ub+MisP_Ub4==>AggP	
+#			Aggregation30	
+1e-8	0	0	MisP_Ub+MisP_Ub5==>AggP	
+#			Aggregation31	
+1e-8	0	0	MisP_Ub+MisP_Ub6==>AggP	
+#			Aggregation32	
+1e-8	0	0	MisP_Ub+MisP_Ub7==>AggP	
+#			Aggregation33	
+1e-8	0	0	MisP_Ub+MisP_Ub8==>AggP	
+#			Aggregation34	
+1e-8	0	0	MisP_Ub2+MisP_Ub3==>AggP	
+#			Aggregation35	
+1e-8	0	0	MisP_Ub2+MisP_Ub4==>AggP	
+#			Aggregation36	
+1e-8	0	0	MisP_Ub2+MisP_Ub5==>AggP	
+#			Aggregation37	
+1e-8	0	0	MisP_Ub2+MisP_Ub6==>AggP	
+#			Aggregation38	
+1e-8	0	0	MisP_Ub2+MisP_Ub7==>AggP	
+#			Aggregation39	
+1e-8	0	0	MisP_Ub2+MisP_Ub8==>AggP	
+#			Aggregation40	
+1e-8	0	0	MisP_Ub3+MisP_Ub4==>AggP	
+#			Aggregation41	
+1e-8	0	0	MisP_Ub3+MisP_Ub5==>AggP	
+#			Aggregation42	
+1e-8	0	0	MisP_Ub3+MisP_Ub6==>AggP	
+#			Aggregation43	
+1e-8	0	0	MisP_Ub3+MisP_Ub7==>AggP	
+#			Aggregation44	
+1e-8	0	0	MisP_Ub3+MisP_Ub8==>AggP	
+#			Aggregation45	
+1e-8	0	0	MisP_Ub4+MisP_Ub5==>AggP	
+#			Aggregation46	
+1e-8	0	0	MisP_Ub4+MisP_Ub6==>AggP	
+#			Aggregation47	
+1e-8	0	0	MisP_Ub4+MisP_Ub7==>AggP	
+#			Aggregation48	
+1e-8	0	0	MisP_Ub4+MisP_Ub8==>AggP	
+#			Aggregation49	
+1e-8	0	0	MisP_Ub5+MisP_Ub6==>AggP	
+#			Aggregation50	
+1e-8	0	0	MisP_Ub5+MisP_Ub7==>AggP	
+#			Aggregation51	
+1e-8	0	0	MisP_Ub5+MisP_Ub8==>AggP	
+#			Aggregation52	
+1e-8	0	0	MisP_Ub6+MisP_Ub7==>AggP	
+#			Aggregation53	
+1e-8	0	0	MisP_Ub6+MisP_Ub8==>AggP	
+#			Aggregation54	
+1e-8	0	0	MisP_Ub7+MisP_Ub8==>AggP	
+#			SequesteringOfAggregates	
+0.001	0	0	AggP==>SeqAggP	
+#			ProteasomeInhibtion	
+1e-5	0	0	AggP+Proteasome==>AggP_Proteasome	
+END				

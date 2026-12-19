@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Stucki2005 - caspase-3 metabolism  (source file Stucki2005.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Production_of_procaspase_3	
+0.01	0	0	source==>pc3	
+#			cleavage_of_procaspase_3_into_caspase_3	
+0.1	0	0	pc3==>c3	
+#			caspase_3_proteolysis	
+1	0	0	c3+S[USER;ciapc3:(0.001*ciapc3^4/(ciapc3^4+16))]==>sink	
+#			IAP_caspas_3_complex_formation	
+1	0	0	c3+iap==>iapc3	
+#			Separation_of_caspase_3_and_iap	
+1	0	0	iapc3==>c3+iap	
+#			Degradation_of_caspas_3	
+0.001	0	0	c3==>sink	
+#			Formation_of_iap_smac_complex	
+1	0	0	iap+smac==>iapsmac	
+#			Separation_of_iap_and_smac	
+1	0	0	iapsmac==>iap+smac	
+#			Production_of_iap	
+0.002	0	0	source==>iap	
+#			Degradation_of_iap	
+0.002	0	0	iap==>sink	
+#			release_of_smac_in_cytoplasm	
+1	0	0	smacmit+S[USER;cp_k7:(1*cp_k7)]==>smac	
+#			Formation_of_smac_survivin_complex	
+1	0	0	smac+survivin==>sursmac	
+#			cleavage_of_smac_survivin_complex	
+1	0	0	sursmac==>smac+survivin	
+#			Degradation_of_survivin	
+0.001	0	0	survivin==>sink	
+#			Degradation_of_iap_caspase_3_complex	
+0.001	0	0	iapc3==>sink	
+#			Degradation_of_iapsmac	
+0.01	0	0	iapsmac==>sink	
+#			Degradation_of_sursmac	
+0.002	0	0	sursmac==>sink	
+#			activation_of_cascade_controled_by_caspase_3	
+1	0	0	c3+S[USER;cp_k4:(1*cp_k4)]==>cascade+c3	
+#			Auto_amplification_of_cascade	
+1	0	0	cascade+S[USER;cp_k17:(1*cp_k17)]==>2cascade	
+#			Degradation_of_cascade	
+1	0	0	cascade+S[USER;cp_k10_cascade:(1*cp_k10_cascade)]==>sink	
+END				

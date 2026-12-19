@@ -1,0 +1,1469 @@
+{
+ "version": 3,
+ "created": "2026-12-10T19:58:52.974821+00:00",
+ "description": "Zi2011_TGF-beta_Pathway\nBioModels BIOMD0000000342 (curated). SBML file: BIOMD0000000342_url.xml.\nSimulation: 0 to 480 time units (release setting (BIOMD0000000342)), sampling 0.48.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.15e-06 of species peak (worst: TGF_beta_ns; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE with its EVENTS.LUA run by Lua (events located to 1e-10)) against the SBML: max |difference| = 4.16e-07 of species peak.\nVariable volume 2026-12-10: the compartment volume changes during the run; the SBML is rewritten with constant volumes (vvol.py: the volume becomes a parameter, its species are integrated as concentrations with the dilution term -[S](dV/dt)/V, events that change the volume keep the amounts) and the rewritten model is converted; previously the volume was frozen at its t=0 value (the washout event changes the medium volume Vmed); the event runs in EVENTS.LUA (9.42% off).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (event with delay)\n  [info] time read as Kintecus TIME in 3 USER line(s) (no TIME_ pseudo-species)\n  [info] 1 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] variable volume: compartment(s) Vmed written as parameters; their 2 species integrated as concentrations in a constant unit volume; 1 reaction(s) split by compartment; 2 dilution term(s) -[S](dV/dt)/V\n  [note] BIOMD0000000342: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Zi2011_TGF-beta_Pathway  (source file BIOMD0000000342_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re1",
+     ""
+    ],
+    [
+     "0.0167",
+     "0",
+     "0",
+     "source==>T1R_surf",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re2",
+     ""
+    ],
+    [
+     "0.333",
+     "0",
+     "0",
+     "T1R_surf==>T1R_endo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re3",
+     ""
+    ],
+    [
+     "0.0333",
+     "0",
+     "0",
+     "T1R_endo==>T1R_surf",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re4",
+     ""
+    ],
+    [
+     "0.00256",
+     "0",
+     "0",
+     "T1R_endo==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re5",
+     ""
+    ],
+    [
+     "0.0190076",
+     "0",
+     "0",
+     "source==>T2R_surf",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re6",
+     ""
+    ],
+    [
+     "0.333",
+     "0",
+     "0",
+     "T2R_surf==>T2R_endo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re7",
+     ""
+    ],
+    [
+     "0.0333",
+     "0",
+     "0",
+     "T2R_endo==>T2R_surf",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re8",
+     ""
+    ],
+    [
+     "0.0132",
+     "0",
+     "0",
+     "T2R_endo==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "T1R_surf+T2R_surf+S[USER;cTGF_beta_ex:(117.897*cTGF_beta_ex)]==>LRC_surf",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re10",
+     ""
+    ],
+    [
+     "0.333",
+     "0",
+     "0",
+     "LRC_surf==>LRC_endo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re11",
+     ""
+    ],
+    [
+     "0.00256",
+     "0",
+     "0",
+     "LRC_endo==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re12",
+     ""
+    ],
+    [
+     "0.0438111",
+     "0",
+     "0",
+     "LRC_endo==>T1R_endo+T2R_endo+TGF_beta_endo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re13",
+     ""
+    ],
+    [
+     "0.347",
+     "0",
+     "0",
+     "TGF_beta_endo==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re14 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "0.156",
+     "0",
+     "0",
+     "Smad2c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re14 (volume 1e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cSmad2c:(0.3588*cSmad2c)]==>Smad2n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re15 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cSmad2n:(0.33173913043478265*cSmad2n)]==>Smad2c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re15 (volume 1e-12)",
+     ""
+    ],
+    [
+     "0.763",
+     "0",
+     "0",
+     "Smad2n==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re16 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "0.156",
+     "0",
+     "0",
+     "Smad4c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re16 (volume 1e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cSmad4c:(0.3588*cSmad4c)]==>Smad4n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re17 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cSmad4n:(0.15608695652173912*cSmad4n)]==>Smad4c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re17 (volume 1e-12)",
+     ""
+    ],
+    [
+     "0.359",
+     "0",
+     "0",
+     "Smad4n==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re18",
+     ""
+    ],
+    [
+     "0.0488268",
+     "0",
+     "0",
+     "Smad2c+LRC_endo==>PSmad2c+LRC_endo",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re19 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "0.156",
+     "0",
+     "0",
+     "PSmad2c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re19 (volume 1e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cPSmad2c:(0.3588*cPSmad2c)]==>PSmad2n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re20 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cPSmad2n:(0.33173913043478265*cPSmad2n)]==>PSmad2c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re20 (volume 1e-12)",
+     ""
+    ],
+    [
+     "0.763",
+     "0",
+     "0",
+     "PSmad2n==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re21 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "PSmad2_Smad4_c==>PSmad2c+Smad4c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re21 term 2/2",
+     ""
+    ],
+    [
+     "0.198472",
+     "0",
+     "0",
+     "PSmad2c+Smad4c==>PSmad2_Smad4_c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re22 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "0.889",
+     "0",
+     "0",
+     "PSmad2_Smad4_c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re22 (volume 1e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cPSmad2_Smad4_c:(2.0447*cPSmad2_Smad4_c)]==>PSmad2_Smad4_n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re23 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "PSmad2_Smad4_n==>PSmad2n+Smad4n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re23 term 2/2",
+     ""
+    ],
+    [
+     "0.198472",
+     "0",
+     "0",
+     "PSmad2n+Smad4n==>PSmad2_Smad4_n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re24",
+     ""
+    ],
+    [
+     "0.394",
+     "0",
+     "0",
+     "PSmad2n==>Smad2n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re25 term 1/2",
+     ""
+    ],
+    [
+     "0.198472",
+     "0",
+     "0",
+     "PSmad2c+PSmad2c==>PSmad2_PSmad2_c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re25 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "PSmad2_PSmad2_c==>2PSmad2c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re26 (volume 2.3e-12)",
+     ""
+    ],
+    [
+     "0.889",
+     "0",
+     "0",
+     "PSmad2_PSmad2_c==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re26 (volume 1e-12)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cPSmad2_PSmad2_c:(2.0447*cPSmad2_PSmad2_c)]==>PSmad2_PSmad2_n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re27 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "PSmad2_PSmad2_n==>2PSmad2n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re27 term 2/2",
+     ""
+    ],
+    [
+     "0.198472",
+     "0",
+     "0",
+     "PSmad2n+PSmad2n==>PSmad2_PSmad2_n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re28 term 1/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "LRC_surf+S[USER;cPSmad2_Smad4_n:(0.0233678*cPSmad2_Smad4_n)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re28 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "LRC_surf+S[USER;cPSmad2n:(0.0233678*cPSmad2n)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re28 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "LRC_surf+S[USER;cPSmad2_PSmad2_n:(0.0467356*cPSmad2_PSmad2_n)]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re29 term 1/2",
+     ""
+    ],
+    [
+     "0.0505413",
+     "0",
+     "0",
+     "TGF_beta_ex==>TGF_beta_ns",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re29 term 2/2",
+     ""
+    ],
+    [
+     "2.03305917141",
+     "0",
+     "0",
+     "TGF_beta_ns==>TGF_beta_ex",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "re9_vv_Vmed",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TGF_beta_ex+S[USER;cT1R_surf,cT2R_surf,TIME:(0.13558155*cT1R_surf*cT2R_surf*exp(0.00025803024752255765*TIME))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_TGF_beta_ex",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TGF_beta_ex+S[USER;TIME:(0.00025803024752255754*exp((-1*0.000258030247522558*TIME))*exp(0.00025803024752255765*TIME))]==>2TGF_beta_ex",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "vvdil_TGF_beta_ns",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "TGF_beta_ns+S[USER;TIME:(0.00025803024752255754*exp((-1*0.000258030247522558*TIME))*exp(0.00025803024752255765*TIME))]==>2TGF_beta_ns",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "TGF_beta_ex",
+     "0",
+     "0.05",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "TGF_beta_ex [TGF_beta_ex]",
+     ""
+    ],
+    [
+     "T1R_surf",
+     "0",
+     "0.7024939001501501",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "T1R_surf [T1R_surf]",
+     ""
+    ],
+    [
+     "T1R_endo",
+     "0",
+     "6.523437499999999",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "T1R_endo [T1R_endo]",
+     ""
+    ],
+    [
+     "T2R_surf",
+     "0",
+     "0.20107684957684957",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "T2R_surf [T2R_surf]",
+     ""
+    ],
+    [
+     "T2R_endo",
+     "0",
+     "1.439969696969697",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "T2R_endo [T2R_endo]",
+     ""
+    ],
+    [
+     "LRC_surf",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "LRC_surf [LRC_surf]",
+     ""
+    ],
+    [
+     "LRC_endo",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "LRC_endo [LRC_endo]",
+     ""
+    ],
+    [
+     "Smad2c",
+     "0",
+     "60.599999999999994",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Smad2c [Smad2c]",
+     ""
+    ],
+    [
+     "Smad2n",
+     "0",
+     "28.5",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Smad2n [Smad2n]",
+     ""
+    ],
+    [
+     "Smad4c",
+     "0",
+     "50.8",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Smad4c [Smad4c]",
+     ""
+    ],
+    [
+     "Smad4n",
+     "0",
+     "50.8",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Smad4n [Smad4n]",
+     ""
+    ],
+    [
+     "PSmad2c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2c [PSmad2c]",
+     ""
+    ],
+    [
+     "PSmad2_PSmad2_c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2_PSmad2_c [PSmad2_PSmad2_c]",
+     ""
+    ],
+    [
+     "PSmad2_Smad4_c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2_Smad4_c [PSmad2_Smad4_c]",
+     ""
+    ],
+    [
+     "PSmad2n",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2n [PSmad2n]",
+     ""
+    ],
+    [
+     "PSmad2_PSmad2_n",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2_PSmad2_n [PSmad2_PSmad2_n]",
+     ""
+    ],
+    [
+     "PSmad2_Smad4_n",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PSmad2_Smad4_n [PSmad2_Smad4_n]",
+     ""
+    ],
+    [
+     "TGF_beta_endo",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "TGF_beta_endo [TGF_beta_endo]",
+     ""
+    ],
+    [
+     "TGF_beta_ns",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "TGF_beta_ns [TGF_beta_ns]",
+     ""
+    ],
+    [
+     "AA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "AA [AA]",
+     ""
+    ],
+    [
+     "empty_degraded",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "0",
+     "empty_degraded [empty_degraded]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.4800000005",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "480",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.4800000005",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Zi2011_TGFbeta_Pathway for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"TGF_beta_ex\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: single_pulse_TGF_beta_washout"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((1.0 == 2.0) and (math.abs(t - 0.5) <= 1e-7 * math.max(1, math.abs(0.5)))) end"
+    ],
+    [
+     "EV[1].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[1]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

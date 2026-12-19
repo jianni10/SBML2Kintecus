@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Malinzi2018 - tumour-immune interaction model  (BIOMD0000000809, curated BioModels; source file Malinzi2018 - tumour-immune interaction model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			x_logistic_growth	
+1	0	0	x+S[USER;cx:(1.3398-0.33495*cx)]==>2x	
+#			x_proliferation	
+1	0	0	x+y+S[USER;cx:(3.0218/(cx+2.02))]==>2x+y	
+#			x_immune_inactivation	
+0.00218	0	0	x+y==>y	
+#			y_logistic_growth	
+1	0	0	y+S[USER;cy:(0.3-0.15*cy)]==>2y	
+#			y_tumour_lysis	
+0.7279	0	0	y+x==>x	
+#			u_production	
+300	0	0	x+y==>u+x+y	
+#			u_decay	
+1	0	0	u==>sink	
+#			ystar_formation	
+0.1	0	0	x+y==>ystar+x+y	
+#			ystar_decay	
+0.24	0	0	ystar==>sink	
+#			rate rule dR/dt term 1	
+1	0	0	source+S[USER;cp_R,cy,cystar:(0.3333333333333333*cp_R*(0.3*cy*(1-0.5*cy)-0.24*cystar)/(cy+cystar-1))]==>p_R	
+END				

@@ -170,6 +170,17 @@ CONVERSION CONVENTIONS (also in each pack's description)
     the double range (e.g. exp(3800) inside a switch) are written as +-1e308, which is what IEEE arithmetic in
     Kintecus gives; a time trigger whose threshold the events themselves change (time >= t_int*cups + t_lag,
     cups = cups + 1) is unrolled like the time-only events below.
+  * Step functions, signs and exp() (since 2026-11-07; why the slow jobs were slow). Kintecus USER has no
+    conditionals, so SBML piecewise/relations on the state are written with H(z) = (z/(abs(z)+1e-300)+1)/2.
+    That step, and max(z,0) = (z+abs(z))/2, are now kept as one factor while rates are simplified; before,
+    sympy multiplied them out into terms of size ~1/|z| on separate lines that cancel, so near the switch
+    point the rate was rounding noise and the integrators crawled (deck round trip through CVODE: 158,707 steps
+    for BIOMD0000000603 against 1,767 for the SBML; now 1,832). Terms of opposite sign that depend on the same
+    species stay one rate instead of separate (signed) lines; exp() is kept whole (sympy wrote exp(3800-4t) as
+    1e308*exp(-4t), which overflows to inf/NaN); conditions on time alone (daily light windows with
+    floor(time/24), time - c >= 0, i == k) become switch species with Time/value pairs; and a negative
+    product of a sum is printed -1*(a+b), not -1*a+b. Packs kept from before this change are rebuilt the old
+    way by sbml2kintpack (release_settings.csv variant "...+pre1107").
   * Events that depend only on time (since 2026-11-05): triggers built from time, constants and variables that
     only the events themselves change - time windows ((time > 50) && (time <= 300)), periodic doses written with
     % or floor ((time - t1) % P == 0), self-resetting clocks (Day = Day + 24), exact instants (time == 20) - are
@@ -235,27 +246,20 @@ FIXED in the build compiled 2026-10-26 15:30
    species names to 26 characters, so 5,228 species in 422 packs got their SBML names back.
    Packs built this way need the 2026-10-26 15:30 build or later.
 
+FIXED by 2026-10-30 (retested 2026-11-24 on the 11-23e build)
+2. LONG USER EXPRESSIONS WERE MIS-READ - FATAL #999 or a silently WRONG value (builds before 2026-10-30: e.g.
+   16 copies of 0.001*cB^(cB+0.5) lost two terms; one '^' failed from ~252 characters). Retest on the 11-23e build,
+   deck A=1 free, B=0.5 pinned, 1 s, 1 0 0 A+S[USER;cA,cB:(EXPR)]==>Z: all 25 cases exact - 10 to 60 copies of
+   0.001*cB^(cB+0.5) (179-1,079 characters), one '^' padded to 248-2,000 characters, the '^'-free 580-589 character
+   cases, and 85 terms with two '^' each (1,954 characters). The longest USER lines of BIOMD0000000051 (417-1,858
+   characters, with TIME) match the exact integral to 2e-6 (integrator tolerance). A reaction field over 2,153 characters gives FATAL #14.
+   The converter's 840-character note in older pack descriptions was a leftover and has been removed.
+
 STILL PRESENT
-2. LONG USER EXPRESSIONS ARE MIS-READ - FATAL #999 or a silently WRONG value. This is the cause of every
-   FATAL #999 seen in the collection (35 packs) and of many stalls. Deck: A=1 free, B=0.5 pinned; 1 s;
-       1  0  0  A+S[USER;cA,cB:(EXPR)]==>Z
-   (a) EXPR = 16 copies of 0.001*cB^(cB+0.5) joined by '+' (287 characters). Correct rate 0.008 -> A(1)=0.992032.
-       Kintecus gives A(1)=0.993024 = exp(-0.007): two terms are dropped, no message. 18, 20, 24, 30, 36 copies
-       likewise lose exactly two terms. 14 copies (251 characters) -> FATAL #999. 10 copies (179) correct.
-   (b) Any '^' in the expression: correct up to 248 characters, FATAL #999 or wrong from ~252 on
-       (0.001*cB^2 followed by +0.0001 terms padded to length L: L=248 right, 252 FATAL, 256-268 wrong).
-       With more '^' the limit drops a little (8 powers: 244 already fails).
-   (c) Without '^' long expressions work (constant/variable terms right at 740 characters), but some
-       lengths still give FATAL #999 depending only on where the characters fall: the same 573-character
-       expression with 0..9 extra trailing zeros on one constant (same value) -> OK OK 999 999 OK OK 999 OK OK OK.
-       The case reported earlier (BIOMD0000000013: a 400-character expression evaluating to 0; changing
-       0.00064 -> 0.0006 fixed it) is the same issue.
-   It looks like a fixed ~255-character work buffer in the expression handling ('^' path), plus an
-   off-by-one/boundary effect elsewhere. Converter workaround: see README (shorter text, '^'-free powers,
-   short names, per-line evaluation check and re-padding); a longer buffer in Kintecus would remove it.
 3. At most 3 reactant entries per reaction line: A+B+C+D==>E (plain or with S[USER...]) gives FATAL #39
    "exceeded the number of reactants". (Not line length - an earlier note blaming long lines was wrong.)
    9 packs hit this; the converter now keeps lines to 3 reactants.
+   Enhancers do not count: A+B+C+S[USER;...]==>Z runs (checked on the 11-23e build); A+B+C+D+S[USER] gives the error.
 6. A species referenced only inside a USER expression (in no reaction line) stalls the run or gives
    FATAL #999 unless it is pinned with SPECIES column 7.
 7. A USER rate with a time discontinuity (step built from abs()) stalls the integrator at the step;
@@ -340,6 +344,51 @@ INTERFACE NOTES
     spacing-format profiles keep the grid. Values are correct; row times move. The references in this
     release are written at the times Kintecus prints (if the grid changes, kintcheck interpolates between
     rows, which is inexact across a dose). Repro: repros/TIMEPAIRS_OUTPUT_GRID (pairs/ and spacing/).
+24. (2026-11-07) -INT:1 never applies Time/value-pair changes in one deck: BIOMD0000000554 (3 switch files at
+    t=200, 500, 723). Under -INT:1 the switch species keep their initial values all run and the output jumps
+    197.5 -> 212.077 (no row at the pair time); -INT:5 applies them and matches the SBML (0.027%). Small decks
+    with the same pair files switch correctly. Repro: repros/PAIR_SKIP_INT1_BIOMD0000000554 (README.txt).
+26. (2026-11-12) -INT:1 stops writing output rows when many Time/value pairs are used: BIOMD0000000450 (6 pair
+    files, 84-85 pairs each) has rows to t=83 and then only the final row at 1001; -INT:5 writes every row. Same
+    on the 11-05 and 11-12 builds. Repro: repros/OUTPUT_STOPS_MANY_PAIRS_BIOMD0000000450.
+27. FIXED in the 2026-11-23e build (md5 88f7fe5e...): TIME in USER functions (new in the 11-12 build) read 0 when
+    listed in the USER variables and -1 when not listed (11-12), then the last output time (11-23). It is now the
+    integrator's current time inside every step on -INT:1, 2, 4 and 5 (TIME02 set in DASPK RESEXT, DVODE F, stifbs/
+    simpr, rkqs/drkck and the driver). Repro repros/TIME_IN_USER_20261112 at t=10: X=50, A=0.832013, Z=6.81989,
+    exact on all four. The 95 packs that use time now read TIME (converter default KIN_NATIVE_TIME=1; 0 writes the
+    TIME_ pseudo-species for older builds): 80 of the 82 that passed with TIME_ pass with TIME, same errors; 0412
+    and 0506 match to 0.0004% but are too slow here (as with TIME_); none of the 13 failing ones passes.
+28. (2026-11-23) -INT:5 is slow on the TIME repro (17 s against 1 s on -INT:1/2/4): DASPK writes about 10,000
+    "DASPK-- TOUT TOO CLOSE TO T" warnings. Same on the 11-12 build, so not caused by TIME02.
+29. (2026-11-28, Lua build md5 30ef0beb...) -LUA:script:<number> (a call spacing instead of a time file) is not
+    implemented yet (J. Ianni, 2026-11-28): the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
+    at 699/1100; with -LUA:enzyme_pert.lua:lua_times.txt it is exact (2e-16 against the workbook's CONC sheet).
+30. (2026-11-28) With a Lua time list, Kintecus sometimes stops stopping at the listed times and ignores
+    -obeymaxint: BIOMD0000000493's deck with a do-nothing script writes 0, 0.3, 0.6, 0.9, 1.2, 1017.29, 3000 with
+    times 0.3000000003, 0.6000000006, ... (multiples of the written interval 3.000000003/10), but all 10,002 rows
+    with times 0.3, 0.6, ...; BIOMD0000000620 the other way round (clean times skip after t=0.021, interval-based
+    times work). BIOMD0000000256 drifts off the listed times (rows 0.316 apart instead of 0.3) either way.
+    Without -LUA all of them are fine. The packs use whichever form works (release_settings flag luahair).
+31. (2026-11-28) A Lua time list that starts with 0 makes Kintecus write the t = 0 row without end (1.5 million
+    rows in 60 s).
+32. (2026-11-28) -INT:4 and -INT:5 stall with a dense Lua time list at fixed simulated times (-INT:5: "DASPK--
+    TOUT (=R1) TOO CLOSE TO T (=R2)" with R1 = R2, 305,534 times in 2 minutes on a 3-line deck; -INT:4: step size
+    1e-15 at the same times), also when no Lua time is near an output time. All 35 event packs stall on both;
+    -INT:1 and -INT:2 run them. The event packs therefore use -INT:1.
+33. (2026-11-28) At most 10,000 Lua times. Events fire at the first call after the SBML firing time, so the
+    call spacing sets the accuracy of state-triggered events: with 10 calls per output interval BIOMD0000000127,
+    0129, 0132, 0195 and 0612 stay 4-71% off; integrated by libRoadRunner with the same scripts and 10 times as
+    many calls they are 0.4-0.8% off (0127 0.68%, 0129 0.81%, 0132 0.35%, 0195 0.79%, 0612 0.44%). A higher limit
+    or a working spacing (29) would add these.
+34. (2026-11-28, not a bug) A pinned species (number in the Constant File column) is reset after one interval
+    when Lua changes it, and init(K) first runs at the first listed time, not at t = 0. The converter writes
+    event targets unpinned and puts the t = 0 trigger values into the script.
+25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
+    BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
+    in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000
+    in 600 s, view.txt "Stepsize underflow in stiff sub" x1139), BIOMD0000000603 after t=5425 (-INT:1 stops where
+    the cell volume sits on the turgor threshold, a kink; -INT:5 passes it). Long USER lines cost time per
+    evaluation: 160 lines of 366 characters added 10 s to a 0.8 s run (slowdiag/jac/LONG*).
 22. FIXED in the build compiled 2026-11-03 16:34:03: USER rates were re-parsed on every call on the 11-03
     12:39/13:35 builds (interpreter cache key 1,024 characters < 2,159-character caller buffer; earlier builds
     thrashed a 64-entry round-robin cache). New hashed cache: same output bit-for-bit, 33-64x faster on USER
@@ -512,7 +561,8 @@ with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(f"{B}/repro_null/PROFILE_ADD_TIMING/{fn}", f"repros/PROFILE_ADD_TIMING/{fn}")
     for d in ("REACTION_FIELD_897", "REACTION_FIELD_898", "SPEED_USER_BIOMD0000000010", "TIMEPAIRS_ADD_3PAIRS",
               "TIMEPAIRS_PINNED_2PAIRS", "TIMEPAIRS_RUN_60S", "TIMEPAIRS_RUN_70S", "TIMEPAIRS_BIOMD0000000439",
-              "TIMEPAIRS_OUTPUT_GRID/pairs", "TIMEPAIRS_OUTPUT_GRID/spacing"):
+              "TIMEPAIRS_OUTPUT_GRID/pairs", "TIMEPAIRS_OUTPUT_GRID/spacing", "PAIR_SKIP_INT1_BIOMD0000000554",
+              "OUTPUT_STOPS_MANY_PAIRS_BIOMD0000000450", "TIME_IN_USER_20261112"):
         for fn in sorted(os.listdir(f"{B}/repro_null/{d}")):
             if os.path.isfile(f"{B}/repro_null/{d}/{fn}") and fn.upper() not in ("KINTECUS.EXE",):
                 z.write(f"{B}/repro_null/{d}/{fn}", f"repros/{d}/{fn}")

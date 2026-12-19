@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Admon2017 - Modelling tumor growth with immune response and drug using ordinary differential equations  (BIOMD0000000904, curated BioModels; source file Admon2017.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Increase_in_the_population_of_tumor_cell_during_interphase	
+1.6	0	0	Tm==>Ti+Tm	
+#			Decrease_in_the_population_of_tumor_cell_during_interphase term 1/2	
+1.11	0	0	Ti==>sink	
+#			Decrease_in_the_population_of_tumor_cell_during_interphase term 2/2	
+0.9	0	0	Ti+I==>I	
+#			Increase_in_population_of_tumor_cell_during_mitosis	
+1	0	0	Ti==>Tm+Ti	
+#			Decrease_in_the_population_of_tumor_cell_during_mitosis term 1/2	
+1.2000000000000002	0	0	Tm==>sink	
+#			Decrease_in_the_population_of_tumor_cell_during_mitosis term 2/2	
+0.9	0	0	Tm+I==>I	
+#			induction_of_immune_response_due_to_tumor_cell_formation term 1/2	
+0.029	0	0	source==>I	
+#			induction_of_immune_response_due_to_tumor_cell_formation term 2/2	
+1	0	0	I+S[USER;cTi,cTm:(0.1*(cTi+cTm)^3/((cTi+cTm)^3+0.2))]==>2I	
+#			Decrease_in_the_popoulation_of_immune_response term 1/3	
+0.29	0	0	I==>sink	
+#			Decrease_in_the_popoulation_of_immune_response term 2/3	
+0.085	0	0	I+Ti==>Ti	
+#			Decrease_in_the_popoulation_of_immune_response term 3/3	
+0.085	0	0	I+Tm==>Tm	
+END				

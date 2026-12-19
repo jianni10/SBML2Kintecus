@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Proctor2012 - Role of Amyloid-beta dimers in aggregation formation  (BIOMD0000000462, curated BioModels; source file BIOMD0000000462_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Abetaproduction	
+1.86e-5	0	0	source==>Abeta	
+#			AbetaDegradation	
+2.1e-8	0	0	Abeta+Nep==>Nep	
+#			AbetaDimerisation (shifted AbDim_o)	
+1	0	0	source+S[USER;cAbeta:(5.8915e-8*cAbeta*(1*cAbeta-1))]==>AbDim_o	
+#			AbetaDimerisation (consumes Abeta)	
+1	0	0	Abeta+S[USER;cAbeta:(1.1783e-7*cAbeta-1.1783e-7)]==>sink	
+#			AbetaDedimerisation (shifted AbDim_o)	
+1	0	0	source+S[USER;cAbDim_o:((-1*8.4655e-6*(cAbDim_o-0.002)))]==>AbDim_o	
+#			AbetaDedimerisation	
+1	0	0	source+S[USER;cAbDim_o:(8.4655e-6*(cAbDim_o-0.002))]==>2Abeta	
+#			AbetaPlaqueFormation (shifted AbDim_o)	
+1	0	0	source+S[USER;cAbDim_o:((-1*2.785e-6*(1*(cAbDim_o-0.002)-1)*(cAbDim_o-0.002)))]==>AbDim_o	
+#			AbetaPlaqueFormation	
+1	0	0	source+S[USER;cAbDim_o:(1.3925e-6*(1*(cAbDim_o-0.002)-1)*(cAbDim_o-0.002))]==>4AbP	
+#			AbetaPlaqueGrowth	
+1	0	0	AbP+AbP+Abeta+S[USER;cAbP:(0.00574/(1*(cAbP+1e-30)^2+16))]==>3AbP	
+#			AbetaDisaggregation	
+5.4357e-5	0	0	AbP==>Abeta	
+#			NepDegradation	
+1.8e-10	0	0	Nep==>sink	
+END				

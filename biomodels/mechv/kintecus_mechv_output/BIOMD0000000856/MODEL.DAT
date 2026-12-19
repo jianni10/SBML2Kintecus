@@ -1,0 +1,205 @@
+#			Model Description SpreadSheet	
+#			Budding yeast size control by titration of nuclear sites  (source file Heldt2018.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Synthesis_of_transcription_machninery term 1/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(2.1*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>TM+GDTM	
+#			Synthesis_of_transcription_machninery term 2/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(2.1*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>TM+GDTM	
+#			Association_dissociation_of_TM_and_size_independent_genes term 1/4	
+0.1	0	0	GITM==>TM	
+#			Association_dissociation_of_TM_and_size_independent_genes term 2/4	
+1	0	0	TM+S[USER;cp_GIt,cp_dV,cp_mV:(10*cp_GIt/(cp_dV+cp_mV))]==>GITM	
+#			Association_dissociation_of_TM_and_size_independent_genes term 3/4	
+1	0	0	GITM+TM+S[USER;cp_dV,cp_mV:(10*cp_dV/(cp_dV+cp_mV))]==>2TM	
+#			Association_dissociation_of_TM_and_size_independent_genes term 4/4	
+1	0	0	GITM+TM+S[USER;cp_dV,cp_mV:(10*cp_mV/(cp_dV+cp_mV))]==>2TM	
+#			Association_dissociation_of_TM_and_size_dependent_genes term 1/4	
+1	0	0	GDTM==>TM	
+#			Association_dissociation_of_TM_and_size_dependent_genes term 2/4	
+1	0	0	TM+S[USER;cp_GDt,cp_dV,cp_mV:(1*cp_GDt/(cp_dV+cp_mV))]==>GDTM	
+#			Association_dissociation_of_TM_and_size_dependent_genes term 3/4	
+1	0	0	GDTM+TM+S[USER;cp_dV,cp_mV:(1*cp_dV/(cp_dV+cp_mV))]==>2TM	
+#			Association_dissociation_of_TM_and_size_dependent_genes term 4/4	
+1	0	0	GDTM+TM+S[USER;cp_dV,cp_mV:(1*cp_mV/(cp_dV+cp_mV))]==>2TM	
+#			Synthesis_of_Cln3 term 1/2	
+1	0	0	GDTM+S[USER;cp_GCt,cp_GDt,cp_dV,cp_mV:(1.5*cp_GCt*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CLN3+GDTM	
+#			Synthesis_of_Cln3 term 2/2	
+1	0	0	GDTM+S[USER;cp_GCt,cp_GDt,cp_dV,cp_mV:(1.5*cp_GCt*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CLN3+GDTM	
+#			Degradation_of_Cln3	
+1	0	0	CLN3==>sink	
+#			Phosphorylation_of_SBF term 1/2	
+1	0	0	SBFu+CLB+S[USER;cp_dV,cp_mV:(5*cp_dV/(cp_dV+cp_mV))]==>SBFp+CLB	
+#			Phosphorylation_of_SBF term 2/2	
+1	0	0	SBFu+CLB+S[USER;cp_dV,cp_mV:(5*cp_mV/(cp_dV+cp_mV))]==>SBFp+CLB	
+#			Dephosphorylation_of_SBF	
+0.2	0	0	SBFp==>SBFu	
+#			Synthesis_of_Cln1_2 term 1/10	
+1	0	0	GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8e-12*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu	
+#			Synthesis_of_Cln1_2 term 2/10	
+1	0	0	GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8e-12*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu	
+#			Synthesis_of_Cln1_2 term 3/10	
+1	0	0	GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8*cp_GCN*cp_NSt*cp_dV/(cp_GDt*cp_dV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+2*cp_GDt*cp_dV*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu	
+#			Synthesis_of_Cln1_2 term 4/10	
+1	0	0	GDTM+SBFu+S[USER;cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:(8*cp_GCN*cp_NSt*cp_mV/(cp_GDt*cp_dV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+2*cp_GDt*cp_dV*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV^2*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2))]==>CLN+GDTM+SBFu	
+#			Synthesis_of_Cln1_2 term 5/10 (consumes CLN)	
+1	0	0	source+S[USER;cCLN3WHISBF,cGDTM,cSBFu,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cCLN3WHISBF*cGDTM*cSBFu*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Synthesis_of_Cln1_2 term 6/10 (consumes CLN)	
+1	0	0	source+S[USER;cCLN3WHISBF,cGDTM,cSBFu,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cCLN3WHISBF*cGDTM*cSBFu*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Synthesis_of_Cln1_2 term 7/10 (consumes CLN)	
+1	0	0	source+S[USER;cGDTM,cSBFu,cWHISBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHISBF*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Synthesis_of_Cln1_2 term 8/10 (consumes CLN)	
+1	0	0	source+S[USER;cGDTM,cSBFu,cWHISBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHISBF*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Synthesis_of_Cln1_2 term 9/10 (consumes CLN)	
+1	0	0	source+S[USER;cGDTM,cSBFu,cWHIpSBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHIpSBF*cp_GCN*cp_dV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Synthesis_of_Cln1_2 term 10/10 (consumes CLN)	
+1	0	0	source+S[USER;cGDTM,cSBFu,cWHIpSBF,cp_GCN,cp_GDt,cp_NSt,cp_dV,cp_mV:((-1*8*cGDTM*cSBFu*cWHIpSBF*cp_GCN*cp_mV/(cp_GDt*cp_dV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2+cp_GDt*cp_mV*(cp_NSt/(cp_dV+cp_mV)+1e-12)^2)))]==>CLN	
+#			Degradation_of_Cln1_2	
+1	0	0	CLN==>sink	
+#			Synthesis_of_Cdh1 term 1/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDHi+GDTM	
+#			Synthesis_of_Cdh1 term 2/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDHi+GDTM	
+#			Synthesis_of_Cdc20 term 1/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_dV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDCi+GDTM	
+#			Synthesis_of_Cdc20 term 2/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_dV,cp_mV:(0.042*cp_GCN*cp_mV/(cp_GDt*cp_dV+cp_GDt*cp_mV))]==>CDCi+GDTM	
+#			Activation_of_APC_Cdc20 term 1/2	
+1	0	0	CDCi+CLB+S[USER;cCDCi,cp_dV,cp_mV:(0.5*cp_dV/(1*cp_dV*(cCDCi+1e-30)+0.001*cp_dV+1*cp_mV*(cCDCi+1e-30)+0.001*cp_mV))]==>CDCa+CLB	
+#			Activation_of_APC_Cdc20 term 2/2	
+1	0	0	CDCi+CLB+S[USER;cCDCi,cp_dV,cp_mV:(0.5*cp_mV/(1*cp_dV*(cCDCi+1e-30)+0.001*cp_dV+1*cp_mV*(cCDCi+1e-30)+0.001*cp_mV))]==>CDCa+CLB	
+#			Inactivation_of_APC_C_Cdc20	
+1	0	0	CDCa+S[USER;cCDCa:(0.25/(1*cCDCa+0.001))]==>CDCi	
+#			Activation_of_APC_C_Cdh1 term 1/2	
+1	0	0	CDHi+S[USER;cCDHi:(0.01/(1*cCDHi+0.001))]==>CDHa	
+#			Activation_of_APC_C_Cdh1 term 2/2	
+1	0	0	CDHi+CDCa+S[USER;cCDHi:(2/(1*cCDHi+0.001))]==>CDHa+CDCa	
+#			Inactivation_of_APC_C_Cdh1 term 1/2	
+1	0	0	CDHa+CLN+S[USER;cCDHa:(0.125/(1*cCDHa+0.001))]==>CDHi+CLN	
+#			Inactivation_of_APC_C_Cdh1 term 2/2	
+1	0	0	CDHa+CLB+S[USER;cCDHa:(2/(1*cCDHa+0.001))]==>CDHi+CLB	
+#			Synthesis_of_Clb1_2 term 1/2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt:(0.01*cp_GCN/cp_GDt)]==>CLB+GDTM	
+#			Synthesis_of_Clb1_2 term 2/2	
+1	0	0	CLB+GDTM+S[USER;cCLB,cp_GCN,cp_GDt:(0.3*cp_GCN/(cCLB*cp_GDt+0.3*cp_GDt))]==>2CLB+GDTM	
+#			Degradation_of_Clb1_2 term 1/2	
+0.01	0	0	CLB==>sink	
+#			Degradation_of_Clb1_2 term 2/2	
+2	0	0	CLB+CDHa==>CDHa	
+#			Synthesis_of_Whi5	
+1	0	0	GITM+S[USER;cp_GIt,cp_GRd,cp_GWt:(0.02*cp_GRd*cp_GWt/cp_GIt)]==>WHIn+GITM	
+#			Association_dissociation_of_Cln3_and_Whi5_SBF term 1/2	
+0.1	0	0	CLN3WHISBF==>CLN3+WHISBF	
+#			Association_dissociation_of_Cln3_and_Whi5_SBF term 2/2	
+100	0	0	CLN3+WHISBF==>CLN3WHISBF	
+#			Association_of_Whi5_and_SBF term 1/5	
+1e-12	0	0	WHI==>WHISBF	
+#			Association_of_Whi5_and_SBF term 2/5	
+1	0	0	source+S[USER;cCLN3WHISBF,cWHI:(1*cCLN3WHISBF*cWHI)]==>WHI	
+#			Association_of_Whi5_and_SBF term 2/5 (consumes WHISBF)	
+1	0	0	source+S[USER;cCLN3WHISBF,cWHI:((-1*1*cCLN3WHISBF*cWHI))]==>WHISBF	
+#			Association_of_Whi5_and_SBF term 3/5	
+1	0	0	WHISBF+WHI==>2WHI	
+#			Association_of_Whi5_and_SBF term 4/5	
+1	0	0	source+S[USER;cWHI,cWHIpSBF:(1*cWHI*cWHIpSBF)]==>WHI	
+#			Association_of_Whi5_and_SBF term 4/5 (consumes WHISBF)	
+1	0	0	source+S[USER;cWHI,cWHIpSBF:((-1*1*cWHI*cWHIpSBF))]==>WHISBF	
+#			Association_of_Whi5_and_SBF term 5/5	
+1	0	0	WHI+S[USER;cp_NSt,cp_dV,cp_mV:(1*cp_NSt/(cp_dV+cp_mV))]==>WHISBF	
+#			Phosphorylation_of_free_Whi5 term 1/2	
+1	0	0	WHI+CLN+S[USER;cp_dV,cp_mV:(100*cp_dV/(cp_dV+cp_mV))]==>WHIp+CLN	
+#			Phosphorylation_of_free_Whi5 term 2/2	
+1	0	0	WHI+CLN+S[USER;cp_dV,cp_mV:(100*cp_mV/(cp_dV+cp_mV))]==>WHIp+CLN	
+#			Dephosphorylation_of_free_Whi5	
+1	0	0	WHIp==>WHI	
+#			Phosphorylation_of_Whi5_in_Cln3_Whi5_SBF_complexes	
+1	0	0	CLN3WHISBF==>CLN3+WHIpSBF	
+#			Degradation_of_Cln3_in_Cln3_Whi5_SBF_complexes	
+1	0	0	CLN3WHISBF==>WHISBF	
+#			Dephosphorylation_of_hypo_phosphorylated_Whi5_in_Whi5_SBF_complexes	
+1	0	0	WHIpSBF==>WHISBF	
+#			Hyper_phosphorylation_of_Whi5_in_hypo_phosphorylated_Whi5_SBF_complexes term 1/2	
+1	0	0	WHIpSBF+CLN3==>WHIp+CLN3	
+#			Hyper_phosphorylation_of_Whi5_in_hypo_phosphorylated_Whi5_SBF_complexes term 2/2	
+3	0	0	WHIpSBF+CLN==>WHIp+CLN	
+#			vvdil_TM term 1/2	
+1	0	0	TM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_TM term 2/2	
+1	0	0	TM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_GITM term 1/2	
+1	0	0	GITM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_GITM term 2/2	
+1	0	0	GITM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_GDTM term 1/2	
+1	0	0	GDTM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_GDTM term 2/2	
+1	0	0	GDTM+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CLN3 term 1/2	
+1	0	0	CLN3+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CLN3 term 2/2	
+1	0	0	CLN3+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_WHI term 1/2	
+1	0	0	WHI+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_WHI term 2/2	
+1	0	0	WHI+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_WHIp term 1/2	
+1	0	0	WHIp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_WHIp term 2/2	
+1	0	0	WHIp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_WHISBF term 1/2	
+1	0	0	WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_WHISBF term 2/2	
+1	0	0	WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_WHIn term 1/2	
+1	0	0	WHIn+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_WHIn term 2/2	
+1	0	0	WHIn+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_SBFu term 1/2	
+1	0	0	SBFu+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_SBFu term 2/2	
+1	0	0	SBFu+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_SBFp term 1/2	
+1	0	0	SBFp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_SBFp term 2/2	
+1	0	0	SBFp+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CLN term 1/2	
+1	0	0	CLN+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CLN term 2/2	
+1	0	0	CLN+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CLB term 1/2	
+1	0	0	CLB+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CLB term 2/2	
+1	0	0	CLB+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CDHa term 1/2	
+1	0	0	CDHa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CDHa term 2/2	
+1	0	0	CDHa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CDHi term 1/2	
+1	0	0	CDHi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CDHi term 2/2	
+1	0	0	CDHi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CDCa term 1/2	
+1	0	0	CDCa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CDCa term 2/2	
+1	0	0	CDCa+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CDCi term 1/2	
+1	0	0	CDCi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CDCi term 2/2	
+1	0	0	CDCi+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_CLN3WHISBF term 1/2	
+1	0	0	CLN3WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_CLN3WHISBF term 2/2	
+1	0	0	CLN3WHISBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			vvdil_WHIpSBF term 1/2	
+1	0	0	WHIpSBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd:(0.042*cp_GCN*cp_GRd/cp_GDt)]==>GDTM	
+#			vvdil_WHIpSBF term 2/2	
+1	0	0	WHIpSBF+GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm:(0.042*cp_GCN*cp_GRm/cp_GDt)]==>GDTM	
+#			rate rule dmV/dt term 1	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm,cp_dV:(0.042*cp_GCN*cp_GRm*cp_dV/cp_GDt)]==>p_mV+GDTM	
+#			rate rule dmV/dt term 2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_GRm,cp_mV:(0.042*cp_GCN*cp_GRm*cp_mV/cp_GDt)]==>p_mV+GDTM	
+#			rate rule ddV/dt term 1	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd,cp_dV:(0.042*cp_GCN*cp_GRd*cp_dV/cp_GDt)]==>p_dV+GDTM	
+#			rate rule ddV/dt term 2	
+1	0	0	GDTM+S[USER;cp_GCN,cp_GDt,cp_GRd,cp_mV:(0.042*cp_GCN*cp_GRd*cp_mV/cp_GDt)]==>p_dV+GDTM	
+END				

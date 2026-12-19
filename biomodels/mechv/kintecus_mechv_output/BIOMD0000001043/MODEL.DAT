@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Wodarz2001 - Viruses as antitumor weapons  (BIOMD0000001043, curated BioModels; source file Wodarz2001.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			uninfected_tumor_growth term 1/2	
+1	0	0	uninfected_tumor_cells+S[USER;cuninfected_tumor_cells:(0.5-0.029411764705882353*cuninfected_tumor_cells)]==>2uninfected_tumor_cells	
+#			uninfected_tumor_growth term 2/2	
+0.029411764705882353	0	0	uninfected_tumor_cells+infected_tumor_cells==>infected_tumor_cells	
+#			uninfected_tumor_death	
+0.1	0	0	uninfected_tumor_cells==>sink	
+#			infected_tumor_death	
+0.1	0	0	infected_tumor_cells==>sink	
+#			tumor_infection	
+0.5	0	0	uninfected_tumor_cells+infected_tumor_cells==>2infected_tumor_cells	
+END				

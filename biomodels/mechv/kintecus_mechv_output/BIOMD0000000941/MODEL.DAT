@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Gerard2010 - Progression of mammalian cell cycle by successive activation of various cyclin cdk complexes  (BIOMD0000000941, curated BioModels; source file gerard2010.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1_Synthesis_of_cyclin_D_Cdk4_6	
+0.1590909090909091	0	0	source==>cyclin_D_Cdk4_6	
+#			R2_Degradation_of_cyclin_D_Cdk4_6	
+1	0	0	cyclin_D_Cdk4_6+S[USER;ccyclin_D_Cdk4_6:(0.245/(1*ccyclin_D_Cdk4_6+0.1))]==>sink	
+#			R3_E2F_activation term 1/2	
+1	0	0	cyclin_D_Cdk4_6+S[USER;ctranscriptionfactorE2Fact1:(1*(2.415-0.805*ctranscriptionfactorE2Fact1)/(3.01-ctranscriptionfactorE2Fact1))]==>transcriptionfactorE2Fact1+cyclin_D_Cdk4_6	
+#			R3_E2F_activation term 2/2	
+1	0	0	cyclin_E_Cdk2+S[USER;ctranscriptionfactorE2Fact1:(1*(2.415-0.805*ctranscriptionfactorE2Fact1)/(3.01-ctranscriptionfactorE2Fact1))]==>transcriptionfactorE2Fact1+cyclin_E_Cdk2	
+#			R4_E2F_inactivation	
+1	0	0	transcriptionfactorE2Fact1+cyclin_A_Cdk2+S[USER;ctranscriptionfactorE2Fact1:(0.7/(1*ctranscriptionfactorE2Fact1+0.01))]==>cyclin_A_Cdk2	
+#			R5_Synthesis_of_cyclin_E_Cdk2	
+0.21	0	0	transcriptionfactorE2Fact1==>cyclin_E_Cdk2+transcriptionfactorE2Fact1	
+#			R6_Degradation_of_cyclin_E_Cdk2	
+1	0	0	cyclin_E_Cdk2+cyclin_A_Cdk2+S[USER;ccyclin_E_Cdk2:(0.35/(1*ccyclin_E_Cdk2+0.1))]==>cyclin_A_Cdk2	
+#			R7_Synthesis_of_cyclin_A_Cdk2	
+0.175	0	0	transcriptionfactorE2Fact1==>cyclin_A_Cdk2+transcriptionfactorE2Fact1	
+#			R8_Degradation_of_cyclin_A_Cdk2	
+1	0	0	cyclin_A_Cdk2+Cdc20_active+S[USER;ccyclin_A_Cdk2:(0.245/(1*ccyclin_A_Cdk2+0.1))]==>Cdc20_active	
+#			R9_Synthesis_of_cyclin_B_Cdk1	
+0.21	0	0	cyclin_A_Cdk2==>cyclin_B_Cdk1+cyclin_A_Cdk2	
+#			R10_Degradation_of_cyclin_B_Cdk1	
+1	0	0	cyclin_B_Cdk1+Cdc20_active+S[USER;ccyclin_B_Cdk1:(0.28/(1*ccyclin_B_Cdk1+0.005))]==>Cdc20_active	
+#			R11_Phosphorylation_and_activation_of_Cdc20	
+1	0	0	cyclin_B_Cdk1+S[USER;cCdc20_active:(0.21*(5-cCdc20_active)/(6-cCdc20_active))]==>Cdc20_active+cyclin_B_Cdk1	
+#			R12_Dephosphorylation_and_inactivation_of_Cdc20	
+1	0	0	Cdc20_active+S[USER;cCdc20_active:(0.35/(1*cCdc20_active+1))]==>sink	
+END				

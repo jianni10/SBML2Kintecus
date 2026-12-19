@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Chrobak2011 - A mathematical model of induced cancer-adaptive immune system competition  (BIOMD0000000815, curated BioModels; source file Chrobak2011.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+0.0625	0	0	x_Cancer==>2x_Cancer	
+#			Tumor_Killing	
+0.125	0	0	x_Cancer+y_Immune_System==>y_Immune_System	
+#			Tumor_Competition	
+1	0	0	x_Cancer+S[USER;cx_Cancer:(0.03125*cx_Cancer)]==>sink	
+#			Immune_Growth	
+0.03125	0	0	y_Immune_System==>2y_Immune_System	
+#			Immune_Loss_Tumor	
+0.0859375	0	0	y_Immune_System+x_Cancer==>x_Cancer	
+#			Immune_Growth_Control	
+1	0	0	y_Immune_System+S[USER;cy_Immune_System:(0.03125*cy_Immune_System)]==>sink	
+END				

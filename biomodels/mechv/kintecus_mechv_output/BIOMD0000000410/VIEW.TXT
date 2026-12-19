@@ -1,0 +1,1116 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:22:48 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     57
+
+ Total Species in this model:     57
+
+ Total Reactions in this model:    139
+
+ Total Reactions in this model:    139
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+
+
+
+
+ Adding in an additional           73  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   13 [   38 ]
+
+   42 [  110 ]
+
+  [X99+X96+S[USER;cX99:(1000/(1*cX99+0.0318))]==>X129+X96]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   27 [   74 ]
+
+   65 [  166 ]
+
+  [
+
+ species_30+S[USER;cspecies_16,cspecies_23:(0.1/(cspecies_16+cspecies_23+1))]==>
+
+ X174+species_30]
+
+  [X174+species_15==>species_15]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   29 [   78 ]
+
+   71 [  180 ]
+
+  [species_30==>species_1+species_30]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   76 [  196 ]
+
+   81 [  210 ]
+
+  [species_30==>species_9+species_30]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R7-(1)R34+(1)R45-()R94-()R95-()R96-()R97
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    7 [   20 ]
+
+-   34 [   90 ] [   92 ]
+
++   45 [  118 ]
+
+-   94 [  256 ]
+
+-   95 [  258 ]
+
+-   96 [  260 ]
+
+-   97 [  262 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [X19+S[USER;cX19:(3.51/(1*cX19+0.53))]==>X21]
+
+  [X99==>X21]
+
+ -=> Reverse [X21==>X99]
+
+  [X99==>sink]
+
+  [X19+X19+X19+S[USER;cX11:(1*cX11^3)]==>sink]
+
+  [species_14==>3X11+3species_20]
+
+  [X11+X11+X11+S[USER;cspecies_20:(1*cspecies_20^3)]==>species_14]
+
+  [species_20+species_20+species_20+S[USER;cX11:(1*cX11^3)]==>sink]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R13+(1)R42
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   13 [   38 ]
+
++   42 [  110 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [X99+X96+S[USER;cX99:(1000/(1*cX99+0.0318))]==>X129+X96]
+
+  [X129+S[USER;cX129:(0.53/(1*cX129+3.51))]==>X99]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R12+(1)R14+(1)R42
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   12 [   34 ] [   36 ]
+
++   14 [   40 ]
+
++   42 [  110 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [X105==>X101+X99]
+
+ -=> Reverse [X101+X99==>X105]
+
+  [X105+X96+S[USER;cX105:(3.51/(1*cX105+0.53))]==>X101+X129+X96]
+
+  [X129+S[USER;cX129:(0.53/(1*cX129+3.51))]==>X99]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R27+(1)R65
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   27 [   74 ]
+
++   65 [  166 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ species_30+S[USER;cspecies_16,cspecies_23:(0.1/(cspecies_16+cspecies_23+1))]==>
+
+ X174+species_30]
+
+  [X174+species_15==>species_15]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R29+(1)R71
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   29 [   78 ]
+
++   71 [  180 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [species_30==>species_1+species_30]
+
+  [species_1+X174==>X174]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R31+(1)R46+(0)R95+(0)R96+(0)R97+(0)R104-()R105
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   31 [   82 ]
+
++   46 [  120 ] [  122 ]
+
++   95 [  258 ]
+
++   96 [  260 ]
+
++   97 [  262 ]
+
++  104 [  276 ]
+
+-  105 [  278 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [species_30==>species_2+species_30]
+
+  [species_2==>X11]
+
+ -=> Reverse [X11==>species_2]
+
+  [species_14==>3X11+3species_20]
+
+  [X11+X11+X11+S[USER;cspecies_20:(1*cspecies_20^3)]==>species_14]
+
+  [species_20+species_20+species_20+S[USER;cX11:(1*cX11^3)]==>sink]
+
+  [
+
+ species_14+species_31+species_31+S[USER;cspecies_31:(0.1*cspecies_31)]==>specie
+
+ s_20]
+
+  [
+
+ species_31+S[USER;cspecies_14,cspecies_31:(0.1*cspecies_14*cspecies_31^2)]==>si
+
+ nk]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R76+(1)R81
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   76 [  196 ]
+
++   81 [  210 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [species_30==>species_9+species_30]
+
+  [species_9+X174==>X174]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+   0.00    4.14    0.00    0.00    0.00    8.28    0.00    8.28    8.28    0.00
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+   8.28    0.00    0.00    0.00    0.00    0.00    4.14    0.00    4.14    0.00
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+   4.14    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    8.28
+
+
+
+     31      32      33      34      35      36      37      38      39      40
+
+  12.41   12.41    8.28    8.28    4.14    4.14    0.00    0.00    0.00    0.00
+
+
+
+     41      42      43      44      45      46      47      48      49      50
+
+   8.28    0.00    0.00    4.14    0.00    0.00    0.00    0.00    0.00    0.00
+
+******************************************************************************
+
+ IERR=           1
+
+  ===============================================================
+
+  First LP algorithm has detected more than one solution..
+
+  Will try and find those extra solutions for this test:
+
+===============================================================
+
+WARNING: Although a solution has been found for the
+
+linear programming part, it may be incomplete
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  4.1  0.0  0.0  0.0  8.3  0.0  8.3  8.3  0.0  8.3  0.0  0.0  0.0  0.0  0.
+
+0  4.1  0.0  4.1  0.0  4.1  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  8.3 12.4 12.
+
+4  8.3  8.3  4.1  4.1  0.0  0.0  0.0  0.0  8.3  0.0  0.0  4.1  0.0  0.0  0.0  0.
+
+0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           1
+
+ ----------------------------------------------------------------------
+
+ LP has found another solution and will now test that LP solution::
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  8.6  0.0  0.0  0.0 34.3  0.0 51.4  0.0  0.0 25.7  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(8)R2+(34)R7+(51)R13+(25)R16-(25)R17+(25)R18-(51)R34+(8)R57-(8)R61+(17)R72+(8)R
+
+83-(8)R84-(8)R85-(8)R88-(8)R89+(17)R90-(11)R94+(1)R95-(3)R96-(5)R104+(11)R105
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    2 [    8 ]
+
++    7 [   20 ]
+
++   13 [   38 ]
+
++   16 [   44 ]
+
+-   17 [   46 ] [   48 ]
+
++   18 [   50 ]
+
+-   34 [   90 ] [   92 ]
+
++   57 [  148 ]
+
+-   61 [  156 ] [  158 ]
+
++   72 [  182 ] [  184 ]
+
++   83 [  216 ] [  218 ]
+
+-   84 [  220 ] [  222 ]
+
+-   85 [  224 ] [  226 ]
+
+-   88 [  236 ] [  238 ]
+
+-   89 [  240 ] [  242 ]
+
++   90 [  244 ] [  246 ]
+
+-   94 [  256 ]
+
++   95 [  258 ]
+
+-   96 [  260 ]
+
+-  104 [  276 ]
+
++  105 [  278 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [X9+S[USER;cX9:(2.34/(1*cX9+40))]==>species_19]
+
+  + [X19+S[USER;cX19:(3.51/(1*cX19+0.53))]==>X21]
+
+  + [X99+X96+S[USER;cX99:(1000/(1*cX99+0.0318))]==>X129+X96]
+
+  + [X129+X129+X147==>X153]
+
+  - [X147==>X5]
+
+  -=> Reverse [X5==>X147]
+
+  + [X153==>X9]
+
+  - [X99==>X21]
+
+  -=> Reverse [X21==>X99]
+
+  + [species_19==>2X21+X5]
+
+  - [species_21==>2X11+species_18]
+
+  -=> Reverse [X11+X11+species_18==>species_21]
+
+  + [species_23==>X5+species_22]
+
+  -=> Reverse [X5+species_22==>species_23]
+
+  + [species_30==>species_18+species_28]
+
+  -=> Reverse [species_18+species_28==>species_30]
+
+  - [species_30==>X9+species_28]
+
+  -=> Reverse [X9+species_28==>species_30]
+
+  - [species_29==>species_21+species_28]
+
+  -=> Reverse [species_21+species_28==>species_29]
+
+  - [species_11==>X9+2species_22]
+
+  -=> Reverse [X9+species_22+species_22==>species_11]
+
+  - [species_29==>species_11+species_28]
+
+  -=> Reverse [species_11+species_28==>species_29]
+
+  + [species_29==>species_23+species_28]
+
+  -=> Reverse [species_23+species_28==>species_29]
+
+  - [X19+X19+X19+S[USER;cX11:(1*cX11^3)]==>sink]
+
+  + [species_14==>3X11+3species_20]
+
+  - [X11+X11+X11+S[USER;cspecies_20:(1*cspecies_20^3)]==>species_14]
+
+  - [
+
+ species_14+species_31+species_31+S[USER;cspecies_31:(0.1*cspecies_31)]==>specie
+
+ s_20]
+
+  + [
+
+ species_31+S[USER;cspecies_14,cspecies_31:(0.1*cspecies_14*cspecies_31^2)]==>si
+
+ nk]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:22:50 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  2 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

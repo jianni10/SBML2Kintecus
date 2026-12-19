@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Jaiswal2017 - Cell cycle arrest  (BIOMD0000000641, curated BioModels; source file BIOMD0000000641_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dTimeract/dt term 1	
+1	0	0	HR+S[USER;cTimeract:((20-2*cTimeract)/(11-cTimeract))]==>Timeract+HR	
+#			rate rule dTimeract/dt term 2	
+1	0	0	NHEJ+S[USER;cTimeract:((20-2*cTimeract)/(11-cTimeract))]==>Timeract+NHEJ	
+#			rate rule dTimeract/dt term 3	
+1	0	0	Timeract+S[USER;cTimeract:(10/(1*cTimeract+1))]==>sink	
+#			rate rule dCellCact/dt term 1	
+1	0	0	source+S[USER;cCellCact:((-cCellCact^2+9*cCellCact+10)/(20-cCellCact))]==>CellCact	
+#			rate rule dCellCact/dt term 2	
+1	0	0	CellCact+Effectoract+S[USER;cCellCact:(1/(1*cCellCact+10))]==>Effectoract	
+#			rate rule dCellCact/dt term 3	
+1	0	0	CellCact+Timeract+S[USER;cCellCact:(10/(1*cCellCact+10))]==>Timeract	
+#			rate rule dEffectoract/dt term 1	
+1	0	0	HR+S[USER;cEffectoract:((10-1*cEffectoract)/(20-cEffectoract))]==>Effectoract+HR	
+#			rate rule dEffectoract/dt term 2	
+1	0	0	NHEJ+S[USER;cEffectoract:((10-1*cEffectoract)/(20-cEffectoract))]==>Effectoract+NHEJ	
+#			rate rule dEffectoract/dt term 3	
+1	0	0	Effectoract+CellCact+S[USER;cEffectoract:(1/(1*cEffectoract+10))]==>CellCact	
+#			rate rule dHR/dt term 1	
+0.2	0	0	HR==>sink	
+#			rate rule dNHEJ/dt term 1	
+0.5	0	0	NHEJ==>sink	
+END				

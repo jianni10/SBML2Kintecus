@@ -1,0 +1,61 @@
+#			Model Description SpreadSheet	
+#			Eftimie2017/2 - interaction of Th and macrophage in melanoma  (BIOMD0000000769, curated BioModels; source file Eftimie2017_2.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	T1+S[USER;cT1:(0.69-6.9e-10*cT1)]==>2T1	
+#			tumor_death	
+1e-8	0	0	T1==>sink	
+#			tumor_H1	
+4.8e-9	0	0	T1+H1==>H1	
+#			tumor_H2	
+1e-9	0	0	T1+H2==>H2	
+#			tumor_M1	
+6e-9	0	0	T1+M1==>M1	
+#			tumor_M2	
+2.3e-10	0	0	M2+T1==>2T1+M2	
+#			H1_M1	
+0.008	0	0	M1==>H1+M1	
+#			H1_growth term 1/2	
+1	0	0	H1+M1+S[USER;cH1:(0.09-9e-10*cH1)]==>2H1+M1	
+#			H1_growth term 2/2	
+9e-10	0	0	H1+H2+M1==>H2+M1	
+#			H1_exhaustion	
+1e-7	0	0	H1+T1==>T1	
+#			H1_death	
+0.03	0	0	H1==>sink	
+#			H2_M2	
+0.001	0	0	M2==>H2+M2	
+#			H2_growth term 1/2	
+1	0	0	H2+M2+S[USER;cH2:(0.09-9e-10*cH2)]==>2H2+M2	
+#			H2_growth term 2/2	
+9e-10	0	0	H2+H1+M2==>H1+M2	
+#			H2_exhaustion	
+1e-7	0	0	H2+T1==>T1	
+#			H2_death	
+0.03	0	0	H2==>sink	
+#			M1_H1	
+0.001	0	0	H1==>M1+H1	
+#			M1_growth term 1/2	
+1	0	0	M1+S[USER;cM1:(0.02-2.0000000000000002e-11*cM1)]==>2M1	
+#			M1_growth term 2/2	
+2.0000000000000002e-11	0	0	M1+M2==>M2	
+#			M1_exhaustion	
+1e-7	0	0	M1+T1==>T1	
+#			M1_death	
+0.02	0	0	M1==>sink	
+#			M1_M2_transition	
+0.05	0	0	M1==>M2	
+#			M2_M1_transition	
+0.09	0	0	M2==>M1	
+#			M2_H2	
+0.001	0	0	H2==>M2+H2	
+#			M2_growth term 1/2	
+1	0	0	H2+M2+S[USER;cM2:(0.02-2.0000000000000002e-11*cM2)]==>2M2+H2	
+#			M2_growth term 2/2	
+2.0000000000000002e-11	0	0	M2+H2+M1==>H2+M1	
+#			M2_stimulation	
+1e-7	0	0	M2+T1==>2M2+T1	
+#			M2_death	
+0.02	0	0	M2==>sink	
+END				

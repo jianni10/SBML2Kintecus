@@ -1,0 +1,69 @@
+#			Model Description SpreadSheet	
+#			Lipniacki2004 - Mathematical model of NFKB regulatory module  (BIOMD0000000786, curated BioModels; source file Lipniacki2004.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			IKKn_production	
+2.5e-5	0	0	source==>IKK_neutral	
+#			IKKn_degradation	
+0.000125	0	0	IKK_neutral==>sink	
+#			IKKn_activation	
+1	0	0	IKK_neutral+S[USER;cp_TNF_R:(0.0025*cp_TNF_R)]==>IKK_active	
+#			NFKB_export	
+0.0025	0	0	NFKB==>sink	
+#			IkBn_NFKBn_binding	
+0.5	0	0	IkB_nuc+NFKB_nuc==>IkB_NFKB_nuc	
+#			IkB_NFKB_n_export	
+0.05	0	0	IkB_NFKB_nuc==>sink	
+#			IkB_NFKB_binding	
+0.5	0	0	IkB+NFKB==>IkB_NFKB	
+#			IkB_degradation	
+2e-5	0	0	IkB_NFKB==>NFKB	
+#			IkBnuc_export	
+0.0025	0	0	IkB_nuc==>sink	
+#			IkB_export	
+0.001	0	0	IkB==>sink	
+#			IkB_transcription	
+5e-7	0	0	NFKB_nuc==>IkB_mRNA+NFKB_nuc	
+#			IKKa_spon_inactivation	
+0.0015	0	0	IKK_active==>IKK_inact	
+#			IKKinact_degradation	
+0.000125	0	0	IKK_inact==>sink	
+#			IKKa_degradation	
+0.000125	0	0	IKK_active==>sink	
+#			IKKa_IkB_binding	
+0.2	0	0	IKK_active+IkB==>IKKactive_IkB	
+#			IKKa_IkBNFKB_binding	
+1	0	0	IKK_active+IkB_NFKB==>IKKactive_IkB_NFKB	
+#			IkBmRNA_degradation	
+0.0004	0	0	IkB_mRNA==>sink	
+#			IkB_translation	
+0.5	0	0	IkB_mRNA==>IkB+IkB_mRNA	
+#			IkB_con_degradation	
+0.0001	0	0	IkB==>sink	
+#			A20_transcription	
+5e-7	0	0	NFKB_nuc==>A20_mRNA+NFKB_nuc	
+#			A20mRNA_degradation	
+0.0004	0	0	A20_mRNA==>sink	
+#			A20_translation	
+0.5	0	0	A20_mRNA==>A20+A20_mRNA	
+#			A20_degradation	
+0.0003	0	0	A20==>sink	
+#			IKKa_inactivation_1	
+1	0	0	IKK_active+A20+S[USER;cp_TNF_R:(0.1*cp_TNF_R)]==>IKK_inact+A20	
+#			cgen_transcription	
+5e-7	0	0	NFKB_nuc==>cgen_mRNA+NFKB_nuc	
+#			cgen_mRNA_degradation	
+0.0004	0	0	cgen_mRNA==>sink	
+#			IkB_degradation_1	
+0.1	0	0	IKKactive_IkB_NFKB==>IKK_active+NFKB	
+#			IkB_degradation_2	
+0.1	0	0	IKKactive_IkB==>IKK_active	
+#			NFKBc_induced_NFKBn_production	
+0.0125	0	0	NFKB==>NFKB_nuc+NFKB	
+#			IkBn_induced_IkBc_production	
+0.0005	0	0	IkB_nuc==>IkB+IkB_nuc	
+#			IkBc_induced_IkBn_production	
+0.005	0	0	IkB==>IkB_nuc+IkB	
+#			IkB_NFKB_n_induced_IkB_NFKBc_production	
+0.01	0	0	IkB_NFKB_nuc==>IkB_NFKB+IkB_NFKB_nuc	
+END				

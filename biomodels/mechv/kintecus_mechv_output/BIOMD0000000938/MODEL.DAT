@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Gerard2013 - Model 3 - Embryonic-type eukaryotic Cell Cycle regulation based on negative feedback between Cdk/cyclin and APC and competitive inhibition between Cdk/cyclin and securin for polyubiquitylation_1  (BIOMD0000000938, curated BioModels; sour	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Synthesis_Cdk	
+0.06	0	0	source==>Cdk	
+#			Degradation_Cdk	
+0.01	0	0	Cdk==>sink	
+#			Degradation_Cdk_mediated_by_APC_P	
+1	0	0	Cdk+AnaphasepromotingcomplexP1+S[USER;cCdk,cSecurin:(0.35/(1*cCdk+10*cSecurin+0.01))]==>AnaphasepromotingcomplexP1	
+#			Phosphorylation_of_APC	
+1	0	0	Cdk+S[USER;cAnaphasepromotingcomplexP1:(0.3*(1-cAnaphasepromotingcomplexP1)/(1.01-cAnaphasepromotingcomplexP1))]==>AnaphasepromotingcomplexP1+Cdk	
+#			Dephosphorylation_of_APC	
+1	0	0	AnaphasepromotingcomplexP1+S[USER;cAnaphasepromotingcomplexP1:(0.15/(1*cAnaphasepromotingcomplexP1+0.01))]==>sink	
+#			Synthesis_of_Securin	
+0.1	0	0	source==>Securin	
+#			Degradation_of_Sec	
+0.01	0	0	Securin==>sink	
+#			Degradation_of_Sec_mediated_by_APC_P	
+1	0	0	Securin+AnaphasepromotingcomplexP1+S[USER;cCdk,cSecurin:(0.4/(0.1*cCdk+1*cSecurin+0.001))]==>AnaphasepromotingcomplexP1	
+END				

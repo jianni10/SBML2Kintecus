@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			DeBoeck2021 - Modular approach to modeling the cell cycle, simple cell cycle model  (BIOMD0000001079, curated BioModels; source file DeBoeck2021_cellcycle_bistableapc.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			_J0	
+1.1	0	0	source==>CycCdk	
+#			_J1	
+1	0	0	CycCdk+S[USER;cp_APC:(0.1*cp_APC)]==>sink	
+#			rate rule dAPC/dt term 1	
+10	0	0	p_APC==>sink	
+#			rate rule dAPC/dt term 2	
+1	0	0	source+S[USER;cCycCdk,cp_APC:(10*cCycCdk^15/(cCycCdk^15+(83.2*cp_APC^3-124.80000000000001*cp_APC^2+41.6*cp_APC+20)^15))]==>p_APC	
+END				

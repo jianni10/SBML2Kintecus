@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Friedland2009_Ara_RTC3_counter  (source file BIOMD0000000301_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			r0 (consumes ara)	
+1	0	0	source+S[USER;cara,cp_pulse_flag:(-0.1201*cara*(-(2-2*(0.5+abs(cp_pulse_flag-1)/(2*(abs(cp_pulse_flag-1)+1e-300))))*(cara/(2*(abs(cara)+1e-300))+0.5)+1)-0.0003*(2-2*(0.5+abs(cp_pulse_flag-1)/(2*(abs(cp_pulse_flag-1)+1e-300))))*(cara/(2*(abs(cara)+1e-300))+0.5))]==>ara	
+#			r1a term 1/2	
+0.0008	0	0	source==>taRNA	
+#			r1a term 2/2	
+1	0	0	ara+S[USER;cara:(0.8467/(cara+0.0571))]==>taRNA+ara	
+#			r1b	
+0.1177	0	0	taRNA==>sink	
+#			r2a	
+0.0252	0	0	source==>mT7cr	
+#			r2b	
+0.0706	0	0	mT7cr==>sink	
+#			r3a term 1/2	
+0.0123	0	0	source==>mGFPcr	
+#			r3a term 2/2	
+1	0	0	source+S[USER;cpT3:(3.006*cpT3^0.8892/(cpT3^0.8892+6.288346398785608))]==>mGFPcr	
+#			r3b	
+0.07	0	0	mGFPcr==>sink	
+#			r6 term 1/2	
+0.0003	0	0	mT7cr==>pT7+mT7cr	
+#			r6 term 2/2	
+0.0766	0	0	mT7cr+taRNA==>pT7+mT7cr+taRNA	
+#			r7 term 1/2	
+0.1007	0	0	mGFPcr==>pGFP+mGFPcr	
+#			r7 term 2/2	
+0.9923	0	0	mGFPcr+taRNA==>pGFP+mGFPcr+taRNA	
+#			r8	
+0.0056	0	0	pT7==>sink	
+#			r9	
+0.003	0	0	pGFP==>sink	
+#			r10a term 1/2	
+0.0003	0	0	source==>mT3cr	
+#			r10a term 2/2	
+1	0	0	source+S[USER;cpT7:(3.8009*cpT7^2.602/(cpT7^2.602+18.133418602890835))]==>mT3cr	
+#			r10b	
+0.0701	0	0	mT3cr==>sink	
+#			r11	
+0.0115	0	0	mT3cr+taRNA==>pT3+mT3cr+taRNA	
+#			r12	
+0.0069	0	0	pT3==>sink	
+END				

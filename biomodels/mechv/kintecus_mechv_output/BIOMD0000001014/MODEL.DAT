@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Leon-Triana2021 - Competition between tumour cells and dual-target CAR T-cells  (BIOMD0000001014, curated BioModels; source file Leon-Triana2021 (eqs 3-6).xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			CAR_T_cell_proliferation term 1/2	
+0.2	0	0	CAR_T_cells_off_tumour==>CAR_T_cells_on_tumour+CAR_T_cells_off_tumour	
+#			CAR_T_cell_proliferation term 2/2	
+1	0	0	CAR_T_cells_on_tumour+Tumour_cells+S[USER;cTumour_cells:(0.9/(cTumour_cells+10000000000))]==>2CAR_T_cells_on_tumour+Tumour_cells	
+#			CAR_T_cell_depletion term 1/2	
+0.14285714285714285	0	0	CAR_T_cells_on_tumour==>sink	
+#			CAR_T_cell_depletion term 2/2	
+1	0	0	CAR_T_cells_on_tumour+Tumour_cells+S[USER;cCAR_T_cells_on_tumour:(0.02/(1*cCAR_T_cells_on_tumour+2000000000))]==>Tumour_cells	
+#			tumour_growth	
+0.02	0	0	Tumour_cells==>2Tumour_cells	
+#			tumour_death	
+2.5e-10	0	0	Tumour_cells+CAR_T_cells_on_tumour==>CAR_T_cells_on_tumour	
+#			B_cell_induced_CAR_T_cell_proliferation	
+1	0	0	B_cells+CAR_T_cells_off_tumour+S[USER;cB_cells:(0.9/(cB_cells+10000000000))]==>2CAR_T_cells_off_tumour+B_cells	
+#			CAR_T_cell_off_tumour_depletion	
+0.34285714285714286	0	0	CAR_T_cells_off_tumour==>sink	
+#			CAR_T_cell_induced_B_cell_death term 1/2	
+0.016666666666666666	0	0	B_cells==>sink	
+#			CAR_T_cell_induced_B_cell_death term 2/2	
+4.5e-11	0	0	B_cells+CAR_T_cells_off_tumour==>CAR_T_cells_off_tumour	
+END				

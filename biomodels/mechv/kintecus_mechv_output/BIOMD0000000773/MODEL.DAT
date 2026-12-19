@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Wodarz2018/2 - model with transit amplifying cells  (BIOMD0000000773, curated BioModels; source file Wodarz2018_2.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			stem_cell_division	
+1	0	0	S1+S[USER;cD:(0.01*(-1+1.4/(0.0001*cD+1))/(0.0001*cD+1))]==>2S1	
+#			stem_cell_activation	
+1	0	0	T1+S[USER;cD,cS1:(0.016*(1-0.4/(0.0001*cD+1))/((0.0001*cD+1)*(0.01*cS1+1)))]==>S1+T1	
+#			activation_cell_division_from_stem	
+1	0	0	S1+S[USER;cD:(0.02*(1-0.7/(0.0001*cD+1))/(0.0001*cD+1))]==>T1+S1	
+#			activation_cell_renewal	
+1	0	0	T1+S[USER;cD:(0.02*(-1+0.8/(0.0001*cD+1))/(0.0001*cD+1))]==>2T1	
+#			differentiation_of_cell term 1/2	
+1	0	0	T1+S[USER;cD:(1*(0.04-0.016/(0.0001*cD+1))/(0.0001*cD+1))]==>D+T1	
+#			differentiation_of_cell term 2/2	
+1	0	0	T1+S[USER;cD,cS1:(-0.016/(1.0000000000000002e-6*cD*cS1+0.0001*cD+0.01*cS1+1)+0.006400000000000001/((0.0001*cD+1)^2*(0.01*cS1+1)))]==>D+T1	
+#			differentiation_cell_death	
+0.0025	0	0	D==>sink	
+END				

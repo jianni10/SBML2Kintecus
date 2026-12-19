@@ -1,0 +1,784 @@
+{
+ "version": 3,
+ "created": "2026-12-11T04:57:36.989662+00:00",
+ "description": "Chaouiya2013 - EGF and TNFalpha mediated signalling pathway\nBioModels BIOMD0000000562 (curated). SBML file: BIOMD0000000562_url.xml.\nSimulation: 0 to 120 time units (4 experiments x 30 synchronous updates; the output row at time k + 1 is state k), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1\nVerification against an independent Python evaluation of the SBML-qual transitions, same schedule (libRoadRunner cannot simulate SBML-qual): PASS, max |difference| = 0.00e+00 of species peak (worst: erk; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua scripts).\nLogical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (28 nodes, inputs egf and tnfa: 4 experiments; 3 steady states in all, matching CellNOpt's logic). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py).\nLogical model (2026-12-11): the SBML-qual network (28 nodes, 26 transitions) has no kinetics. A dummy reaction dummyA ==> dummyB keeps Kintecus running, and LOGIC.LUA updates every node once per second (synchronous update). One experiment per combination of the external inputs (egf, tnfa), the other nodes starting at 0. The model has 3 steady states in all (every one of the 2^28 states checked); the experiments reach 2 of them and 2 end in a cycle.\nSteady states (nodes in the order erk, ikk, gsk3, nfkb, ask1, ras, egf, egfr, traf2, ikb, map3k1, tnfr, ap1, mek, mkk4, ex, tnfa, raf1, map3k7, mkk7, cjun, sos, jnk, pi3k, p38, akt, ph, nik): 0000001101000000000000010110; 0010000001000000000000000000; 0010000001000000000000000010\nlibRoadRunner cannot simulate SBML-qual models; the reference is an independent Python evaluation of the transitions with the same schedule.",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Chaouiya2013 - EGF and TNFalpha mediated signalling pathway  (source file BIOMD0000000562_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Logical (SBML-qual) model: a dummy reaction keeps time moving; LOGIC.LUA updates the network",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "dummyA==>dummyB",
+     "dummy reaction (no effect on the nodes)"
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ]
+  },
+  "species": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "erk",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node erk: level 0/1 (set by LOGIC.LUA) [erk]",
+     ""
+    ],
+    [
+     "ikk",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ikk: level 0/1 (set by LOGIC.LUA) [ikk]",
+     ""
+    ],
+    [
+     "gsk3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node gsk3: level 0/1 (set by LOGIC.LUA) [gsk3]",
+     ""
+    ],
+    [
+     "nfkb",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node nfkb: level 0/1 (set by LOGIC.LUA) [nfkb]",
+     ""
+    ],
+    [
+     "ask1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ask1: level 0/1 (set by LOGIC.LUA) [ask1]",
+     ""
+    ],
+    [
+     "ras",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ras: level 0/1 (set by LOGIC.LUA) [ras]",
+     ""
+    ],
+    [
+     "egf",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node egf: level 0/1 (set by LOGIC.LUA) - external input [egf]",
+     ""
+    ],
+    [
+     "egfr",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node egfr: level 0/1 (set by LOGIC.LUA) [egfr]",
+     ""
+    ],
+    [
+     "traf2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node traf2: level 0/1 (set by LOGIC.LUA) [traf2]",
+     ""
+    ],
+    [
+     "ikb",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ikb: level 0/1 (set by LOGIC.LUA) [ikb]",
+     ""
+    ],
+    [
+     "map3k1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node map3k1: level 0/1 (set by LOGIC.LUA) [map3k1]",
+     ""
+    ],
+    [
+     "tnfr",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node tnfr: level 0/1 (set by LOGIC.LUA) [tnfr]",
+     ""
+    ],
+    [
+     "ap1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ap1: level 0/1 (set by LOGIC.LUA) [ap1]",
+     ""
+    ],
+    [
+     "mek",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node mek: level 0/1 (set by LOGIC.LUA) [mek]",
+     ""
+    ],
+    [
+     "mkk4",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node mkk4: level 0/1 (set by LOGIC.LUA) [mkk4]",
+     ""
+    ],
+    [
+     "ex",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ex: level 0/1 (set by LOGIC.LUA) [ex]",
+     ""
+    ],
+    [
+     "tnfa",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node tnfa: level 0/1 (set by LOGIC.LUA) - external input [tnfa]",
+     ""
+    ],
+    [
+     "raf1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node raf1: level 0/1 (set by LOGIC.LUA) [raf1]",
+     ""
+    ],
+    [
+     "map3k7",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node map3k7: level 0/1 (set by LOGIC.LUA) [map3k7]",
+     ""
+    ],
+    [
+     "mkk7",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node mkk7: level 0/1 (set by LOGIC.LUA) [mkk7]",
+     ""
+    ],
+    [
+     "cjun",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node cjun: level 0/1 (set by LOGIC.LUA) [cjun]",
+     ""
+    ],
+    [
+     "sos",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node sos: level 0/1 (set by LOGIC.LUA) [sos]",
+     ""
+    ],
+    [
+     "jnk",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node jnk: level 0/1 (set by LOGIC.LUA) [jnk]",
+     ""
+    ],
+    [
+     "pi3k",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node pi3k: level 0/1 (set by LOGIC.LUA) [pi3k]",
+     ""
+    ],
+    [
+     "p38",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node p38: level 0/1 (set by LOGIC.LUA) [p38]",
+     ""
+    ],
+    [
+     "akt",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node akt: level 0/1 (set by LOGIC.LUA) [akt]",
+     ""
+    ],
+    [
+     "ph",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node ph: level 0/1 (set by LOGIC.LUA) [ph]",
+     ""
+    ],
+    [
+     "nik",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node nik: level 0/1 (set by LOGIC.LUA) [nik]",
+     ""
+    ],
+    [
+     "dummyA",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction: keeps the integrator running [__dummy__]",
+     ""
+    ],
+    [
+     "dummyB",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction product [__dummy__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ]
+  },
+  "parm": {
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "120",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ]
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "LOGIC.LUA",
+   "key": "O_LOGIC.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[[ LOGIC.LUA : Chaouiya2013 - EGF and TNFalpha mediated signalling pathway (BIOMD0000000562), generated 2026-12-11."
+    ],
+    [
+     " A logical (Boolean) network from an SBML-qual file: every node is a species holding its level, 0 or 1."
+    ],
+    [
+     " Kintecus keeps time moving with a dummy reaction (dummyA ==> dummyB); this script (-LUA:LOGIC.LUA:1)"
+    ],
+    [
+     " is called every second and updates every node at once from the previous state (synchronous update)."
+    ],
+    [
+     " The run is 4 experiments, one for each combination of the external inputs"
+    ],
+    [
+     " (egf, tnfa); each starts with all other nodes at 0 and lasts 30 updates. The call at"
+    ],
+    [
+     " t = k s sets state k, which shows in the output row at t = k + 1 s."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local STEPS = 30"
+    ],
+    [
+     "local NODES = { \"erk\", \"ikk\", \"gsk3\", \"nfkb\", \"ask1\", \"ras\", \"egf\", \"egfr\", \"traf2\", \"ikb\", \"map3k1\", \"tnfr\", \"ap1\", \"mek\", \"mkk4\", \"ex\", \"tnfa\", \"raf1\", \"map3k7\", \"mkk7\", \"cjun\", \"sos\", \"jnk\", \"pi3k\", \"p38\", \"akt\", \"ph\", \"nik\" }"
+    ],
+    [
+     "local INPUTS = { \"egf\", \"tnfa\" }"
+    ],
+    [
+     "local L = {}                    -- the levels now, by node name"
+    ],
+    [
+     "local ix = {}"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function update()         -- one synchronous step: every node from the previous state"
+    ],
+    [
+     "  local N = {}"
+    ],
+    [
+     "  N[\"erk\"] = (L[\"mek\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ikk\"] = (L[\"nik\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"gsk3\"] = (L[\"akt\"] < 1) and 1 or 0"
+    ],
+    [
+     "  N[\"nfkb\"] = (L[\"ikb\"] < 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ask1\"] = (L[\"traf2\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ras\"] = (L[\"sos\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"egf\"] = L[\"egf\"]                -- external input: no transition"
+    ],
+    [
+     "  N[\"egfr\"] = (L[\"egf\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"traf2\"] = (L[\"tnfr\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ikb\"] = ((L[\"ex\"] >= 1) or (L[\"ikk\"] < 1)) and 1 or 0"
+    ],
+    [
+     "  N[\"map3k1\"] = (L[\"ras\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"tnfr\"] = (L[\"tnfa\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ap1\"] = (L[\"cjun\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"mek\"] = (L[\"raf1\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"mkk4\"] = ((L[\"map3k7\"] >= 1) and (L[\"map3k1\"] >= 1)) and 1 or 0"
+    ],
+    [
+     "  N[\"ex\"] = (L[\"nfkb\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"tnfa\"] = L[\"tnfa\"]                -- external input: no transition"
+    ],
+    [
+     "  N[\"raf1\"] = (L[\"ras\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"map3k7\"] = (L[\"traf2\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"mkk7\"] = ((L[\"ask1\"] >= 1) or (L[\"map3k1\"] >= 1)) and 1 or 0"
+    ],
+    [
+     "  N[\"cjun\"] = (L[\"jnk\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"sos\"] = ((L[\"egfr\"] >= 1) and (L[\"ph\"] < 1)) and 1 or 0"
+    ],
+    [
+     "  N[\"jnk\"] = (L[\"mkk7\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"pi3k\"] = (L[\"egfr\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"p38\"] = (L[\"mkk4\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"akt\"] = (L[\"pi3k\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  N[\"ph\"] = ((L[\"ph\"] >= 1) or (L[\"erk\"] >= 1)) and 1 or 0"
+    ],
+    [
+     "  N[\"nik\"] = (L[\"map3k7\"] >= 1) and 1 or 0"
+    ],
+    [
+     "  L = N"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function start(e)         -- experiment e (0, 1, ...): inputs from the bits of e, all else 0"
+    ],
+    [
+     "  for _, n in ipairs(NODES) do L[n] = 0 end"
+    ],
+    [
+     "  for j, n in ipairs(INPUTS) do"
+    ],
+    [
+     "    L[n] = (e // 2 ^ (#INPUTS - j)) % 2"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do"
+    ],
+    [
+     "    ix[j] = K.idx[n]"
+    ],
+    [
+     "    if not ix[j] then error('species ' .. n .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  local k = math.floor(K.time + 0.5)          -- state number to set"
+    ],
+    [
+     "  if k >= 120 then return 0 end"
+    ],
+    [
+     "  if k % STEPS == 0 then"
+    ],
+    [
+     "    start(k // STEPS)"
+    ],
+    [
+     "  else"
+    ],
+    [
+     "    if k == 1 then start(0) end               -- state 0 is the starting values"
+    ],
+    [
+     "    update()"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do K.conc[ix[j]] = L[n] end"
+    ],
+    [
+     "  return 1"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

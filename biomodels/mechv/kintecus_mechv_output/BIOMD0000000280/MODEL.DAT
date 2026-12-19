@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Morris1981_MuscleFibre_Voltage_reduced  (BIOMD0000000280, curated BioModels; source file BIOMD0000000280_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dV/dt term 1 (shifted p_V_o)	
+20	0	0	source==>p_V_o	
+#			rate rule dV/dt term 2 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o:(-0.1*(cp_V_o-100)*tanh(0.06666666666666667*(cp_V_o-100)-0.6666666666666666)-0.2*(cp_V_o-100)+10*tanh(0.06666666666666667*(cp_V_o-100)-0.6666666666666666))]==>p_V_o	
+#			rate rule dV/dt term 3 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_N:((-1*28*cp_N))]==>p_V_o	
+#			rate rule dV/dt term 4 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_N,cp_V_o:((-1*0.4*cp_N*(cp_V_o-100)))]==>p_V_o	
+#			rate rule dN/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.0333333333335*cosh(0.034482758620689655*(cp_V_o-100)+0.034482758620689655))]==>p_N	
+#			rate rule dN/dt term 2	
+1	0	0	source+S[USER;cp_V_o:(0.0333333333335*cosh(0.034482758620689655*(cp_V_o-100)+0.034482758620689655)*tanh(0.06896551724137931*(cp_V_o-100)+0.06896551724137931))]==>p_N	
+#			rate rule dN/dt term 3	
+1	0	0	p_N+S[USER;cp_V_o:(0.066666666667*cosh(0.034482758620689655*(cp_V_o-100)+0.034482758620689655))]==>sink	
+END				

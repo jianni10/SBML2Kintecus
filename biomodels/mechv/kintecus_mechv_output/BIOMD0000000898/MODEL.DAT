@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Jiao2018 - Feedback regulation in a stem cell model with acute myeloid leukaemia  (BIOMD0000000898, curated BioModels; source file Jiao2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			HSC_Self_Renewal	
+1	0	0	S_HSC+S[USER;cD_TDSC,cS_HSC:(0.225*(1-cS_HSC)/((0.03*cD_TDSC+1)*(0.2*cD_TDSC+1)))]==>2S_HSC	
+#			HSC_Differentiation	
+1	0	0	S_HSC+S[USER;cD_TDSC:(0.5*(1-0.45/(0.03*cD_TDSC+1))/(0.2*cD_TDSC+1))]==>2A_PC	
+#			PC_Self_Renewal term 1/2	
+1	0	0	A_PC+S[USER;cA_PC,cD_TDSC:(0.48960000000000004*(1-cA_PC)/(0.135*cD_TDSC+0.0027500000000000003*cD_TDSC^2+1))]==>2A_PC	
+#			PC_Self_Renewal term 2/2	
+1	0	0	A_PC+L_LSC+S[USER;cD_TDSC:(0.48960000000000004/(0.135*cD_TDSC+0.0027500000000000003*cD_TDSC^2+1))]==>L_LSC	
+#			PC_Differentiation	
+1	0	0	A_PC+S[USER;cD_TDSC:(0.72*(1-0.68/(0.025*cD_TDSC+1))/(0.11*cD_TDSC+1))]==>2D_TDSC	
+#			TDC_Apoptosis	
+0.275	0	0	D_TDSC==>sink	
+#			LSC_Self_Renewal term 1/2	
+1	0	0	L_LSC+S[USER;cL_LSC:(0.5599999999999999-0.5599999999999999*cL_LSC)]==>2L_LSC	
+#			LSC_Self_Renewal term 2/2	
+0.5599999999999999	0	0	L_LSC+A_PC==>A_PC	
+#			LSC_Differentiation	
+0.13999999999999996	0	0	L_LSC==>2T_TDLC	
+#			TDL_Apoptosis	
+0.3	0	0	T_TDLC==>sink	
+END				

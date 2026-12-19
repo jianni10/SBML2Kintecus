@@ -1,0 +1,43 @@
+Converter check, 2026-12-14
+================================================================================================
+Two checks that the converter (sbml2kintpack/sbml2kintpack.py + sbml2kin_batch.py, with qual2kin.py and static2kin.py
+for the SBML-qual and dose-response models) still produces the verified packs and handles general SBML.
+
+1. EVERY RELEASED PACK REBUILT FROM ITS ORIGINAL SBML (CONVERTER_CHECK_20261214.csv)
+   The master SBML of each of the 1058 packs was taken again from github.com/sys-bio/temp-biomodels and converted with
+   the release settings (release_settings.csv), then compared with the released pack, ignoring descriptions,
+   comments, number formatting (1e-6 = 1e-06), the order of species within a reaction side and the order of lines;
+   compared exactly: rate constants, equations and USER/LUA expressions, species values, PARM.DAT, switches, files.
+     1042 identical.
+       16 written differently - all 16 rerun in Kintecus (build 2026-12-14c):
+          6 only lose an unused 'source' species (0255, 0400, 0751, 0972, 0982, 0985): PASS as before
+          0144 Maximum Integration Time 2.000000002 instead of 2: PASS 0.012% (release 0.0094%)
+          0446, 0849, 1027, 1028, 1029, 1039: rate expressions written in an equivalent form: PASS as before
+          0775: one more line converted than in the released (older) pack: PASS 0.0003% (release 0.76%)
+          0056, 0111: equivalent expressions; FAIL exactly as released (0056 FATAL #167 on -INT:1; 0111 4887%)
+   Regression found and fixed: 0338 and 0339 (events + species that stay exactly 0) were rebuilt without the
+   zeropin pinning, because zeropin.py stopped pinning in models with events on 2026-12-11 (for 0137) unless the
+   variant is +zeropinev. Their release settings now say +zeropinev; rebuilt, they are identical to the released
+   packs and pass in Kintecus (0.00072%, 0.006%, as released). The released packs were not affected.
+
+2. SBML TEST SUITE, 1823 SEMANTIC CASES (SBML_TEST_SUITE_20261214.csv; driver sts_run.py)
+   Each case (Level 3 Version 2 file) converted without release settings at the case's duration and steps; the deck
+   integrated by SciPy (deck_sim.py, the independent deck check used for the release) and compared with libRoadRunner
+   on the case's SBML (max |deck - SBML| / species peak; PASS under 0.1%).
+      780  PASS
+      291  have events: not checked here (deck_sim.py does not run the Lua events, and state-triggered events go to
+           Lua only with KIN_LUA_EVENTS); BioModels with events were checked in Kintecus itself
+      336  nothing to convert (no reactions or rate rules: assignment rules / initial assignments only)
+      165  no Level 3 Version 2 file or not a time course (not applicable)
+      127  libRoadRunner cannot load the SBML (no reference to compare with)
+       85  off by 0.1% or more, no events - SBML features the converter does not handle (none occurs in a released
+           BioModels pack, which all rebuild as verified):
+             stoichiometry set by an initial assignment (AssignedConstantStoichiometry)        about 40 cases
+             species conversionFactor (ConversionFactors)                                       about 34
+             variable stoichiometry / species references used in math (S_stoich, Sref)         about 10
+             rateOf() combined with conversion factors, rate rules on a compartment            7
+             MathML arccoth, sec, csc; comp-package submodels                                   5
+       19  nothing to compare (no species output)
+       20  converter or deck-check errors (non-finite numbers, deck_sim 'reset' / callable errors, 2 over 90 s)
+   Fixed on the way: Xor with three or more arguments used only the first two (cases 00201, 00279, now PASS at
+   1.3e-9). The 12 BioModels that use xor all have two arguments, so no released pack changes.

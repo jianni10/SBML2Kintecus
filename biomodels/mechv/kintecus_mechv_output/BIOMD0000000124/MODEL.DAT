@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Wu2006_K+Channel  (BIOMD0000000124, curated BioModels; source file BIOMD0000000124_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_0000005 term 1/3	
+5e-6	0	0	cer==>c+cer	
+#			reaction_0000005 term 2/3	
+1	0	0	source+S[USER;cp_V_o:(1*(0.0022500000000000003-4.5e-5*(cp_V_o-200))/(exp((-1*(0.08333333333333333*(cp_V_o-200)+1.6666666666666667)))+1))]==>c	
+#			reaction_0000005 term 3/3	
+0.006005000000000001	0	0	c==>sink	
+#			reaction_0000006 term 1/2	
+0.020025	0	0	c==>cer+c	
+#			reaction_0000006 term 2/2	
+2.5e-5	0	0	cer==>sink	
+#			rate rule dnIR/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.09/(0.0038888888888888888*exp(0.07*(cp_V_o-200)+1.7500000000000002)*exp(0.11*(cp_V_o-200)+11)^2+0.0077777777777777776*exp(0.07*(cp_V_o-200)+1.7500000000000002)*exp(0.11*(cp_V_o-200)+11)+0.0038888888888888888*exp(0.07*(cp_V_o-200)+1.7500000000000002)+exp(0.11*(cp_V_o-200)+11)+1))]==>p_nIR	
+#			rate rule dnIR/dt term 2	
+1	0	0	source+S[USER;cp_V_o:(0.00035*exp(0.07*(cp_V_o-200)+1.7500000000000002)/(0.0038888888888888888*exp(0.07*(cp_V_o-200)+1.7500000000000002)*exp(0.11*(cp_V_o-200)+11)+0.0038888888888888888*exp(0.07*(cp_V_o-200)+1.7500000000000002)+1))]==>p_nIR	
+#			rate rule dnIR/dt term 3	
+1	0	0	p_nIR+S[USER;cp_V_o:(0.09/(exp(0.11*(cp_V_o-200)+11)+1))]==>sink	
+#			rate rule dnIR/dt term 4	
+1	0	0	p_nIR+S[USER;cp_V_o:(0.00035*exp(0.07*(cp_V_o-200)+1.7500000000000002))]==>sink	
+#			rate rule drIR/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(30/(exp(0.04*(cp_V_o-200)+9.200000000000001)+1+0.005*exp(0.04*(cp_V_o-200)+9.200000000000001)^2/(exp(-0.05*(cp_V_o-200)-6)+1)+0.01*exp(0.04*(cp_V_o-200)+9.200000000000001)/(exp(-0.05*(cp_V_o-200)-6)+1)+0.005/(exp(-0.05*(cp_V_o-200)-6)+1)))]==>p_rIR	
+#			rate rule drIR/dt term 2	
+1	0	0	source+S[USER;cp_V_o:(0.15/(exp(-0.05*(cp_V_o-200)-6)+1+0.005*exp(-0.05*(cp_V_o-200)-6)*exp(0.04*(cp_V_o-200)+9.200000000000001)/(exp(-0.05*(cp_V_o-200)-6)+1)+0.005*exp(-0.05*(cp_V_o-200)-6)/(exp(-0.05*(cp_V_o-200)-6)+1)+0.005*exp(0.04*(cp_V_o-200)+9.200000000000001)/(exp(-0.05*(cp_V_o-200)-6)+1)+0.005/(exp(-0.05*(cp_V_o-200)-6)+1)))]==>p_rIR	
+#			rate rule drIR/dt term 3	
+1	0	0	p_rIR+S[USER;cp_V_o:(30/(exp(0.04*(cp_V_o-200)+9.200000000000001)+1))]==>sink	
+#			rate rule drIR/dt term 4	
+1	0	0	p_rIR+S[USER;cp_V_o:(0.15/(exp(-0.05*(cp_V_o-200)-6)+1))]==>sink	
+#			rate rule dn/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.0625/(exp(-0.2*(cp_V_o-200)-3.2)+1))]==>p_n	
+#			rate rule dn/dt term 2	
+0.0625	0	0	p_n==>sink	
+#			rate rule da/dt term 1	
+1	0	0	source+S[USER;cc:(3.3333333333333333e-6/(exp(1.4000000000000001-10*cc)+1))]==>p_a	
+#			rate rule da/dt term 2	
+3.3333333333333333e-6	0	0	p_a==>sink	
+#			rate rule dV/dt term 1 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o:((9.433962264150944-0.18867924528301888*(cp_V_o-200))/(exp((-1*(0.08333333333333333*(cp_V_o-200)+1.6666666666666667)))+1))]==>p_V_o	
+#			rate rule dV/dt term 2 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_n:((-1*19.81132075471698*cp_n))]==>p_V_o	
+#			rate rule dV/dt term 3 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_a,cp_gkatp:((-1*0.014150943396226415*cp_a*cp_gkatp))]==>p_V_o	
+#			rate rule dV/dt term 4 (shifted p_V_o)	
+1	0	0	source+S[USER;cc:((-1*12.735849056603774*cc^5/(cc^5+0.0024299999999999994)))]==>p_V_o	
+#			rate rule dV/dt term 5 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_n:((-1*0.2641509433962264*cp_n*(cp_V_o-200)))]==>p_V_o	
+#			rate rule dV/dt term 6 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_nIR,cp_rIR:((-1*0.07075471698113207*cp_nIR*cp_rIR))]==>p_V_o	
+#			rate rule dV/dt term 7 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_a,cp_gkatp:((-1*0.00018867924528301886*cp_a*cp_gkatp*(cp_V_o-200)))]==>p_V_o	
+#			rate rule dV/dt term 8 (shifted p_V_o)	
+1	0	0	source+S[USER;cc,cp_V_o:((-1*0.16981132075471697*cc^5*(cp_V_o-200)/(cc^5+0.0024299999999999994)))]==>p_V_o	
+#			rate rule dV/dt term 9 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_nIR,cp_rIR:((-1*0.0009433962264150943*cp_nIR*cp_rIR*(cp_V_o-200)))]==>p_V_o	
+END				

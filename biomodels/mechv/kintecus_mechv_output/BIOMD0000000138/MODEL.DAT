@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Tabak2007_dopamine  (BIOMD0000000138, curated BioModels; source file BIOMD0000000138_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_0000004 term 1/2	
+1	0	0	source+S[USER;cp_V_o:(1*(0.0015-3e-5*(cp_V_o-200))/(exp((-1*(0.08333333333333333*(cp_V_o-200)+1.6666666666666667)))+1))]==>c	
+#			reaction_0000004 term 2/2	
+0.0016	0	0	c==>sink	
+#			rate rule dV/dt term 1 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o:((10-0.2*(cp_V_o-200))/(exp((-1*(0.08333333333333333*(cp_V_o-200)+1.6666666666666667)))+1))]==>p_V_o	
+#			rate rule dV/dt term 2 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_n:((-1*30*cp_n))]==>p_V_o	
+#			rate rule dV/dt term 3 (shifted p_V_o)	
+1	0	0	source+S[USER;cc:((-1*12.75*cc^2/(cc^2+0.25)))]==>p_V_o	
+#			rate rule dV/dt term 4 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_n:((-1*0.4*cp_n*(cp_V_o-200)))]==>p_V_o	
+#			rate rule dV/dt term 5 (shifted p_V_o)	
+1	0	0	source+S[USER;cc,cp_V_o:((-1*0.16999999999999998*cc^2*(cp_V_o-200)/(cc^2+0.25)))]==>p_V_o	
+#			rate rule dn/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.02333333333333333/(exp(-0.1*(cp_V_o-200)-0.5)+1))]==>p_n	
+#			rate rule dn/dt term 2	
+0.02333333333333333	0	0	p_n==>sink	
+#			rate rule dh/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.05/(exp(0.2*(cp_V_o-200)+12)+1))]==>p_h	
+#			rate rule dh/dt term 2	
+0.05	0	0	p_h==>sink	
+END				

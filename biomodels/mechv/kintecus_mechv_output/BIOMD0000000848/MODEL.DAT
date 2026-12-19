@@ -1,0 +1,65 @@
+#			Model Description SpreadSheet	
+#			FatehiChenar2018 - Mathematical model of immune response to hepatitis B  (BIOMD0000000848, curated BioModels; source file FatehiChenar2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Uninfected_Death term 1/2	
+0.003	0	0	source==>T1	
+#			Uninfected_Death term 2/2	
+0.003	0	0	T1==>sink	
+#			Uninfected_Infection	
+7	0	0	T1+V==>I+V	
+#			Refractory_To_Uninfected	
+5	0	0	R1==>T1	
+#			Uninfected_To_Refractory_IFN term 1/2	
+14	0	0	T1+F_1==>R1+F_1	
+#			Uninfected_To_Refractory_IFN term 2/2	
+14	0	0	T1+F_2==>R1+F_2	
+#			Infected_Death	
+0.56	0	0	I==>sink	
+#			Infected_Killing_Immune term 1/6	
+5	0	0	I+N==>N	
+#			Infected_Killing_Immune term 2/6	
+0.14	0	0	I+E1==>E1	
+#			Infected_Killing_Immune term 3/6	
+7.5	0	0	I+F_1+N==>F_1+N	
+#			Infected_Killing_Immune term 4/6	
+0.28	0	0	I+E1+F_2==>E1+F_2	
+#			Infected_Killing_Immune term 5/6	
+3	0	0	I+F_2+N==>F_2+N	
+#			Infected_Killing_Immune term 6/6	
+0.266	0	0	I+E1+F_1==>E1+F_1	
+#			IFN_AB_Production_Infected	
+1	0	0	I==>F_1+I	
+#			IFN_AB_Degradation	
+4.9	0	0	F_1==>sink	
+#			IFN_G_Production_CTLs	
+0.5	0	0	E1==>F_2+E1	
+#			IFN_G_Production_NK	
+3	0	0	N==>F_2+N	
+#			IFN_G_Degradation	
+5.16	0	0	F_2==>sink	
+#			NK_Cells_Proliferaton	
+1	0	0	N+S[USER;cN:(1-1*cN)]==>2N	
+#			NK_Cells_Production_IFN term 1/2	
+0.8	0	0	F_1+N==>2N+F_1	
+#			NK_Cells_Production_IFN term 2/2	
+0.6	0	0	F_2+N==>2N+F_2	
+#			HBV_S_CTL_Proliferation	
+1	0	0	E1+S[USER;cE1:(0.5-0.5*cE1)]==>2E1	
+#			HBV_S_CTL_Proliferation_Antigen	
+1	0	0	E1+I==>2E1+I	
+#			Infected_To_Refractory	
+21	0	0	I+F_2==>R1+F_2	
+#			Virus_Production	
+1	0	0	I+S[USER;cF_1,cF_2:(20/(1.7*cF_1+1*cF_2+1))]==>V+I	
+#			Virus_Clearance_Natural	
+0.67	0	0	V==>sink	
+#			Virus_Clearance_Antibodies	
+8	0	0	A+V==>sink	
+#			Antibody_Turnover term 1/2	
+0.332	0	0	source==>A	
+#			Antibody_Turnover term 2/2	
+0.332	0	0	A==>sink	
+#			Antibody_Production_Virus	
+5	0	0	V==>A+V	
+END				

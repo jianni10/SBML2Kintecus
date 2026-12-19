@@ -29,8 +29,10 @@ REACTION_FIELD_MAX = int(os.environ.get("KIN_FIELD_MAX", 2153))
 USER_MAX_LEN = REACTION_FIELD_MAX
 MODEL_LINE_MAX = REACTION_FIELD_MAX + len('1\t0\t0\t') + 1
 LINE_MAX = REACTION_FIELD_MAX   # reaction field of a USER line; comments go on a '#' line above
-USER_SAFE = 840         # was 236 for builds before 2026-10-30, whose parsers mis-evaluated (FATAL #999 or silently wrong) USER expressions past
+USER_SAFE = 840         # converter preference only (long USER lines evaluate correctly since 2026-10-30; KINTECUS_ISSUES 2); was 236 for builds before 2026-10-30, whose parsers mis-evaluated (FATAL #999 or silently wrong) USER expressions past
                         # ~248 characters when they contain '^' (fewer with many '^'); len + count('^') is kept <= this
+FRAC_MIN = 1e-9         # non-integer coefficients below this go on their own line (a [A]^1e-18 order is meaningless)
+MAX_PRODUCTS = 10       # Kintecus build 2026-12-08b: 10 product entries per line work, an 11th is misread (FATAL #87/#40)
 MAX_REACTANTS = 3       # Kintecus V2027: a 4th reactant entry on one line gives FATAL #39
 USER_MAX_VARS = 92     # Kintecus build 2026-10-30 22:51: 92 variables per USER line run; 93 -> "missing a variable list" error
 NAME_MAX = 26          # Kintecus >= 2026-10-26 15:30: USER variable 'c'+name up to 27 characters (was 10 -> 9)
@@ -63,15 +65,155 @@ PROFILE_FORMAT = os.environ.get("KIN_PROFILE_FORMAT", "pairs")   # "pairs": Time
 PAIR_MAX = 1000        # pairs per Constant File (dimension 1052; largest file in the collection: 7 pairs)
 SPLIT_LONG = os.environ.get("KIN_SPLIT", "1") == "1"   # rate too long for one line -> several lines
 UNROLL = os.environ.get("KIN_UNROLL", "1") == "1"   # time-determined events -> time events
+# state-triggered events -> a Lua script called by Kintecus between steps (-LUA:EVENTS.LUA:<spacing>, Kintecus
+# Lua build of 2026-11-29c or later). Off by default; when on, ALL events of such a model go to the script.
+LUA_EVENTS = os.environ.get("KIN_LUA_EVENTS", "0") in ("1", "all")
+LUA_ALL = os.environ.get("KIN_LUA_EVENTS", "0") == "all"      # every model with events: all events to Lua
+LUA_FILE, LUA_M, LUA_MAX_ROWS, LUA_EV = "EVENTS.LUA", 20, 200000, False   # Lua calls per output interval, row limit
+# rate laws too long for a Kintecus line (or with more than USER_MAX_VARS variables) -> model line 'A+S[LUA;n]==>B'
+# whose rate constant the Lua script returns at each derivative evaluation (step(K, 2, n); Kintecus build 2026-12-08b
+# or later). Used only when the line cannot be written as S[USER] even with short names. Script: EVENTS.LUA when the
+# model also has Lua events, otherwise RATES.LUA (run with -LUA:RATES.LUA:EV).
+LUA_RATES = os.environ.get("KIN_LUA_RATES", "0") == "1"
+# models with nothing else to convert whose outputs are explicit formulas of time (assignment rules y = f(t) with
+# constants only, e.g. fitted aggregation curves): y becomes a state with dy/dt = f'(t) (sympy derivative) and
+# y(0) = f(0). Used only when no reaction or rate rule could be converted otherwise.
+TIME_RULES = os.environ.get("KIN_TIME_RULES", "1") == "1"
+LUA_RATE_FILE = "RATES.LUA"
+# SBML delay(e, tau) (constant tau) -> the rate is an S[LUA;n] line; the Lua script keeps the solution at Kintecus's
+# accepted steps (step(K, 5, 0); step(K, 1, 0) in spacing mode) and returns e at t - tau by cubic interpolation of
+# that history (the initial state before t = 0). 2026-12-10; needs LUA_RATES (Kintecus build 2026-12-08b or later).
+LUA_DELAY = os.environ.get("KIN_LUA_DELAY", "0") == "1"
+
+
+class DLY(sp.Function):
+    """delay(e, tau): opaque for sympy; printed only in Lua (D(function(t, C) return e end, t - tau, t, C))."""
+    nargs = 2
 PAIR_FILES_MAX = 95    # pair files per model (J. Ianni 11-05: TSX1(95,1052), TSY1(95,1052))
 FRAC_MAX = 4.0          # non-integer reactant coefficients up to this are written as Kintecus coefficients (rate ~ [A]^n)
 
 
+class KSTEP(sp.Function):
+    """Heaviside step H(z): 1 for z>0, 0 for z<0. Kept as ONE opaque factor while rates are cancelled, expanded and
+    split into lines, and written only when printed, as (z/(abs(z)+1e-300)+1)/2 (Kintecus USER has no
+    conditionals). Before 2026-11-07 the abs() form itself went through sympy: cancel/expand_mul multiplied it into
+    the rest of the rate, e.g. max(x,0) = x*H(x) became x^2/(2|x|) + x/2 expanded into terms ~1/|x| that cancel only
+    in exact arithmetic - each of those terms on its own Kintecus line. Near the switch point (x -> 0) the lines are
+    huge and of opposite sign: the integrator crawls (0474, 0603-0606, 0610, 0589, ...)."""
+    nargs = 1
+
+    @classmethod
+    def eval(cls, z):
+        if z.is_Number:
+            return sp.Integer(1) if z > 0 else sp.Integer(0)
+
+    def fdiff(self, argindex=1):
+        return sp.Integer(0)
+
+    def _eval_evalf(self, prec):
+        return ((self.args[0] / (sp.Abs(self.args[0]) + STEP_EPS) + 1) / 2).evalf(prec)
+
+
+class KPOS(sp.Function):
+    """max(z, 0) = (z+abs(z))/2, opaque like KSTEP (piecewise(z, z>0, 0) and its multiples)."""
+    nargs = 1
+
+    @classmethod
+    def eval(cls, z):
+        if z.is_Number:
+            return z if z > 0 else sp.Integer(0)
+
+    def fdiff(self, argindex=1):
+        return KSTEP(self.args[0])
+
+    def _eval_evalf(self, prec):
+        return ((self.args[0] + sp.Abs(self.args[0])) / 2).evalf(prec)
+
+
+class KEXP(sp.Function):
+    """exp(x) kept whole. sympy's own exp pulls Float terms out of its argument when it is built: exp(3800.0 - 4*t)
+    becomes 2.08e+1650*exp(-4*t), a constant beyond double range (written 1e308) times exp(-4*t); in Kintecus
+    1e308*exp(-4*t)*[A] overflows to inf and the rate to NaN (0554: sigmoid stimulus 1/(1+exp(-sr*(t - t0))))."""
+    nargs = 1
+
+    @classmethod
+    def eval(cls, x):
+        if x.is_Number:
+            return sp.exp(x)
+
+    def fdiff(self, argindex=1):
+        return self
+
+    def _eval_evalf(self, prec):
+        return sp.exp(self.args[0]).evalf(prec)
+
+
+ATOMIC_STEP = os.environ.get("KIN_ATOMIC_STEP", "1") == "1"
+WHOLE_EXP = os.environ.get("KIN_WHOLE_EXP", "1") == "1"
+MERGE_OPPOSITE = os.environ.get("KIN_MERGE_OPPOSITE", "1") == "1"
+TIME_SWITCH = os.environ.get("KIN_TIME_SWITCH", "1") == "1"   # time-only conditions -> switch species
+PRINT_NEG_FIX = os.environ.get("KIN_PRINT_NEG_FIX", "1") == "1"   # parenthesize -1*(sum) (wrong as -1*a+b before 11-07)
+NATIVE_TIME = os.environ.get("KIN_NATIVE_TIME", "1") == "1"   # USER reads Kintecus TIME (needs the 2026-11-23e build); 0 = TIME_ pseudo-species for older builds
+KEEP_ROOT = os.environ.get("KIN_KEEP_ROOT", "0") == "1"   # variant flag +keeproot (2026-12-14): square roots kept whole
+                                                            # while rates are cancelled/expanded (0056 Goldbeter-Koshland)
+
+
+def _is_root(e):
+    return isinstance(e, sp.Pow) and e.exp.is_Number and not e.exp.is_Integer and e.base.is_Add
+
+
+def hide_roots(u):
+    """With KEEP_ROOT: replace each x^(p/q) of a sum x by a placeholder symbol, so that sp.cancel and sp.expand_mul
+    treat it as one factor. Without it they also multiply out the radicand: the Goldbeter-Koshland
+    root((Vi - Va + Ja*Vi + Ji*Va)^2 - 4*(Vi - Va)*Ji*Va), never negative as written, became a polynomial in the
+    species whose rounding goes below 0 near a switch (sqrt -> NaN; 0056 at t = 4.45). Returns (expr, restore)."""
+    if not KEEP_ROOT:
+        return u, (lambda c: c)
+    back = {}
+    def _h(e):
+        d = sp.Dummy(); back[d] = e
+        return d
+    try:
+        u2 = u.replace(_is_root, _h)
+    except Exception:
+        return u, (lambda c: c)
+    def restore(c):
+        for _ in range(10):
+            if not (c.free_symbols & set(back)):
+                break
+            c = c.xreplace(back)
+        return c
+    return u2, restore
+TSWITCH_MAX = 60   # see Converter._merge_opposite
+
+
 def step(z):
-    """Heaviside step built from abs(): 1 for z>0, 0 for z<0 (Kintecus USER has no conditionals)."""
+    """Heaviside step: 1 for z>0, 0 for z<0 (see KSTEP)."""
     if z.is_Number:
         return sp.Integer(1) if z > 0 else sp.Integer(0)
+    if ATOMIC_STEP:
+        return KSTEP(z)
     return (z / (sp.Abs(z) + STEP_EPS) + 1) / 2
+
+
+def _times_step(v, c):
+    """v * c for a piecewise branch value v and condition c; when c = H(z) and v = a*z (a constant: v vanishes where
+    the condition switches, e.g. max(x,0) or a turgor-pressure law), the product is written a*max(z,0)."""
+    if ATOMIC_STEP and isinstance(c, KSTEP) and not v.is_Number:
+        z = c.args[0]
+        try:
+            if sp.count_ops(v) < 60:
+                a = sp.cancel(v / z)
+                if a.is_number:
+                    return a * KPOS(z)
+        except Exception:
+            pass
+    return v * c
+
+
+def _not_step(c):
+    """1 - c, written H(-z) when c = H(z) (equal except at z = 0) so it stays one factor."""
+    return KSTEP(-c.args[0]) if ATOMIC_STEP and isinstance(c, KSTEP) else 1 - c
 
 
 class MathConv:
@@ -101,6 +243,10 @@ class MathConv:
         if t == T.AST_TIMES:
             return sp.Mul(*k) if k else sp.Integer(1)
         if t == T.AST_DIVIDE:
+            if k[1].is_Number and k[1].is_zero:          # x/0 as in IEEE arithmetic (libRoadRunner): +-inf, 0/0 = nan;
+                if k[0].is_Number:                    # sympy then simplifies 1/(1+inf) to 0 as the SBML evaluates
+                    return sp.nan if k[0] == 0 else (sp.oo if k[0] > 0 else -sp.oo)
+                return sp.zoo * k[0]
             return k[0] / k[1]
         if t in (T.AST_POWER, T.AST_FUNCTION_POWER):
             return k[0] ** k[1]
@@ -124,12 +270,16 @@ class MathConv:
         if t == T.AST_CONSTANT_PI:
             return sp.pi
         if t == T.AST_FUNCTION_EXP:
-            return sp.exp(k[0])
+            return KEXP(k[0]) if WHOLE_EXP else sp.exp(k[0])
         if t == T.AST_FUNCTION_LN:
             return sp.log(k[0])
         if t == T.AST_FUNCTION_LOG:
             return sp.log(k[1], k[0]) if len(k) == 2 else sp.log(k[0], 10)
         if t == T.AST_FUNCTION_ROOT:
+            arg = k[-1]
+            if (len(k) == 1 or (k[0].is_Number and float(k[0]) == 2.0)) and arg.is_Pow and arg.exp.is_Number \
+                    and float(arg.exp) == 2.0:
+                return sp.Abs(arg.base)         # sqrt(x^2) = |x|: sympy may otherwise fold it to x (0246 I_Na_abs)
             return k[1] ** (1 / k[0]) if len(k) == 2 else sp.sqrt(k[0])
         if t == T.AST_FUNCTION_ABS:
             return sp.Abs(k[0])
@@ -150,7 +300,7 @@ class MathConv:
             out = other
             for val, cond in reversed(pairs):
                 c = self.conv(cond)
-                out = self.conv(val) * c + (1 - c) * out
+                out = _times_step(self.conv(val), c) + (_times_step(out, _not_step(c)) if out != 0 else 0)
             self.used_step = True
             return out
         rel = {T.AST_RELATIONAL_GT: 1, T.AST_RELATIONAL_GEQ: 1, T.AST_RELATIONAL_LT: -1, T.AST_RELATIONAL_LEQ: -1}
@@ -163,13 +313,28 @@ class MathConv:
                 up = (rel[t] > 0) == (kids[0] == tsym)        # time > t0  -> 0 before, 1 after
                 return self.switch(t0, up)
             out = sp.Integer(1)
+            conv_ = getattr(self.switch, "__self__", None)
             for a, b in zip(kids, kids[1:]):
-                out *= step(rel[t] * (a - b))
-            self.used_step = True
+                g = rel[t] * (a - b)
+                sw = conv_.tswitch(g, "ge" if t in (T.AST_RELATIONAL_GEQ, T.AST_RELATIONAL_LEQ) else "gt") \
+                    if conv_ is not None and TIME_SWITCH else None
+                if sw is not None:
+                    out *= sw
+                    continue
+                out *= step(g)
+                self.used_step = True
             return out
         if t in (T.AST_RELATIONAL_EQ, T.AST_RELATIONAL_NEQ):
             a, b = self.conv(n.getChild(0)), self.conv(n.getChild(1))
-            ne = step(sp.Abs(a - b))
+            conv_ = getattr(self.switch, "__self__", None)
+            sw = conv_.tswitch(a - b, "eq" if t == T.AST_RELATIONAL_EQ else "ne") \
+                if conv_ is not None and TIME_SWITCH else None
+            if sw is not None:
+                return sw
+            # a != b as 0/1: H(|a-b|) is 1/2 at a = b (H(0) = 1/2), so 2*H(|a-b|) - 1 = |a-b|/(|a-b|+eps): exactly
+            # 0 when equal, 1 otherwise (before 2026-12-10: H(|a-b|), which made a == b worth 1/2; BIOMD0000000301)
+            d = a - b
+            ne = (sp.Integer(0) if d == 0 else sp.Integer(1)) if d.is_Number else 2 * step(sp.Abs(d)) - 1
             self.used_step = True
             return ne if t == T.AST_RELATIONAL_NEQ else 1 - ne
         if t == T.AST_LOGICAL_AND:
@@ -181,15 +346,24 @@ class MathConv:
             return out
         if t == T.AST_LOGICAL_NOT:
             return 1 - self.conv(n.getChild(0))
-        if t == T.AST_LOGICAL_XOR:
-            a, b = self.conv(n.getChild(0)), self.conv(n.getChild(1))
-            return a + b - 2 * a * b
+        if t == T.AST_LOGICAL_XOR:              # n-ary: true when an odd number of arguments is true (2026-12-14;
+            out = sp.Integer(0)                  # before: only the first two arguments - SBML Test Suite 00201)
+            for i in range(n.getNumChildren()):
+                c = self.conv(n.getChild(i)); out = out + c - 2 * out * c
+            return out
         if t == T.AST_CONSTANT_TRUE:
             return sp.Integer(1)
         if t == T.AST_CONSTANT_FALSE:
             return sp.Integer(0)
         if t == T.AST_FUNCTION_DELAY:
-            raise Unsupported("delay")
+            if not LUA_DELAY:
+                raise Unsupported("delay")
+            e, tau = self.conv(n.getChild(0)), self.conv(n.getChild(1))
+            if not tau.is_number:
+                raise Unsupported("state-dependent delay")
+            if float(tau) <= 0:
+                return e
+            return DLY(e, sp.Float(float(tau), 17))
         if t == T.AST_FUNCTION:
             raise Unsupported(f"function '{n.getName()}' not inlined")
         raise Unsupported(f"MathML node '{n.getName() or t}'")
@@ -270,7 +444,11 @@ class KPrinter(StrPrinter):
     def _print_Mul(self, e):
         c, rest = e.as_coeff_Mul()
         if c < 0:
-            return f"(-1*{self._print(-e)})"
+            ne = -e
+            inner = self._print(ne)
+            if ne.is_Add and PRINT_NEG_FIX:      # Mul(-1, a+b) left unevaluated: -1*(a+b), not -1*a+b
+                inner = f"({inner})"
+            return f"(-1*{inner})"
         return super()._print_Mul(e)
 
     def _print_Add(self, e, order=None):
@@ -284,6 +462,14 @@ class KPrinter(StrPrinter):
     def _print_Function(self, e):
         if e.func.__name__ == "OFFSET":          # shifted state: (c<state> - shift), kept as one factor
             return f"({self._print(e.args[0])}-{self._print(e.args[1])})"
+        if e.func.__name__ == "KEXP":
+            return f"exp({self._print(e.args[0])})"
+        if e.func.__name__ == "KSTEP":           # H(z) = (z/(abs(z)+1e-300)+1)/2, one parenthesized factor
+            z = e.args[0]
+            return "(" + self._print((z / (sp.Abs(z) + STEP_EPS) + 1) / 2) + ")"
+        if e.func.__name__ == "KPOS":            # max(z,0) = (z+abs(z))/2
+            z = e.args[0]
+            return "(" + self._print((z + sp.Abs(z)) / 2) + ")"
         fmap = {"exp": "exp", "log": "log", "sin": "sin", "cos": "cos", "tan": "tan", "asin": "asin",
                 "acos": "acos", "atan": "atn", "sinh": "sinh", "cosh": "cosh", "tanh": "tanh", "Abs": "abs",
                 "floor": "floor"}
@@ -312,6 +498,93 @@ def ulen(body):
     return len(body) + body.count("^")
 
 
+def unfold_recip(e):
+    """g^p*(1/g + a)^p -> (1 + g*a)^p, bottom-up (2026-12-11). Inlined rules leave products like C*(1/C + 0.16),
+    1/(C*(1/C + 0.16)) or 1/(B^2*(1/B^2 + 1)), which are 0*inf = NaN when the species is 0 (0246 VIP_accumulation
+    at t = 0). The rewritten form is the same function without the 0*inf."""
+    if not isinstance(e, sp.Basic) or e.is_Atom:
+        return e
+    args = [unfold_recip(a) for a in e.args]
+    if args != list(e.args):
+        e = e.func(*args)
+    if not e.is_Mul:
+        return e
+    fs = [f.as_base_exp() for f in e.args]
+    changed = True
+    while changed:
+        changed = False
+        for i, (A, pa) in enumerate(fs):
+            if not A.is_Add or not pa.is_Number:
+                continue
+            for j, (b, pb) in enumerate(fs):
+                if j == i or b.is_Number or not pb.is_Number:
+                    continue
+                g = b ** (pb / pa)
+                if any((t * g).is_Number for t in A.args):
+                    fs = [f for k, f in enumerate(fs) if k not in (i, j)] + [(sp.Add(*[t * g for t in A.args]), pa)]
+                    changed = True
+                    break
+            if changed:
+                break
+    return sp.Mul(*[b ** x for b, x in fs])
+
+
+class LuaPrinter(KPrinter):
+    """A rate constant in Lua for the S[LUA;n] lines: the USER printer's syntax (Lua has the same operators and ^), with
+    concentrations as C[ix[k]] (k from ix, a dict kintecus name -> position in the script's NAMES list), time as t,
+    and every number written as a float literal (Lua 5.4 integer arithmetic wraps around on overflow)."""
+
+    def __init__(self, conv, ix=None):
+        super().__init__()
+        self.conv, self.ix = conv, ({} if ix is None else ix)
+        self.digits, self.nopow = 17, False
+
+    def _float(self, s):
+        return s + ".0" if re.fullmatch(r"-?\d+", s) else s
+
+    def _print_Float(self, e):
+        return self._float(super()._print_Float(e))
+
+    def _print_Integer(self, e):
+        return self._float(str(int(e)))
+
+    def _print_Rational(self, e):
+        return self._float(num(float(e), self.digits))
+
+    def _print_Function(self, e):
+        if e.func.__name__ == "DLY":           # delay(e, tau): e on the stored solution at t - tau
+            return (f"D(function(t, C) return {self._print(e.args[0])} end, t - {self._print(e.args[1])}, t, C)")
+        return super()._print_Function(e)
+
+    def _print_Symbol(self, e):
+        if e.name == "cTIME_":
+            return "t"
+        nm = e.name[1:]
+        if not e.name.startswith("c") or not nm:          # Kintecus species (switch species SWn included;
+            raise Unsupported(f"Lua rate: unknown variable {e.name}")   # the script's init checks each name)
+        return f"C[ix[{self.ix.setdefault(nm, len(self.ix) + 1)}]]"
+
+    def doprint(self, e):
+        e = unfold_recip(e)
+        s = super().doprint(e)
+        if "**" in s or "Piecewise" in s or re.search(r"(?<![A-Za-z0-9_])(zoo|nan|NaN|inf|oo)(?![A-Za-z0-9_])", s):
+            raise Unsupported("expression contains constructs the Lua rate printer cannot write")
+        return s.replace("--", "- -")       # never a Lua comment
+
+
+def lua_wrap(expr, width=160, indent="    "):
+    """Split a long Lua expression over lines after '+', '*', '/', ',' or '(' (always between tokens; numbers are
+    printed without '+'); every line is indented, so none starts with '-' (Excel O_ sheets)."""
+    out, cur = [], ""
+    for ch in expr:
+        cur += ch
+        if len(cur) >= width and ch in "+*/,(":
+            out.append(indent + cur); cur = ""
+    if cur:
+        out.append(indent + cur)
+    return out
+
+
 def kprint(e, digits=17, nopow=False):
     pr = KPrinter(); pr.digits = digits; pr.nopow = nopow
     s = pr.doprint(e)
@@ -335,7 +608,29 @@ def safe_cancel(u):
     the result as expanded polynomial / expanded polynomial, which turns factored rate laws such as
     (1+a/Ka)(1+b/Kb)... into thousands of characters. When the cancelled form would not fit on a Kintecus line,
     the expression is kept as written."""
-    c = sp.cancel(u)
+    # exp(...) is kept whole: cancel writes exp(3800 - 4t) as exp(3800)*exp(-4t), and exp(3800) is beyond double
+    # range (printed 1e308): 1e308*exp(-4t)*[A] overflows to inf and the rate to NaN (0554 sigmoid switches)
+    cache, back = {}, {}
+    def _hide(e):
+        if e not in cache:
+            d = sp.Dummy(); cache[e] = d; back[d] = e
+        return cache[e]
+    try:
+        u2 = u.replace(lambda e: isinstance(e, sp.exp), _hide) if WHOLE_EXP else u
+    except Exception:
+        u2, back = u, {}
+    u2, _unroot = hide_roots(u2)
+    c = _unroot(sp.cancel(u2))
+    for _ in range(10):
+        if not back or not (c.free_symbols & set(back)):
+            break
+        c = c.xreplace(back)
+    if back:
+        try:
+            c = c.replace(lambda e: e.is_Mul and sum(isinstance(f, sp.exp) for f in e.args) > 1,
+                          lambda e: sp.powsimp(e, combine="exp"))       # exp(a)*exp(-a) -> 1
+        except Exception:
+            pass
     if len(str(c)) > USER_MAX_LEN and len(str(c)) > 2 * len(str(u)):
         return u                 # keep the SBML's own (factored) form; sp.factor can run for hours on these
     return c
@@ -629,6 +924,15 @@ class Converter:
         self.init = rr_init or {}          # values at t=0 from roadrunner: id -> value
         self.time_used = False
         self.switches = {}                 # (t0, up) -> kintecus name
+        self.tswitches = {}                # (v0, ((t, v), ...)) -> kintecus name (time-only conditions, tswitch)
+        self.lua_events = []               # events handled by the Lua script (KIN_LUA_EVENTS)
+        self.lua_targets = set()           # their assignment targets
+        self.lua_rates = []                # (sympy rate constant, comment) of the S[LUA;n] lines, n = position + 1
+        self.toomany = []                  # comments of USER lines refused for too many variables
+        self.time_rules_on = False         # convert(): assignment rules y = f(t) as states dy/dt = f'(t)
+        self.time_rule = set()
+        self.lua_rates_on = False          # convert() turns this on when S[USER] lines do not fit (LUA_RATES)
+        self.lua_file = LUA_FILE
 
     def flag(self, sev, text):
         if (sev, text) not in self.flags:
@@ -652,6 +956,8 @@ class Converter:
             if v in self.comp:
                 self.flag("blocker", f"rate rule on compartment '{v}' (variable volume) not convertible")
                 del self.rrule[v]
+        if self.time_rules_on:
+            self.classify_time_rules()
         for c in self.comp:
             if c in self.arule:
                 self.flag("partial", f"compartment '{c}' has an assignment rule; its t=0 size is used")
@@ -664,6 +970,57 @@ class Converter:
             if s.isSetConversionFactor() or m.isSetConversionFactor():
                 self.flag("partial", "conversion factors ignored")
                 break
+
+    def classify_time_rules(self):
+        """Assignment rules whose value depends on time and constants only (through other such rules too) become
+        rate-rule states: dy/dt = f'(t), y(0) = f(0) (see TIME_RULES)."""
+        m = self.m
+        changed = set(self.rrule) | {a.getVariable() for e in m.getListOfEvents() for a in e.getListOfEventAssignments()}
+        for r in m.getListOfReactions():
+            for sr in list(r.getListOfReactants()) + list(r.getListOfProducts()):
+                sp_ = self.spec.get(sr.getSpecies())
+                if sp_ is not None and not sp_.getBoundaryCondition() and not sp_.getConstant():
+                    changed.add(sr.getSpecies())
+        memo = {}
+
+        def dep(ast, seen):
+            """'time', 'const' or None (depends on a state)"""
+            out = "const"
+            stack = [ast]
+            while stack:
+                n = stack.pop()
+                t = n.getType()
+                if t == libsbml.AST_NAME_TIME:
+                    out = "time"
+                elif t == libsbml.AST_NAME:
+                    k = kind(n.getName(), seen)
+                    if k is None:
+                        return None
+                    if k == "time":
+                        out = "time"
+                stack.extend(n.getChild(i) for i in range(n.getNumChildren()))
+            return out
+
+        def kind(name, seen):
+            if name in memo:
+                return memo[name]
+            if name in seen or name in changed:
+                return None
+            if name in self.arule:
+                k = dep(self.arule[name].getMath(), seen | {name})
+            elif name in self.spec or name in self.par or name in self.comp:
+                k = "const"
+            else:
+                k = None
+            memo[name] = k
+            return k
+        for v in list(self.arule):
+            if (v in self.spec or v in self.par) and kind(v, set()) == "time":
+                self.rrule[v] = self.arule.pop(v)
+                self.time_rule.add(v)
+        if self.time_rule:
+            self.flag("info", f"assignment rule(s) of time only, {', '.join(sorted(self.time_rule))}, integrated as "
+                              f"d/dt = derivative of the formula (the model has no reactions or rate rules to convert)")
 
     def vol(self, cid):
         c = self.comp[cid]
@@ -739,7 +1096,7 @@ class Converter:
                 continue
             if sid in self.arule:
                 continue                     # defined by an assignment rule, not integrated
-            if sid in self.changed_by_event:
+            if sid in self.changed_by_event and sid not in self.lua_targets:
                 self.flag("info", f"'{sid}' goes below zero in the SBML but is changed by events; not shifted")
                 continue
             if sid in self.spec and sid not in self.rrule:
@@ -767,7 +1124,7 @@ class Converter:
         """Decide which SBML species / parameters become Kintecus species."""
         self.pseudo = {}
         self.events = self.parse_events()
-        self.changed_by_event = {a for ev in self.events for a in ev["assign"]}
+        self.changed_by_event = {a for ev in self.events for a in ev["assign"]} | self.lua_targets
         self.pseudo = {}       # sbml id (parameter) -> kintecus name
         for pid in self.par:
             if pid in self.rrule or pid in self.changed_by_event:
@@ -791,8 +1148,11 @@ class Converter:
             if name in self.arule:
                 if depth > 50:
                     raise Unsupported("assignment rule recursion")
-                # time conditions inside assignment rules become exact 0/1 switch species too (not abs() steps)
-                return MathConv(self.resolver(local, depth + 1), self.switch if ARULE_SWITCH else None)(
+                # time conditions inside assignment rules become exact 0/1 switch species too (not abs() steps).
+                # A global rule is expanded without the kinetic law's local parameters: in SBML a local parameter
+                # applies only to the kinetic law's own math (BIOMD0000000703: local KUI = 0.01 in U_syn must not
+                # replace the global KUI inside the rule for Ip)
+                return MathConv(self.resolver(None, depth + 1), self.switch if ARULE_SWITCH else None)(
                     self.arule[name].getMath())
             if name in self.spec:
                 s = self.spec[name]
@@ -832,6 +1192,10 @@ class Converter:
 
     # events --------------------------------------------------------------------
     def parse_events(self):
+        if LUA_ALL and self.m.getNumEvents():
+            self.lua_events = list(self.m.getListOfEvents())
+            self.lua_targets = {a.getVariable() for e in self.lua_events for a in e.getListOfEventAssignments()}
+            return []
         if UNROLL and self.m.getNumEvents():
             plain = True
             for ev in self.m.getListOfEvents():
@@ -844,6 +1208,19 @@ class Converter:
                     return self.unroll_events()
                 except _TD as ex:
                     self.flag("info", f"events not unrolled as time events ({ex})")
+        if LUA_EVENTS and self.m.getNumEvents():
+            plain = True
+            for ev in self.m.getListOfEvents():
+                try:
+                    self.time_trigger(ev.getTrigger().getMath() if ev.isSetTrigger() else None)
+                    if ev.isSetDelay() and not MathConv(self.resolver())(ev.getDelay().getMath()).is_Number:
+                        raise Unsupported("state-dependent delay")
+                except Unsupported:
+                    plain = False
+            if not plain:
+                self.lua_events = list(self.m.getListOfEvents())
+                self.lua_targets = {a.getVariable() for e in self.lua_events for a in e.getListOfEventAssignments()}
+                return []
         out = []
         for ev in self.m.getListOfEvents():
             eid = ev.getId() or "event"
@@ -919,16 +1296,103 @@ class Converter:
     def switch(self, t0, up):
         key = (round(t0, 12), up)
         if key not in self.switches:
-            self.switches[key] = f"SW{len(self.switches) + 1}"
+            self.switches[key] = f"SW{len(self.switches) + len(self.tswitches) + 1}"
         self.time_used = True                       # keeps the time pseudo-species out of the way of names
         return sp.Symbol("c" + self.switches[key])
+
+    def tswitch(self, g, mode):
+        """A condition on time alone (g > 0, g >= 0, g == 0 or g != 0 with g a function of time only, e.g. a daily
+        light window written with floor(time/24), or 'time - (to + tend) >= 0'): its 0/1 value over [0, t_end] is
+        worked out here and written as a switch species with a Time/value-pair Constant File, instead of an abs()
+        step of time inside the rate (a step the integrator has to find by shrinking its step, every period).
+        None (caller falls back to the abs() step) if g is not time-only, or the schedule is not found reliably."""
+        tsym = sp.Symbol("cTIME_")
+        if not hasattr(self, "t_end") or g.is_Number or g.free_symbols != {tsym} or PROFILE_FORMAT != "pairs":
+            return None
+        T_ = float(self.t_end)
+        try:
+            f = sp.lambdify(tsym, g, modules=[{"floor": math.floor, "ceiling": math.ceil, "KEXP": math.exp,
+                                               "KSTEP": lambda z: 1.0 if z > 0 else 0.0,
+                                               "KPOS": lambda z: max(z, 0.0)}, "math"])
+            f(0.0)
+        except Exception:
+            return None
+        brk = set()
+        for fl in g.atoms(sp.floor, sp.ceiling):
+            try:
+                P = sp.Poly(fl.args[0], tsym)
+            except Exception:
+                return None
+            if P.degree() > 1 or any(x.free_symbols for x in P.all_coeffs()):
+                return None
+            co = [float(x) for x in P.all_coeffs()]
+            sl, b = (co[0], co[1]) if len(co) == 2 else (0.0, co[0])
+            if sl == 0:
+                continue
+            k0, k1 = sorted((b, sl * T_ + b))
+            if math.floor(k1) - math.ceil(k0) > 20000:
+                return None
+            brk |= {(k - b) / sl for k in range(math.ceil(k0), math.floor(k1) + 1)}
+        tol = 1e-12 * max(1.0, T_)
+        val = lambda x: f(x)
+        def cond(x):
+            v = val(x)
+            return (v > 0 if mode == "gt" else v >= 0 if mode == "ge" else abs(v) <= 1e-12 * max(1.0, abs(x))
+                    if mode == "eq" else abs(v) > 1e-12 * max(1.0, abs(x)))
+        pts = sorted({0.0, T_} | {x for x in brk if 0 < x < T_})
+        changes = []
+        try:
+            for x0, x1 in zip(pts, pts[1:]):
+                if x1 - x0 <= tol:
+                    continue
+                n = 512
+                tiny = 1e-9 * (x1 - x0)
+                xs = [x0 + tiny] + [x0 + (x1 - x0) * (i + 0.5) / n for i in range(n)] + [x1 - tiny]
+                cs = [cond(x) for x in xs]
+                changes.append((x0, cs[0]))                  # value just after the breakpoint x0
+                for (xa, ca), (xb, cb) in zip(zip(xs, cs), zip(xs[1:], cs[1:])):
+                    if ca == cb:
+                        continue
+                    lo, hi = xa, xb
+                    ga, gb = val(xa), val(xb)
+                    if mode in ("gt", "ge") and ga != gb:     # affine inside the segment: exact root
+                        r = xa - ga * (xb - xa) / (gb - ga)
+                        eps = 1e-9 * (xb - xa)
+                        if lo < r < hi and cond(r - eps) == ca and cond(r + eps) == cb:
+                            changes.append((r, cb)); continue
+                    for _ in range(200):
+                        mid = 0.5 * (lo + hi)
+                        if cond(mid) == ca: lo = mid
+                        else: hi = mid
+                    changes.append((hi, cb))
+        except Exception:
+            return None
+        v0 = 1.0 if cond(0.0) else 0.0
+        sched, cur = [], v0
+        for x, c in changes:
+            c = 1.0 if c else 0.0
+            if c != cur:
+                sched.append((x, c)); cur = c
+        sched = [(x, c) for x, c in sched if x < T_]
+        if sched and sched[0][0] <= tol:                    # changes at t = 0+ (e.g. time > 0): initial value
+            v0 = sched[0][1]; sched = sched[1:]
+        if not sched:
+            return sp.Integer(int(v0))
+        if len(sched) > PAIR_MAX or len(self.switches) + len(self.tswitches) >= TSWITCH_MAX:
+            return None
+        key = (v0, tuple((round(t_, 12), c) for t_, c in sched))
+        if key not in self.tswitches:
+            self.tswitches[key] = f"SW{len(self.switches) + len(self.tswitches) + 1}"
+        self.time_used = True
+        return sp.Symbol("c" + self.tswitches[key])
 
     # reactions -----------------------------------------------------------------
     def split_terms(self, v):
         if sp.count_ops(v) > 150:                  # expansion of large nested laws can explode
-            return list(sp.Add.make_args(v)) if len(sp.Add.make_args(v)) <= 40 else [v]
+            return self._merge_opposite(list(sp.Add.make_args(v)), v) if len(sp.Add.make_args(v)) <= 40 else [v]
         try:
-            ex = sp.expand_mul(v)
+            v2, _unroot = hide_roots(v)
+            ex = _unroot(sp.expand_mul(v2))
         except Exception:
             ex = v
         terms = list(sp.Add.make_args(ex))
@@ -936,7 +1400,34 @@ class Converter:
             return [v]
         if max(len(str(t)) for t in terms) > USER_MAX_LEN and len(str(ex)) > 2 * len(str(v)):
             return [v]          # expand_mul multiplied a factored law out into a term too long for a line
-        return terms
+        return self._merge_opposite(terms, v)
+
+    def _merge_opposite(self, terms, v):
+        """Terms of opposite sign that depend on the same species are one rate split apart by the expansion, not
+        separate reactions: a2*Ag/(K1+Ag)*I/(K2+I) with Ag = 1 - t^10/(K+t^10) (0215), k*A*max(x,0) (0474),
+        k*A*(1 - H) ... Written as separate lines they are large and cancel (a negative one becomes a signed
+        zero-order line), which leaves the integrator a rate made of rounding error near the cancellation point.
+        Such terms are kept together (the whole rate as written if all terms are one group). Terms with different
+        species (kf*A - kr*B) stay separate lines."""
+        if not MERGE_OPPOSITE or getattr(self, "_nomerge", False) or len(terms) < 2:
+            return terms
+        spec = {sp.Symbol("c" + n) for n in self.kname.values() if n != "TIME_" and not re.match(r"SW\d+$", n)}
+        groups = {}
+        for t in terms:
+            groups.setdefault(frozenset(t.free_symbols & spec), []).append(t)
+        neg = lambda t: t.as_coeff_Mul()[0] < 0
+        mixed = {k for k, ts in groups.items() if any(neg(t) for t in ts) and not all(neg(t) for t in ts)}
+        if not mixed:
+            return terms
+        if len(groups) == 1:
+            return [v]
+        out = []
+        for k, ts in groups.items():
+            if k in mixed:
+                out.append(sp.factor_terms(sp.Add(*ts)))
+            else:
+                out.extend(ts)
+        return out
 
     def emit(self, term, lhs, rhs, comment, allowed=frozenset()):
         """lhs/rhs: gross (kintecus name, stoich) lists. term: rate contribution in conc/time, already divided by
@@ -966,16 +1457,17 @@ class Converter:
                 self._line(term, [], R, comment)
                 return
         side_l, side_r = {}, {}
+        sep = False                              # a reactant consumed on its own line
         frac = {}                                # non-integer reactant coefficients, written as Kintecus coefficients
         denom = sp.Integer(1)
         tot = {}
         for nm, st in lhs:
             tot[nm] = tot.get(nm, 0.0) + float(st)
         for nm, n in tot.items():
-            if abs(n - round(n)) <= 1e-12:
+            if abs(n - round(n)) <= 1e-12 and (round(n) != 0 or n == 0):
                 side_l[nm] = int(round(n))
                 denom *= sp.Symbol("c" + nm) ** int(round(n))
-            elif n <= FRAC_MAX:
+            elif FRAC_MIN <= n <= FRAC_MAX:
                 # Kintecus: a line 'nA+...' has rate = (k or USER) * [A]^n and consumes n*rate of A (probed with
                 # 0.25, 0.5, 0.7, 1.5, 4.33 and 0.0009967), so the rate is divided by [A]^n like an integer order
                 frac[nm] = n
@@ -984,12 +1476,23 @@ class Converter:
                                   f"Kintecus coefficient")
             else:
                 # large non-integer coefficient: [A]^n in the rate would over/underflow; consume A on its own line
-                # at n*rate (A + S[USER; n*rate/cA] ==> sink) and keep A out of the main line
+                # at n*rate (A + S[USER; n*rate/cA] ==> sink) and keep A out of the main line. Same for a tiny one
+                # (BIOMD0000000081: 1.666e-18, a unit-conversion stoichiometry, was taken for 0 and A not consumed)
                 self.flag("info", f"{comment}: non-integer reactant coefficient {num(n)} on {nm} consumed on a "
-                                  f"separate line (n > {FRAC_MAX})")
+                                  f"separate line ({'n > %s' % FRAC_MAX if n > FRAC_MAX else 'n < %s' % FRAC_MIN})")
                 self.emit(term * sp.Float(n, 17), [(nm, 1)], [], f"{comment} consumption of {nm}", allowed)
+                sep = True
         for nm, st in rhs:
             side_r[nm] = side_r.get(nm, 0) + float(st)
+        for nm, n in list(side_r.items()):
+            if 0 < n < FRAC_MIN:                 # tiny product coefficient: its own production line at n*rate
+                del side_r[nm]
+                self.flag("info", f"{comment}: product coefficient {num(n)} on {nm} produced on a separate line")
+                self.emit(term * sp.Float(n, 17), list(lhs), [(nm, 1)] + list(lhs), f"{comment} production of {nm}",
+                          allowed)
+                sep = True
+        if sep and not side_l and not frac and not side_r:
+            return                               # everything went on separate lines: no main line
         user = term / denom                      # Mul flattening cancels monomial factors automatically
         inden = lambda u: any(sp.Symbol("c" + n) in u.as_numer_denom()[1].free_symbols for n in list(side_l) + list(frac))
         if (side_l or frac) and inden(user):
@@ -1206,10 +1709,18 @@ class Converter:
                 raise Unsupported(f"rate constant is not finite ({user})")
             if v == 0 or (v < 0 and reac):
                 return
-            self.lines.append((num(v), f"{L}==>{R}", comment))     # v < 0 only on a signed source line
+            self._put(num(v), L, "", R, comment)     # v < 0 only on a signed source line
             return
+        if user.has(DLY):                              # delay(): only the Lua script keeps the history
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, "uses delay()")
+            self.toomany.append(comment)                 # convert() rebuilds with Lua rates
+            raise Unsupported("delay() needs a Lua rate (S[LUA;n])")
         vars_ = sorted({sym.name for sym in user.free_symbols})
+        if len(vars_) > USER_MAX_VARS and self.lua_rates_on:
+            return self._lua_line(user, L, R, comment, f"needs {len(vars_)} variables (> {USER_MAX_VARS})")
         if len(vars_) > USER_MAX_VARS:
+            self.toomany.append(comment)
             raise Unsupported(f"rate term needs {len(vars_)} variables (> {USER_MAX_VARS})")
         body = kprint(user)
         if ulen(body) > USER_SAFE:
@@ -1228,8 +1739,10 @@ class Converter:
                 body = min([body] + pref, key=len)
             if ulen(body) > USER_SAFE:
                 self.long_lines.append((comment, ulen(body), vars_))
-                self.flag("info", f"{comment}: USER expression is {len(body)} characters; Kintecus V2027 mis-evaluates "
-                                  f"USER expressions longer than about {USER_SAFE} characters (see KINTECUS_ISSUES)")
+        if len(body) > USER_MAX_LEN and self.lua_rates_on:
+            # only reached when no S[USER] form of this reaction fits (Lua is the last resort): one Lua rate for
+            # the whole term, not split parts
+            return self._lua_line(user, L, R, comment, f"is {len(body)} characters (> {USER_MAX_LEN})")
         if len(body) > USER_MAX_LEN:
             parts = split_rate(user)
             if SPLIT_LONG and len(parts) > 1:
@@ -1244,24 +1757,60 @@ class Converter:
                 if cur:
                     chunks.append(sp.Add(*cur, evaluate=False))
                 if len(chunks) > 1:
-                    n0, nl0 = len(self.lines), len(self.long_lines)
+                    n0, nl0, nr0 = len(self.lines), len(self.long_lines), len(self.lua_rates)
                     try:
                         for k, ch in enumerate(chunks, 1):
                             self._line(ch, reac, R, f"{comment} (part {k}/{len(chunks)})")
                     except Unsupported:
-                        del self.lines[n0:]; del self.long_lines[nl0:]      # all or nothing
+                        del self.lines[n0:]; del self.long_lines[nl0:]; del self.lua_rates[nr0:]   # all or nothing
                         raise
                     self.flag("info", f"{comment}: rate is {len(body)} characters (> {USER_MAX_LEN}); written as "
                                       f"{len(chunks)} lines with the same reactants and products, each with part "
                                       f"of the rate (the parts add up to the rate)")
                     return
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, f"is {len(body)} characters (> {USER_MAX_LEN})")
             self.overlong.append((comment, vars_))     # convert() retries with short names
             raise Unsupported(f"rate term is {len(body)} characters (> {USER_MAX_LEN})")
         line = f"{L}+S[USER;{','.join(vars_)}:({body})]==>{R}"
         if len(line) > LINE_MAX:
+            if self.lua_rates_on:
+                return self._lua_line(user, L, R, comment, f"line would be {len(line)} characters")
             self.overlong.append((comment, vars_))
             raise Unsupported(f"reaction line is {len(line)} characters")
-        self.lines.append(("1", line, comment))
+        self._put("1", L, f"+S[USER;{','.join(vars_)}:({body})]", R, comment)
+
+    def _put(self, k, L, mid, R, comment):
+        """Append 'L<mid>==>R'. More than MAX_PRODUCTS product entries: the rest go on extra lines with the same rate
+        and the reactants on both sides ('L<mid>==>L+P11+...'), so the reactants' net change is unchanged."""
+        prods = R.split("+") if R else []
+        if len(prods) <= MAX_PRODUCTS:
+            self.lines.append((k, f"{L}{mid}==>{R}", comment))
+            return
+        reac = [] if L == SOURCE else L.split("+")
+        room = MAX_PRODUCTS - len(reac)
+        if room < 1:
+            raise Unsupported(f"{len(prods)} products and {len(reac)} reactants (Kintecus: {MAX_PRODUCTS} products per line)")
+        rest = prods[MAX_PRODUCTS:]
+        chunks = ["+".join(prods[:MAX_PRODUCTS])] + ["+".join(reac + rest[i:i + room]) for i in range(0, len(rest), room)]
+        for i, ch in enumerate(chunks, 1):
+            line = f"{L}{mid}==>{ch}"
+            if len(line) > LINE_MAX:
+                raise Unsupported(f"reaction line is {len(line)} characters")
+            self.lines.append((k, line, f"{comment} (products {i}/{len(chunks)})"))
+        self.flag("info", f"{comment}: {len(prods)} products written on {len(chunks)} lines with the same rate "
+                          f"(Kintecus: {MAX_PRODUCTS} products per line)")
+
+    def _lua_line(self, user, L, R, comment, why):
+        """'L+S[LUA;n]==>R': Kintecus takes the rate constant from the Lua script (step(K, 2, n)) and multiplies it by
+        the reactant concentrations, as for S[USER]. The expression is printed into the script by build_lua."""
+        LuaPrinter(self).doprint(user)           # fails here (Unsupported) if the rate cannot be written in Lua
+                                                 # (a throwaway index map: build_lua numbers the species)
+        self.lua_rates.append((user, comment))
+        n = len(self.lua_rates)
+        self._put("1", L, f"+S[LUA;{n}]", R, f"{comment} (rate constant from the Lua script, S[LUA;{n}])")
+        self.flag("info", f"{comment}: USER rate {why}; written as S[LUA;{n}] (rate constant computed by the Lua "
+                          f"script during the integration, Kintecus build 2026-12-08b or later)")
 
     def stoich(self, r):
         """Gross stoichiometry {sid: n} for reactants and products."""
@@ -1326,10 +1875,68 @@ class Converter:
                           f"{rid}" + (f" term {i+1}/{len(terms)}" if len(terms) > 1 else "") +
                           (f" (volume {num(V)})" if len(groups) > 1 else ""), allowed)
 
+    def _native_time(self):
+        """KIN_NATIVE_TIME (default on): USER functions read Kintecus's own TIME (2026-11-23e build on; earlier builds read 0 or the last output time) instead of the
+        pseudo-species TIME_ (source==>TIME_ at k=1, so [TIME_] = t); no TIME_ line or species is written."""
+        pat = re.compile(r"(?<![A-Za-z0-9_])cTIME_(?![A-Za-z0-9_])")
+        n = sum(1 for _, rx, _ in self.lines if pat.search(rx))
+        self.lines = [(k, pat.sub("TIME", rx), c) for k, rx, c in self.lines]
+        if n and not getattr(self, "_native_flagged", False):
+            self._native_flagged = True
+            self.flag("info", f"time read as Kintecus TIME in {n} USER line(s) (no TIME_ pseudo-species)")
+
+    def _retry_unmerged(self, fn, what):
+        """Run one conversion; if it fails with merged opposite-sign terms (a merged rate can grow past the line
+        length once divided by its reactants), undo its lines and flags and convert it again term by term.
+        With S[LUA] rates on (convert() rebuild), Lua is the last resort: both S[USER] forms are tried first."""
+        lua = self.lua_rates_on
+        n_l, n_f, n_o, n_r = len(self.lines), len(self.flags), len(self.ofiles), len(self.lua_rates)
+        self.lua_rates_on = False
+        try:
+            err = self._try_merged_unmerged(fn, what)
+            if err is not None and lua:
+                del self.lines[n_l:]; del self.flags[n_f:]; del self.ofiles[n_o:]; del self.lua_rates[n_r:]
+                self.lua_rates_on = True
+                err = self._try_merged_unmerged(fn, what)
+        finally:
+            self.lua_rates_on = lua
+        if err is not None:
+            self.flag("blocker", f"{what} not converted ({err})")
+
+    def _try_merged_unmerged(self, fn, what):
+        n_l, n_f, n_o, n_r = len(self.lines), len(self.flags), len(self.ofiles), len(self.lua_rates)
+        try:
+            fn()
+            return None
+        except Unsupported as ex:
+            err = ex
+            del self.lua_rates[n_r:]         # S[LUA;n] lines of a failed conversion are gone with its lines
+        if MERGE_OPPOSITE and not getattr(self, "_nomerge", False):
+            del self.lines[n_l:]; del self.flags[n_f:]; del self.ofiles[n_o:]; del self.lua_rates[n_r:]
+            self._nomerge = True
+            try:
+                fn()
+                self.flag("info", f"{what}: converted term by term (merged rate too long: {err})")
+                return None
+            except Unsupported as ex2:
+                err = ex2
+            finally:
+                self._nomerge = False
+        return err
+
     def convert_rate_rules(self):
         for var, rule in self.rrule.items():
-            try:
-                f = MathConv(self.resolver(), self.switch)(rule.getMath())
+            self._retry_unmerged(lambda: self._convert_rate_rule(var, rule), f"rate rule for '{var}'")
+
+    def _convert_rate_rule(self, var, rule):
+        if True:
+            if True:
+                if var in self.time_rule:        # y = f(t): dy/dt = f'(t)
+                    f = sp.diff(MathConv(self.resolver(), None)(rule.getMath()), sp.Symbol("cTIME_"))
+                    if f.has(sp.Derivative) or f.has(sp.Subs):
+                        raise Unsupported(f"no closed-form derivative of the rule for '{var}'")
+                else:
+                    f = MathConv(self.resolver(), self.switch)(rule.getMath())
                 if var in self.spec:
                     s = self.spec[var]
                     if s.getHasOnlySubstanceUnits():
@@ -1342,8 +1949,6 @@ class Converter:
                 vol_ok = frozenset(self.kname[x] for x in self.reacting_ids)
                 for i, tm in enumerate(self.split_terms(f)):
                     self.emit(tm, [], [(name, 1)], f"rate rule d{var}/dt term {i+1}", vol_ok)
-            except Unsupported as ex:
-                self.flag("blocker", f"rate rule for '{var}' not converted ({ex})")
 
     # profiles --------------------------------------------------------------------
     @staticmethod
@@ -1526,6 +2131,426 @@ class Converter:
             self.flag("partial", f"{len(self.ofiles)} profile files exceed the GUI's 10 O_ file limit")
         return col7
 
+
+    # Lua events (KIN_LUA_EVENTS) ---------------------------------------------------
+    def lua_num(self, v):
+        v = float(v)
+        if math.isnan(v):
+            return "(0/0)"
+        if math.isinf(v):
+            return "math.huge" if v > 0 else "(-math.huge)"
+        out = repr(v)
+        return f"({out})" if v < 0 else out
+
+    def lua_state(self, sid):
+        """Lua expression for the SBML value of a Kintecus state: C[ix[k]] (minus its shift)."""
+        k = self.lua_ix.setdefault(self.kname[sid], len(self.lua_ix) + 1)
+        sh = self.offset.get(sid)
+        return f"(C[ix[{k}]] - {self.lua_num(sh)})" if sh else f"C[ix[{k}]]"
+
+    def lua_name(self, name, depth):
+        if name in self.arule:
+            if depth > 50:
+                raise Unsupported("assignment rule recursion")
+            return "(" + self.lua_expr(self.arule[name].getMath(), depth + 1) + ")"
+        if name in self.spec:
+            s = self.spec[name]
+            if name in self.kname and (name in self.varying or name in self.lua_targets or name in self.rrule):
+                e = self.lua_state(name)
+            else:
+                v0 = self.init.get(name)
+                if v0 is None:
+                    v0 = (s.getInitialConcentration() if s.isSetInitialConcentration() else
+                          s.getInitialAmount() / self.vol(s.getCompartment()) if s.isSetInitialAmount() else 0.0)
+                e = self.lua_num(v0)
+            return f"({e} * {self.lua_num(self.vol(s.getCompartment()))})" if s.getHasOnlySubstanceUnits() else e
+        if name in self.pseudo:
+            return self.lua_state(name)
+        if name in self.par:
+            v = self.init.get(name, self.par[name].getValue())
+            if v is None or not math.isfinite(float(v)):
+                raise Unsupported(f"parameter '{name}' has no finite value")
+            return self.lua_num(v)
+        if name in self.comp:
+            if name in self.lua_targets:
+                raise Unsupported(f"event changes compartment '{name}'")
+            return self.lua_num(self.vol(name))
+        raise Unsupported(f"symbol '{name}' in an event")
+
+    def lua_expr(self, n, depth=0):
+        """libSBML AST -> Lua expression (numbers and booleans); C = K.conc, t = K.time."""
+        T = n.getType()
+        L = libsbml
+        kids = [self.lua_expr(n.getChild(i), depth) for i in range(n.getNumChildren())]
+        bin_ops = {L.AST_RELATIONAL_LT: "<", L.AST_RELATIONAL_GT: ">", L.AST_RELATIONAL_LEQ: "<=",
+                   L.AST_RELATIONAL_GEQ: ">=", L.AST_RELATIONAL_EQ: "==", L.AST_RELATIONAL_NEQ: "~="}
+        fun1 = {L.AST_FUNCTION_ABS: "math.abs", L.AST_FUNCTION_EXP: "math.exp", L.AST_FUNCTION_LN: "math.log",
+                L.AST_FUNCTION_FLOOR: "math.floor", L.AST_FUNCTION_CEILING: "math.ceil", L.AST_FUNCTION_SIN: "math.sin",
+                L.AST_FUNCTION_COS: "math.cos", L.AST_FUNCTION_TAN: "math.tan", L.AST_FUNCTION_ARCSIN: "math.asin",
+                L.AST_FUNCTION_ARCCOS: "math.acos", L.AST_FUNCTION_ARCTAN: "math.atan"}
+        if T in (L.AST_INTEGER,):
+            return self.lua_num(n.getInteger())
+        if T in (L.AST_REAL, L.AST_REAL_E):
+            return self.lua_num(n.getReal())
+        if T == L.AST_RATIONAL:
+            return self.lua_num(n.getNumerator() / n.getDenominator())
+        if T == L.AST_NAME_TIME:
+            return "t"
+        if T == L.AST_NAME_AVOGADRO:
+            return self.lua_num(6.02214179e23)
+        if T == L.AST_NAME:
+            return self.lua_name(n.getName(), depth)
+        if T == L.AST_CONSTANT_PI:
+            return "math.pi"
+        if T == L.AST_CONSTANT_E:
+            return "math.exp(1)"
+        if T == L.AST_CONSTANT_TRUE:
+            return "true"
+        if T == L.AST_CONSTANT_FALSE:
+            return "false"
+        if T == L.AST_PLUS:
+            return "(" + " + ".join(kids) + ")" if kids else "0"
+        if T == L.AST_MINUS:
+            return f"(-{kids[0]})" if len(kids) == 1 else f"({kids[0]} - {kids[1]})"
+        if T == L.AST_TIMES:
+            return "(" + " * ".join(kids) + ")" if kids else "1"
+        if T == L.AST_DIVIDE:
+            return f"({kids[0]} / {kids[1]})"
+        if T in (L.AST_POWER, L.AST_FUNCTION_POWER):
+            return f"({kids[0]} ^ {kids[1]})"
+        if T == L.AST_FUNCTION_ROOT:
+            return f"({kids[1]} ^ (1 / {kids[0]}))" if len(kids) == 2 else f"math.sqrt({kids[0]})"
+        if T == L.AST_FUNCTION_LOG:
+            return f"(math.log({kids[1]}) / math.log({kids[0]}))" if len(kids) == 2 else f"math.log({kids[0]}, 10)"
+        if T in fun1:
+            return f"{fun1[T]}({kids[0]})"
+        if T == L.AST_FUNCTION_SINH:
+            return f"((math.exp({kids[0]}) - math.exp(-{kids[0]})) / 2)"
+        if T == L.AST_FUNCTION_COSH:
+            return f"((math.exp({kids[0]}) + math.exp(-{kids[0]})) / 2)"
+        if T == L.AST_FUNCTION_TANH:
+            return f"(1 - 2 / (math.exp(2 * {kids[0]}) + 1))"
+        if T == L.AST_RELATIONAL_EQ and n.getNumChildren() == 2 and any(
+                n.getChild(i).getType() == L.AST_NAME_TIME for i in (0, 1)):
+            # time == x holds only at a call that lands on x (libRoadRunner likewise fires it only when one of
+            # its steps lands on x); the call times can carry a 1e-9 hair, so allow 1e-7 relative
+            other = kids[1] if n.getChild(0).getType() == L.AST_NAME_TIME else kids[0]
+            return f"(math.abs(t - {other}) <= 1e-7 * math.max(1, math.abs({other})))"
+        if T in bin_ops:
+            if len(kids) == 2:
+                return f"({kids[0]} {bin_ops[T]} {kids[1]})"
+            return "(" + " and ".join(f"({a} {bin_ops[T]} {b})" for a, b in zip(kids, kids[1:])) + ")"
+        if T == L.AST_LOGICAL_AND:
+            return "(" + " and ".join(kids) + ")" if kids else "true"
+        if T == L.AST_LOGICAL_OR:
+            return "(" + " or ".join(kids) + ")" if kids else "false"
+        if T == L.AST_LOGICAL_NOT:
+            return f"(not {kids[0]})"
+        if T == L.AST_LOGICAL_XOR:
+            return "(" + " ~= ".join(f"(not not {k})" for k in kids) + ")"
+        if T == L.AST_FUNCTION_PIECEWISE:
+            return "pw(" + ", ".join(kids) + ")"
+        if T == getattr(L, "AST_FUNCTION_MAX", -1):
+            return "math.max(" + ", ".join(kids) + ")"
+        if T == getattr(L, "AST_FUNCTION_MIN", -1):
+            return "math.min(" + ", ".join(kids) + ")"
+        raise Unsupported(f"'{libsbml.formulaToL3String(n)[:60]}' in an event")
+
+    def build_lua(self):
+        """Write EVENTS.LUA: every SBML event of the model, checked each time Kintecus calls the script
+        (icall = 1, every <spacing> time units, set by the pack builder in the -LUA switch)."""
+        self.lua_ix = {}
+        evs = []
+        for e in self.lua_events:
+            eid = e.getId() or f"event{len(evs) + 1}"
+            try:
+                if not e.isSetTrigger() or e.getTrigger().getMath() is None:
+                    raise Unsupported("event without trigger")
+                trig = self.lua_expr(e.getTrigger().getMath())
+                delay = self.lua_expr(e.getDelay().getMath()) if e.isSetDelay() and e.getDelay().getMath() else None
+                vals, sets = [], []
+                for a in e.getListOfEventAssignments():
+                    v = a.getVariable()
+                    if a.getMath() is None:
+                        continue
+                    if v in self.comp:
+                        raise Unsupported(f"event changes compartment '{v}'")
+                    if v in self.arule:
+                        raise Unsupported(f"event target '{v}' has an assignment rule")
+                    if v not in self.kname or not (v in self.spec or v in self.pseudo):
+                        raise Unsupported(f"event target '{v}' is not a Kintecus state")
+                    vals.append(self.lua_expr(a.getMath()))
+                    k = self.lua_ix.setdefault(self.kname[v], len(self.lua_ix) + 1)
+                    w = f"v[{len(vals)}]"
+                    if v in self.spec and self.spec[v].getHasOnlySubstanceUnits():
+                        w = f"{w} / {self.lua_num(self.vol(self.spec[v].getCompartment()))}"
+                    if self.offset.get(v):
+                        w = f"{w} + {self.lua_num(self.offset[v])}"
+                    sets.append((k, w, v))
+                trg = e.getTrigger()
+                evs.append(dict(id=eid, trig=trig, delay=delay, vals=vals, sets=sets,
+                                at_trigger=e.getUseValuesFromTriggerTime() if e.isSetUseValuesFromTriggerTime() else True,
+                                persistent=trg.getPersistent() if trg.isSetPersistent() else True))
+            except Unsupported as ex:
+                self.flag("blocker", f"event '{eid}' not converted to Lua ({ex})")
+        if not evs:
+            self.lua_events = []
+            if not self.lua_rates:
+                return
+        # S[LUA;n] rate constants, printed with the same species numbering (event species first, so a script
+        # without rates is unchanged)
+        pr = LuaPrinter(self, self.lua_ix)
+        rates = [(pr.doprint(u), c) for u, c in self.lua_rates]
+        if not evs:
+            return self.build_lua_rates(rates)
+        names = sorted(self.lua_ix, key=self.lua_ix.get)
+        # trigger values at t = 0 from the deck's initial values (Kintecus first calls the script at the first
+        # Lua time, so init(K) cannot see t = 0)
+        c0 = {r[0]: float(r[1]) for r in self.species_rows}
+        C = [None] + [c0.get(n, 0.0) for n in names]
+
+        def _pw(*a):
+            for k in range(0, len(a) - 1, 2):
+                if a[k + 1]:
+                    return a[k]
+            return a[-1] if len(a) % 2 == 1 else float("nan")
+        prev0 = []
+        for e in evs:
+            py = re.sub(r"C\[ix\[(\d+)\]\]", r"C[\1]", e["trig"].replace("~=", "!=").replace("^", "**")
+                        .replace("math.huge", "float('inf')"))
+            py = re.sub(r"math\.log\(([^()]*), 10\)", r"math.log10(\1)", py)
+            try:
+                prev0.append(bool(eval(py, {"math": math, "pw": _pw}, {"t": 0.0, "C": C})))
+            except Exception:
+                prev0.append(None)
+        L = ["--[[",
+             f" {LUA_FILE} : the SBML events of {self.m.getId() or 'this model'} for Kintecus",
+             " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)",
+             " --",
+             " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every",
+             " event trigger from the current concentrations; an event fires when its trigger turns from false",
+             " to true, so it fires at the first call after the SBML firing time (within one Lua spacing).",
+             " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait",
+             " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here.",
+             " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,",
+             " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an",
+             " accepted step with no event.",
+             "]]",
+             "local NAMES = { " + ", ".join(f'"{n}"' for n in names) + " }",
+             "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)",
+             "local prev = nil              -- trigger values at the previous call",
+             "local PREV0 = { " + ", ".join("nil" if v is None else str(v).lower() for v in prev0) +
+             " }   -- trigger values at t = 0 (from the initial values)",
+             "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }",
+             "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)",
+             "  local n, a = select('#', ...), { ... }",
+             "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end",
+             "  if n % 2 == 1 then return a[n] end",
+             "  return 0 / 0",
+             "end",
+             "local EV = {}"]
+        if rates:
+            L[L.index("]]")] = "\n".join(self.lua_rate_doc() + ["]]"])
+            L += self.lua_rate_defs(rates)
+        for i, e in enumerate(evs, 1):
+            L.append(f"-- event {i}: {e['id']}")
+            L.append(f"EV[{i}] = {{ at_trigger = {str(e['at_trigger']).lower()}, persistent = {str(e['persistent']).lower()} }}")
+            L.append(f"EV[{i}].trig = function(t, C) return {e['trig']} end")
+            if e["delay"]:
+                L.append(f"EV[{i}].delay = function(t, C) return {e['delay']} end")
+            L.append(f"EV[{i}].vals = function(t, C) return {{ " + ", ".join(e["vals"]) + " } end")
+            body = "; ".join(f"C[ix[{k}]] = {w}" for k, w, _ in e["sets"])
+            L.append(f"EV[{i}].apply = function(C, v) {body} end")
+        L += ["function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0",
+              "  for k, nm in ipairs(NAMES) do",
+              "    ix[k] = K.idx[nm]",
+              "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
+              "  end",
+              "  prev = {}                          -- t = 0 events are already in the initial values",
+              "  for i, e in ipairs(EV) do",
+              "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end",
+              "  end",
+              "end",
+              "function step(K, icall, irxn)",
+              ("  if icall == 2 then return rate(K, irxn) end   -- S[LUA;n] rate constant (K is not changed)" if rates else
+               "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"),
+              "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself",
+              "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
+              "    if prev == nil then init(K) end",
+              "    if icall == 5 then                  -- accepted step, no event: remember the trigger values",
+              *(["      rec(K)                            -- accepted state: kept for delay()"] if rates else []),
+              "      for i, e in ipairs(EV) do",
+              "        local now = e.trig(t, C)",
+              "        if not now and not e.persistent then",
+              "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end",
+              "        end",
+              "        prev[i] = now",
+              "      end",
+              "      return 0",
+              "    end",
+              "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)",
+              "      if e.trig(t, C) and not prev[i] then return 1 end",
+              "    end",
+              "    for _, q in ipairs(queue) do",
+              "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end",
+              "    end",
+              "    return 0",
+              "  end",
+              "  if icall ~= 1 then return 0 end",
+              "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50",
+              "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc",
+              "  if prev == nil then init(K) return 0 end",
+              "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing",
+              "  local changed = 0",
+              "  local k = 1                           -- delayed events now due",
+              "  while k <= #queue do",
+              "    local q = queue[k]",
+              "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then",
+              "      local e = EV[q.e]",
+              "      e.apply(C, q.v or e.vals(t, C)); changed = 1",
+              "      table.remove(queue, k)",
+              "    else",
+              "      k = k + 1",
+              "    end",
+              "  end",
+              "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time",
+              "    local fire = {}",
+              "    for i, e in ipairs(EV) do",
+              "      local now = e.trig(t, C)",
+              "      if now and not prev[i] then fire[#fire + 1] = i end",
+              "      if not now and not e.persistent then  -- a non-persistent event is cancelled",
+              "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end",
+              "      end",
+              "      prev[i] = now",
+              "    end",
+              "    if #fire == 0 then break end",
+              "    local todo = {}                     -- values of all events fired now, taken before any is applied",
+              "    for _, i in ipairs(fire) do",
+              "      local e = EV[i]",
+              "      local d = e.delay and e.delay(t, C) or 0",
+              "      if d > 0 then",
+              "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }",
+              "      else",
+              "        todo[#todo + 1] = { i, e.vals(t, C) }",
+              "      end",
+              "    end",
+              "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end",
+              "  end",
+              *(["  rec(K)                                -- state after any events: kept for delay()"] if rates else []),
+              "  return changed",
+              "end"]
+        L = "\n".join(L).split("\n")
+        # Kintecus-Excel O_ sheets: no line may start with '-' (Excel reads a formula) and none may be blank
+        L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
+        self.ofiles.append({"filename": LUA_FILE, "rows": [[x] for x in L]})
+        self.lua_names = names
+        self.flag("info", f"{len(evs)} event(s) written to the Lua script {LUA_FILE} (Kintecus switch "
+                          f"-LUA:{LUA_FILE}:<spacing>, Kintecus Lua build 2026-11-29c or later)")
+        if rates:
+            self.flag("info", f"{len(rates)} S[LUA;n] rate constant(s) also in {LUA_FILE}")
+
+    def lua_rate_doc(self):
+        return [" --",
+                " Rate constants: for each model line with S[LUA;n] Kintecus calls step(K, 2, n) at every derivative",
+                " evaluation and multiplies the returned value by the line's reactant concentrations. These are the",
+                " SBML rate laws too long for a Kintecus S[USER] expression (Kintecus build 2026-12-08b or later).",
+                " K.conc then holds the integrator's trial values: they are read, never changed."]
+
+    def lua_history(self):
+        """Lua: species numbers (setix), the solution history (rec) and delayed values (D)."""
+        return ["local ixok = false",
+                "local function setix(K)       -- species numbers from the names (first call)",
+                "  if ixok then return end",
+                "  for k, nm in ipairs(NAMES) do",
+                "    ix[k] = K.idx[nm]",
+                "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end",
+                "  end",
+                "  ixok = true",
+                "end",
+                "local HT, HC = {}, {}           -- solution history for delay(): times and copies of the concentrations",
+                "local function rec(K)           -- store the accepted state (a later time replaces any stored at or after it)",
+                "  setix(K)",
+                "  local n = #HT",
+                "  while n > 0 and HT[n] >= K.time do HT[n] = nil; HC[n] = nil; n = n - 1 end",
+                "  local c = {}",
+                "  for k = 1, #NAMES do c[ix[k]] = K.conc[ix[k]] end",
+                "  HT[n + 1] = K.time; HC[n + 1] = c",
+                "end",
+                "local function D(fn, s, t, C)   -- delay: fn (an expression of time and concentrations) at time s",
+                "  local n = #HT",
+                "  if n == 0 then return fn(t, C) end",
+                "  if s <= HT[1] then return fn(HT[1], HC[1]) end      -- before the start: the initial state",
+                "  if s >= HT[n] then                                  -- after the last stored point: towards the trial point",
+                "    if t <= HT[n] then return fn(HT[n], HC[n]) end",
+                "    local w = (s - HT[n]) / (t - HT[n])",
+                "    return (1 - w) * fn(HT[n], HC[n]) + w * fn(t, C)",
+                "  end",
+                "  local lo, hi = 1, n                                 -- HT[lo] <= s < HT[hi]",
+                "  while hi - lo > 1 do",
+                "    local mid = (lo + hi) // 2",
+                "    if HT[mid] <= s then lo = mid else hi = mid end",
+                "  end",
+                "  local a = math.max(1, math.min(lo - 1, n - 3))      -- cubic through 4 stored points around s",
+                "  local b = math.min(n, a + 3)",
+                "  local v = 0.0",
+                "  for i = a, b do",
+                "    local w = 1.0",
+                "    for j = a, b do if j ~= i then w = w * (s - HT[j]) / (HT[i] - HT[j]) end end",
+                "    v = v + w * fn(HT[i], HC[i])",
+                "  end",
+                "  return v",
+                "end"]
+
+    def lua_rate_defs(self, rates):
+        L = self.lua_history() + [
+             "local exp, log, sqrt, abs, floor = math.exp, math.log, math.sqrt, math.abs, math.floor",
+             "local sin, cos, tan, asin, acos, atn = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan",
+             "local function sinh(x) return (math.exp(x) - math.exp(-x)) / 2 end",
+             "local function cosh(x) return (math.exp(x) + math.exp(-x)) / 2 end",
+             "local function tanh(x) if x > 20 then return 1 end if x < -20 then return -1 end"
+             " local a, b = math.exp(x), math.exp(-x) return (a - b) / (a + b) end",
+             "local RATE = {}               -- RATE[n](t, C) = rate constant of the model line with S[LUA;n]"]
+        for n, (ex, c) in enumerate(rates, 1):
+            L.append(f"-- S[LUA;{n}]: {c}")
+            L.append(f"RATE[{n}] = function(t, C) return")
+            L += lua_wrap(ex)
+            L.append("end")
+        L += ["local function rate(K, n)     -- step(K, 2, n): the rate constant of S[LUA;n] at the trial values",
+              "  setix(K)",
+              "  if #HT == 0 then rec(K) end   -- the first call is at t = 0 with the initial values",
+              "  local f = RATE[n]",
+              "  if f == nil then error(string.format('no rate is defined in this script for S[LUA;%d]', n)) end",
+              "  return f(K.time, K.conc)",
+              "end"]
+        return L
+
+    def build_lua_rates(self, rates):
+        """RATES.LUA: a script with only S[LUA;n] rate constants (no Lua events). Run with -LUA:RATES.LUA:EV."""
+        names = sorted(self.lua_ix, key=self.lua_ix.get)
+        self.lua_file = LUA_RATE_FILE
+        L = ["--[[",
+             f" {LUA_RATE_FILE} : rate constants of the S[LUA;n] lines of {self.m.getId() or 'this model'} for Kintecus",
+             f" (written by sbml2kin_batch.py; run with -LUA:{LUA_RATE_FILE}:EV, Kintecus build 2026-12-08b or later)"]
+        L += self.lua_rate_doc()
+        L += [" The script has no events: step(K, 4, 0) answers 0 (no event due) and the other calls change nothing.",
+              "]]",
+              "local NAMES = { " + ", ".join(f'"{n}"' for n in names) + " }",
+              "local ix = {}                 -- ix[k] = number of species NAMES[k] (set at the first call)"]
+        L += self.lua_rate_defs(rates)
+        L += ["function init(K)",
+              "end",
+              "function step(K, icall, irxn)",
+              "  if icall == 2 then return rate(K, irxn) end",
+              "  if icall == 1 or icall == 5 then rec(K) end   -- accepted state: kept for delay()",
+              "  return 0",
+              "end"]
+        L = "\n".join(L).split("\n")
+        L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
+        self.ofiles.append({"filename": LUA_RATE_FILE, "rows": [[x] for x in L]})
+        self.lua_names = names
+        self.flag("info", f"{len(rates)} S[LUA;n] rate constant(s) written to the Lua script {LUA_RATE_FILE} "
+                          f"(Kintecus switch -LUA:{LUA_RATE_FILE}:EV, Kintecus build 2026-12-08b or later)")
+
     # driver ----------------------------------------------------------------------
     def build(self, t_end):
         self.t_end = float(t_end)
@@ -1543,14 +2568,15 @@ class Converter:
                 if self.is_dyn(sid) and abs(prod.get(sid, 0) - reac.get(sid, 0)) > 0:
                     self.reacting_ids.add(sid)
         self.reacting_ids |= {v for v in self.rrule if v in self.spec}
+        self.reacting_any = {sr.getSpecies() for r in self.m.getListOfReactions()
+                             for sr in list(r.getListOfReactants()) + list(r.getListOfProducts())}
         self.varying = set(self.reacting_ids) | {t for t in self.changed_by_event if t in self.spec}
         for r in self.m.getListOfReactions():
-            try:
-                self.convert_reaction(r)
-            except Unsupported as ex:
-                self.flag("blocker", f"reaction '{r.getId()}' not converted ({ex})")
+            self._retry_unmerged(lambda: self.convert_reaction(r), f"reaction '{r.getId()}'")
         self.convert_rate_rules()
-        if any("cTIME_" in rx for _, rx, _ in self.lines):
+        if NATIVE_TIME:
+            self._native_time()
+        elif any("cTIME_" in rx for _, rx, _ in self.lines):
             self.lines.append(("1", f"{SOURCE}==>TIME_", "SBML time as a pseudo-species (d TIME_/dt = 1)"))
         self.reacting = set(self.reacting_ids)
         col7 = self.build_events(t_end)
@@ -1569,6 +2595,11 @@ class Converter:
                 pin = col7[sid]
             elif sid not in self.rrule and (s.getBoundaryCondition() or s.getConstant() or sid not in self.reacting):
                 pin = num(c0)
+            if sid in self.lua_targets and pin != "No":
+                if s.getBoundaryCondition() and sid in self.reacting_any:
+                    self.flag("blocker", f"event target '{sid}' is a boundary species in reactions (Kintecus would "
+                                         f"consume it once unpinned)")
+                pin = "No"
             if sid in self.offset:
                 sh = self.offset[sid]
                 rows.append((self.kname[sid], float(c0) + sh, "N", pin, f"{s.getName() or sid} + {num(sh)} (shifted state)",
@@ -1577,14 +2608,16 @@ class Converter:
             rows.append((self.kname[sid], c0, "Y", pin, s.getName() or sid, sid))
         for pid, name in self.pseudo.items():
             v0 = self.init.get(pid, self.par[pid].getValue())
-            pin = col7.get(pid, "No" if pid in self.rrule else num(v0))
+            pin = col7.get(pid, "No" if pid in self.rrule or pid in self.lua_targets else num(v0))
             if pid in self.offset:
                 sh = self.offset[pid]
                 rows.append((name, float(v0) + sh, "N", pin, f"parameter {pid} + {num(sh)} (shifted state)",
                              f"__shifted__{pid}"))
                 continue
             rows.append((name, v0, "Y" if pid in self.rrule else "N", pin, f"parameter {pid}", pid))
-        if self.time_used and any("TIME_" in rx for _, rx, _ in self.lines):
+        if NATIVE_TIME:
+            self._native_time()
+        elif self.time_used and any("TIME_" in rx for _, rx, _ in self.lines):
             rows.append(("TIME_", 0.0, "N", "No", "time", "__time__"))
         for nm, side_ in ((SOURCE, 0), (SINK, 1)):
             pat = re.compile(r"(^|\+)" + nm + r"(\+|$)", re.I)
@@ -1618,6 +2651,15 @@ class Converter:
             rows.append((nm, 0.0 if up else 1.0, "N", fn, f"time switch at {num(t0)} ({'off->on' if up else 'on->off'})",
                          "__switch__"))
             self.switch_times = getattr(self, "switch_times", []) + [t0]
+        for (v0, sched), nm in self.tswitches.items():
+            fn = f"{nm}.TXT"
+            self.ofiles.append({"filename": fn, "rows": self.pair_rows(list(sched))})
+            rows.append((nm, v0, "N", fn + "-SET", f"time condition: {len(sched)} change(s), first at {num(sched[0][0])}",
+                         "__switch__"))
+            self.switch_times = getattr(self, "switch_times", []) + [t_ for t_, _ in sched]
+        if self.tswitches:
+            self.flag("info", f"{len(self.tswitches)} condition(s) on time alone written as switch species with "
+                              f"time/value pairs ({sum(len(s_) for (_, s_) in self.tswitches)} changes)")
         if len(self.ofiles) > 10:
             self.flag("partial", f"{len(self.ofiles)} profile files exceed the GUI's 10 O_ file limit")
         npair = sum(1 for o in self.ofiles if self.is_pair_file(o))
@@ -1632,6 +2674,8 @@ class Converter:
                          f"OUTC[{self.kname[sid]};-{num(sh)}*{SOURCE}]"))   # factor first: '-source*2' (one-character
                                                                                # factor last) gives Kintecus soft error u82n
         self.species_rows = rows
+        if self.lua_events or self.lua_rates:
+            self.build_lua()
         if not self.lines:
             self.flag("blocker", "no reactions or rate rules could be converted")
         return self
@@ -1742,12 +2786,28 @@ def kintpack(model, species, parm, ofiles, switches, description, created):
     }
 
 
+def lua_rebuild(conv, path, init, t_end, offsets, alias):
+    """LUA_RATES: lines that fit no S[USER] (too long, too many variables) -> rebuild with the same names, writing
+    those lines as S[LUA;n] with the rate constants in the Lua script."""
+    if not LUA_RATES or not (conv.overlong or conv.toomany):
+        return conv
+    c3 = Converter(path, init, alias, offsets=offsets)
+    c3.lua_rates_on = True
+    return c3.build(t_end)
+
+
 def convert(path, init, t_end, offsets=None):
     """Build the deck; if some USER expressions are too long for Kintecus, rebuild once with short aliases
     (Q1, Q2, ...) for the species/parameters named in those expressions and keep the better build."""
     conv = Converter(path, init, offsets=offsets).build(t_end)
+    if TIME_RULES and any(t == "no reactions or rate rules could be converted" for _, t in conv.flags):
+        c2 = Converter(path, init, offsets=offsets)
+        c2.time_rules_on = True
+        c2.build(t_end)
+        if c2.lines:
+            conv = c2
     if not conv.long_lines and not conv.overlong:
-        return conv
+        return lua_rebuild(conv, path, init, t_end, offsets, None)
     inv = {("c" + n).upper(): sid for sid, n in conv.kname.items()}
     need = []
     for vars_ in [v for _, _, v in conv.long_lines] + [v for _, v in conv.overlong]:
@@ -1756,7 +2816,7 @@ def convert(path, init, t_end, offsets=None):
             if sid and len(conv.kname[sid]) > 3 and sid not in need:
                 need.append(sid)
     if not need:
-        return conv
+        return lua_rebuild(conv, path, init, t_end, offsets, None)
     taken = {n.upper() for n in conv.kname.values()}
     alias, i = {}, 1
     for sid in need:
@@ -1766,8 +2826,9 @@ def convert(path, init, t_end, offsets=None):
     conv2 = Converter(path, init, alias, offsets=offsets).build(t_end)
     # fewer refused lines first (each is a reaction not converted), then less USER text over USER_SAFE
     excess = lambda c: (len(c.overlong), sum(max(0, n - USER_SAFE) for _, n, _ in c.long_lines))
-    if excess(conv2) < excess(conv):
-        conv2.flag("info", f"{len(alias)} species/parameters given short names (Q1...) so USER expressions fit "
-                           f"Kintecus's expression length limit; original ids are in the SPECIES comments column")
-        return conv2
-    return conv
+    best, best_alias = (conv2, alias) if excess(conv2) < excess(conv) else (conv, None)
+    best = lua_rebuild(best, path, init, t_end, offsets, best_alias)
+    if best_alias:
+        best.flag("info", f"{len(alias)} species/parameters given short names (Q1...) so USER expressions fit "
+                          f"Kintecus's expression length limit; original ids are in the SPECIES comments column")
+    return best

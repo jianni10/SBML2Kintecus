@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Greene2019 - Differentiate Spontaneous and Induced Evolution to Drug Resistance During Cancer Treatment  (source file Greene2019 - Differentiate Spontaneous and Induced Evolution to Drug Resistance During Cancer Treatment.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Transition_to_resistance term 1/2	
+1e-6	0	0	Sensitive_tumor_S==>Resistant_tumor_R	
+#			Transition_to_resistance term 2/2	
+1	0	0	Sensitive_tumor_S+S[USER;cp_u:(0.01*cp_u)]==>Resistant_tumor_R	
+#			growth_of_sensitive_tumor term 1/3	
+1	0	0	Sensitive_tumor_S==>2Sensitive_tumor_S	
+#			growth_of_sensitive_tumor term 2/3	
+1	0	0	Sensitive_tumor_S+Sensitive_tumor_S==>Sensitive_tumor_S	
+#			growth_of_sensitive_tumor term 3/3	
+1	0	0	Sensitive_tumor_S+Resistant_tumor_R==>Resistant_tumor_R	
+#			growth_of_resistant_tumor term 1/3	
+0.2	0	0	Resistant_tumor_R==>2Resistant_tumor_R	
+#			growth_of_resistant_tumor term 2/3	
+0.2	0	0	Resistant_tumor_R+Resistant_tumor_R==>Resistant_tumor_R	
+#			growth_of_resistant_tumor term 3/3	
+0.2	0	0	Resistant_tumor_R+Sensitive_tumor_S==>Sensitive_tumor_S	
+#			drug_induced_death	
+1	0	0	Sensitive_tumor_S+S[USER;cp_u:(1*cp_u)]==>sink	
+END				

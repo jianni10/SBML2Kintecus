@@ -1,0 +1,77 @@
+#			Model Description SpreadSheet	
+#			Wang2008 - Mimicking the inhibitory effect of riluzole on membrane conductance in skeletal fibres  (BIOMD0000000693, curated BioModels; source file BIOMD0000000693_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dVm/dt term 1	
+1	0	0	source+S[USER;cSW1,cSW2:(222.22222222222223*cSW1*cSW2-20)]==>Vm	
+#			rate rule dVm/dt term 2	
+7.407407407407408	0	0	Vt==>Vm+Vt	
+#			rate rule dVm/dt term 3 (consumes Vm)	
+1	0	0	source+S[USER;cn:((-1*3266.666666666667*cn^4))]==>Vm	
+#			rate rule dVm/dt term 4	
+7.674074074074075	0	0	Vm==>sink	
+#			rate rule dVm/dt term 5	
+1	0	0	h+S[USER;cm1:(5000.000000000001*cm1^3)]==>Vm+h	
+#			rate rule dVm/dt term 6	
+1	0	0	Vm+S[USER;cn:(46.66666666666667*cn^4)]==>sink	
+#			rate rule dVm/dt term 7	
+1	0	0	Vm+S[USER;cVm,cd:(5.555555555555556*cd^2/(exp(0.117*cVm)-1))]==>2Vm	
+#			rate rule dVm/dt term 8	
+1	0	0	Vm+h+S[USER;cm1:(100.00000000000001*cm1^3)]==>h	
+#			rate rule dVm/dt term 9 (consumes Vm)	
+1	0	0	source+S[USER;cc,co:((-1*3888.888888888889*cc^5*co/(cc^5+0.00018895679999999997)))]==>Vm	
+#			rate rule dVm/dt term 10	
+1	0	0	Vm+o+S[USER;cc:(55.55555555555556*cc^5/(cc^5+0.00018895679999999997))]==>o	
+#			rate rule dm/dt term 1	
+1	0	0	source+S[USER;cVm:(8.735999999999999/(1-exp(-0.1*cVm-4.2)))]==>m1	
+#			rate rule dm/dt term 2	
+1	0	0	Vm+S[USER;cVm:(0.208/(1-exp(-0.1*cVm-4.2)))]==>m1+Vm	
+#			rate rule dm/dt term 3	
+1	0	0	m1+S[USER;cVm:(2.081*exp(-0.05555555555555555*cVm-2.3333333333333335))]==>sink	
+#			rate rule dm/dt term 4	
+1	0	0	m1+S[USER;cVm:(8.735999999999999/(1-exp(-0.1*cVm-4.2)))]==>sink	
+#			rate rule dm/dt term 5	
+1	0	0	m1+Vm+S[USER;cVm:(0.208/(1-exp(-0.1*cVm-4.2)))]==>Vm	
+#			rate rule dh/dt term 1	
+1	0	0	source+S[USER;cVm:(0.0156*exp(-0.1*cVm-4.1))]==>h	
+#			rate rule dh/dt term 2	
+1	0	0	h+S[USER;cVm:(0.0156*exp(-0.1*cVm-4.1))]==>sink	
+#			rate rule dh/dt term 3	
+1	0	0	h+S[USER;cVm:(3.382/(exp(-0.13157894736842105*cVm-5.394736842105264)+1))]==>sink	
+#			rate rule dn/dt term 1	
+1	0	0	source+S[USER;cVm:(0.916/(1-exp(-0.14285714285714285*cVm-5.714285714285714)))]==>n	
+#			rate rule dn/dt term 2	
+1	0	0	Vm+S[USER;cVm:(0.0229/(1-exp(-0.14285714285714285*cVm-5.714285714285714)))]==>n+Vm	
+#			rate rule dn/dt term 3	
+1	0	0	n+S[USER;cVm:(0.09616*exp(-0.025*cVm-1))]==>sink	
+#			rate rule dn/dt term 4	
+1	0	0	n+S[USER;cVm:(0.916/(1-exp(-0.14285714285714285*cVm-5.714285714285714)))]==>sink	
+#			rate rule dn/dt term 5	
+1	0	0	n+Vm+S[USER;cVm:(0.0229/(1-exp(-0.14285714285714285*cVm-5.714285714285714)))]==>Vm	
+#			rate rule dVt/dt term 1	
+1.6666666666666667	0	0	Vm==>Vt+Vm	
+#			rate rule dVt/dt term 2	
+1.6666666666666667	0	0	Vt==>sink	
+#			rate rule dd/dt term 1	
+1	0	0	source+S[USER;cVm:(0.0125/(cosh(0.031*cVm+1.1501000000000001)*exp(-0.08849557522123894*cVm-2.1769911504424777)+1*cosh(0.031*cVm+1.1501000000000001)))]==>d	
+#			rate rule dd/dt term 2	
+1	0	0	d+S[USER;cVm:(0.0125/cosh(0.031*cVm+1.1501000000000001))]==>sink	
+#			rate rule do/dt term 1	
+1	0	0	source+S[USER;cVm,cc:(0.13440000000000002/(43.63636363636364*cc/(1*exp((-1*0.07487695454577344*cVm))+0.18*exp((-1*0.07487695454577344*cVm))*exp((-1*0.06289664181844969*cVm))/cc)+7.8545454545454545*cc*exp((-1*0.06289664181844969*cVm))/(1*cc*exp((-1*0.07487695454577344*cVm))+0.18*exp((-1*0.07487695454577344*cVm))*exp((-1*0.06289664181844969*cVm)))+4.581818181818182*cc*exp((-1*0.06289664181844969*cVm))/(90.90909090909092*(cc*cc)+1*cc*exp((-1*0.07487695454577344*cVm)))+25.454545454545457*cc/(90.90909090909092*cc+1*exp((-1*0.07487695454577344*cVm)))+0.0504*exp((-1*0.06289664181844969*cVm))/(90.90909090909092*(cc*cc)/exp((-1*0.07487695454577344*cVm))+1*cc)+0.28/(90.90909090909092*cc/exp((-1*0.07487695454577344*cVm))+1)+0.08639999999999999*exp((-1*0.06289664181844969*cVm))/(1*cc+0.18*exp((-1*0.06289664181844969*cVm)))+0.48/(1+0.18*exp((-1*0.06289664181844969*cVm))/cc)))]==>o	
+#			rate rule do/dt term 2	
+1	0	0	source+S[USER;cVm,cc:(0.2304/(0.009072*exp((-1*0.06289664181844969*cVm))^2/(90.90909090909092*cc^3/exp((-1*0.07487695454577344*cVm))+1*cc^2)+0.1008*exp((-1*0.06289664181844969*cVm))/(90.90909090909092*cc^2/exp((-1*0.07487695454577344*cVm))+1*cc)+0.28/(90.90909090909092*cc/exp((-1*0.07487695454577344*cVm))+1)+0.015551999999999998*exp((-1*0.06289664181844969*cVm))^2/(1*cc^2+0.18*cc*exp((-1*0.06289664181844969*cVm)))+0.17279999999999998*exp((-1*0.06289664181844969*cVm))/(1*cc+0.18*exp((-1*0.06289664181844969*cVm)))+0.48/(1+0.18*exp((-1*0.06289664181844969*cVm))/cc)))]==>o	
+#			rate rule do/dt term 3	
+1	0	0	o+S[USER;cVm,cc:(0.48/(1+0.18*exp((-1*0.06289664181844969*cVm))/cc))]==>sink	
+#			rate rule do/dt term 4	
+1	0	0	o+S[USER;cVm,cc:(0.28/(90.90909090909092*cc/exp((-1*0.07487695454577344*cVm))+1))]==>sink	
+#			rate rule dc/dt term 1	
+5e-6	0	0	cer==>c+cer	
+#			rate rule dc/dt term 2	
+0.006005000000000001	0	0	c==>sink	
+#			rate rule dc/dt term 3	
+1	0	0	Vm+S[USER;cVm,cd:(2.2500000000000003e-9*cd^2/(exp(0.117*cVm)-1))]==>c+Vm	
+#			rate rule dcer/dt term 1	
+0.020025	0	0	c==>cer+c	
+#			rate rule dcer/dt term 2	
+2.5e-5	0	0	cer==>sink	
+END				

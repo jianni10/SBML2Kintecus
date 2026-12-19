@@ -25,27 +25,20 @@ FIXED in the build compiled 2026-10-26 15:30
    species names to 26 characters, so 5,228 species in 422 packs got their SBML names back.
    Packs built this way need the 2026-10-26 15:30 build or later.
 
+FIXED by 2026-10-30 (retested 2026-11-24 on the 11-23e build)
+2. LONG USER EXPRESSIONS WERE MIS-READ - FATAL #999 or a silently WRONG value (builds before 2026-10-30: e.g.
+   16 copies of 0.001*cB^(cB+0.5) lost two terms; one '^' failed from ~252 characters). Retest on the 11-23e build,
+   deck A=1 free, B=0.5 pinned, 1 s, 1 0 0 A+S[USER;cA,cB:(EXPR)]==>Z: all 25 cases exact - 10 to 60 copies of
+   0.001*cB^(cB+0.5) (179-1,079 characters), one '^' padded to 248-2,000 characters, the '^'-free 580-589 character
+   cases, and 85 terms with two '^' each (1,954 characters). The longest USER lines of BIOMD0000000051 (417-1,858
+   characters, with TIME) match the exact integral to 2e-6 (integrator tolerance). A reaction field over 2,153 characters gives FATAL #14.
+   The converter's 840-character note in older pack descriptions was a leftover and has been removed.
+
 STILL PRESENT
-2. LONG USER EXPRESSIONS ARE MIS-READ - FATAL #999 or a silently WRONG value. This is the cause of every
-   FATAL #999 seen in the collection (35 packs) and of many stalls. Deck: A=1 free, B=0.5 pinned; 1 s;
-       1  0  0  A+S[USER;cA,cB:(EXPR)]==>Z
-   (a) EXPR = 16 copies of 0.001*cB^(cB+0.5) joined by '+' (287 characters). Correct rate 0.008 -> A(1)=0.992032.
-       Kintecus gives A(1)=0.993024 = exp(-0.007): two terms are dropped, no message. 18, 20, 24, 30, 36 copies
-       likewise lose exactly two terms. 14 copies (251 characters) -> FATAL #999. 10 copies (179) correct.
-   (b) Any '^' in the expression: correct up to 248 characters, FATAL #999 or wrong from ~252 on
-       (0.001*cB^2 followed by +0.0001 terms padded to length L: L=248 right, 252 FATAL, 256-268 wrong).
-       With more '^' the limit drops a little (8 powers: 244 already fails).
-   (c) Without '^' long expressions work (constant/variable terms right at 740 characters), but some
-       lengths still give FATAL #999 depending only on where the characters fall: the same 573-character
-       expression with 0..9 extra trailing zeros on one constant (same value) -> OK OK 999 999 OK OK 999 OK OK OK.
-       The case reported earlier (BIOMD0000000013: a 400-character expression evaluating to 0; changing
-       0.00064 -> 0.0006 fixed it) is the same issue.
-   It looks like a fixed ~255-character work buffer in the expression handling ('^' path), plus an
-   off-by-one/boundary effect elsewhere. Converter workaround: see README (shorter text, '^'-free powers,
-   short names, per-line evaluation check and re-padding); a longer buffer in Kintecus would remove it.
 3. At most 3 reactant entries per reaction line: A+B+C+D==>E (plain or with S[USER...]) gives FATAL #39
    "exceeded the number of reactants". (Not line length - an earlier note blaming long lines was wrong.)
    9 packs hit this; the converter now keeps lines to 3 reactants.
+   Enhancers do not count: A+B+C+S[USER;...]==>Z runs (checked on the 11-23e build); A+B+C+D+S[USER] gives the error.
 6. A species referenced only inside a USER expression (in no reaction line) stalls the run or gives
    FATAL #999 unless it is pinned with SPECIES column 7.
 7. A USER rate with a time discontinuity (step built from abs()) stalls the integrator at the step;
@@ -130,6 +123,153 @@ INTERFACE NOTES
     spacing-format profiles keep the grid. Values are correct; row times move. The references in this
     release are written at the times Kintecus prints (if the grid changes, kintcheck interpolates between
     rows, which is inexact across a dose). Repro: repros/TIMEPAIRS_OUTPUT_GRID (pairs/ and spacing/).
+24. (2026-11-07) -INT:1 never applies Time/value-pair changes in one deck: BIOMD0000000554 (3 switch files at
+    t=200, 500, 723). Under -INT:1 the switch species keep their initial values all run and the output jumps
+    197.5 -> 212.077 (no row at the pair time); -INT:5 applies them and matches the SBML (0.027%). Small decks
+    with the same pair files switch correctly. Repro: repros/PAIR_SKIP_INT1_BIOMD0000000554 (README.txt).
+26. (2026-11-12) -INT:1 stops writing output rows when many Time/value pairs are used: BIOMD0000000450 (6 pair
+    files, 84-85 pairs each) has rows to t=83 and then only the final row at 1001; -INT:5 writes every row. Same
+    on the 11-05 and 11-12 builds. Repro: repros/OUTPUT_STOPS_MANY_PAIRS_BIOMD0000000450.
+27. FIXED in the 2026-11-23e build (md5 88f7fe5e...): TIME in USER functions (new in the 11-12 build) read 0 when
+    listed in the USER variables and -1 when not listed (11-12), then the last output time (11-23). It is now the
+    integrator's current time inside every step on -INT:1, 2, 4 and 5 (TIME02 set in DASPK RESEXT, DVODE F, stifbs/
+    simpr, rkqs/drkck and the driver). Repro repros/TIME_IN_USER_20261112 at t=10: X=50, A=0.832013, Z=6.81989,
+    exact on all four. The 95 packs that use time now read TIME (converter default KIN_NATIVE_TIME=1; 0 writes the
+    TIME_ pseudo-species for older builds): 80 of the 82 that passed with TIME_ pass with TIME, same errors; 0412
+    and 0506 match to 0.0004% but are too slow here (as with TIME_); none of the 13 failing ones passes.
+28. (2026-11-23) -INT:5 is slow on the TIME repro (17 s against 1 s on -INT:1/2/4): DASPK writes about 10,000
+    "DASPK-- TOUT TOO CLOSE TO T" warnings. Same on the 11-12 build, so not caused by TIME02.
+29. FIXED in the Lua build of 2026-11-29c (md5 dbd1f663...): -LUA:script:<spacing> calls the script every <spacing>
+    time units and writes an output row at each call. Enzyme example, spacings 1, 0.5, 0.25, 0.125, 0.2, 0.3, 0.1,
+    0.03, 0.001 and 7 (on -INT:1 and -INT:5, with and without -obeymaxint): all run to 1800 and agree with an
+    independent solution (scipy Radau, S added at the first multiple of the spacing at or after 699 and 1100) to
+    0.00042% of peak; a spacing that is not a whole multiple of the output interval (2.5 with 1 s output) is
+    rejected at setup. The 2026-11-29 build (md5 2b1e2821...) stopped early for spacings that are not exact in
+    binary ("Lua time ... was not handled"): the step limit landed a rounding error short of the output time.
+    Before (2026-11-28 build, not implemented then, J. Ianni): the enzyme example gives 13 rows (0, 245, 297, 378, 522, ..., 1800) and the script is never called
+    at 699/1100; with -LUA:enzyme_pert.lua:lua_times.txt it is exact (2e-16 against the workbook's CONC sheet).
+30. (2026-11-28) With a Lua time list, Kintecus sometimes stops stopping at the listed times and ignores
+    -obeymaxint: BIOMD0000000493's deck with a do-nothing script writes 0, 0.3, 0.6, 0.9, 1.2, 1017.29, 3000 with
+    times 0.3000000003, 0.6000000006, ... (multiples of the written interval 3.000000003/10), but all 10,002 rows
+    with times 0.3, 0.6, ...; BIOMD0000000620 the other way round (clean times skip after t=0.021, interval-based
+    times work). BIOMD0000000256 drifts off the listed times (rows 0.316 apart instead of 0.3) either way.
+    Without -LUA all of them are fine. Not seen on the 2026-11-29c build: the packs now use a call spacing (29),
+    and 0256, 0493 and 0620 pass with it; BIOMD0000000148's time list also passes on that build.
+31. FIXED on the 2026-11-29c build: a Lua time list that starts with 0 gives the normal 1801 rows on the enzyme
+    example. (2026-11-28 build: Kintecus wrote the t = 0 row without end, 1.5 million rows in 60 s.)
+32. (2026-11-28) -INT:4 and -INT:5 stall with a dense Lua time list at fixed simulated times (-INT:5: "DASPK--
+    TOUT (=R1) TOO CLOSE TO T (=R2)" with R1 = R2, 305,534 times in 2 minutes on a 3-line deck; -INT:4: step size
+    1e-15 at the same times), also when no Lua time is near an output time. All 35 event packs stall on both;
+    -INT:1 and -INT:2 run them. On the 2026-11-29c build with a call spacing, -INT:5 no longer stalls: 34 of the 36
+    event packs finish (0056 stops on NaN, 0087 is too slow), and the 28 that pass use -INT:5 (see 35 for -INT:4).
+33. (2026-11-28) At most 10,000 Lua times. Events fire at the first call after the SBML firing time, so the
+    call spacing sets the accuracy of state-triggered events: with 10 calls per output interval BIOMD0000000127,
+    0129, 0132, 0195 and 0612 stay 4-71% off; integrated by libRoadRunner with the same scripts and 10 times as
+    many calls they are 0.4-0.8% off (0127 0.68%, 0129 0.81%, 0132 0.35%, 0195 0.79%, 0612 0.44%). A higher limit
+    or a working spacing (29) would add these. Resolved with the spacing of the 2026-11-29c build (no limit): all
+    five pass (0132, 0612 with 20 calls per output interval; 0127, 0129, 0195 with 50), and so do 0256 (20) and
+    0727 and 1044 (200 calls per output interval; 0727 takes 67 minutes here).
+34. (2026-11-28, not a bug) A pinned species (number in the Constant File column) is reset after one interval
+    when Lua changes it, and init(K) first runs at the first listed time, not at t = 0. The converter writes
+    event targets unpinned and puts the t = 0 trigger values into the script.
+35. (2026-11-30, Lua build 2026-11-29c and earlier Lua builds) -INT:4 ignores every change a Lua script makes: on the
+    enzyme example S never jumps at 699 or 1100 (spacing 0.1, 0.5, 1 or the time list), so the run is the
+    unperturbed one, 140% off; -INT:1, -INT:2 and -INT:5 apply the changes. Probably the -INT:4 (Fortran CVODE)
+    path does not copy CONC into Y / reinitialize after a Lua change. The event packs do not use -INT:4.
+36. (2026-11-30, Lua build 2026-11-29c) After a FATAL error Kintecus still exits with code 0, so a batch file
+    cannot tell a run that stopped from one that finished; Lua timing and setup errors also print FATAL #899's
+    text "An unknown flag/setting was passed on the Kintecus command line".
+37. (2026-11-30, minor) With a call spacing that is not exact in binary (0.3, 0.1, 0.03) the last row (t_end) is
+    written twice.
+38. NEW in the Lua event-location build of 2026-12-03 (md5 6aee4d3e...): -LUA:script:EV. After each accepted step
+    Kintecus asks the script whether an event is due (step(K, 4, 0)); if so it retakes the step in halves from the
+    saved state until the firing time is known to 1e-10 and calls step(K, 1, 0) there; step(K, 5, 0) marks an
+    accepted step with no event; steps are at most 1/10 of the output interval. All 36 Lua event packs run on
+    -INT:5; 31 pass (0087, 0131 and 0142 for the first time: 0.094%, 0.49%, 0.63%; with a fixed spacing they were
+    3.6% too slow, 96%, 120%), and the others are more accurate than with a fixed spacing (0727 2.8% -> 0.048%,
+    and 9 minutes instead of 67). 0142's 0.63% is the integrator's own drift between spikes (each spike about
+    3e-4 early), not the event timing.
+39. NEW in the build of 2026-12-08b (md5 e93dddff...): S[LUA;n] rate constants. For every model line with S[LUA;n]
+    Kintecus calls step(K, 2, n) at each derivative evaluation (K holds the integrator's trial values) and
+    multiplies the returned value by the line's reactant concentrations. Test model (Michaelis-Menten S[LUA;1],
+    k(t) = 1e-3 exp(-t/500) S[LUA;2], one ordinary line) matches SciPy (Radau, rtol 1e-12) to 8.7e-05% of peak on
+    -INT:1, -INT:2, -INT:4 and -INT:5; an id the script does not define stops the run at t = 0 with the script's
+    error message (exit code still 0, issue 36). 10 BioModels packs use it (README); 0457, 0577 and 0628 pass.
+    The 650-790-species metabolic models (0469-0473, 0496, 0497) project 1.6-3.5 h on -INT:1 here and stall at
+    t = 0 on -INT:5, as they did before Lua.
+40. (2026-12-08b) A reaction line with 11 or more product entries stops the run: as a plain line with FATAL #87
+    ("rate constant set to zero", which is misleading) and as an S[LUA] line with FATAL #40 (too many products).
+    10 products work. The converter puts longer product lists on extra lines with the same rate and the
+    reactants on both sides. Repro: A==>P1+...+P11 at k = 0.1.
+41. (manual pages 63-65 vs the program, 2026-12-09) -INT:5 setting 20 is listed as 'maximum number of iterations'
+    but the program takes that count from setting 22; 20 goes to an unused DASPK option. -INT:4 setting 10 is
+    listed with default 200000; the program's default is 2e9. The -INT parser accepts any setting number without
+    a range check (e.g. -INT:5:999:1). DASPK's absolute tolerance has a floor of 1e-8 (concentration units) unless
+    setting 59 is given, so species below ~1e-6 are integrated with little accuracy control by default;
+    -INT:5:59:1e-15:60:1e-9 let 0627 run past t = 0 (it then overflows later). -INT:5:12:1 selects DASPK's Krylov
+    (GMRES) solver and works without a preconditioner.
+42. (2026-12-09) DVODE (-INT:4) is much faster than -INT:1/-INT:5 on the large metabolic models: 0469-0473, 0496,
+    0497 (650-790 species, S[LUA] rates) finish in 30-80 s where -INT:1 projected 1.5-3.5 h and -INT:5 stalls at
+    t = 0. Its accuracy follows the Accuracy field (0496: 5.06% at 1e-8, 2.66% at 1e-10, 0.88% at 1e-12).
+43. NEW (2026-12-11, build 2026-12-08b) A slow change of a catalyst is lost next to a fast catalytic line.
+    D==>sink (k 1.92527e-5, D = 1.25e-10), X+D==>Y+D (k 1e10), source==>X (k 100), X = 120000: D stays at
+    1.250000E-10 for the whole run (exact: 1.2074e-10 at 1800 s). The catalytic line adds -r and +r (r ~ 100 M/s) to
+    D's rate of change; the 2.4e-15 M/s decay, added before them, is lost to rounding. With the decay line LAST, or
+    with D taken off both sides (X+S[USER;cD:(1e10*cD)]==>Y), D decays correctly. -INT:1 and -INT:5 alike.
+    Suggested fix: no rate-of-change term for a species that is on both sides of a line with the same coefficient
+    (net stoichiometry). Repro: repros/CATALYST_CANCEL_0666. Converter workaround: variant +catfold (0666 now passes).
+44. NEW (2026-12-11, build 2026-12-08b) A value of exactly 0 is raised to 1E-55 after the first step, and an
+    autocatalytic line multiplies it. A+E==>2E (k 1000, A = 1, E = 0) and B==>C (k 1, B = 1): E must stay 0, but with
+    -INT:5 E = 1.5E-26 at 0.16 s and 1.0 at 0.33 s (A used up). -y0 does not change it. The same 0.100000E-54 shows
+    wherever a value should be 0. Suggested fix: keep exact zeros at 0 (apply the lower bound only to values that
+    are not 0). Repro: repros/ZERO_FLOOR_SEEDS_0611. Converter workaround: variant +zeropin (0611, 0608, 0235 pass;
+    0608 also runs in 13 s instead of stalling after 89 min).
+    PARTLY FIXED (builds of 2026-12-13d and 2026-12-14c): new switch -cfloor:VALUE:MODE sets the lower bound that is
+    applied when integrator values are copied to the concentrations: MODE 0 = the old behavior (|c| < VALUE -> VALUE),
+    1 = set to 0, 2 = raise to VALUE but keep an exact 0 at 0. Default 1e-55, mode 2. The switch works in any position
+    on the command line (an earlier build reset it when another switch followed). Results (repro, Accuracy 1e-8):
+    -INT:1 keeps E at <= 2.0e-43 with the default; mode 1 with VALUE 1e-40 or higher keeps it at exactly 0. The E that
+    remains comes from integrator noise of about 2e-80 (it scales with -y, not with VALUE), which mode 2 lifts to
+    VALUE. -INT:5 still takes off with the default (E = 1); -cfloor:1e-100:1 holds it at <= 4.8e-42. Mode 1 (set to 0)
+    as the default broke 0424, 0565, 0578 and 0994 on -INT:1 (stalls), so mode 2 stays the default; +zeropin stays the
+    converter workaround for 0611, 0608, 0235. All 1050 packs give the same result and error as before on 2026-12-13d.
+    DASPK (-INT:5) in molecules/cc now uses RTOL = Accuracy instead of 1.0: an exact A==>B test at A0 = 1e12
+    molecules/cc went from 0.84% to 0.00082% off; moles/liter is unchanged (0.095% at A0 = 1, 0.84% at 1e-10 M,
+    limited by ATOL = 1e-8 M; -INT:5:59:x sets ATOL). build_checks.py runs these tests on a new build in a minute.
+45. NEW (2026-12-11) CONC.TXT writes 3-digit exponents without the 'E' (Fortran E format): 0.253420+211 for
+    0.253420E+211, 0.100000-120 for 1E-121. Excel and most readers take these as text. kintcheck now reads both forms
+    (0608: x_4 reaches 2.5e210 in the SBML too). Suggested fix: an ES/E...E3 edit descriptor (0.253420E+211).
+    Still present in 2026-12-14c. kdiff2.py (the test.txt regression diff) also reads both forms since 2026-12-12.
+46. NEW FEATURE (build 2026-12-14c): -linprog:SOLVER:FILE.mps[:MAXITER] solves a linear program from a fixed-format MPS
+    file (IMSL READ_MPS, then DENSE_LP, DLPRS or SLPRS) without reading MODEL/SPECIES/PARM.DAT; results in LINPROG.TXT
+    (objective, status, every variable and every dual value). SOLVER 0 = automatic: DENSE_LP first when rows x columns
+    <= 250000, otherwise SLPRS, then the others until one gives a checked solution. The routine checks the file before
+    IMSL sees it (status 7 with the line number and reason) and checks the solution itself (every row and bound within
+    1e-6; status 5 otherwise). Used for the 5 flux-balance BioModels (4_linear_programs): all match the reference
+    optimum to 4.1e-10 or better. Parsing in 2026-12-14c: SOLVER 4, 5 or x, MAXITER -5 or abc, and -linprog alone are
+    rejected (FATAL #899); MAXITER may be left out (then 20,000,000). Still to tidy: MAXITER 0 is rejected (KIN_LINPROG
+    takes 0 as 'use the default'), '-linprog:1' with no file name passes an undefined name (status 1 '????...'
+    instead of FATAL #899), and one message says 'givien'.
+47. (2026-12-14, -linprog) IMSL SLPRS stops with FATAL ERROR 46 ('dependent rows or columns in the basis matrix') on
+    the genome-scale models 1062 and 1063: their stoichiometric matrices have linearly dependent rows (conserved
+    moieties). DENSE_LP discards such rows (IERR 2, 'constraints discarded') and solves both; SOLVER 0 falls back to it
+    automatically (1063: 31 s in all). DLPRS solves 1046, 1061 and 1064 (1 s, 70 s, 20 s) but had not finished 1062
+    after 25 minutes. For genome-scale models use SOLVER 0 or 1.
+48. NEW (2026-12-14, build 2026-12-14c) The Constant column of SPECIES.DAT is read in single precision (REAL*4); the
+    Initial column is read in double. A constant species given as 0.1000000001 is held as 0.10000000149, so a USER
+    term (cA-0.1)*1e9 gives 1.49012 instead of 1.0; with Constant = No and the same Initial value it gives 1.0, and
+    species passed to USER lines during the integration keep full double precision. Effect on the released packs:
+    constant species are off by up to 6e-8 relative (far below the 4% rule), but an expression that subtracts two
+    nearly equal constants can lose all its digits. Suggest reading the Constant column into REAL*8 as the Initial
+    column is. Found while checking BIOMD0000000111, whose term (slp1T - slp1)/(slp1T - slp1 + 0.001) has a
+    denominator near 6.5e-9 (that model itself is now PASS with -INT:4 at accuracy 1e-10; the slp1 branch is lost by
+    -INT:1 at 1e-8 or 1e-10, a conditioning problem of the model, not a Kintecus fault).
+25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
+    BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
+    in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000
+    in 600 s, view.txt "Stepsize underflow in stiff sub" x1139), BIOMD0000000603 after t=5425 (-INT:1 stops where
+    the cell volume sits on the turgor threshold, a kink; -INT:5 passes it). Long USER lines cost time per
+    evaluation: 160 lines of 366 characters added 10 s to a 0.8 s run (slowdiag/jac/LONG*).
 22. FIXED in the build compiled 2026-11-03 16:34:03: USER rates were re-parsed on every call on the 11-03
     12:39/13:35 builds (interpreter cache key 1,024 characters < 2,159-character caller buffer; earlier builds
     thrashed a 64-entry round-robin cache). New hashed cache: same output bit-for-bit, 33-64x faster on USER

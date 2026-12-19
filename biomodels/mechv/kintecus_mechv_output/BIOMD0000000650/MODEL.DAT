@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Owen1998 - Tumour  treatment model  (BIOMD0000000650, curated BioModels; source file BIOMD0000000650_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dl/dt term 1	
+0.01	0	0	source==>l	
+#			rate rule dl/dt term 2	
+0.625	0	0	m1==>l+m1	
+#			rate rule dl/dt term 3	
+1	0	0	source+S[USER;cp_F:(0.625*cp_F)]==>l	
+#			rate rule dl/dt term 4	
+0.1	0	0	l==>sink	
+#			rate rule dl/dt term 5	
+17.857	0	0	l+m1+m1==>2m1	
+#			rate rule dl/dt term 6	
+1	0	0	l+m1+S[USER;cl,cm1,cn:(0.05/(cl+cm1+cn+1))]==>2l+m1	
+#			rate rule dl/dt term 7	
+1	0	0	l+S[USER;cl,cm1,cn,cp_F:(0.05*cp_F/(cl+cm1+cn+1))]==>2l	
+#			rate rule dl/dt term 8	
+1	0	0	l+m1+S[USER;cp_F:(17.857*cp_F)]==>m1	
+#			rate rule dm/dt term 1	
+1	0	0	m1==>sink	
+#			rate rule dm/dt term 2	
+1	0	0	m1+S[USER;cl,cm1,cn:(4/(cl+cm1+cn+1))]==>2m1	
+#			rate rule dm/dt term 3	
+25	0	0	m1+m1+l==>l+m1	
+#			rate rule dm/dt term 4	
+1	0	0	m1+l+S[USER;cp_F:(25*cp_F)]==>l	
+#			rate rule dn/dt term 1	
+1	0	0	n==>sink	
+#			rate rule dn/dt term 2	
+1	0	0	n+S[USER;cl,cm1,cn:(2/(cl+cm1+cn+1))]==>2n	
+END				

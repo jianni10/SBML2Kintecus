@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Swat2004_Mammalian_G1_S_Transition  (BIOMD0000000228, curated BioModels; source file BIOMD0000000228_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			pRB_synthesis	
+1	0	0	E2F1+S[USER;cE2F1,cpRB,cpRBp:(2.5/(cE2F1*cpRB*cpRBp+5*cE2F1*cpRB+0.5*cE2F1*cpRBp+2.5*cE2F1+0.5*cpRB*cpRBp+2.5*cpRB+0.25*cpRBp+1.25))]==>pRB+E2F1	
+#			pRB_phosphorylation	
+0.4	0	0	pRB+CycDa==>pRBp+CycDa	
+#			pRBp_dephosphorylation	
+0.3	0	0	pRBp==>pRB	
+#			pRB_degradation	
+0.005	0	0	pRB==>sink	
+#			E2F1_synthesis term 1/3	
+0.05	0	0	source==>E2F1	
+#			E2F1_synthesis term 2/3	
+1	0	0	source+S[USER;cE2F1,cpRB,cpRBp:(0.1024/(cE2F1^2*cpRB*cpRBp+8*cE2F1^2*cpRB+5*cE2F1^2*cpRBp+40*cE2F1^2+16*cpRB*cpRBp+128*cpRB+80*cpRBp+640))]==>E2F1	
+#			E2F1_synthesis term 3/3	
+1	0	0	source+S[USER;cE2F1,cpRB,cpRBp:(64*cE2F1^2/(cE2F1^2*cpRB*cpRBp+8*cE2F1^2*cpRB+5*cE2F1^2*cpRBp+40*cE2F1^2+16*cpRB*cpRBp+128*cpRB+80*cpRBp+640))]==>E2F1	
+#			E2F1_degradation	
+0.1	0	0	E2F1==>sink	
+#			CycD_synthesis term 1/2	
+0.05	0	0	AP1==>CycDi+AP1	
+#			CycD_synthesis term 2/2	
+1	0	0	E2F1+S[USER;cpRB,cpRBp:(0.0012/(cpRB*cpRBp+2*cpRB+0.002*cpRBp+0.004))]==>CycDi+E2F1	
+#			CycD_inibition	
+0.01	0	0	CycDa==>CycDi	
+#			CycD_activation	
+1	0	0	CycDi+CycDa+S[USER;cCycDa:(0.04/(cCycDa+0.3))]==>2CycDa	
+#			CycD_degradation	
+0.023	0	0	CycDi==>sink	
+#			CycD_degradation2	
+0.03	0	0	CycDa==>sink	
+#			AP1_synthesis term 1/2	
+0.005	0	0	source==>AP1	
+#			AP1_synthesis term 2/2	
+1	0	0	E2F1+S[USER;cpRB,cpRBp:(0.0054/(cpRB*cpRBp+6*cpRB+0.001*cpRBp+0.006))]==>AP1+E2F1	
+#			Ap1_degradation	
+0.01	0	0	AP1==>sink	
+#			pRBp_phosphorylation	
+0.7	0	0	pRBp+CycEa==>pRBpp+CycEa	
+#			pRBpp_dephosphorylation	
+0.1	0	0	pRBpp==>pRBp	
+#			pRBpp_degradation	
+0.04	0	0	pRBpp==>sink	
+#			pRBp_degradation	
+0.06	0	0	pRBp==>sink	
+#			CycE_synthesis	
+1	0	0	E2F1+S[USER;cpRB,cpRBp:(0.252/(cpRB*cpRBp+7*cpRB+0.6*cpRBp+4.2))]==>CycEi+E2F1	
+#			CycE_activation	
+1	0	0	CycEi+CycEa+S[USER;cCycEa:(0.07/(cCycEa+0.005))]==>2CycEa	
+#			CycE_inibition	
+0.01	0	0	CycEa==>CycEi	
+#			CycE_degradation	
+0.06	0	0	CycEi==>sink	
+#			CycE_degradation2	
+0.05	0	0	CycEa==>sink	
+END				

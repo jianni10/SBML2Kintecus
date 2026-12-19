@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Malinzi2019 - chemovirotherapy  (BIOMD0000000764, curated BioModels; source file Malinzi2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_grow term 1/2	
+1	0	0	U+S[USER;cU:(0.40273704789833825-0.40273704789833825*cU)]==>2U	
+#			tumor_grow term 2/2	
+0.40273704789833825	0	0	U+I==>I	
+#			tumor_killing	
+0.0009775171065493648	0	0	U+C==>C	
+#			tumor_infection	
+1955.0342130987294	0	0	U+V==>I	
+#			infected_tumor_death	
+1	0	0	I==>sink	
+#			infected_tumor_killing	
+0.0011730205278592378	0	0	I+C==>C	
+#			virus_burst	
+2	0	0	I==>V+I	
+#			virus_death	
+0.0019550342130987292	0	0	V==>sink	
+#			drug_infusion	
+1	0	0	source+S[USER;TIME:(97.75171065493646*exp((-1*0.40273704789833825*TIME)))]==>C	
+#			drug_decay	
+8.132942326490715	0	0	C==>sink	
+END				

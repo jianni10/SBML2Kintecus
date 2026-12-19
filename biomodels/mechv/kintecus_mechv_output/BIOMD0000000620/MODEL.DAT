@@ -1,0 +1,209 @@
+#			Model Description SpreadSheet	
+#			Palmer2014 - Effect of IL-1?-Blocking therapies in T2DM - Disease Condition  (source file BIOMD0000000620_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			TigB_up term 1/2	
+0.145504	0	0	source==>TigB	
+#			TigB_up term 2/2 (consumes TigB)	
+1	0	0	source+S[USER;cAnakinra,cIL1b:((-1*0.1018528*cIL1b/(5*cAnakinra*cIL1b/(5*cAnakinra+cIL1b+208.5)+0.10500000000000001*cAnakinra+cIL1b^2/(5*cAnakinra+cIL1b+208.5)+0.021*cIL1b+208.5*cIL1b/(5*cAnakinra+cIL1b+208.5)+4.378500000000001)))]==>TigB	
+#			TigB_down	
+0.5	0	0	TigB==>sink	
+#			Bcell_replication term 1/3	
+0.000376393	0	0	B==>2B	
+#			Bcell_replication term 2/3	
+1	0	0	B+S[USER;cAnakinra,cIL1b:(0.0006775074*(cIL1b/(5*cAnakinra+cIL1b+208.5))^3/((cIL1b/(5*cAnakinra+cIL1b+208.5))^3+1.3310000000000003e-9))]==>2B	
+#			Bcell_replication term 3/3	
+1	0	0	B+S[USER;cAnakinra,cIL1b:(0.0010162611*(cIL1b/(5*cAnakinra+cIL1b+208.5))^0.5/((cIL1b/(5*cAnakinra+cIL1b+208.5))^0.5+0.1341640786499874))]==>sink	
+#			Bcell_apoptosis term 1/3	
+0.000552022	0	0	B==>sink	
+#			Bcell_apoptosis term 2/3	
+1	0	0	B+S[USER;cAnakinra,cIL1b:(0.0025393012*(cIL1b/(5*cAnakinra+cIL1b+208.5))^0.6666666667/((cIL1b/(5*cAnakinra+cIL1b+208.5))^0.6666666667+0.28855003550735614))]==>sink	
+#			Bcell_apoptosis term 3/3	
+1	0	0	B+S[USER;cAnakinra,cIL1b:(0.0003588143*(cIL1b/(5*cAnakinra+cIL1b+208.5))^3/((cIL1b/(5*cAnakinra+cIL1b+208.5))^3+5.832000000000001e-12))]==>2B	
+#			proinsulin_sec_up term 1/4	
+0.00478877	0	0	source==>f	
+#			proinsulin_sec_up term 2/4	
+1	0	0	source+S[USER;cGlucose:(0.01915508*cGlucose^4/(cGlucose^4+6561))]==>f	
+#			proinsulin_sec_up term 3/4	
+1	0	0	IL1b+S[USER;cAnakinra,cIL1b:(0.0019155080000000002/(5*cAnakinra*cIL1b/(5*cAnakinra+cIL1b+208.5)+0.10500000000000001*cAnakinra+cIL1b^2/(5*cAnakinra+cIL1b+208.5)+0.021*cIL1b+208.5*cIL1b/(5*cAnakinra+cIL1b+208.5)+4.378500000000001))]==>f+IL1b	
+#			proinsulin_sec_up term 4/4	
+1	0	0	IL1b+S[USER;cAnakinra,cGlucose,cIL1b:(0.007662032000000001*cGlucose^4/(5*cAnakinra*cGlucose^4*cIL1b/(5*cAnakinra+cIL1b+208.5)+0.10500000000000001*cAnakinra*cGlucose^4+32805*cAnakinra*cIL1b/(5*cAnakinra+cIL1b+208.5)+688.9050000000001*cAnakinra+cGlucose^4*cIL1b^2/(5*cAnakinra+cIL1b+208.5)+0.021*cGlucose^4*cIL1b+208.5*cGlucose^4*cIL1b/(5*cAnakinra+cIL1b+208.5)+4.378500000000001*cGlucose^4+6561*cIL1b^2/(5*cAnakinra+cIL1b+208.5)+137.781*cIL1b+1367968.5*cIL1b/(5*cAnakinra+cIL1b+208.5)+28727.3385))]==>f+IL1b	
+#			proinsulin_sec_down	
+0.5	0	0	f==>sink	
+#			IL1b_treatment term 1/4	
+0.0125	0	0	source==>IL1b	
+#			IL1b_treatment term 2/4	
+1	0	0	source+S[USER;TIME:(3.425e-6*TIME)]==>IL1b	
+#			IL1b_treatment term 3/4 (consumes IL1b)	
+1	0	0	source+S[USER;cSW1:((-1*0.002499999999999999*cSW1))]==>IL1b	
+#			IL1b_treatment term 4/4 (consumes IL1b)	
+1	0	0	source+S[USER;cSW1,TIME:((-1*3.425e-6*cSW1*TIME))]==>IL1b	
+#			IL1b_degradation term 1/2	
+0.0025	0	0	IL1b==>sink	
+#			IL1b_degradation term 2/2	
+1	0	0	IL1b+S[USER;cSW1:(0.1975*cSW1)]==>sink	
+#			AnakinraSC_elimination	
+3.94	0	0	Anakinrasc==>sink	
+#			Anakinra_absorption	
+0.08208333333333333	0	0	Anakinrasc==>Anakinra+Anakinrasc	
+#			Anakinra_elimination	
+9	0	0	Anakinra==>sink	
+#			Glucose_production	
+0.025405	0	0	source==>Glucose	
+#			Basal_glucose_uptake	
+1.6e-5	0	0	Glucose==>sink	
+#			Insulin_dependent_glucose_uptake	
+2.24e-5	0	0	Glucose+Insulin==>Insulin	
+#			Proinsulin_dependent_glucose_uptake	
+2.24e-6	0	0	Glucose+Proinsulin==>Proinsulin	
+#			Glucose_dependent_insulin_secretion	
+1	0	0	B+TigB+S[USER;cGlucose:(0.00015241579027587258*cGlucose^4/(0.00015241579027587258*cGlucose^4+1))]==>Insulin+B+TigB	
+#			Insulin_elimination	
+0.05	0	0	Insulin==>sink	
+#			Glucose_dependent_proinsulin_secretion	
+1	0	0	B+TigB+f+S[USER;cGlucose:(0.00015241579027587258*cGlucose^4/(0.00015241579027587258*cGlucose^4+1))]==>Proinsulin+B+TigB+f	
+#			Proinsulin_elimination	
+0.005000000000000001	0	0	Proinsulin==>sink	
+#			rate rule da1c1/dt term 1	
+0.12	0	0	a1c1==>sink	
+#			rate rule da1c1/dt term 2	
+1	0	0	rbc1+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c1+rbc1	
+#			rate rule drbc1/dt term 1	
+1.05	0	0	source==>rbc1	
+#			rate rule drbc1/dt term 2	
+0.12	0	0	rbc1==>sink	
+#			rate rule drbc1/dt term 3	
+1	0	0	rbc1+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c2/dt term 1	
+0.12	0	0	a1c1==>a1c2+a1c1	
+#			rate rule da1c2/dt term 2	
+0.12	0	0	a1c2==>sink	
+#			rate rule da1c2/dt term 3	
+1	0	0	rbc2+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c2+rbc2	
+#			rate rule drbc2/dt term 1	
+0.12	0	0	rbc1==>rbc2+rbc1	
+#			rate rule drbc2/dt term 2	
+0.12	0	0	rbc2==>sink	
+#			rate rule drbc2/dt term 3	
+1	0	0	rbc2+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c3/dt term 1	
+0.12	0	0	a1c2==>a1c3+a1c2	
+#			rate rule da1c3/dt term 2	
+0.12	0	0	a1c3==>sink	
+#			rate rule da1c3/dt term 3	
+1	0	0	rbc3+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c3+rbc3	
+#			rate rule drbc3/dt term 1	
+0.12	0	0	rbc2==>rbc3+rbc2	
+#			rate rule drbc3/dt term 2	
+0.12	0	0	rbc3==>sink	
+#			rate rule drbc3/dt term 3	
+1	0	0	rbc3+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c4/dt term 1	
+0.12	0	0	a1c3==>a1c4+a1c3	
+#			rate rule da1c4/dt term 2	
+0.12	0	0	a1c4==>sink	
+#			rate rule da1c4/dt term 3	
+1	0	0	rbc4+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c4+rbc4	
+#			rate rule drbc4/dt term 1	
+0.12	0	0	rbc3==>rbc4+rbc3	
+#			rate rule drbc4/dt term 2	
+0.12	0	0	rbc4==>sink	
+#			rate rule drbc4/dt term 3	
+1	0	0	rbc4+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c5/dt term 1	
+0.12	0	0	a1c4==>a1c5+a1c4	
+#			rate rule da1c5/dt term 2	
+0.12	0	0	a1c5==>sink	
+#			rate rule da1c5/dt term 3	
+1	0	0	rbc5+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c5+rbc5	
+#			rate rule drbc5/dt term 1	
+0.12	0	0	rbc4==>rbc5+rbc4	
+#			rate rule drbc5/dt term 2	
+0.12	0	0	rbc5==>sink	
+#			rate rule drbc5/dt term 3	
+1	0	0	rbc5+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c6/dt term 1	
+0.12	0	0	a1c5==>a1c6+a1c5	
+#			rate rule da1c6/dt term 2	
+0.12	0	0	a1c6==>sink	
+#			rate rule da1c6/dt term 3	
+1	0	0	rbc6+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c6+rbc6	
+#			rate rule drbc6/dt term 1	
+0.12	0	0	rbc5==>rbc6+rbc5	
+#			rate rule drbc6/dt term 2	
+0.12	0	0	rbc6==>sink	
+#			rate rule drbc6/dt term 3	
+1	0	0	rbc6+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c7/dt term 1	
+0.12	0	0	a1c6==>a1c7+a1c6	
+#			rate rule da1c7/dt term 2	
+0.12	0	0	a1c7==>sink	
+#			rate rule da1c7/dt term 3	
+1	0	0	rbc7+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c7+rbc7	
+#			rate rule drbc7/dt term 1	
+0.12	0	0	rbc6==>rbc7+rbc6	
+#			rate rule drbc7/dt term 2	
+0.12	0	0	rbc7==>sink	
+#			rate rule drbc7/dt term 3	
+1	0	0	rbc7+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c8/dt term 1	
+0.12	0	0	a1c7==>a1c8+a1c7	
+#			rate rule da1c8/dt term 2	
+0.12	0	0	a1c8==>sink	
+#			rate rule da1c8/dt term 3	
+1	0	0	rbc8+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c8+rbc8	
+#			rate rule drbc8/dt term 1	
+0.12	0	0	rbc7==>rbc8+rbc7	
+#			rate rule drbc8/dt term 2	
+0.12	0	0	rbc8==>sink	
+#			rate rule drbc8/dt term 3	
+1	0	0	rbc8+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c9/dt term 1	
+0.12	0	0	a1c8==>a1c9+a1c8	
+#			rate rule da1c9/dt term 2	
+0.12	0	0	a1c9==>sink	
+#			rate rule da1c9/dt term 3	
+1	0	0	rbc9+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c9+rbc9	
+#			rate rule drbc9/dt term 1	
+0.12	0	0	rbc8==>rbc9+rbc8	
+#			rate rule drbc9/dt term 2	
+0.12	0	0	rbc9==>sink	
+#			rate rule drbc9/dt term 3	
+1	0	0	rbc9+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c10/dt term 1	
+0.12	0	0	a1c9==>a1c10+a1c9	
+#			rate rule da1c10/dt term 2	
+0.12	0	0	a1c10==>sink	
+#			rate rule da1c10/dt term 3	
+1	0	0	rbc10+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c10+rbc10	
+#			rate rule drbc10/dt term 1	
+0.12	0	0	rbc9==>rbc10+rbc9	
+#			rate rule drbc10/dt term 2	
+0.12	0	0	rbc10==>sink	
+#			rate rule drbc10/dt term 3	
+1	0	0	rbc10+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c11/dt term 1	
+0.12	0	0	a1c10==>a1c11+a1c10	
+#			rate rule da1c11/dt term 2	
+0.12	0	0	a1c11==>sink	
+#			rate rule da1c11/dt term 3	
+1	0	0	rbc11+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c11+rbc11	
+#			rate rule drbc11/dt term 1	
+0.12	0	0	rbc10==>rbc11+rbc10	
+#			rate rule drbc11/dt term 2	
+0.12	0	0	rbc11==>sink	
+#			rate rule drbc11/dt term 3	
+1	0	0	rbc11+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+#			rate rule da1c12/dt term 1	
+0.12	0	0	a1c11==>a1c12+a1c11	
+#			rate rule da1c12/dt term 2	
+0.12	0	0	a1c12==>sink	
+#			rate rule da1c12/dt term 3	
+1	0	0	rbc12+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>a1c12+rbc12	
+#			rate rule drbc12/dt term 1	
+0.12	0	0	rbc11==>rbc12+rbc11	
+#			rate rule drbc12/dt term 2	
+0.12	0	0	rbc12==>sink	
+#			rate rule drbc12/dt term 3	
+1	0	0	rbc12+S[USER;cGlucose:(0.000292*cGlucose^0.743)]==>sink	
+END				

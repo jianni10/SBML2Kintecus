@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Cooper2015 - Modeling the effects of systemic mediators on the inflammatory phase of wound healing  (BIOMD0000000855, curated BioModels; source file Cooper2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Pathogen_Growth	
+1	0	0	P1+S[USER;cP1:(14.4-0.72*cP1)]==>2P1	
+#			Pathogen_Destruction_Background_Response	
+1	0	0	P1+S[USER;cP1:(1.728/(0.2*cP1+0.048))]==>sink	
+#			Pathogen_Destruction_Neutrophils	
+35.03	0	0	P1+N==>N	
+#			Pathogen_Destruction_Macrophages	
+1	0	0	P1+M1+S[USER;cN:(34.8/(82.64462809917356*cN^2+1))]==>M1	
+#			Debris_Destruction_Neutrophils term 1/2	
+2.03	0	0	Pt+N==>N	
+#			Debris_Destruction_Neutrophils term 2/2	
+10.9011	0	0	Pt+N+N==>2N	
+#			Debris_Destruction_Macrophages	
+1	0	0	Pt+M1+S[USER;cN:(3.16/(82.64462809917356*cN^2+1))]==>M1	
+#			Debris_Neutrophil_Decay	
+1.02	0	0	N==>Pt	
+#			Debris_Decay_Intrinsic	
+0.37	0	0	Pt==>sink	
+#			Macrophage_Recruitment term 1/4	
+1	0	0	M1+S[USER;cM1,cN,cP1,cPt:(0.0102/(0.06*cM1+10.58*cN+18.52*cP1+41.5*cPt+0.54))]==>2M1	
+#			Macrophage_Recruitment term 2/4	
+1	0	0	Pt+S[USER;cM1,cN,cP1,cPt:(7.055000000000001/(0.06*cM1+10.58*cN+18.52*cP1+41.5*cPt+0.54))]==>M1+Pt	
+#			Macrophage_Recruitment term 3/4	
+1	0	0	P1+S[USER;cM1,cN,cP1,cPt:(3.1484/(0.06*cM1+10.58*cN+18.52*cP1+41.5*cPt+0.54))]==>M1+P1	
+#			Macrophage_Recruitment term 4/4	
+1	0	0	N+S[USER;cM1,cN,cP1,cPt:(1.7986000000000002/(0.06*cM1+10.58*cN+18.52*cP1+41.5*cPt+0.54))]==>M1+N	
+#			Macrophage_Activation	
+0.5	0	0	M1==>sink	
+#			Neutrophil_Activation term 1/2	
+1	0	0	Pt+S[USER;cP1,cPt:(1.1286/(17.58*cP1+2.97*cPt+3.3))]==>N+Pt	
+#			Neutrophil_Activation term 2/2	
+1	0	0	P1+S[USER;cP1,cPt:(6.6804/(17.58*cP1+2.97*cPt+3.3))]==>N+P1	
+#			Neutrophil_Destruction_Macrophage	
+1	0	0	N+M1+S[USER;cN:(6.42/(82.64462809917356*(cN+1e-30)^2+1))]==>M1	
+END				

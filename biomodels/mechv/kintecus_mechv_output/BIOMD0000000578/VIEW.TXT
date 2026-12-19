@@ -1,0 +1,1502 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:25:39 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:SW1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     82
+
+ Total Species in this model:     82
+
+ Total Reactions in this model:    138
+
+ Total Reactions in this model:    138
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+INFO: i=m, no reactions with loops.
+
+
+
+=========================================================================
+
+Microscopic reversibility test SKIPPED because of INVALID LOOPS.
+
+=========================================================================
+
+
+
+
+
+ Adding in an additional           72  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   86 [  234 ]
+
+   87 [  236 ]
+
+  [RecR_Ca==>RecT]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  100 [  270 ]
+
+  105 [  280 ]
+
+  [Ca2_buff==>Ca2_free+Ca2_buff]
+
+  [Ca2_free+RecT==>RecT]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  102 [  274 ]
+
+  105 [  280 ]
+
+  [RecR_Ca==>Ca2_free+RecR_Ca]
+
+  [Ca2_free+RecT==>RecT]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  104 [  278 ]
+
+  105 [  280 ]
+
+  [Ca2_buff+Ca2_free==>2Ca2_free+Ca2_buff]
+
+  [Ca2_free+RecT==>RecT]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R39+(1)R40+(1)R41+(1)R42+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   39 [  106 ] [  108 ]
+
++   40 [  110 ] [  112 ]
+
++   41 [  114 ]
+
++   42 [  116 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Ops_Gt==>Gt+Ops]
+
+ -=> Reverse [Gt+Ops==>Ops_Gt]
+
+  [Ops_Gt==>Ops_G]
+
+ -=> Reverse [Ops_G==>Ops_Gt]
+
+  [Ops_G==>Ops_G_GTP]
+
+  [Ops_G_GTP==>G_GTP+Ops]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R45+(1)R52+(1)R59+(1)R66+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   45 [  124 ] [  126 ]
+
++   52 [  152 ] [  154 ]
+
++   59 [  180 ]
+
++   66 [  194 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R0_Gt==>Gt+R0]
+
+ -=> Reverse [Gt+R0==>R0_Gt]
+
+  [R0_Gt==>R0_G]
+
+ -=> Reverse [R0_G==>R0_Gt]
+
+  [R0_G==>R0_G_GTP]
+
+  [R0_G_GTP==>G_GTP+R0]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R46+(1)R53+(1)R60+(1)R67+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   46 [  128 ] [  130 ]
+
++   53 [  156 ] [  158 ]
+
++   60 [  182 ]
+
++   67 [  196 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R1_Gt==>Gt+R11]
+
+ -=> Reverse [Gt+R11==>R1_Gt]
+
+  [R1_Gt==>R1_G]
+
+ -=> Reverse [R1_G==>R1_Gt]
+
+  [R1_G==>R1_G_GTP]
+
+  [R1_G_GTP==>G_GTP+R11]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R47+(1)R54+(1)R61+(1)R68+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   47 [  132 ] [  134 ]
+
++   54 [  160 ] [  162 ]
+
++   61 [  184 ]
+
++   68 [  198 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R2_Gt==>Gt+R2]
+
+ -=> Reverse [Gt+R2==>R2_Gt]
+
+  [R2_Gt==>R2_G]
+
+ -=> Reverse [R2_G==>R2_Gt]
+
+  [R2_G==>R2_G_GTP]
+
+  [R2_G_GTP==>G_GTP+R2]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R48+(1)R55+(1)R62+(1)R69+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   48 [  136 ] [  138 ]
+
++   55 [  164 ] [  166 ]
+
++   62 [  186 ]
+
++   69 [  200 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R3_Gt==>Gt+R3]
+
+ -=> Reverse [Gt+R3==>R3_Gt]
+
+  [R3_Gt==>R3_G]
+
+ -=> Reverse [R3_G==>R3_Gt]
+
+  [R3_G==>R3_G_GTP]
+
+  [R3_G_GTP==>G_GTP+R3]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R49+(1)R56+(1)R63+(1)R70+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   49 [  140 ] [  142 ]
+
++   56 [  168 ] [  170 ]
+
++   63 [  188 ]
+
++   70 [  202 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R4_Gt==>Gt+R4]
+
+ -=> Reverse [Gt+R4==>R4_Gt]
+
+  [R4_Gt==>R4_G]
+
+ -=> Reverse [R4_G==>R4_Gt]
+
+  [R4_G==>R4_G_GTP]
+
+  [R4_G_GTP==>G_GTP+R4]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R50+(1)R57+(1)R64+(1)R71+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   50 [  144 ] [  146 ]
+
++   57 [  172 ] [  174 ]
+
++   64 [  190 ]
+
++   71 [  204 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R5_Gt==>Gt+R5]
+
+ -=> Reverse [Gt+R5==>R5_Gt]
+
+  [R5_Gt==>R5_G]
+
+ -=> Reverse [R5_G==>R5_Gt]
+
+  [R5_G==>R5_G_GTP]
+
+  [R5_G_GTP==>G_GTP+R5]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R51+(1)R58+(1)R65+(1)R72+(1)R73+(1)R84+(1)R85
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   51 [  148 ] [  150 ]
+
++   58 [  176 ] [  178 ]
+
++   65 [  192 ]
+
++   72 [  206 ]
+
++   73 [  208 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [R6_Gt==>Gt+R6]
+
+ -=> Reverse [Gt+R6==>R6_Gt]
+
+  [R6_Gt==>R6_G]
+
+ -=> Reverse [R6_G==>R6_Gt]
+
+  [R6_G==>R6_G_GTP]
+
+  [R6_G_GTP==>G_GTP+R6]
+
+  [G_GTP==>Ga_GTP+Gbg]
+
+  [Ga_GTP==>Ga_GDP]
+
+  [Ga_GDP+Gbg==>Gt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R86+(1)R87
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   86 [  234 ]
+
++   87 [  236 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [RecR_Ca==>RecT]
+
+  [RecT+Ca2_free==>RecR_Ca+Ca2_free]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R100+(1)R105
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  100 [  270 ]
+
++  105 [  280 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Ca2_buff==>Ca2_free+Ca2_buff]
+
+  [Ca2_free+RecT==>RecT]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R102+(1)R105
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  102 [  274 ]
+
++  105 [  280 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [RecR_Ca==>Ca2_free+RecR_Ca]
+
+  [Ca2_free+RecT==>RecT]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R104+(1)R105
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  104 [  278 ]
+
++  105 [  280 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [Ca2_buff+Ca2_free==>2Ca2_free+Ca2_buff]
+
+  [Ca2_free+RecT==>RecT]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+
+
+ *** WARNING  ERROR 1 from D_DENSE_LP.  Some constraints were discarded
+
+ ***          because they were too linearly dependent on other active
+
+ ***          constraints.
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+  0.000   0.000   7.500   7.500   7.500   7.500   7.500   7.500   7.500   7.500
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+  7.500   7.500   7.500   7.500   7.500   0.000   0.000   0.000   0.000   0.000
+
+
+
+     31      32      33      34      35
+
+  0.000   0.000   7.500   7.500   7.500
+
+******************************************************************************
+
+ IERR=           3
+
+WARNING: There were problems finding a solution to the LP
+
+linear programming part, it may be incomplete.
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  7.5  7.5  7.5  7.
+
+5  7.5  7.5  7.5  7.5  7.5  7.5  7.5  7.5  7.5  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  7.5  7.5  7.5
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
+-(1)R39+(1)R40+(1)R41+(1)R42-(1)R45-(1)R46-(1)R47-(1)R48-(1)R49-(1)R50-(1)R51+(1
+
+)R52+(1)R53+(1)R54+(1)R55+(1)R56+(1)R57+(1)R58+(1)R59+(1)R60+(1)R61+(1)R62+(1)R6
+
+3+(1)R64+(1)R65+(1)R66+(1)R67+(1)R68+(1)R69+(1)R70+(1)R71+(1)R72+(8)R73+(1)R74+(
+
+1)R75+(1)R76+(1)R77+(1)R78+(1)R79+(1)R80+(1)R81+(6)R84+(8)R85+(1)R86+(1)R87+(1)R
+
+100+(1)R102+(1)R104+(3)R105
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
+-   39 [  106 ] [  108 ]
+
++   40 [  110 ] [  112 ]
+
++   41 [  114 ]
+
++   42 [  116 ]
+
+-   45 [  124 ] [  126 ]
+
+-   46 [  128 ] [  130 ]
+
+-   47 [  132 ] [  134 ]
+
+-   48 [  136 ] [  138 ]
+
+-   49 [  140 ] [  142 ]
+
+-   50 [  144 ] [  146 ]
+
+-   51 [  148 ] [  150 ]
+
++   52 [  152 ] [  154 ]
+
++   53 [  156 ] [  158 ]
+
++   54 [  160 ] [  162 ]
+
++   55 [  164 ] [  166 ]
+
++   56 [  168 ] [  170 ]
+
++   57 [  172 ] [  174 ]
+
++   58 [  176 ] [  178 ]
+
++   59 [  180 ]
+
++   60 [  182 ]
+
++   61 [  184 ]
+
++   62 [  186 ]
+
++   63 [  188 ]
+
++   64 [  190 ]
+
++   65 [  192 ]
+
++   66 [  194 ]
+
++   67 [  196 ]
+
++   68 [  198 ]
+
++   69 [  200 ]
+
++   70 [  202 ]
+
++   71 [  204 ]
+
++   72 [  206 ]
+
++   73 [  208 ]
+
++   74 [  210 ]
+
++   75 [  212 ]
+
++   76 [  214 ]
+
++   77 [  216 ]
+
++   78 [  218 ]
+
++   79 [  220 ]
+
++   80 [  222 ]
+
++   81 [  224 ]
+
++   84 [  230 ]
+
++   85 [  232 ]
+
++   86 [  234 ]
+
++   87 [  236 ]
+
++  100 [  270 ]
+
++  102 [  274 ]
+
++  104 [  278 ]
+
++  105 [  280 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  - [Ops_Gt==>Gt+Ops]
+
+  -=> Reverse [Gt+Ops==>Ops_Gt]
+
+  + [Ops_Gt==>Ops_G]
+
+  -=> Reverse [Ops_G==>Ops_Gt]
+
+  + [Ops_G==>Ops_G_GTP]
+
+  + [Ops_G_GTP==>G_GTP+Ops]
+
+  - [R0_Gt==>Gt+R0]
+
+  -=> Reverse [Gt+R0==>R0_Gt]
+
+  - [R1_Gt==>Gt+R11]
+
+  -=> Reverse [Gt+R11==>R1_Gt]
+
+  - [R2_Gt==>Gt+R2]
+
+  -=> Reverse [Gt+R2==>R2_Gt]
+
+  - [R3_Gt==>Gt+R3]
+
+  -=> Reverse [Gt+R3==>R3_Gt]
+
+  - [R4_Gt==>Gt+R4]
+
+  -=> Reverse [Gt+R4==>R4_Gt]
+
+  - [R5_Gt==>Gt+R5]
+
+  -=> Reverse [Gt+R5==>R5_Gt]
+
+  - [R6_Gt==>Gt+R6]
+
+  -=> Reverse [Gt+R6==>R6_Gt]
+
+  + [R0_Gt==>R0_G]
+
+  -=> Reverse [R0_G==>R0_Gt]
+
+  + [R1_Gt==>R1_G]
+
+  -=> Reverse [R1_G==>R1_Gt]
+
+  + [R2_Gt==>R2_G]
+
+  -=> Reverse [R2_G==>R2_Gt]
+
+  + [R3_Gt==>R3_G]
+
+  -=> Reverse [R3_G==>R3_Gt]
+
+  + [R4_Gt==>R4_G]
+
+  -=> Reverse [R4_G==>R4_Gt]
+
+  + [R5_Gt==>R5_G]
+
+  -=> Reverse [R5_G==>R5_Gt]
+
+  + [R6_Gt==>R6_G]
+
+  -=> Reverse [R6_G==>R6_Gt]
+
+  + [R0_G==>R0_G_GTP]
+
+  + [R1_G==>R1_G_GTP]
+
+  + [R2_G==>R2_G_GTP]
+
+  + [R3_G==>R3_G_GTP]
+
+  + [R4_G==>R4_G_GTP]
+
+  + [R5_G==>R5_G_GTP]
+
+  + [R6_G==>R6_G_GTP]
+
+  + [R0_G_GTP==>G_GTP+R0]
+
+  + [R1_G_GTP==>G_GTP+R11]
+
+  + [R2_G_GTP==>G_GTP+R2]
+
+  + [R3_G_GTP==>G_GTP+R3]
+
+  + [R4_G_GTP==>G_GTP+R4]
+
+  + [R5_G_GTP==>G_GTP+R5]
+
+  + [R6_G_GTP==>G_GTP+R6]
+
+  + [G_GTP==>Ga_GTP+Gbg]
+
+  + [Ga_GTP+PDE==>PDE_Ga_GTP]
+
+  + [PDE_Ga_GTP==>PDE_a_Ga_GTP]
+
+  + [Ga_GTP+PDE_a_Ga_GTP==>Ga_GTP_PDE_a_Ga_GTP]
+
+  + [Ga_GTP_PDE_a_Ga_GTP==>Ga_GTP_a_PDE_a_Ga_GTP]
+
+  + [Ga_GTP_a_PDE_a_Ga_GTP+RGS==>RGS_Ga_GTP_a_PDE_a_Ga_GTP]
+
+  + [RGS_Ga_GTP_a_PDE_a_Ga_GTP==>Ga_GDP+PDE_a_Ga_GTP+RGS]
+
+  + [PDE_a_Ga_GTP+RGS==>RGS_PDE_a_Ga_GTP]
+
+  + [RGS_PDE_a_Ga_GTP==>Ga_GDP+PDE+RGS]
+
+  + [Ga_GTP==>Ga_GDP]
+
+  + [Ga_GDP+Gbg==>Gt]
+
+  + [RecR_Ca==>RecT]
+
+  + [RecT+Ca2_free==>RecR_Ca+Ca2_free]
+
+  + [Ca2_buff==>Ca2_free+Ca2_buff]
+
+  + [RecR_Ca==>Ca2_free+RecR_Ca]
+
+  + [Ca2_buff+Ca2_free==>2Ca2_free+Ca2_buff]
+
+  + [Ca2_free+RecT==>RecT]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:25:40 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  1 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

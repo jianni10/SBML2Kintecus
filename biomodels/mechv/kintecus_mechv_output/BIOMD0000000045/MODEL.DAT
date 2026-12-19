@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Borghans1997 - Calcium Oscillation - Model 3  (BIOMD0000000045, curated BioModels; source file BIOMD0000000045_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			vin (shifted EC_o)	
+-0.027	0	0	source==>EC_o	
+#			vin	
+0.027	0	0	source==>Z	
+#			v2i	
+1	0	0	Z+Z+S[USER;cZ:(3.1/(1*(cZ+1e-30)^2+2.5e-5))]==>Y+Z	
+#			v3i	
+1	0	0	Y+Y+S[USER;cY,cZ:(25*cZ^2/(1*cZ^2*(cY+1e-30)^2+0.0042250000000000005*cZ^2+0.00048399999999999995*(cY+1e-30)^2+2.0449e-6))]==>Z+Y	
+#			v4	
+0.5	0	0	Y==>Z	
+#			v5 (shifted EC_o)	
+1	0	0	source+S[USER;cZ:(1*cZ)]==>EC_o	
+#			v5	
+1	0	0	Z==>sink	
+#			v6	
+0.5	0	0	X==>Z	
+#			v2s	
+1	0	0	Z+Z+S[USER;cZ:(1.5/(1*(cZ+1e-30)^2+0.00070225))]==>X+Z	
+#			v3s	
+1	0	0	X+X+S[USER;cX:(0.169/(1*(cX+1e-30)^2+0.010000000000000002))]==>Z+X	
+END				

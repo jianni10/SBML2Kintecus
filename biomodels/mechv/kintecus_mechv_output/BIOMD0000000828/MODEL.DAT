@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Jung2019 - Regulating glioblastoma signaling pathways and anti-invasion therapy - core control model  (BIOMD0000000828, curated BioModels; source file Jung2019 model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Dose_for_Glucose	
+1	0	0	source+S[USER;cp_u_1:(1*cp_u_1)]==>Glucose_G	
+#			Dose_for_Drug	
+1	0	0	source+S[USER;cp_u_2:(1*cp_u_2)]==>Drug_D	
+#			Consumption_of_Glucose	
+0.5	0	0	Glucose_G==>sink	
+#			Decay_of_Drug	
+1.316	0	0	Drug_D==>sink	
+#			Production_of_miR_451 term 1/2	
+1	0	0	Glucose_G==>miR_451_M+Glucose_G	
+#			Production_of_miR_451 term 2/2	
+1	0	0	source+S[USER;cAMPK_A:(4/(1.6*cAMPK_A^2+1))]==>miR_451_M	
+#			loss_of_miR_451	
+1	0	0	miR_451_M==>sink	
+#			signal_source_of_AMPK	
+10	0	0	source==>AMPK_A	
+#			Production_of_AMPK	
+1	0	0	source+S[USER;cmiR_451_M:(4/(0.02*cmiR_451_M^2+0.02))]==>AMPK_A	
+#			loss_of_AMPK	
+50	0	0	AMPK_A==>sink	
+#			signal_source_of_mTOR	
+60	0	0	source==>mTOR_R	
+#			Production_of_mTOR	
+1	0	0	source+S[USER;cAMPK_A,cDrug_D:(4/(0.02*cAMPK_A^2*exp((-1*cDrug_D))+0.02))]==>mTOR_R	
+#			loss_of_mTOR	
+50	0	0	mTOR_R==>sink	
+END				

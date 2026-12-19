@@ -19,7 +19,7 @@ SUCCESS = match error under 4% (change with --tol; 0.001 = the earlier 0.1% rule
 (written as it goes, so a stopped run keeps what it finished). The column "result_when_built" shows what the
 same pack gave when it was built, so changes in a new Kintecus version stand out.
 """
-import argparse, csv, glob, json, math, os, shutil, subprocess, sys, time, bisect, datetime
+import argparse, csv, re, glob, json, math, os, shutil, subprocess, sys, time, bisect, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -49,6 +49,21 @@ def write_deck(pack, d):
 
 
 # ------------------------------------------------------------------ reading files
+_E3 = re.compile(r"^\s*([-+]?\d*\.?\d+)([-+]\d{3})\s*$")
+
+
+def kfloat(x):
+    """A CONC.TXT number. Kintecus's Fortran E format drops the 'E' when the exponent has 3 digits
+    (0.253420+211 = 0.253420E+211, 0.1E-120 as 0.100000-120); both forms are read (2026-12-11)."""
+    try:
+        return float(x)
+    except ValueError:
+        m = _E3.match(x)
+        if m:
+            return float(f"{m.group(1)}E{m.group(2)}")
+        raise
+
+
 def read_conc(path):
     """CONC.TXT -> (TIME list, {COLUMN_NAME_UPPER: list})."""
     with open(path, encoding="latin-1", errors="replace") as fh:
@@ -61,7 +76,7 @@ def read_conc(path):
     t = []
     for l in lines[1:]:
         try:
-            vals = {name: float(l[i]) for i, name in idx if i < len(l) and l[i].strip()}
+            vals = {name: kfloat(l[i]) for i, name in idx if i < len(l) and l[i].strip()}
         except ValueError:
             continue
         if len(vals) < len(idx):
@@ -82,7 +97,7 @@ def conc_progress(path):
     lines = [l for l in data.split(b"\n") if l.strip()]
     for l in reversed(lines[1:]):
         try:
-            return len(lines) - 1, float(l.split(b"\t")[0])
+            return len(lines) - 1, kfloat(l.split(b"\t")[0].decode("latin-1"))
         except ValueError:
             continue
     return max(len(lines) - 1, 0), 0.0

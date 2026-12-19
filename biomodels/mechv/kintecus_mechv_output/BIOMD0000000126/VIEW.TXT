@@ -1,0 +1,364 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:18: 8 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:p_v is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     12
+
+ Total Species in this model:     12
+
+ Total Reactions in this model:     25
+
+ Total Reactions in this model:     25
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           5 ,     22 [     26 ]
+
+           6 ,     24 [     26 ]
+
+ FORWARD Rxn ==>  [C3==>IC3]
+
+   ^^--Reverse Rxn ==> [
+
+ IC3+S[USER;cp_v:(3.7933e-7*exp((-1*0.12987012987012986*cp_v)))]==>C3]
+
+ FORWARD Rxn ==>  [C3+S[USER;cp_v:(2e-5*cp_v)]==>IC3]
+
+   ^^--Reverse Rxn ==> [
+
+ IC3+S[USER;cp_v:(3.7933e-7*exp((-1*0.12987012987012986*cp_v)))]==>C3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           8 ,     32 [     36 ]
+
+           9 ,     34 [     36 ]
+
+ FORWARD Rxn ==>  [C2==>IC2]
+
+   ^^--Reverse Rxn ==> [
+
+ IC2+S[USER;cp_v:(3.7933e-7*exp((-1*0.12987012987012986*cp_v)))]==>C2]
+
+ FORWARD Rxn ==>  [C2+S[USER;cp_v:(2e-5*cp_v)]==>IC2]
+
+   ^^--Reverse Rxn ==> [
+
+ IC2+S[USER;cp_v:(3.7933e-7*exp((-1*0.12987012987012986*cp_v)))]==>C2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          11 ,     42 [     46 ]
+
+          13 ,     48 [     50 ]
+
+          14 ,     52 [     54 ]
+
+ FORWARD Rxn ==>  [C1==>IF]
+
+   ^^--Reverse Rxn ==> [
+
+ IF+S[USER;cp_v:(3.7933e-7*exp((-1*0.12987012987012986*cp_v)))]==>C1]
+
+ FORWARD Rxn ==>  [O+S[USER;cp_v:(9.178*exp(0.03369272237196765*cp_v))]==>IF]
+
+   ^^--Reverse Rxn ==> [
+
+ IF+S[USER;cp_v:(6.016648997036364e-5*exp((-1*0.12987012987012986*cp_v))*exp(0.0
+
+ 3369272237196765*cp_v)/(2.054e-6*cp_v*exp((-1*cp_v/12))*exp(0.49261083743842365
+
+ -0.04926108374384236*cp_v)+5e-6*cp_v*exp((-1*cp_v/150))*exp(0.49261083743842365
+
+ -0.04926108374384236*cp_v)+0.0008626799999999999*exp((-1*cp_v/12))*exp(0.492610
+
+ 83743842365-0.04926108374384236*cp_v)+0.0021*exp((-1*cp_v/150))*exp(0.492610837
+
+ 43842365-0.04926108374384236*cp_v)))]==>O]
+
+ FORWARD Rxn ==>  [
+
+ O+S[USER;cp_v:(0.22*exp(0.49261083743842365-0.04926108374384236*cp_v))]==>C1]
+
+   ^^--Reverse Rxn ==> [
+
+ C1+S[USER;cp_v:(3.802/(0.1027*exp((-1*cp_v/12))+0.25*exp((-1*cp_v/150))))]==>O]
+
+ ===================================================================
+
+
+
+*************************************************************************
+
+*ALERT!* Your model has one or more Rate Constant Inconsistencies!
+
+Listed reactions involved are shown above!
+
+ You can correct these microscopic reversibility inconsistencies by
+
+ reevaluating the equilibrium constants that define this illegal loop.
+
+ If you are fitting rate constants and one (or more) rate constants are
+
+ part of this illegal loop, you can equations to constrain the rate
+
+constant against the equilibriums constants of the other reactions.
+
+Please see the section:
+
+ "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+in the Kintecus manual for further details.
+
+*************************************************************************
+
+
+
+ There are NO additional irreversible reactions to analyze...leaving...
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:18: 9 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  1 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

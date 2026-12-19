@@ -1,0 +1,43 @@
+#			Model Description SpreadSheet	
+#			hodgkin-huxley squid-axon 1952  (BIOMD0000000020, curated BioModels; source file BIOMD0000000020_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dV/dt term 1 (shifted p_V_o)	
+-3.1839	0	0	source==>p_V_o	
+#			rate rule dV/dt term 2 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_n:(432*cp_n^4)]==>p_V_o	
+#			rate rule dV/dt term 3 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o:((-1*0.3*(cp_V_o-0.02)))]==>p_V_o	
+#			rate rule dV/dt term 4 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_n:((-1*36*cp_n^4*(cp_V_o-0.02)))]==>p_V_o	
+#			rate rule dV/dt term 5 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_h,cp_m:((-1*13800*cp_h*cp_m^3))]==>p_V_o	
+#			rate rule dV/dt term 6 (shifted p_V_o)	
+1	0	0	source+S[USER;cp_V_o,cp_h,cp_m:((-1*120*cp_h*cp_m^3*(cp_V_o-0.02)))]==>p_V_o	
+#			rate rule dm/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(2.5/(exp((cp_V_o-0.02)/10+2.5)-1))]==>p_m	
+#			rate rule dm/dt term 2	
+1	0	0	source+S[USER;cp_V_o:(0.1*(cp_V_o-0.02)/(exp((cp_V_o-0.02)/10+2.5)-1))]==>p_m	
+#			rate rule dm/dt term 3	
+1	0	0	p_m+S[USER;cp_V_o:(4*exp(0.05555555555555555*(cp_V_o-0.02)))]==>sink	
+#			rate rule dm/dt term 4	
+1	0	0	p_m+S[USER;cp_V_o:(2.5/(exp((cp_V_o-0.02)/10+2.5)-1))]==>sink	
+#			rate rule dm/dt term 5	
+1	0	0	p_m+S[USER;cp_V_o:(0.1*(cp_V_o-0.02)/(exp((cp_V_o-0.02)/10+2.5)-1))]==>sink	
+#			rate rule dh/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.07*exp(0.05*(cp_V_o-0.02)))]==>p_h	
+#			rate rule dh/dt term 2	
+1	0	0	p_h+S[USER;cp_V_o:(1/(exp((cp_V_o-0.02)/10+3)+1))]==>sink	
+#			rate rule dh/dt term 3	
+1	0	0	p_h+S[USER;cp_V_o:(0.07*exp(0.05*(cp_V_o-0.02)))]==>sink	
+#			rate rule dn/dt term 1	
+1	0	0	source+S[USER;cp_V_o:(0.1/(exp((cp_V_o-0.02)/10+1)-1))]==>p_n	
+#			rate rule dn/dt term 2	
+1	0	0	source+S[USER;cp_V_o:(0.01*(cp_V_o-0.02)/(exp((cp_V_o-0.02)/10+1)-1))]==>p_n	
+#			rate rule dn/dt term 3	
+1	0	0	p_n+S[USER;cp_V_o:(0.125*exp(0.0125*(cp_V_o-0.02)))]==>sink	
+#			rate rule dn/dt term 4	
+1	0	0	p_n+S[USER;cp_V_o:(0.1/(exp((cp_V_o-0.02)/10+1)-1))]==>sink	
+#			rate rule dn/dt term 5	
+1	0	0	p_n+S[USER;cp_V_o:(0.01*(cp_V_o-0.02)/(exp((cp_V_o-0.02)/10+1)-1))]==>sink	
+END				

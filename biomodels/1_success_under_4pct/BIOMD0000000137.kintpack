@@ -1,0 +1,1409 @@
+{
+ "version": 3,
+ "created": "2026-12-10T17:31:34.188958+00:00",
+ "description": "Sedaghat2002_InsulinSignalling_noFeedback\nBioModels BIOMD0000000137 (curated). SBML file: BIOMD0000000137_url.xml.\nSimulation: 0 to 100000 time units (release setting (BIOMD0000000137)), sampling 5.000000005.\nRun switches: -ig:mass -INT:5:10:0 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 2.08e-06 of species peak (worst: x2; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5:10:0)\nIndependent check of this deck: the SciPy deck checker does not run Lua events; a libRoadRunner run of the deck with its events reproduces the SBML to 1.4e-05% (2026-12-10).\nIntegrator setting 2026-12-11: after the insulin is removed (t = 15) the receptor species decay toward 0 (1e-15 to 1e-20 by t = 90). With DASPK's non-negativity enforcement on (the default) Kintecus crawled there (projected 87 h); with it off (-INT:5:10:0) the whole run takes minutes and matches libRoadRunner.\nIndependent check of this deck (the deck integrated by libRoadRunner/CVODE with the Lua events) against the SBML: max |difference| = 1.4e-07 of species peak.\nLua events 2026-12-10: the model's state-triggered events are now written to EVENTS.LUA and located by Kintecus (-LUA:EVENTS.LUA:EV); previously they were not converted and the run was 63.2% off. Listed in SLOW_JOBS.csv (projected about 87 h).\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] fast reaction 'R12' integrated as normal kinetics\n  [info] events not unrolled as time events (trigger uses 'x7', which changes continuously)\n  [info] R16 term 2/3: rate order differs from the stoichiometry; consumed on separate line(s) - x17: zero order, signed\n  [info] R17 term 2/3: rate order differs from the stoichiometry; consumed on separate line(s) - x19: zero order, signed\n  [info] 3 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000137: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_k5 = k5; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5:10:0 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Sedaghat2002_InsulinSignalling_noFeedback  (source file BIOMD0000000137_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R1 term 1/2",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "x3==>x2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R1 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x2+S[USER;cx1:(6e-8*cx1)]==>x3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R2",
+     ""
+    ],
+    [
+     "2500",
+     "0",
+     "0",
+     "x3==>x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R3 term 1/2",
+     ""
+    ],
+    [
+     "20",
+     "0",
+     "0",
+     "x4==>x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R3 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "x5+S[USER;cx1:(6e-8*cx1)]==>x4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R4",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "x5==>x2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R5 term 1/2",
+     ""
+    ],
+    [
+     "0.00033333334",
+     "0",
+     "0",
+     "x2==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R5 term 2/2",
+     ""
+    ],
+    [
+     "0.003",
+     "0",
+     "0",
+     "x6==>x2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R6 term 1/2",
+     ""
+    ],
+    [
+     "0.0021",
+     "0",
+     "0",
+     "x4==>x7",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R6 term 2/2",
+     ""
+    ],
+    [
+     "0.00021",
+     "0",
+     "0",
+     "x7==>x4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R7 term 1/2",
+     ""
+    ],
+    [
+     "0.0021",
+     "0",
+     "0",
+     "x5==>x8",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R7 term 2/2",
+     ""
+    ],
+    [
+     "0.00021",
+     "0",
+     "0",
+     "x8==>x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R8",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_k5:(1*cp_k5)]==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R9",
+     ""
+    ],
+    [
+     "1.67e-18",
+     "0",
+     "0",
+     "x6==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R10",
+     ""
+    ],
+    [
+     "0.461",
+     "0",
+     "0",
+     "x7==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R11",
+     ""
+    ],
+    [
+     "0.461",
+     "0",
+     "0",
+     "x8==>x6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R12 term 1/3",
+     ""
+    ],
+    [
+     "1.396",
+     "0",
+     "0",
+     "x10==>x9",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R12 term 2/3",
+     ""
+    ],
+    [
+     "0.00463768115942029",
+     "0",
+     "0",
+     "x9+x4==>x10+x4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R12 term 3/3",
+     ""
+    ],
+    [
+     "0.00463768115942029",
+     "0",
+     "0",
+     "x9+x5==>x10+x5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R13 term 1/2",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "x12==>x10+x11",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R13 term 2/2",
+     ""
+    ],
+    [
+     "0.000706",
+     "0",
+     "0",
+     "x10+x11==>x12",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R14 term 1/3",
+     ""
+    ],
+    [
+     "0.13145",
+     "0",
+     "0",
+     "x14==>x13",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R14 term 2/3",
+     ""
+    ],
+    [
+     "42.15",
+     "0",
+     "0",
+     "x13==>x14",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R14 term 3/3",
+     ""
+    ],
+    [
+     "0.30429",
+     "0",
+     "0",
+     "x14+x12==>x13+x12",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R15 term 1/2",
+     ""
+    ],
+    [
+     "2.961",
+     "0",
+     "0",
+     "x15==>x13",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R15 term 2/2",
+     ""
+    ],
+    [
+     "2.77",
+     "0",
+     "0",
+     "x13==>x15",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R16 term 1/3",
+     ""
+    ],
+    [
+     "6.9315",
+     "0",
+     "0",
+     "x17==>x16",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R16 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx16:(0.07701666666666666*cx16)]==>x16",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R16 term 2/3 (consumes x17)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx16:((-1*0.07701666666666666*cx16))]==>x17",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R16 term 3/3",
+     ""
+    ],
+    [
+     "0.24844086021505377",
+     "0",
+     "0",
+     "x16+x13==>x17+x13",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R17 term 1/3",
+     ""
+    ],
+    [
+     "6.9315",
+     "0",
+     "0",
+     "x19==>x18",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R17 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx18:(0.07701666666666666*cx18)]==>x18",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R17 term 2/3 (consumes x19)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cx18:((-1*0.07701666666666666*cx18))]==>x19",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R17 term 3/3",
+     ""
+    ],
+    [
+     "0.24844086021505377",
+     "0",
+     "0",
+     "x18+x13==>x19+x13",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R18",
+     ""
+    ],
+    [
+     "0.11088",
+     "0",
+     "0",
+     "source==>x20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R19",
+     ""
+    ],
+    [
+     "0.001155",
+     "0",
+     "0",
+     "x20==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R20 term 1/4",
+     ""
+    ],
+    [
+     "0.00696",
+     "0",
+     "0",
+     "x20==>x21",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R20 term 2/4",
+     ""
+    ],
+    [
+     "0.167",
+     "0",
+     "0",
+     "x21==>x20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R20 term 3/4",
+     ""
+    ],
+    [
+     "0.0022962497703750235",
+     "0",
+     "0",
+     "x20+x17==>x21+x17",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R20 term 4/4",
+     ""
+    ],
+    [
+     "0.009184999081500094",
+     "0",
+     "0",
+     "x20+x19==>x21+x19",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "x1",
+     "0",
+     "100000000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Insulin [x1]",
+     ""
+    ],
+    [
+     "x2",
+     "0",
+     "900",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unbound Insulin Receptor [x2]",
+     ""
+    ],
+    [
+     "x3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unphosphorylated once bound receptor [x3]",
+     ""
+    ],
+    [
+     "x5",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphorylated once bound receptor [x5]",
+     ""
+    ],
+    [
+     "x4",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphorylated twice bound receptor [x4]",
+     ""
+    ],
+    [
+     "x6",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unbound unphosphorylated intracellular receptor [x6]",
+     ""
+    ],
+    [
+     "x7",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphorylated twice bound intracellular receptor [x7]",
+     ""
+    ],
+    [
+     "x8",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphorylated once bound intracellular receptor [x8]",
+     ""
+    ],
+    [
+     "x9",
+     "0",
+     "1000",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unphosphorylated IRS1 [x9]",
+     ""
+    ],
+    [
+     "x10",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Phosphorylated IRS1 [x10]",
+     ""
+    ],
+    [
+     "x11",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PI3 Kinase [x11]",
+     ""
+    ],
+    [
+     "x12",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "IRS1- PI3 Kinase Complex [x12]",
+     ""
+    ],
+    [
+     "x13",
+     "0",
+     "0.31",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PI3,4,5P3 [x13]",
+     ""
+    ],
+    [
+     "x14",
+     "0",
+     "99.4",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PI4,5P2 [x14]",
+     ""
+    ],
+    [
+     "x15",
+     "0",
+     "0.29",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PI3,4P2 [x15]",
+     ""
+    ],
+    [
+     "x16",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unactivated Akt [x16]",
+     ""
+    ],
+    [
+     "x17",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Activated Akt [x17]",
+     ""
+    ],
+    [
+     "x18",
+     "0",
+     "100",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Unactivated PKC [x18]",
+     ""
+    ],
+    [
+     "x19",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Activated PKC [x19]",
+     ""
+    ],
+    [
+     "x20",
+     "0",
+     "96",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Intracellular GLUT4 [x20]",
+     ""
+    ],
+    [
+     "x21",
+     "0",
+     "4",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cell surface GLUT4 [x21]",
+     ""
+    ],
+    [
+     "p_k5",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter k5 [k5]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "5.000000005",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "100000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "5.000000005",
+     "0",
+     "1e-10",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Sedaghat2002_InsulinSignalling_noFeedback for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"x1\", \"x6\", \"x7\", \"x8\", \"p_k5\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, false, true }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: event_0000001"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (t >= 15.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[1]] = v[1] end"
+    ],
+    [
+     " -- event 2: event_0000002"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (((C[ix[2]] + C[ix[3]]) + C[ix[4]]) > 100.0) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 0.0167 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 3: event_0000003"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (((C[ix[2]] + C[ix[3]]) + C[ix[4]]) <= 100.0) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 0.1002 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

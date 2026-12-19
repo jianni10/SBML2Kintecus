@@ -1,0 +1,16 @@
+#							Species Description Spreadsheet		
+# Species	Residence	Initial	Display	External	Species Special	Constant File?	Comments		
+V_v_o	0	53.82007920893978	N	0	No	No	V_v(mean_cell_body_potential_VLPO) + 50 (shifted state) [__shifted__V_v]		
+V_m_o	0	32.401881338697805	N	0	No	No	V_m(mean_cell_body_potential_MA) + 50 (shifted state) [__shifted__V_m]		
+H	0	5.57377096632541	Y	0	No	No	H(sleep_homeostatic_drive) [H]		
+n	0	0	Y	0	No	No	n(fraction_of_photoreceptors_that_are_activated) [n]		
+X_o	0	4.355770059865102	N	0	No	No	x(SCN_activity) + 5 (shifted state) [__shifted__X]		
+Y_o	0	1.196472163196465	N	0	No	No	y(complement_of_x) + 2 (shifted state) [__shifted__Y]		
+p_I	0	0	N	0	No	No	parameter I [I]		
+source	0	1	N	0	No	No	constant 1.0: nothing consumed [__source__]		
+sink	0	1	N	0	No	No	constant 1.0: nothing produced [__sink__]		
+V_v	0	0	Y	0	OUTC[V_v_o;-50*source]	No	V_v(mean_cell_body_potential_VLPO) (= V_v_o - 50) [V_v]		
+V_m	0	0	Y	0	OUTC[V_m_o;-50*source]	No	V_m(mean_cell_body_potential_MA) (= V_m_o - 50) [V_m]		
+X	0	0	Y	0	OUTC[X_o;-5*source]	No	x(SCN_activity) (= X_o - 5) [X]		
+Y	0	0	Y	0	OUTC[Y_o;-2*source]	No	y(complement_of_x) (= Y_o - 2) [Y]		
+END									

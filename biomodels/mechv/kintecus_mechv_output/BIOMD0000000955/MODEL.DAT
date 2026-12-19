@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Giordano2020 - SIDARTHE model of COVID-19 spread in Italy  (BIOMD0000000955, curated BioModels; source file Giordano2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Infected term 1/4	
+1	0	0	Susceptible+Ailing+S[USER;cp_gamma:(1*cp_gamma)]==>Infected+Ailing	
+#			Susceptible_to_Infected term 2/4	
+1	0	0	Susceptible+Diagnosed+S[USER;cp_beta:(1*cp_beta)]==>Infected+Diagnosed	
+#			Susceptible_to_Infected term 3/4	
+1	0	0	Susceptible+Infected+S[USER;cp_alpha:(1*cp_alpha)]==>2Infected	
+#			Susceptible_to_Infected term 4/4	
+1	0	0	Susceptible+Recognized+S[USER;cp_delta:(1*cp_delta)]==>Infected+Recognized	
+#			Infected_to_Diagnosed	
+1	0	0	Infected+S[USER;cp_epsilon:(1*cp_epsilon)]==>Diagnosed	
+#			Infected_to_Ailing	
+1	0	0	Infected+S[USER;cp_zeta:(1*cp_zeta)]==>Ailing	
+#			Infected_to_Healed	
+1	0	0	Infected+S[USER;cp_lambda:(1*cp_lambda)]==>Healed	
+#			Diagnosed_to_Recognized	
+1	0	0	Diagnosed+S[USER;cp_eta:(1*cp_eta)]==>Recognized	
+#			Diagnosed_to_Healed	
+1	0	0	Diagnosed+S[USER;cp_rho:(1*cp_rho)]==>Healed	
+#			Ailing_to_Recognised	
+0.371	0	0	Ailing==>Recognized	
+#			Ailing_to_Healed	
+1	0	0	Ailing+S[USER;cp_kappa:(1*cp_kappa)]==>Healed	
+#			Ailing_to_Threatened	
+1	0	0	Ailing+S[USER;cp_mu:(1*cp_mu)]==>Threatened	
+#			Recognised_to_Threatened	
+1	0	0	Recognized+S[USER;cp_nu:(1*cp_nu)]==>Threatened	
+#			Recognised_to_Healed	
+1	0	0	Recognized+S[USER;cp_xi:(1*cp_xi)]==>Healed	
+#			Threatened_to_Extinct	
+0.01	0	0	Threatened==>Extinct	
+#			Threatened_to_Healed	
+1	0	0	Threatened+S[USER;cp_sigma:(1*cp_sigma)]==>Healed	
+END				

@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Wang2019 - A mathematical model of oncolytic virotherapy with time delay  (BIOMD0000000772, curated BioModels; source file Wang2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Uninfected_Cells_Proliferation term 1/2	
+1	0	0	x+S[USER;cx:(0.206-9.630668536699392e-5*cx)]==>2x	
+#			Uninfected_Cells_Proliferation term 2/2	
+9.630668536699392e-5	0	0	x+y==>y	
+#			Uninfected_Cells_Infection	
+0.000448	0	0	x+y==>I	
+#			Length_of_Eclipse_Phase	
+1	0	0	source+S[USER;cx,cy:(0.000448*cx*cy)]==>y	
+#			Length_of_Eclipse_Phase (consumes I)	
+1	0	0	source+S[USER;cx,cy:((-1*0.000448*cx*cy))]==>I	
+#			Cytotoxicity	
+1	0	0	y==>sink	
+#			Immune_Kill	
+0.01	0	0	y+z==>z	
+#			Stimulation	
+0.02	0	0	y+z==>2z+y	
+#			Clearance	
+0.5	0	0	z==>sink	
+END				

@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Kirschner1998_Immunotherapy_Tumour  (BIOMD0000000732, curated BioModels; source file Kirschner_1998.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_growth	
+1	0	0	Tumor+S[USER;cTumor:(0.18-1.8e-10*cTumor)]==>2Tumor	
+#			Tumor_Killing	
+1	0	0	Tumor+Immune_cells+S[USER;cTumor:(1/(1*cTumor+100000))]==>Immune_cells	
+#			Immune_cell_Activation term 1/2	
+0.035	0	0	Tumor==>Immune_cells+Tumor	
+#			Immune_cell_Activation term 2/2	
+6.225e-9	0	0	IL2+Immune_cells==>2Immune_cells+IL2	
+#			Immune_cell_Utilization	
+0.03	0	0	Immune_cells==>sink	
+#			IL2_Synthesis	
+1	0	0	Immune_cells+Tumor+S[USER;cTumor:(5/(cTumor+1000))]==>IL2+Immune_cells+Tumor	
+#			IL2_Degradation	
+10	0	0	IL2==>sink	
+END				

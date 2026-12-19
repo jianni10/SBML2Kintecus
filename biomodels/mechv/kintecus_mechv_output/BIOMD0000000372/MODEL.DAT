@@ -1,0 +1,35 @@
+#			Model Description SpreadSheet	
+#			Tolic2000_InsulinGlucoseFeedback  (BIOMD0000000372, curated BioModels; source file BIOMD0000000372_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dIp/dt term 1	
+1	0	0	source+S[USER;cG:(210/(exp(6.666666666666667-0.0003333333333333333*cG)+1))]==>Ip	
+#			rate rule dIp/dt term 2	
+0.018181818181818184	0	0	Ii==>Ip+Ii	
+#			rate rule dIp/dt term 3	
+0.23333333333333334	0	0	Ip==>sink	
+#			rate rule dIi/dt term 1	
+0.06666666666666667	0	0	Ip==>Ii+Ip	
+#			rate rule dIi/dt term 2	
+0.028181818181818183	0	0	Ii==>sink	
+#			rate rule dG/dt term 1	
+144	0	0	source==>G	
+#			rate rule dG/dt term 2	
+1	0	0	source+S[USER;cG:(-0.004*cG+72*exp((-1*0.0006944444444444445*cG)))]==>G	
+#			rate rule dG/dt term 3	
+1	0	0	source+S[USER;cx3:(180/(exp(0.09666666666666666*cx3-7.539999999999999)+1))]==>G	
+#			rate rule dG/dt term 4	
+1	0	0	G+S[USER;cIi:(0.09/(exp((-1*1.77*log(0.0017613636363636364*cIi)))+1))]==>sink	
+#			rate rule dx3/dt term 1	
+0.08333333333333333	0	0	x2==>x3+x2	
+#			rate rule dx3/dt term 2	
+0.08333333333333333	0	0	x3==>sink	
+#			rate rule dx1/dt term 1	
+0.08333333333333333	0	0	Ip==>x1+Ip	
+#			rate rule dx1/dt term 2	
+0.08333333333333333	0	0	x1==>sink	
+#			rate rule dx2/dt term 1	
+0.08333333333333333	0	0	x1==>x2+x1	
+#			rate rule dx2/dt term 2	
+0.08333333333333333	0	0	x2==>sink	
+END				

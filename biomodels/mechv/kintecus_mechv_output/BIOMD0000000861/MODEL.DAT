@@ -1,0 +1,95 @@
+#			Model Description SpreadSheet	
+#			Bachmann2011 - Division of labor by dual feedback regulators controls JAK2/STAT5 signaling over broad ligand range  (BIOMD0000000861, curated BioModels; source file Bachmann2011.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_1	
+1	0	0	EpoRJAK2+S[USER;cSOCS3:(0.07915472524099999/(0.05993561873391188*cSOCS3+1))]==>EpoRpJAK2	
+#			reaction_2	
+5.34037290786564	0	0	EpoRpJAK2+SHP1Act==>EpoRJAK2+SHP1Act	
+#			reaction_3	
+1	0	0	EpoRpJAK2+S[USER;cSOCS3:(0.267308/(0.05993561873391188*cSOCS3+1))]==>p1EpoRpJAK2	
+#			reaction_4	
+1	0	0	EpoRpJAK2+S[USER;cEpoRJAK2_CIS,cSOCS3:(0.801924/(59935.618733911884*cEpoRJAK2_CIS*cSOCS3+1000000*cEpoRJAK2_CIS+0.05993561873391188*cSOCS3+1))]==>p2EpoRpJAK2	
+#			reaction_5	
+1	0	0	p1EpoRpJAK2+S[USER;cEpoRJAK2_CIS,cSOCS3:(0.801924/(59935.618733911884*cEpoRJAK2_CIS*cSOCS3+1000000*cEpoRJAK2_CIS+0.05993561873391188*cSOCS3+1))]==>p12EpoRpJAK2	
+#			reaction_6	
+1	0	0	p2EpoRpJAK2+S[USER;cSOCS3:(0.267308/(0.05993561873391188*cSOCS3+1))]==>p12EpoRpJAK2	
+#			reaction_7	
+5.34037290786564	0	0	p1EpoRpJAK2+SHP1Act==>EpoRJAK2+SHP1Act	
+#			reaction_8	
+5.34037290786564	0	0	p2EpoRpJAK2+SHP1Act==>EpoRJAK2+SHP1Act	
+#			reaction_9	
+5.34037290786564	0	0	p12EpoRpJAK2+SHP1Act==>EpoRJAK2+SHP1Act	
+#			reaction_10 term 1/2	
+1.3654475858981645	0	0	EpoRJAK2_CIS+p12EpoRpJAK2==>p12EpoRpJAK2	
+#			reaction_10 term 2/2	
+1.3654475858981645	0	0	EpoRJAK2_CIS+p1EpoRpJAK2==>p1EpoRpJAK2	
+#			reaction_11 term 1/4	
+0.00025149513859897086	0	0	SHP1+EpoRpJAK2==>SHP1Act+EpoRpJAK2	
+#			reaction_11 term 2/4	
+0.00025149513859897086	0	0	SHP1+p12EpoRpJAK2==>SHP1Act+p12EpoRpJAK2	
+#			reaction_11 term 3/4	
+0.00025149513859897086	0	0	SHP1+p1EpoRpJAK2==>SHP1Act+p1EpoRpJAK2	
+#			reaction_11 term 4/4	
+0.00025149513859897086	0	0	SHP1+p2EpoRpJAK2==>SHP1Act+p2EpoRpJAK2	
+#			reaction_12	
+0.00816391	0	0	SHP1Act==>SHP1	
+#			reaction_13 term 1/4	
+1	0	0	STAT5+EpoRpJAK2+S[USER;cSOCS3:(0.0780965/(0.2383172059221551*cSOCS3+3.97622))]==>pSTAT5+EpoRpJAK2	
+#			reaction_13 term 2/4	
+1	0	0	STAT5+p12EpoRpJAK2+S[USER;cSOCS3:(0.0780965/(0.2383172059221551*cSOCS3+3.97622))]==>pSTAT5+p12EpoRpJAK2	
+#			reaction_13 term 3/4	
+1	0	0	STAT5+p1EpoRpJAK2+S[USER;cSOCS3:(0.0780965/(0.2383172059221551*cSOCS3+3.97622))]==>pSTAT5+p1EpoRpJAK2	
+#			reaction_13 term 4/4	
+1	0	0	STAT5+p2EpoRpJAK2+S[USER;cSOCS3:(0.0780965/(0.2383172059221551*cSOCS3+3.97622))]==>pSTAT5+p2EpoRpJAK2	
+#			reaction_14	
+1	0	0	STAT5+S[USER;cCIS,cSOCS3,cp12EpoRpJAK2,cp1EpoRpJAK2:(38.9757*(cp12EpoRpJAK2+cp1EpoRpJAK2)^2/(1717690.6515987255*cCIS*cSOCS3+28658929.162382156*cCIS+0.9476016405317916*cSOCS3+15.8103254884))]==>pSTAT5	
+#			reaction_15 (volume 0.4)	
+0.0268889	0	0	pSTAT5==>sink	
+#			reaction_15 (volume 0.275)	
+1	0	0	source+S[USER;cpSTAT5:(0.039111127272727274*cpSTAT5)]==>npSTAT5	
+#			reaction_16 (volume 0.275)	
+0.0745155	0	0	npSTAT5==>sink	
+#			reaction_16 (volume 0.4)	
+1	0	0	source+S[USER;cnpSTAT5:(0.05122940625*cnpSTAT5)]==>STAT5	
+#			reaction_17	
+12.538634668070994	0	0	npSTAT5==>CISnRNA1+npSTAT5	
+#			reaction_18	
+0.144775	0	0	CISnRNA1==>CISnRNA2	
+#			reaction_19	
+0.144775	0	0	CISnRNA2==>CISnRNA3	
+#			reaction_20	
+0.144775	0	0	CISnRNA3==>CISnRNA4	
+#			reaction_21	
+0.144775	0	0	CISnRNA4==>CISnRNA5	
+#			reaction_22 (volume 0.275)	
+0.144775	0	0	CISnRNA5==>sink	
+#			reaction_22 (volume 0.4)	
+1	0	0	source+S[USER;cCISnRNA5:(0.0995328125*cCISnRNA5)]==>CISRNA	
+#			reaction_23	
+1000	0	0	CISRNA==>sink	
+#			reaction_24	
+3.63543246382	0	0	CISRNA==>CIS+CISRNA	
+#			reaction_25	
+0.00839842	0	0	CIS==>sink	
+#			reaction_27	
+0.00010417649382158776	0	0	npSTAT5==>SOCS3nRNA1+npSTAT5	
+#			reaction_28	
+1.06465	0	0	SOCS3nRNA1==>SOCS3nRNA2	
+#			reaction_29	
+1.06465	0	0	SOCS3nRNA2==>SOCS3nRNA3	
+#			reaction_30	
+1.06465	0	0	SOCS3nRNA3==>SOCS3nRNA4	
+#			reaction_31	
+1.06465	0	0	SOCS3nRNA4==>SOCS3nRNA5	
+#			reaction_32 (volume 0.275)	
+1.06465	0	0	SOCS3nRNA5==>sink	
+#			reaction_32 (volume 0.4)	
+1	0	0	source+S[USER;cSOCS3nRNA5:(0.7319468750000001*cSOCS3nRNA5)]==>SOCS3RNA	
+#			reaction_33	
+0.00830844	0	0	SOCS3RNA==>sink	
+#			reaction_34	
+1736530	0	0	SOCS3RNA==>SOCS3+SOCS3RNA	
+#			reaction_35	
+10000	0	0	SOCS3==>sink	
+END				

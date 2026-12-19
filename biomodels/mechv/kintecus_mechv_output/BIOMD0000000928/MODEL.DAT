@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Baker2017 - The role of cytokines, MMPs and fibronectin fragments osteoarthritis  (BIOMD0000000928, curated BioModels; source file Baker2017_Fig14.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R_2	
+1	0	0	solution2==>solution2+solution3	
+#			R_3	
+1	0	0	solution3==>sink	
+#			R_4	
+0.01	0	0	source==>solution2	
+#			R_5	
+1	0	0	solution0+S[USER;csolution0:(10*csolution0/(1*(csolution0+1e-30)^2+1))]==>solution0+solution2	
+#			R_6	
+1	0	0	solution2==>sink	
+#			R_7	
+1	0	0	solution0+S[USER;csolution0:(10*csolution0/(1*(csolution0+1e-30)^2+1))]==>solution0+solution1	
+#			R_8	
+1	0	0	solution3+S[USER;csolution3:(10*csolution3/(1*(csolution3+1e-30)^2+1))]==>solution1+solution3	
+#			R_9	
+1	0	0	solution1==>sink	
+#			R_10	
+1	0	0	source+S[USER;csolution1:(0.01/(csolution1^2+1))]==>solution0	
+#			R_11	
+1	0	0	source+S[USER;csolution0,csolution1:(10*csolution0^2/(csolution0^2*csolution1^2+1*csolution0^2+1*csolution1^2+1))]==>solution0	
+#			R_12	
+1	0	0	source+S[USER;csolution1,csolution3:(10*csolution3^2/(csolution1^2*csolution3^2+1*csolution1^2+1*csolution3^2+1))]==>solution0	
+#			R_13	
+1	0	0	solution0==>sink	
+END				

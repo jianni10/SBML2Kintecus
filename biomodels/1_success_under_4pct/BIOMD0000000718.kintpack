@@ -1,0 +1,1445 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:32:36.010518+00:00",
+ "description": "Li2008 - Caulobacter Cell Cycle\nSBML events: 11 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nBioModels BIOMD0000000718 (curated). SBML file: Li2008.xml.\nSimulation: 0 to 350 time units (release setting (BIOMD0000000718)), sampling 0.35.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 5.22e-06 of species peak (worst: Ini; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (event with delay)\n  [info] 'DivK_P' goes below zero in the SBML: integrated as DivK_P_o = value + 0.1, output as DivK_P = OUTC[DivK_P_o;-0.1*source]\n  [info] reaction_6 term 2/2: rate order differs from the stoichiometry; consumed on separate line(s) - DnaA: zero order, signed\n  [info] reaction_10 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_11: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] reaction_12: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 11 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000718: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] 1 state(s) go below zero in the SBML: written shifted, true value as OUTC[] output\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): DivK_P_o = __shifted__DivK_P; p_Count = Count; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Li2008 - Caulobacter Cell Cycle  (source file Li2008.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hctrA+S[USER;cCtrA:(0.073*cCtrA^2/(cCtrA^2+0.2025))]==>CtrA+hctrA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "GcrA+hctrA+S[USER;cCtrA:(0.0013280000000000002/(cCtrA^2+0.16000000000000003))]==>CtrA+GcrA+hctrA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_2",
+     ""
+    ],
+    [
+     "0.002",
+     "0",
+     "0",
+     "CtrA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CtrA+S[USER;cDivK_P_o:(0.15*(cDivK_P_o-0.1)^2/((cDivK_P_o-0.1)^2+0.30250000000000005))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "DnaA+S[USER;cCtrA:(0.0018000000000000002/(cCtrA^2+0.04000000000000001))]==>GcrA+DnaA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_5",
+     ""
+    ],
+    [
+     "0.022",
+     "0",
+     "0",
+     "GcrA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_6 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCtrA,cGcrA:(0.00825*cCtrA^2/(cCtrA^2*cGcrA^2+0.25*cCtrA^2+0.09*cGcrA^2+0.0225))]==>DnaA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_6 term 2/2 (consumes DnaA)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCtrA,cGcrA,chcori:((-1*0.004125*cCtrA^2*chcori/(cCtrA^2*cGcrA^2+0.25*cCtrA^2+0.09*cGcrA^2+0.0225)))]==>DnaA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_7",
+     ""
+    ],
+    [
+     "0.007",
+     "0",
+     "0",
+     "DnaA==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_8",
+     ""
+    ],
+    [
+     "0.063",
+     "0",
+     "0",
+     "CtrA+hfts==>Fts+CtrA+hfts",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_9",
+     ""
+    ],
+    [
+     "0.035",
+     "0",
+     "0",
+     "Fts==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_10 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cZring:(0.8/(1.01-cZring))]==>Zring",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_10 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Zring+S[USER;cZring:((-1*0.8/(1*cZring-1.01)))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_11",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Zring+S[USER;cZring:(0.0001/(1*cZring+0.1))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_12",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Zring+S[USER;cFts,cZring:(1.6209620215082206*cFts^4/(1*cZring+0.1))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_13",
+     ""
+    ],
+    [
+     "0.0054",
+     "0",
+     "0",
+     "CtrA==>DivK+CtrA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_14 (shifted DivK_P_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK_P_o:((-1*0.0295*(cDivK_P_o-0.1)))]==>DivK_P_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_14",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK_P_o:(0.0295*(cDivK_P_o-0.1))]==>DivK",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 1/2 (shifted DivK_P_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK:(0.5*cDivK)]==>DivK_P_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 1/2",
+     ""
+    ],
+    [
+     "0.5",
+     "0",
+     "0",
+     "DivK==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 2/2 (shifted DivK_P_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK,cZring:((-1*0.5*cDivK*cZring))]==>DivK_P_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_15 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK,cZring:(0.5*cDivK*cZring)]==>DivK",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_16",
+     ""
+    ],
+    [
+     "0.002",
+     "0",
+     "0",
+     "DivK==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_17 (shifted DivK_P_o)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDivK:((-1*0.002*cDivK))]==>DivK_P_o",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_18",
+     ""
+    ],
+    [
+     "0.08",
+     "0",
+     "0",
+     "CtrA+hccrM==>I+CtrA+hccrM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_19",
+     ""
+    ],
+    [
+     "0.04",
+     "0",
+     "0",
+     "I==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_20",
+     ""
+    ],
+    [
+     "0.072",
+     "0",
+     "0",
+     "I==>CcrM+I",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_21",
+     ""
+    ],
+    [
+     "0.07",
+     "0",
+     "0",
+     "CcrM==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_22",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hcori+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_23",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hctrA+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_24",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hccrM+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_25",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "hfts+S[USER;cCcrM:(0.4*cCcrM^4/(cCcrM^4+0.8145062499999999))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_26",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCtrA,cDnaA,cGcrA,chcori:(1.881676423158921*cDnaA^4*cGcrA^4/(624.9999999999999*cCtrA^4+7.716049382716051*cDnaA^4+24.386526444139612*cGcrA^4+5000*chcori+1))]==>Ini",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_27",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cElong,cp_Count:(0.006*cElong^4*cp_Count/(cElong^4+6.250000000000001e-6))]==>Elong",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "reaction_28",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cElong,cp_Count:(0.006*cElong^4*cp_Count/(cElong^4+6.250000000000001e-6))]==>DNA",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "CtrA",
+     "0",
+     "0.11",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CtrA [CtrA]",
+     ""
+    ],
+    [
+     "GcrA",
+     "0",
+     "0.78",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "GcrA [GcrA]",
+     ""
+    ],
+    [
+     "DnaA",
+     "0",
+     "0.6",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "DnaA [DnaA]",
+     ""
+    ],
+    [
+     "Fts",
+     "0",
+     "0.29",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Fts [Fts]",
+     ""
+    ],
+    [
+     "Zring",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Zring [Zring]",
+     ""
+    ],
+    [
+     "DivK",
+     "0",
+     "0.66",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "DivK [DivK]",
+     ""
+    ],
+    [
+     "DivK_P_o",
+     "0",
+     "0.44000000000000006",
+     "N",
+     "0",
+     "No",
+     "No",
+     "DivK_P + 0.1 (shifted state) [__shifted__DivK_P]",
+     ""
+    ],
+    [
+     "I",
+     "0",
+     "0.11",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "I [I]",
+     ""
+    ],
+    [
+     "CcrM",
+     "0",
+     "0.5",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "CcrM [CcrM]",
+     ""
+    ],
+    [
+     "hcori",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hcori [hcori]",
+     ""
+    ],
+    [
+     "hctrA",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hctrA [hctrA]",
+     ""
+    ],
+    [
+     "hccrM",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hccrM [hccrM]",
+     ""
+    ],
+    [
+     "hfts",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hfts [hfts]",
+     ""
+    ],
+    [
+     "Ini",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Ini [Ini]",
+     ""
+    ],
+    [
+     "Elong",
+     "0",
+     "0.05",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Elong [Elong]",
+     ""
+    ],
+    [
+     "DNA",
+     "0",
+     "1.05",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "DNA [DNA]",
+     ""
+    ],
+    [
+     "p_Count",
+     "0",
+     "2",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Count [Count]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "DivK_P",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "OUTC[DivK_P_o;-0.1*source]",
+     "No",
+     "DivK_P (= DivK_P_o - 0.1) [DivK_P]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.3500000004",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "350",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.3500000004",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Li2008___Caulobacter_Cell_Cycle for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"Elong\", \"hcori\", \"hctrA\", \"hccrM\", \"hfts\", \"Ini\", \"p_Count\", \"DNA\", \"Zring\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { true, false, false, false, false, false, false, false, false, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: Pelong_threshold"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (C[ix[1]] == 0.05) end"
+    ],
+    [
+     "EV[1].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1] end"
+    ],
+    [
+     " -- event 2: PctrA_threshold"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (C[ix[1]] == 0.375) end"
+    ],
+    [
+     "EV[2].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[3]] = v[1] end"
+    ],
+    [
+     " -- event 3: PccrM_treshold"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (C[ix[1]] == 0.2) end"
+    ],
+    [
+     "EV[3].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[4]] = v[1] end"
+    ],
+    [
+     " -- event 4: Pfts_treshold"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return (C[ix[1]] == 0.625) end"
+    ],
+    [
+     "EV[4].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 5: Ini_reset"
+    ],
+    [
+     "EV[5] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[5].trig = function(t, C) return (C[ix[6]] > 0.05) end"
+    ],
+    [
+     "EV[5].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[5].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[5].apply = function(C, v) C[ix[6]] = v[1] end"
+    ],
+    [
+     " -- event 6: Elong_reset_by_Ini"
+    ],
+    [
+     "EV[6] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[6].trig = function(t, C) return (C[ix[6]] == 0.05) end"
+    ],
+    [
+     "EV[6].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[6].vals = function(t, C) return { (C[ix[1]] + (C[ix[7]] * 0.05)) } end"
+    ],
+    [
+     "EV[6].apply = function(C, v) C[ix[1]] = v[1] end"
+    ],
+    [
+     " -- event 7: Elong_reset_by_Count"
+    ],
+    [
+     "EV[7] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[7].trig = function(t, C) return (C[ix[1]] >= (C[ix[7]] / 2.0)) end"
+    ],
+    [
+     "EV[7].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[7].apply = function(C, v) C[ix[1]] = v[1] end"
+    ],
+    [
+     " -- event 8: DNA_reset_by_Ini"
+    ],
+    [
+     "EV[8] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[8].trig = function(t, C) return (C[ix[6]] == 0.05) end"
+    ],
+    [
+     "EV[8].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[8].vals = function(t, C) return { (C[ix[8]] + (C[ix[7]] * 0.05)) } end"
+    ],
+    [
+     "EV[8].apply = function(C, v) C[ix[8]] = v[1] end"
+    ],
+    [
+     " -- event 9: DNA_reset_by_Z_ring"
+    ],
+    [
+     "EV[9] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[9].trig = function(t, C) return (C[ix[9]] < 0.11) end"
+    ],
+    [
+     "EV[9].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[9].vals = function(t, C) return { (C[ix[8]] / 2.0) } end"
+    ],
+    [
+     "EV[9].apply = function(C, v) C[ix[8]] = v[1] end"
+    ],
+    [
+     " -- event 10: Count_assignment_by_Ini"
+    ],
+    [
+     "EV[10] = { at_trigger = false, persistent = true }"
+    ],
+    [
+     "EV[10].trig = function(t, C) return (C[ix[6]] >= 0.05) end"
+    ],
+    [
+     "EV[10].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[10].vals = function(t, C) return { (C[ix[7]] * 2.0) } end"
+    ],
+    [
+     "EV[10].apply = function(C, v) C[ix[7]] = v[1] end"
+    ],
+    [
+     " -- event 11: Count_reset_by_Z_ring"
+    ],
+    [
+     "EV[11] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[11].trig = function(t, C) return (C[ix[9]] < 0.11) end"
+    ],
+    [
+     "EV[11].delay = function(t, C) return 0.0 end"
+    ],
+    [
+     "EV[11].vals = function(t, C) return { (C[ix[7]] / 2.0) } end"
+    ],
+    [
+     "EV[11].apply = function(C, v) C[ix[7]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+#			Model Description SpreadSheet	
+#			Queralt2006 - Initiation of mitotic exit by downregulation of PP2A in budding yeast  (BIOMD0000000953, curated BioModels; source file queralt2006_final.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1_Clb2_synthesis	
+0.03	0	0	source==>clb2	
+#			R2_Clb2_degradation term 1/3	
+0.03	0	0	clb2==>sink	
+#			R2_Clb2_degradation term 2/3	
+2	0	0	clb2+cdh1==>cdh1	
+#			R2_Clb2_degradation term 3/3	
+0.2	0	0	clb2+cdc20==>cdc20	
+#			R3_Cdc20_synthesis	
+0.015	0	0	source==>cdc20	
+#			R4_Cdc20_degradation term 1/2	
+0.05	0	0	cdc20==>sink	
+#			R4_Cdc20_degradation term 2/2	
+2	0	0	cdc20+cdh1==>cdh1	
+#			R5_Cdh1_activation term 1/2	
+1	0	0	source+S[USER;ccdh1:(0.51*(1-ccdh1)/(1.0015-ccdh1))]==>cdh1	
+#			R5_Cdh1_activation term 2/2	
+1	0	0	net1cdc14+S[USER;ccdh1:(1*(ccdh1-1)/(1.0015-ccdh1))]==>cdh1+net1cdc14	
+#			R6_Cdh1_inactivation	
+1	0	0	cdh1+clb2+S[USER;ccdh1:(1/(1*ccdh1+0.0015))]==>clb2	
+#			R7_Securin_synthesis	
+0.03	0	0	source==>securin_total	
+#			R8_Securin_degradation term 1/2	
+0.05	0	0	securin_total==>sink	
+#			R8_Securin_degradation term 2/2	
+2	0	0	securin_total+cdc20==>cdc20	
+#			R9_Separase_synthesis	
+0.001	0	0	source==>separase_total	
+#			R10_Separase_degradation	
+0.004	0	0	separase_total==>sink	
+#			R11_Securin_separase_association term 1/4	
+500	0	0	securin_separase+securin_separase==>3securin_separase	
+#			R11_Securin_separase_association term 2/4	
+500	0	0	securin_total+separase_total==>securin_separase+securin_total+separase_total	
+#			R11_Securin_separase_association term 3/4	
+500	0	0	securin_separase+securin_total==>securin_total	
+#			R11_Securin_separase_association term 4/4	
+500	0	0	securin_separase+separase_total==>separase_total	
+#			R12_Securin_separase_dissociation term 1/2	
+1.054	0	0	securin_separase==>sink	
+#			R12_Securin_separase_dissociation term 2/2	
+2	0	0	securin_separase+cdc20==>cdc20	
+#			R13_Net1_dephosphorylation term 1/2	
+1	0	0	source+S[USER;cnet1,cnet1cdc14:(1*(0.1*cnet1*cnet1cdc14-0.05*cnet1+0.1*cnet1cdc14^2-0.15000000000000002*cnet1cdc14+0.05)/(-cnet1-cnet1cdc14+1.2))]==>net1	
+#			R13_Net1_dephosphorylation term 2/2	
+1	0	0	source+S[USER;cnet1,cnet1cdc14,csecurin_separase,cseparase_total:(1*(0.9*cnet1*csecurin_separase-0.9*cnet1*cseparase_total-0.45*cnet1+0.9*cnet1cdc14*csecurin_separase-0.9*cnet1cdc14*cseparase_total-0.45*cnet1cdc14-0.9*csecurin_separase+0.9*cseparase_total+0.45)/(20*cnet1*csecurin_separase-20*cnet1*cseparase_total-1*cnet1+20*cnet1cdc14*csecurin_separase-20*cnet1cdc14*cseparase_total-1*cnet1cdc14-24*csecurin_separase+24*cseparase_total+1.2))]==>net1	
+#			R14_Net1_phosphorylation term 1/2	
+1	0	0	net1+men+S[USER;cnet1,cnet1cdc14:(2/(1*cnet1+1*cnet1cdc14+0.2))]==>men	
+#			R14_Net1_phosphorylation term 2/2	
+1	0	0	net1+clb2+S[USER;cnet1,cnet1cdc14:(0.4/(1*cnet1+1*cnet1cdc14+0.2))]==>clb2	
+#			R15_Net1_Cdc14_association term 1/3	
+250	0	0	net1==>net1cdc14	
+#			R15_Net1_Cdc14_association term 2/3	
+1	0	0	net1cdc14==>net1	
+#			R15_Net1_Cdc14_association term 3/3	
+500	0	0	net1cdc14+net1==>2net1	
+#			R16_Net1_Cdc14_dissociation term 1/2	
+1	0	0	net1cdc14+men+S[USER;cnet1,cnet1cdc14:(2/(1*cnet1+1*cnet1cdc14+0.2))]==>men	
+#			R16_Net1_Cdc14_dissociation term 2/2	
+1	0	0	net1cdc14+clb2+S[USER;cnet1,cnet1cdc14:(0.4/(1*cnet1+1*cnet1cdc14+0.2))]==>clb2	
+#			R17_Polo_synthesis	
+0.01	0	0	source==>polo_total	
+#			R18_Polo_degradation term 1/2	
+0.01	0	0	polo_total==>sink	
+#			R18_Polo_degradation term 2/2	
+0.25	0	0	polo_total+cdh1==>cdh1	
+#			R19_Polo_activation	
+1	0	0	clb2+S[USER;cpolo,cpolo_total:(0.5*(-cpolo+cpolo_total)/(-cpolo+cpolo_total+0.25))]==>polo+clb2	
+#			R20_Polo_inactivation	
+1	0	0	polo+S[USER;cpolo:(0.1/(1*cpolo+0.25))]==>sink	
+#			R21_Polo_inactivation term 1/2	
+0.01	0	0	polo==>sink	
+#			R21_Polo_inactivation term 2/2	
+0.25	0	0	polo+cdh1==>cdh1	
+#			R22_Tem1_activation	
+1	0	0	polo+S[USER;ctem1:(0.5*(1-ctem1)/(1.005-ctem1))]==>tem1+polo	
+#			R23_Tem1_inactivation term 1/2	
+1	0	0	tem1+S[USER;csecurin_separase,cseparase_total,ctem1:((2*csecurin_separase-2*cseparase_total-1)/(20*csecurin_separase*(ctem1+1e-30)+0.1*csecurin_separase-20*cseparase_total*(ctem1+1e-30)-0.1*cseparase_total-1*ctem1-0.005))]==>sink	
+#			R23_Tem1_inactivation term 2/2	
+1	0	0	tem1+S[USER;ctem1:(0.1/(1*ctem1+0.005))]==>sink	
+#			R24_Cdc15_activation term 1/2	
+1	0	0	source+S[USER;ccdc15:(0.27*(1-ccdc15)/(1.2-ccdc15))]==>cdc15	
+#			R24_Cdc15_activation term 2/2	
+1	0	0	net1cdc14+S[USER;ccdc15:(0.5*(ccdc15-1)/(1.2-ccdc15))]==>cdc15+net1cdc14	
+#			R25_Cdc15_inactivation	
+1	0	0	cdc15+clb2+S[USER;ccdc15:(0.2/(1*ccdc15+0.2))]==>clb2	
+#			R26_MEN_activation term 1/4	
+10	0	0	men+men==>3men	
+#			R26_MEN_activation term 2/4	
+10	0	0	cdc15+tem1==>men+cdc15+tem1	
+#			R26_MEN_activation term 3/4	
+10	0	0	men+cdc15==>cdc15	
+#			R26_MEN_activation term 4/4	
+10	0	0	men+tem1==>tem1	
+#			R27_MEN	
+0.01	0	0	men==>sink	
+#			R28_MEN_inactivation term 1/2	
+1	0	0	men+S[USER;csecurin_separase,cseparase_total,ctem1:(1*(-2*csecurin_separase+2*cseparase_total+1)/(-20*csecurin_separase*ctem1-0.1*csecurin_separase+20*cseparase_total*ctem1+0.1*cseparase_total+1*ctem1+0.005))]==>sink	
+#			R28_MEN_inactivation term 2/2	
+1	0	0	men+S[USER;ctem1:(0.1/(ctem1+0.005))]==>sink	
+#			R29_MEN_inactivation	
+1	0	0	men+clb2+S[USER;ccdc15:(0.2/(ccdc15+0.2))]==>clb2	
+END				

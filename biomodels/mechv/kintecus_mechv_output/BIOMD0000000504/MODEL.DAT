@@ -1,0 +1,271 @@
+#			Model Description SpreadSheet	
+#			Proctor2013 - Cartilage breakdown, interventions to reduce collagen release  (BIOMD0000000504, curated BioModels; source file BIOMD0000000504_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			IL1binding	
+0.0001	0	0	IL1+IL1R==>IL1_IL1R	
+#			IL1release	
+0.001	0	0	IL1_IL1R==>IL1+IL1R	
+#			IL1antagonistbinding	
+0.0001	0	0	IL1+IL1Ra==>IL1_IL1Ra	
+#			IL1antagonistrelease	
+0.0001	0	0	IL1_IL1Ra==>IL1+IL1Ra	
+#			IL1degradation	
+0.0002	0	0	IL1==>sink	
+#			IRAK2binding	
+5e-5	0	0	IL1_IL1R+IRAK2==>IL1_IL1R_IRAK2	
+#			IRAK2release	
+0.001	0	0	IL1_IL1R_IRAK2==>IL1_IL1R+IRAK2	
+#			TRAF6binding	
+1e-5	0	0	IL1_IL1R_IRAK2+TRAF6==>IL1_IL1R+IRAK2_TRAF6	
+#			TRAF6release	
+0.0001	0	0	IRAK2_TRAF6==>IRAK2+TRAF6	
+#			JNKphosphorylation	
+0.0001	0	0	IRAK2_TRAF6+JNK==>IRAK2_TRAF6+JNK_P	
+#			JNKdephosphorylation	
+0.001	0	0	JNK_P==>JNK	
+#			JNKdephosphorylationByDUSP16	
+0.001	0	0	DUSP16+JNK_P==>DUSP16+JNK	
+#			cJunPhosphorylation	
+0.0001	0	0	JNK_P+cJun==>JNK_P+cJun_P	
+#			cJunDephosphorylation	
+0.01	0	0	cJun_P==>cJun	
+#			cJunDimerisation	
+1	0	0	source+S[USER;ccJun_P:(2.5e-5*ccJun_P*(1*ccJun_P-1))]==>cJun_dimer	
+#			cJunDimerisation (consumes cJun_P)	
+1	0	0	cJun_P+S[USER;ccJun_P:(5e-5*ccJun_P-5e-5)]==>sink	
+#			cJunDedimerisation	
+0.01	0	0	cJun_dimer==>2cJun_P	
+#			cJunTranscriptionAP1	
+0.0125	0	0	cFos_cJun==>cFos_cJun+cJun_mRNA	
+#			cJunTranscriptioncJun	
+0.005	0	0	cJun_dimer==>cJun_dimer+cJun_mRNA	
+#			cJunBasalTranscription	
+0.015	0	0	source==>cJun_mRNA	
+#			cJunmRNADegradation	
+0.003	0	0	cJun_mRNA==>sink	
+#			cJunTranslation	
+0.0026	0	0	cJun_mRNA==>cJun+cJun_mRNA	
+#			cJunDegradation	
+0.00013	0	0	cJun==>sink	
+#			p38phosphorylation	
+0.0001	0	0	IRAK2_TRAF6+p38==>IRAK2_TRAF6+p38_P	
+#			p38dephosphorylation	
+0.001	0	0	p38_P==>p38	
+#			p38dephosphorylationMKP1	
+1e-5	0	0	MKP1+p38_P==>MKP1+p38	
+#			MMP1Transcription_AP1	
+0.005	0	0	cFos_cJun==>MMP1_mRNA+cFos_cJun	
+#			MMP1Transcription_cJun_dimer	
+0.0002	0	0	cJun_dimer==>MMP1_mRNA+cJun_dimer	
+#			MMP1Translation	
+0.00015	0	0	MMP1_mRNA==>MMP1_mRNA+proMMP1	
+#			MMP1mRNADegradation	
+6.4e-6	0	0	MMP1_mRNA==>sink	
+#			proMMP1cleavageByMatriptase	
+1e-9	0	0	Matriptase+proMMP1==>MMP1+Matriptase	
+#			proMMP1cleavageByMMP3	
+1e-8	0	0	MMP3+proMMP1==>MMP1+MMP3	
+#			MMP1Degradation	
+1e-6	0	0	MMP1==>sink	
+#			MMP3Transcription_AP1	
+0.005	0	0	cFos_cJun==>MMP3_mRNA+cFos_cJun	
+#			MMP3Transcription_cJun_dimer	
+0.0002	0	0	cJun_dimer==>MMP3_mRNA+cJun_dimer	
+#			MMP3Translation	
+3e-5	0	0	MMP3_mRNA==>MMP3_mRNA+proMMP3	
+#			MMP3mRNADegradation	
+6.4e-6	0	0	MMP3_mRNA==>sink	
+#			proMMP3cleavageByMatriptase	
+4e-6	0	0	Matriptase+proMMP3==>MMP3+Matriptase	
+#			MMP3Degradation	
+1e-6	0	0	MMP3==>sink	
+#			MMP13Transcription_AP1	
+0.0005	0	0	cFos_cJun==>MMP13_mRNA+cFos_cJun	
+#			MMP13Transcription_cJun_dimer	
+2e-5	0	0	cJun_dimer==>MMP13_mRNA+cJun_dimer	
+#			MMP13Translation	
+1.5e-5	0	0	MMP13_mRNA==>MMP13_mRNA+proMMP13	
+#			MMP13mRNADegradation	
+6.4e-6	0	0	MMP13_mRNA==>sink	
+#			proMMP13cleavageByMMP3	
+5e-8	0	0	MMP3+proMMP13==>MMP13+MMP3	
+#			MMP13Degradation	
+1e-6	0	0	MMP13==>sink	
+#			TIMP1Translation	
+0.0002	0	0	TIMP1_mRNA==>TIMP1+TIMP1_mRNA	
+#			TIMP1mRNADegradation	
+1.4e-5	0	0	TIMP1_mRNA==>sink	
+#			TIMP1Degradation	
+2e-5	0	0	TIMP1==>sink	
+#			ADAMTS4Transcription_AP1	
+0.0005	0	0	cFos_cJun==>ADAMTS4_mRNA+cFos_cJun	
+#			ADAMTS4Transcription_cJun_dimer	
+4e-6	0	0	cJun_dimer==>ADAMTS4_mRNA+cJun_dimer	
+#			ADAMTS4Translation	
+0.0005	0	0	ADAMTS4_mRNA==>ADAMTS4+ADAMTS4_mRNA	
+#			ADAMTS4mRNADegradation	
+1.4e-5	0	0	ADAMTS4_mRNA==>sink	
+#			ADAMTS4Degradation	
+5e-5	0	0	ADAMTS4==>sink	
+#			PP4Synthesis	
+0.005	0	0	cFos_cJun==>PP4+cFos_cJun	
+#			PP4Synthesis_cJun_dimer	
+0.0002	0	0	cJun_dimer==>PP4+cJun_dimer	
+#			DUSP16Synthesis	
+0.005	0	0	cFos_cJun==>DUSP16+cFos_cJun	
+#			DUSP16Synthesis_cJun_dimer	
+0.0002	0	0	cJun_dimer==>DUSP16+cJun_dimer	
+#			PP4Degradation	
+0.0001	0	0	PP4==>sink	
+#			DUSP16Degradation	
+0.00013	0	0	DUSP16==>sink	
+#			TRAF6Inhibition	
+0.5	0	0	PP4+TRAF6==>TRAF6_PP4	
+#			BoundTRAF6Inhibition	
+0.5	0	0	IRAK2_TRAF6+PP4==>IRAK2_TRAF6_PP4	
+#			TRAF6PP4Disassociation	
+1e-6	0	0	TRAF6_PP4==>PP4+TRAF6	
+#			IRAK2_TRAF6PP4Disassociation	
+1e-6	0	0	IRAK2_TRAF6_PP4==>IRAK2_TRAF6+PP4	
+#			Transcription_cFos_byAP1	
+5e-6	0	0	cFos_cJun==>cFos_cJun+cFos_mRNA	
+#			cFosmRNA_Degradation	
+0.003	0	0	cFos_mRNA==>sink	
+#			cFosSynthesis	
+0.001	0	0	cFos_mRNA==>cFos+cFos_mRNA	
+#			cFosDegradation	
+0.0002	0	0	cFos==>sink	
+#			cFosPhosphorylation_p38	
+5e-7	0	0	cFos+p38_P==>cFos_P+p38_P	
+#			cFosDephosphorylation	
+0.0001	0	0	cFos_P==>cFos	
+#			MKP1Synthesis	
+2.5e-5	0	0	cFos_cJun==>MKP1+cFos_cJun	
+#			MKP1Synthesis_cJun_dimer	
+1e-6	0	0	cJun_dimer==>MKP1+cJun_dimer	
+#			MKP1Degradation	
+0.0001	0	0	MKP1==>sink	
+#			cFosDephosphorylationByDusp16	
+0.0001	0	0	DUSP16+cFos_P==>DUSP16+cFos	
+#			cFoscJunBinding	
+5e-5	0	0	cFos_P+cJun_P==>cFos_cJun	
+#			cFoscJunRelease	
+4e-5	0	0	cFos_cJun==>cFos_P+cJun_P	
+#			OSM_OSMR_binding	
+1e-5	0	0	OSM+OSMR==>OSM_OSMR	
+#			OSM_OSMR_release	
+1e-5	0	0	OSM_OSMR==>OSM+OSMR	
+#			OSM_OSMRa_binding	
+0.0001	0	0	OSM+OSMRa==>OSM_OSMRa	
+#			OSM_OSMRa_release	
+1e-5	0	0	OSM_OSMRa==>OSM+OSMRa	
+#			JAK1_Phosphorylation	
+1e-5	0	0	JAK1+OSM_OSMR==>JAK1_P+OSM_OSMR	
+#			JAK1_Dephosphorylation	
+0.0004	0	0	JAK1_P==>JAK1	
+#			JAK1_DephosphorylationByPTPRT	
+0.004	0	0	JAK1_P+PTPRT==>JAK1+PTPRT	
+#			STAT3_Phosphorylation	
+0.005	0	0	JAK1_P+STAT3_cyt==>JAK1_P+STAT3_P_cyt	
+#			STAT3_cyt_Dephosphorylation	
+1e-5	0	0	STAT3_P_cyt==>STAT3_cyt	
+#			STAT3_cyt_DephosphorylationByPTPRT	
+0.0008	0	0	PTPRT+STAT3_P_cyt==>PTPRT+STAT3_cyt	
+#			STAT3_nuc_Dephosphorylation	
+1e-7	0	0	STAT3_P_nuc==>STAT3_nuc	
+#			STAT3_nuc_DephosphorylationByPTPRT	
+0.0005	0	0	PTPRT+STAT3_P_nuc==>PTPRT+STAT3_nuc	
+#			STAT3_transport_to_nucleus	
+0.001	0	0	STAT3_P_cyt==>STAT3_P_nuc	
+#			STAT3_transport_from_nucleus	
+0.001	0	0	STAT3_nuc==>STAT3_cyt	
+#			cFos_induction_by_STAT3	
+0.05	0	0	STAT3_P_nuc==>STAT3_P_nuc+cFos_mRNA	
+#			PTPRT_induction_by_STAT3	
+0.0001	0	0	STAT3_P_nuc==>PTPRT+STAT3_P_nuc	
+#			PTPRT_degradation	
+5e-5	0	0	PTPRT==>sink	
+#			STAT3_induction_of_SOCS3	
+0.006	0	0	STAT3_P_nuc==>SOCS3_mRNA+STAT3_P_nuc	
+#			SOCS3mRNAdegradation	
+0.0004	0	0	SOCS3_mRNA==>sink	
+#			SOCS3_translation	
+0.001	0	0	SOCS3_mRNA==>SOCS3+SOCS3_mRNA	
+#			SOCS3_degradation	
+0.0008	0	0	SOCS3==>sink	
+#			SOCS3_OSMR_binding	
+0.005	0	0	OSMR+SOCS3==>OSMR_SOCS3	
+#			SOCS3_OSMR_release	
+1e-5	0	0	OSMR_SOCS3==>OSMR+SOCS3	
+#			OSM_degradation	
+4.8e-5	0	0	OSM==>sink	
+#			MMP1InhibtionByTIMP1	
+3e-7	0	0	MMP1+TIMP1==>MMP1_TIMP1	
+#			MMP1_TIMP1release	
+0.001	0	0	MMP1_TIMP1==>MMP1+TIMP1	
+#			MMP3InhibtionByTIMP1	
+3e-7	0	0	MMP3+TIMP1==>MMP3_TIMP1	
+#			MMP3_TIMP1release	
+0.001	0	0	MMP3_TIMP1==>MMP3+TIMP1	
+#			MMP13InhibtionByTIMP1	
+3e-7	0	0	MMP13+TIMP1==>MMP13_TIMP1	
+#			MMP13_TIMP1release	
+0.001	0	0	MMP13_TIMP1==>MMP13+TIMP1	
+#			ADAMTS4InhibtionByTIMP1	
+3e-6	0	0	ADAMTS4+TIMP1==>ADAMTS4_TIMP1	
+#			ADAMTS4_TIMP1release	
+0.001	0	0	ADAMTS4_TIMP1==>ADAMTS4+TIMP1	
+#			Collagen2DegradationByMMP1	
+5e-12	0	0	Collagen2+MMP1==>ColFrag+MMP1	
+#			Collagen2DegradationByMMP13	
+5e-11	0	0	Collagen2+MMP13==>ColFrag+MMP13	
+#			AggrecanDegradationByADAMTS4	
+3e-8	0	0	ADAMTS4+Aggrecan_Collagen2==>ADAMTS4+AggFrag+Collagen2	
+#			MatriptaseSynthesis	
+9e-10	0	0	cFos_cJun==>Matriptase+cFos_cJun	
+#			MatriptaseDegradation	
+8e-6	0	0	Matriptase==>sink	
+#			SP1Synthesis	
+2e-5	0	0	cFos_cJun==>SP1+cFos_cJun	
+#			SP1Degradation	
+2e-5	0	0	SP1==>sink	
+#			SP1_TIMP1_DNAbinding	
+1e-5	0	0	SP1+TIMP1_DNA==>SP1_TIMP1_DNA	
+#			SP1_TIMP1_DNArelease	
+5e-6	0	0	SP1_TIMP1_DNA==>SP1+TIMP1_DNA	
+#			TIMP1_transcription_STAT3	
+4e-5	0	0	STAT3_P_nuc+TIMP1_DNA==>STAT3_P_nuc+TIMP1_DNA+TIMP1_mRNA	
+#			TIMP1BasalTranscription	
+0.00014	0	0	TIMP1_DNA==>TIMP1_DNA+TIMP1_mRNA	
+#			TIMP1Transcription_AP1	
+5e-7	0	0	TIMP1_DNA+cFos_cJun==>TIMP1_DNA+TIMP1_mRNA+cFos_cJun	
+#			TIMP3BasalTranscriptionn	
+0.00028	0	0	source==>TIMP3_mRNA	
+#			TIMP3Transcription_AP1	
+5e-7	0	0	cFos_cJun==>TIMP3_mRNA+cFos_cJun	
+#			TIMP3Transcription_STAT3	
+4e-5	0	0	STAT3_P_nuc==>STAT3_P_nuc+TIMP3_mRNA	
+#			TIMP3Translation	
+0.0004	0	0	TIMP3_mRNA==>TIMP3+TIMP3_mRNA	
+#			TIMP3mRNADegradation	
+1.4e-5	0	0	TIMP3_mRNA==>sink	
+#			TIMP3Degradation	
+2e-5	0	0	TIMP3==>sink	
+#			ADAMTS4InhibitionByTimp3	
+0.0005	0	0	ADAMTS4+TIMP3==>ADAMTS4_TIMP3	
+#			ADAMTS4_TIMP3release	
+0.001	0	0	ADAMTS4_TIMP3==>ADAMTS4+TIMP3	
+#			MMP1InhibtionByTIMP3	
+1e-8	0	0	MMP1+TIMP3==>MMP1_TIMP3	
+#			MMP1_TIMP3release	
+0.001	0	0	MMP1_TIMP3==>MMP1+TIMP3	
+#			MMP3InhibtionByTIMP3	
+1e-8	0	0	MMP3+TIMP3==>MMP3_TIMP3	
+#			MMP3_TIMP3release	
+0.001	0	0	MMP3_TIMP3==>MMP3+TIMP3	
+#			MMP13InhibtionByTIMP3	
+1e-8	0	0	MMP13+TIMP3==>MMP13_TIMP3	
+#			MMP13_TIMP3release	
+0.001	0	0	MMP13_TIMP3==>MMP13+TIMP3	
+END				

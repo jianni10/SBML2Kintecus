@@ -1,0 +1,87 @@
+#			Model Description SpreadSheet	
+#			Novak1993 - Cell cycle M-phase control  (BIOMD0000000107, curated BioModels; source file BIOMD0000000107_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1	
+1	0	0	source==>cyclin	
+#			R2 term 1/2	
+0.015	0	0	cyclin==>sink	
+#			R2 term 2/2	
+0.985	0	0	cyclin+UbE_star==>UbE_star	
+#			R3 term 1/5	
+1	0	0	cyclin==>dimer	
+#			R3 term 2/5	
+0.01	0	0	dimer+cyclin==>2cyclin	
+#			R3 term 3/5	
+1	0	0	source+S[USER;ccyclin,cdimer_p:(0.01*ccyclin*cdimer_p)]==>cyclin	
+#			R3 term 3/5 (consumes dimer)	
+1	0	0	source+S[USER;ccyclin,cdimer_p:((-1*0.01*ccyclin*cdimer_p))]==>dimer	
+#			R3 term 4/5	
+1	0	0	source+S[USER;ccyclin,cp_dimer:(0.01*ccyclin*cp_dimer)]==>cyclin	
+#			R3 term 4/5 (consumes dimer)	
+1	0	0	source+S[USER;ccyclin,cp_dimer:((-1*0.01*ccyclin*cp_dimer))]==>dimer	
+#			R3 term 5/5	
+1	0	0	source+S[USER;ccyclin,cp_dimer_p:(0.01*ccyclin*cp_dimer_p)]==>cyclin	
+#			R3 term 5/5 (consumes dimer)	
+1	0	0	source+S[USER;ccyclin,cp_dimer_p:((-1*0.01*ccyclin*cp_dimer_p))]==>dimer	
+#			R4	
+0.025	0	0	dimer_p==>dimer	
+#			R5 term 1/2	
+1	0	0	dimer==>p_dimer	
+#			R5 term 2/2	
+1	0	0	source+S[USER;cdimer,cwee1_p:(0.9*cdimer*cwee1_p)]==>dimer	
+#			R5 term 2/2 (consumes p_dimer)	
+1	0	0	source+S[USER;cdimer,cwee1_p:((-1*0.9*cdimer*cwee1_p))]==>p_dimer	
+#			R6	
+0.25	0	0	dimer==>dimer_p	
+#			R7 term 1/2	
+0.015	0	0	dimer==>sink	
+#			R7 term 2/2	
+0.985	0	0	dimer+UbE_star==>UbE_star	
+#			R8 term 1/2	
+0.1	0	0	p_dimer==>dimer	
+#			R8 term 2/2	
+1.9	0	0	p_dimer+cdc25_p==>dimer+cdc25_p	
+#			R9	
+0.25	0	0	p_dimer==>p_dimer_p	
+#			R10 term 1/2	
+0.015	0	0	p_dimer==>sink	
+#			R10 term 2/2	
+0.985	0	0	p_dimer+UbE_star==>UbE_star	
+#			R11	
+0.025	0	0	p_dimer_p==>p_dimer	
+#			R12 term 1/2	
+1	0	0	dimer_p==>p_dimer_p	
+#			R12 term 2/2	
+1	0	0	source+S[USER;cdimer_p,cwee1_p:(0.9*cdimer_p*cwee1_p)]==>dimer_p	
+#			R12 term 2/2 (consumes p_dimer_p)	
+1	0	0	source+S[USER;cdimer_p,cwee1_p:((-1*0.9*cdimer_p*cwee1_p))]==>p_dimer_p	
+#			R13 term 1/2	
+0.1	0	0	p_dimer_p==>dimer_p	
+#			R13 term 2/2	
+1.9	0	0	p_dimer_p+cdc25_p==>dimer_p+cdc25_p	
+#			R14 term 1/2	
+0.015	0	0	p_dimer_p==>sink	
+#			R14 term 2/2	
+0.985	0	0	p_dimer_p+UbE_star==>UbE_star	
+#			R15 term 1/2	
+0.015	0	0	dimer_p==>sink	
+#			R15 term 2/2	
+0.985	0	0	dimer_p+UbE_star==>UbE_star	
+#			R17	
+1	0	0	dimer_p+S[USER;ccdc25_p:(0.01*(1-ccdc25_p)/(1.1-ccdc25_p))]==>cdc25_p+dimer_p	
+#			R18	
+1	0	0	cdc25_p+S[USER;ccdc25_p:(0.125/(1*ccdc25_p+0.1))]==>sink	
+#			R19	
+1	0	0	dimer_p+S[USER;cwee1_p:(0.0133*(1-cwee1_p)/(1.3-cwee1_p))]==>wee1_p+dimer_p	
+#			R20	
+1	0	0	wee1_p+S[USER;cwee1_p:(0.1/(1*cwee1_p+0.3))]==>sink	
+#			R21	
+1	0	0	dimer_p+S[USER;cIE_p:(0.0065*(1-cIE_p)/(1.01-cIE_p))]==>IE_p+dimer_p	
+#			R22	
+1	0	0	IE_p+S[USER;cIE_p:(0.087/(1*cIE_p+0.01))]==>sink	
+#			R23	
+1	0	0	IE_p+S[USER;cUbE_star:(0.1*(1-cUbE_star)/(1.01-cUbE_star))]==>UbE_star+IE_p	
+#			R24	
+1	0	0	UbE_star+S[USER;cUbE_star:(0.095/(1*cUbE_star+0.01))]==>sink	
+END				

@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Gulbudak2019.2 - Heterogeneous viral strategies promote coexistence in virus-microbe systems (Chronic)  (BIOMD0000000846, curated BioModels; source file Gulbudak2019.2.Chronic.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_Logistic_Growth term 1/2	
+1	0	0	S1+S[USER;cS1:(0.339-3.788979546216609e-10*cS1)]==>2S1	
+#			Susceptible_Logistic_Growth term 2/2	
+3.788979546216609e-10	0	0	S1+C==>C	
+#			Susceptible_Absorption_Virus	
+5e-12	0	0	S1+V_C==>C	
+#			Susceptible_Death	
+0.041666666666666664	0	0	S1==>sink	
+#			Chronic_Infected_Death	
+0.05	0	0	C==>sink	
+#			Chronic_Infected_Logistic_Growth term 1/2	
+1	0	0	C+S[USER;cC:(0.2-2.2353861629596513e-10*cC)]==>2C	
+#			Chronic_Infected_Logistic_Growth term 2/2	
+2.2353861629596513e-10	0	0	C+S1==>S1	
+#			Virus_Chronic_Release_From_Chronic_Infected	
+0.1	0	0	C==>V_C+C	
+#			Virus_Chronic_Decay	
+0.0866	0	0	V_C==>sink	
+END				

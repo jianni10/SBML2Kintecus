@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Nazaret2009_TCA_RC_ATP  (BIOMD0000000232, curated BioModels; source file BIOMD0000000232_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			v1	
+0.038	0	0	source==>Pyr	
+#			v2	
+0.152	0	0	NAD+Pyr==>AcCoA	
+#			v3	
+57.142	0	0	AcCoA+OAA==>Cit	
+#			v4	
+0.053	0	0	Cit+NAD==>KG	
+#			v5	
+1	0	0	source+S[USER;cATP,cKG,cNAD:(0.082361*cKG*cNAD*(4.16-cATP))]==>ATP+OAA	
+#			v5 (consumes KG)	
+1	0	0	source+S[USER;cATP,cKG,cNAD:((-1*0.082361*cKG*cNAD*(4.16-cATP)))]==>KG	
+#			v5 (consumes NAD)	
+1	0	0	source+S[USER;cATP,cKG,cNAD:((-1*0.164722*cKG*cNAD*(4.16-cATP)))]==>NAD	
+#			v6 term 1/2	
+0.0032	0	0	OAA==>KG	
+#			v6 term 2/2	
+0.008050314465408805	0	0	KG==>OAA	
+#			v7	
+0.04	0	0	ATP+Pyr==>OAA	
+#			v8	
+3.6	0	0	OAA==>sink	
+#			vresp	
+1	0	0	source+S[USER;cNAD,cp_DeltaPsi:(2.5*(1.07-cNAD)/((3.0700000000000003-cNAD)*(exp(0.1*cp_DeltaPsi-15)+1)))]==>NAD	
+#			vATP term 1/2 (consumes ATP)	
+-131.9	0	0	source==>ATP	
+#			vATP term 2/2	
+1	0	0	source+S[USER;cATP,cp_DeltaPsi:(263.8/(exp(0.004*cATP-0.016640000000000002/(93144560.35767512*exp((-1*0.1401961274990192*cp_DeltaPsi))+1))+1))]==>ATP	
+#			vANT	
+0.05387	0	0	ATP==>sink	
+#			rate rule dDeltaPsi/dt term 1	
+58622222.222222224	0	0	source==>p_DeltaPsi	
+#			rate rule dDeltaPsi/dt term 2	
+1	0	0	source+S[USER;cNAD,cp_DeltaPsi:((3962962.962962963-3703703.703703704*cNAD)/(-cNAD*exp(0.1*cp_DeltaPsi-15)-cNAD+3.0700000000000003*exp(0.1*cp_DeltaPsi-15)+3.0700000000000003))]==>p_DeltaPsi	
+#			rate rule dDeltaPsi/dt term 3	
+63.111111111111114	0	0	p_DeltaPsi==>sink	
+#			rate rule dDeltaPsi/dt term 4 (consumes p_DeltaPsi)	
+1	0	0	source+S[USER;cATP,cp_DeltaPsi:((-1*117244444.44444445/(exp(0.004*cATP-0.016640000000000002/(93144560.35767512*exp((-1*0.1401961274990192*cp_DeltaPsi))+1))+1)))]==>p_DeltaPsi	
+#			rate rule dDeltaPsi/dt term 5 (consumes p_DeltaPsi)	
+1	0	0	source+S[USER;cATP:((-1*7980.740740740741*cATP))]==>p_DeltaPsi	
+END				

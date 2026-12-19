@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Kuznetsov1994 - Nonlinear dynamics of immunogenic tumors  (BIOMD0000000762, curated BioModels; source file Kuznetsov1994.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			EC_Passive_Accumulation	
+13000	0	0	source==>E1	
+#			EC_Accumulation	
+1	0	0	E1+T1+S[USER;cT1:(0.1245/(cT1+20190000))]==>2E1+T1	
+#			Tumor_Growth	
+0.18	0	0	T1==>2T1	
+#			Tumor_Growth_Inhibition	
+1	0	0	T1+S[USER;cT1:(3.6e-10*cT1)]==>sink	
+#			Tumor_Killing	
+1.101e-7	0	0	T1+E1==>E1	
+#			EC_Tumor_Complex_Formation	
+3.422e-10	0	0	E1+T1==>T1	
+#			EC_Elimination	
+0.0412	0	0	E1==>sink	
+END				

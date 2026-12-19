@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Zhang2007 - Mechanism of DNA damage response (Model3)  (BIOMD0000001010, curated BioModels; source file Zhang2007_M3_low_DD.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			MDM2_production term 1/3	
+0.01	0	0	source==>MDM2	
+#			MDM2_production term 2/3	
+0.5	0	0	p53==>MDM2+p53	
+#			MDM2_production term 3/3	
+1	0	0	source+S[USER;cMDM2:(1*cMDM2^4/(cMDM2^4+0.0625))]==>MDM2	
+#			MDM2_degradation	
+1	0	0	MDM2+S[USER;cSW1,cSW2,cSW3,TIME:(1.4*cSW1*(0.17714500000000002-0.0021429*TIME)*(1-cSW2)*(1-cSW3)+1.4)]==>sink	
+#			p53_production	
+0.0276	0	0	source==>p53	
+#			p53_degradation term 1/2	
+0.005	0	0	p53==>sink	
+#			p53_degradation term 2/2	
+1	0	0	p53+MDM2+S[USER;cMDM2,cp53:(0.020000000000000004/(-1*cMDM2*(cp53+1e-30)+0.1*cMDM2+0.5*cp53+1*(cp53+1e-30)*(0.4*cMDM2^2/(cp53+1e-30)-0.2*cMDM2/(cp53+1e-30)+(-cMDM2+0.1*cMDM2/(cp53+1e-30)+0.5+0.05/(cp53+1e-30))^2)^0.5+0.05))]==>MDM2	
+END				

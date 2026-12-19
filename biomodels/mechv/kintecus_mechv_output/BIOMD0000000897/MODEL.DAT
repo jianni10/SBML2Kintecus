@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Khajanchi2015 - The combined effects of optimal control in cancer remission  (BIOMD0000000897, curated BioModels; source file Khajanchi2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Fomation_of_activated_immune_effector_cell term 1/2	
+13000	0	0	source==>E1	
+#			Fomation_of_activated_immune_effector_cell term 2/2	
+1	0	0	E1+T1+S[USER;cT1:(0.1245/(cT1+20190000))]==>2E1+T1	
+#			Removal_of_activated_tumor_immune_cell term 1/2	
+0.0412	0	0	E1==>sink	
+#			Removal_of_activated_tumor_immune_cell term 2/2	
+3.422e-10	0	0	E1+T1==>T1	
+#			Formation_of_tumor_cell	
+1	0	0	T1+S[USER;cT1:(0.18-3.6e-10*cT1)]==>2T1	
+#			Removal_of_tumor_cell	
+1.101e-7	0	0	T1+E1==>E1	
+END				

@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Kimmel2021 - T cell competition and stochastic extinction events in CAR T cell therapy  (BIOMD0000001041, curated BioModels; source file Kimmel2021.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Normal_T_cell_population_growth	
+1	0	0	Normal_T_cells+S[USER;cCAR_T_cells,cNormal_T_cells:(0.17*log(0.002*cCAR_T_cells+0.002*cNormal_T_cells))]==>sink	
+#			CAR_T_cell_population_growth term 1/2	
+1	0	0	CAR_T_cells+S[USER;cCAR_T_cells,cNormal_T_cells:(0.0251*log(0.007194244604316547*cCAR_T_cells+0.007194244604316547*cNormal_T_cells))]==>sink	
+#			CAR_T_cell_population_growth term 2/2	
+1	0	0	CAR_T_cells+S[USER;cCAR_T_cells,cNormal_T_cells:((0.525*(cCAR_T_cells+cNormal_T_cells-500)^2*log(cCAR_T_cells+cNormal_T_cells)-2.5905988148936134*(cCAR_T_cells+cNormal_T_cells-500)^2)/(1*(cCAR_T_cells+cNormal_T_cells-500)^2+0.423*(cCAR_T_cells+cNormal_T_cells+1e-30)^2))]==>sink	
+#			Tumour_growth	
+0.01	0	0	Antigenpresentingtumource1==>2Antigenpresentingtumource1	
+#			Tumour_killing	
+1	0	0	Antigenpresentingtumource1+CAR_T_cells+S[USER;cCAR_T_cells:(1.15/(cCAR_T_cells+4.05))]==>CAR_T_cells	
+END				

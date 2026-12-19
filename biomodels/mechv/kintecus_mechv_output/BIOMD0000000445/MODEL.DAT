@@ -1,0 +1,193 @@
+#			Model Description SpreadSheet	
+#			Pokhilko2013 - TOC1 signalling in Arabidopsis circadian clock  (BIOMD0000000445, curated BioModels; source file BIOMD0000000445_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			cL_m_trscr term 1/2	
+1	0	0	cP+S[USER;TIME:(0.5*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.5)]==>cL_m+cP	
+#			cL_m_trscr term 2/2	
+1	0	0	source+S[USER;ccNI,ccP7,ccP9,ccT:(0.026000000000000002/((ccNI+ccP7+ccP9+ccT)^2+0.010000000000000002))]==>cL_m	
+#			cL_m_degr	
+1	0	0	cL_m+S[USER;TIME:(0.15000000000000002*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.15000000000000002*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.15000000000000002*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.39)]==>sink	
+#			cL_trsl	
+1	0	0	cL_m+S[USER;TIME:(0.065*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.065*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.065*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.335)]==>cL+cL_m	
+#			cL_degr term 1/2	
+0.2	0	0	cL==>sink	
+#			cL_degr term 2/2	
+1	0	0	cL+S[USER;ccL:(0.1*ccL/(1*(ccL+1e-30)^2+0.36))]==>sink	
+#			cL_modif	
+1	0	0	source+S[USER;ccL:(0.1*ccL^2/(ccL^2+0.36))]==>cLm	
+#			cLm_degr	
+0.2	0	0	cLm==>sink	
+#			cP_trsl term 1/2	
+1	0	0	source+S[USER;TIME:(-0.15*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.15*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.15*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.15)]==>cP	
+#			cP_trsl term 2/2	
+1	0	0	cP+S[USER;TIME:(0.15*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.15*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.15*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)-0.15)]==>2cP	
+#			cP_degr	
+1	0	0	cP+S[USER;TIME:(0.5*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.5)]==>sink	
+#			cP9_m_trscr term 1/3	
+1	0	0	source+S[USER;ccEC,ccT:(0.00025600000000000004/(ccEC*ccT^2+0.16000000000000003*ccEC+0.04*ccT^2+0.006400000000000001))]==>cP9_m	
+#			cP9_m_trscr term 2/3	
+1	0	0	source+S[USER;ccEC,ccL,ccT:(0.0006400000000000002*ccL^2/(ccEC*ccL^2*ccT^2+0.16000000000000003*ccEC*ccL^2+0.09*ccEC*ccT^2+0.014400000000000001*ccEC+0.04*ccL^2*ccT^2+0.006400000000000001*ccL^2+0.0036*ccT^2+0.000576))]==>cP9_m	
+#			cP9_m_trscr term 3/3	
+1	0	0	cP+S[USER;TIME,ccT:(0.24000000000000002*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+1)/(ccT^2+0.16000000000000003))]==>cP9_m+cP	
+#			cP9_m_degr	
+1	0	0	cP9_m==>sink	
+#			cP9_trsl	
+0.6	0	0	cP9_m==>cP9+cP9_m	
+#			cP9_degr	
+1	0	0	cP9+S[USER;TIME:(-0.05*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.37)]==>sink	
+#			cP7_m_trscr term 1/2	
+1	0	0	source+S[USER;ccP9,ccT:(0.006*ccP9^2/(ccP9^2*ccT^2+0.010000000000000002*ccP9^2+0.48999999999999994*ccT^2+0.0049))]==>cP7_m	
+#			cP7_m_trscr term 2/2	
+1	0	0	source+S[USER;ccL,ccLm,ccT:(0.005000000000000001*(ccL+ccLm)^2/(ccT^2*(ccL+ccLm)^2+0.25*ccT^2+0.010000000000000002*(ccL+ccLm)^2+0.0025000000000000005))]==>cP7_m	
+#			cP7_m_degr	
+0.4	0	0	cP7_m==>sink	
+#			cP7_trsl	
+0.8	0	0	cP7_m==>cP7+cP7_m	
+#			cP7_degr	
+1	0	0	cP7+S[USER;TIME:(-0.25*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.25*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.25*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.95)]==>sink	
+#			cNI_m_trscr term 1/2	
+1	0	0	source+S[USER;ccLm,ccT:(0.10799999999999998*ccLm^2/(ccLm^2*ccT^2+0.36*ccLm^2+0.010000000000000002*ccT^2+0.0036000000000000003))]==>cNI_m	
+#			cNI_m_trscr term 2/2	
+1	0	0	source+S[USER;ccP7,ccT:(0.21599999999999997*ccP7^2/(ccP7^2*ccT^2+0.36*ccP7^2+1*ccT^2+0.36))]==>cNI_m	
+#			cNI_m_degr	
+0.5	0	0	cNI_m==>sink	
+#			cNI_trsl	
+0.54	0	0	cNI_m==>cNI+cNI_m	
+#			cNI_degr	
+1	0	0	cNI+S[USER;TIME:(-0.25*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.25*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.25*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.75)]==>sink	
+#			cT_m_trscr	
+1	0	0	source+S[USER;ccEC,ccL,cspecies_3:(0.0021/(ccEC*(ccL/(0.8*cspecies_3^2+0.2))^2+1*ccEC+0.006*(ccL/(0.8*cspecies_3^2+0.2))^2+0.006))]==>cT_m	
+#			cT_m_degr	
+0.3	0	0	cT_m==>sink	
+#			cT_trsl	
+0.5	0	0	cT_m==>cT+cT_m	
+#			cT_degr term 1/3	
+0.5	0	0	cT==>sink	
+#			cT_degr term 2/3	
+1	0	0	cT+cZG+S[USER;TIME:(-0.05*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.25)]==>cZG	
+#			cT_degr term 3/3	
+1	0	0	cT+cZTL+S[USER;TIME:(-0.05*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.05*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.25)]==>cZTL	
+#			cE4_m_trscr	
+1	0	0	source+S[USER;ccEC,ccL,ccT:(0.000864/(ccEC*ccL^2*ccT^2+0.16000000000000003*ccEC*ccL^2+0.09*ccEC*ccT^2+0.014400000000000001*ccEC+0.03*ccL^2*ccT^2+0.0048000000000000004*ccL^2+0.0026999999999999997*ccT^2+0.000432))]==>cE4_m	
+#			cE4_m_degr	
+0.6	0	0	cE4_m==>sink	
+#			cE4_trsl	
+0.37	0	0	cE4_m==>cE4+cE4_m	
+#			cE4_degr term 1/3	
+0.3	0	0	cE4==>sink	
+#			cE4_degr term 2/3	
+2	0	0	cE4+cE3n==>cE3n	
+#			cE4_degr term 3/3	
+1	0	0	cE3n+cE4+S[USER;ccCOP1d,ccCOP1n,ccLUX:(2/(0.2*ccCOP1d+0.1*ccCOP1n+0.3*ccLUX+1))]==>2cE4+cE3n	
+#			cE3_m_trscr	
+1	0	0	source+S[USER;ccL:(0.026099999999999995/(ccL^2+0.09))]==>cE3_m	
+#			cE3_m_degr	
+0.5	0	0	cE3_m==>sink	
+#			cE3_trsl	
+0.62	0	0	cE3_m==>cE3+cE3_m	
+#			cE3_degr	
+0.2	0	0	cE3+cCOP1c==>cCOP1c	
+#			cE3n_import term 1/2	
+1	0	0	cE3==>cE3n	
+#			cE3n_import term 2/2	
+0.1	0	0	cE3n==>cE3	
+#			cE3n_degr term 1/5	
+2	0	0	cE3n+cE4==>cE4	
+#			cE3n_degr term 2/5	
+0.1	0	0	cE3n+cCOP1n==>cCOP1n	
+#			cE3n_degr term 3/5	
+0.2	0	0	cE3n+cCOP1d==>cCOP1d	
+#			cE3n_degr term 4/5	
+1	0	0	cE3n+cG+S[USER;ccE3n:(34/(17*ccE3n+1))]==>cG	
+#			cE3n_degr term 5/5	
+1	0	0	cE3n+cE4+S[USER;ccCOP1d,ccCOP1n,ccLUX:(2/(0.2*ccCOP1d+0.1*ccCOP1n+0.3*ccLUX+1))]==>2cE3n+cE4	
+#			cLUX_m_trscr	
+1	0	0	source+S[USER;ccEC,ccL,ccT:(0.000288/(ccEC*ccL^2*ccT^2+0.16000000000000003*ccEC*ccL^2+0.09*ccEC*ccT^2+0.014400000000000001*ccEC+0.01*ccL^2*ccT^2+0.0016000000000000003*ccL^2+0.0009*ccT^2+0.000144))]==>cLUX_m	
+#			cLUX_m_degr	
+0.6	0	0	cLUX_m==>sink	
+#			cLUX_trsl	
+0.8	0	0	cLUX_m==>cLUX+cLUX_m	
+#			cLUX_degr term 1/2	
+0.3	0	0	cLUX==>sink	
+#			cLUX_degr term 2/2	
+1	0	0	cLUX+cE3n+cE4+S[USER;ccCOP1d,ccCOP1n,ccLUX:(0.6/(0.2*ccCOP1d+0.1*ccCOP1n+0.3*ccLUX+1))]==>cE3n+cE4	
+#			cCOP1c_trsl	
+0.4	0	0	source==>cCOP1c	
+#			cCOP1c_degr	
+1	0	0	cCOP1c+S[USER;TIME:(0.1*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.1*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.1*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.2)]==>sink	
+#			cCOP1n_import	
+0.2	0	0	cCOP1c==>cCOP1n	
+#			cCOP1n_degr	
+1	0	0	cCOP1n+S[USER;TIME:(0.1*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.1*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.1*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.2)]==>sink	
+#			cCOP1d_activ term 1/2	
+0.1	0	0	cCOP1n==>cCOP1d	
+#			cCOP1d_activ term 2/2	
+1	0	0	cCOP1n+cP+S[USER;TIME:(10*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+10*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-10*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+10)]==>cCOP1d+cP	
+#			cCOP1d_degr	
+1	0	0	cCOP1d+S[USER;TIME:(-0.65*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.65*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.65*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.75)]==>sink	
+#			cG_m_trscr term 1/2	
+1	0	0	source+S[USER;ccEC,ccL,ccT:(0.010368/(ccEC*ccL^2*ccT^2+0.36*ccEC*ccL^2+0.16000000000000003*ccEC*ccT^2+0.057600000000000005*ccEC+0.02*ccL^2*ccT^2+0.0072*ccL^2+0.0032000000000000006*ccT^2+0.001152))]==>cG_m	
+#			cG_m_trscr term 2/2	
+1	0	0	cP+S[USER;TIME,ccT:(0.2808*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+1)/(ccT^2+0.36))]==>cG_m+cP	
+#			cG_m_degr	
+3.4	0	0	cG_m==>sink	
+#			cG_trsl	
+0.5	0	0	cG_m==>cG+cG_m	
+#			cG_degr term 1/2	
+2.9	0	0	cG==>sink	
+#			cG_degr term 2/2	
+1	0	0	cG+S[USER;ccE3n:(0.2/(17*ccE3n+1))]==>2cG	
+#			cG_cZTL_assoc term 1/2	
+1	0	0	source+S[USER;TIME,ccZG:(0.05*ccZG*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)-1))]==>cZG	
+#			cG_cZTL_assoc term 1/2 (consumes cG)	
+1	0	0	source+S[USER;TIME,ccZG:((-1*0.05*ccZG*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)-1)))]==>cG	
+#			cG_cZTL_assoc term 1/2 (consumes cZTL)	
+1	0	0	source+S[USER;TIME,ccZG:((-1*0.05*ccZG*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)-1)))]==>cZTL	
+#			cG_cZTL_assoc term 2/2	
+1	0	0	cG+cZTL+S[USER;TIME:(5*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-5*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+5)]==>cZG	
+#			cZTL_trsl	
+0.14	0	0	source==>cZTL	
+#			cZTL_degr	
+0.6	0	0	cZTL==>sink	
+#			cZG_degr	
+0.08	0	0	cZG==>sink	
+#			cG_cE3_assoc	
+17	0	0	cE3+cG==>cEG	
+#			cEG_degr term 1/4	
+4	0	0	cEG==>sink	
+#			cEG_degr term 2/4	
+0.1	0	0	cEG+cCOP1c==>cCOP1c	
+#			cEG_degr term 3/4	
+1	0	0	cEG+S[USER;ccCOP1d,ccCOP1n:(0.4/(0.2*ccCOP1d+0.1*ccCOP1n+0.1))]==>2cEG	
+#			cEG_degr term 4/4	
+1	0	0	cE3n+cG+S[USER;ccCOP1d,ccCOP1n,ccE3n:(3.4000000000000004/(3.4000000000000004*ccCOP1d*ccE3n+0.2*ccCOP1d+1.7000000000000002*ccCOP1n*ccE3n+0.1*ccCOP1n+1.7000000000000002*ccE3n+0.1))]==>cEG+cE3n+cG	
+#			cEC_form	
+1	0	0	cE3n+cE4+cLUX+S[USER;ccCOP1d,ccCOP1n,ccLUX:(0.6/(0.2*ccCOP1d+0.1*ccCOP1n+0.3*ccLUX+1))]==>cEC+cE3n+cE4+cLUX	
+#			cEC_degr term 1/4	
+0.2	0	0	cEC==>sink	
+#			cEC_degr term 2/4	
+0.1	0	0	cEC+cCOP1n==>cCOP1n	
+#			cEC_degr term 3/4	
+0.2	0	0	cEC+cCOP1d==>cCOP1d	
+#			cEC_degr term 4/4	
+1	0	0	cEC+S[USER;TIME,ccCOP1d,ccCOP1n,ccE3n,ccEG,ccG:(1.1*(34*ccE3n*ccG/(3.4000000000000004*ccCOP1d*ccE3n+0.2*ccCOP1d+1.7000000000000002*ccCOP1n*ccE3n+0.1*ccCOP1n+1.7000000000000002*ccE3n+0.1)+4*ccEG/(0.2*ccCOP1d+0.1*ccCOP1n+0.1)+2*ccG/(17*ccE3n+1))^2*(tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+1)/((34*ccE3n*ccG/(3.4000000000000004*ccCOP1d*ccE3n+0.2*ccCOP1d+1.7000000000000002*ccCOP1n*ccE3n+0.1*ccCOP1n+1.7000000000000002*ccE3n+0.1)+4*ccEG/(0.2*ccCOP1d+0.1*ccCOP1n+0.1)+2*ccG/(17*ccE3n+1))^2+1))]==>sink	
+#			reaction_1	
+1	0	0	source+S[USER;ccL,ccT:(0.045*ccL^2/(ccL^2*ccT^2+0.09*ccL^2+0.010000000000000002*ccT^2+0.0009000000000000001))]==>species_1	
+#			reaction_2	
+0.4	0	0	species_1==>sink	
+#			reaction_3	
+1	0	0	source+S[USER;cspecies_1:(0.008000000000000002/((0.5*cspecies_1-0.5*(-4*cspecies_1+(cspecies_1+2)^2)^0.5+1)^2+0.04000000000000001))]==>species_2	
+#			reaction_4	
+0.2	0	0	species_2==>sink	
+#			reaction_5	
+1	0	0	species_3+species_2==>species_2	
+#			reaction_6	
+0.1	0	0	source==>species_3	
+#			reaction_7 term 1/2	
+1	0	0	source+S[USER;TIME,cspecies_3:(1*(0.0225*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))+0.0225*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)-0.0225*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)+0.0405)/(cspecies_3^2+0.09))]==>species_4	
+#			reaction_7 term 2/2	
+1	0	0	species_4+S[USER;TIME,cspecies_3:(1*(-0.0225*tanh(20*TIME-480*floor(0.041666666666666664*floor(TIME)))-0.0225*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+240)+0.0225*tanh(-20*TIME+480*floor(0.041666666666666664*floor(TIME))+480)-0.0405)/(cspecies_3^2+0.09))]==>2species_4	
+#			reaction_8	
+0.3	0	0	species_4==>sink	
+END				

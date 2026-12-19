@@ -1,0 +1,1912 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:32:34.811484+00:00",
+ "description": "Chen2000_CellCycle\nSBML events: 4 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nBioModels BIOMD0000000675 (curated). SBML file: BIOMD0000000675.xml.\nSimulation: 0 to 175 time units (release setting (BIOMD0000000675)), sampling 0.5.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 4.82e-05 of species peak (worst: Clb2_Sic1; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'SPN', which changes continuously)\n  [info] species 'SBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Mcm1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Sic1' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Swi5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Clb5' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Cln3' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'MBF' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] species 'Bck2' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] rate rule dCdc20_T/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - Cdc20_T: zero order, signed\n  [info] rate rule dHct1/dt term 3: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dHct1/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb2_Sic1/dt term 8: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_Sic1: zero order, signed\n  [info] rate rule dSic1_T/dt term 6: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 7: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 8: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 9: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dSic1_T/dt term 10: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] rate rule dClb5_Sic1/dt term 7: rate order differs from the stoichiometry; consumed on separate line(s) - Clb5_Sic1: zero order, signed\n  [info] rate rule dClb2_T/dt term 6: rate order differs from the stoichiometry; consumed on separate line(s) - Clb2_T: zero order, signed\n  [info] rate rule dORI/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dORI/dt term 5: rate order differs from the stoichiometry; consumed on separate line(s) - p_ORI: zero order, signed\n  [info] rate rule dBUD/dt term 4: rate order differs from the stoichiometry; consumed on separate line(s) - p_BUD: zero order, signed\n  [info] rate rule dSPN/dt term 3: rate order differs from the stoichiometry; consumed on separate line(s) - p_SPN: zero order, signed\n  [info] time read as Kintecus TIME in 1 USER line(s) (no TIME_ pseudo-species)\n  [info] 4 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000675: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] long USER expressions present and not checked in Kintecus (use --kintecus PATH)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_mass = mass; p_ORI = ORI; p_BUD = BUD; p_SPN = SPN; p_END_M = END_M; p_START_S = START_S; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Chen2000_CellCycle  (source file BIOMD0000000675.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCln2/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1,cClb2_T,cClb5_Sic1,cClb5_T,cCln2,cp_mass:(-0.1*cCln2+0.05*cp_mass*(-0.01*cClb5_Sic1+0.01*cClb5_T+0.02*cCln2+0.004050000000000001*cp_mass+0.030000000000000002*cp_mass/(1*cp_mass+6))/(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+(-(-0.02*cClb5_Sic1+0.02*cClb5_T+0.04*cCln2+0.008100000000000001*cp_mass+0.060000000000000005*cp_mass/(1*cp_mass+6))*(-6*cClb2_Sic1+6*cClb2_T+0.5*cClb5_Sic1-0.5*cClb5_T-1*cCln2-0.2025*cp_mass-1.5*cp_mass/(1*cp_mass+6)+0.5)+(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+0.505)^2)^0.5+0.505))]==>Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCdc20/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCdc20,cCdc20_T,TIME,cp_END_M,cp_START_S:(-cCdc20*(10*((-TIME+cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*((TIME-cp_START_S)/(2*(abs(TIME-cp_START_S)+1e-300))+0.5)+(-((-TIME+cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*((TIME-cp_START_S)/(2*(abs(TIME-cp_START_S)+1e-300))+0.5)+1)*((0.5+(-TIME+cp_END_M+12)/(2*(abs(-TIME+cp_END_M+12)+1e-300)))*((TIME-cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*(-0.8250000000000001*TIME+0.8250000000000001*cp_END_M+10)-0.1*(0.5+(-TIME+cp_END_M+12)/(2*(abs(-TIME+cp_END_M+12)+1e-300)))*((TIME-cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)+0.1)+0.08)-1*cCdc20+1*cCdc20_T)]==>Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCdc20_T/dt term 1",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "source==>Cdc20_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCdc20_T/dt term 2",
+     ""
+    ],
+    [
+     "0.06",
+     "0",
+     "0",
+     "Clb2_T==>Cdc20_T+Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCdc20_T/dt term 3 (consumes Cdc20_T)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1:((-1*0.06*cClb2_Sic1))]==>Cdc20_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dCdc20_T/dt term 4",
+     ""
+    ],
+    [
+     "0.08",
+     "0",
+     "0",
+     "Cdc20_T==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cHct1:(0.04/(1.05-cHct1))]==>Hct1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Cdc20+S[USER;cHct1:(2/(1.05-cHct1))]==>Hct1+Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+S[USER;cHct1:((-1*0.04/(1*cHct1-1.05)))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Hct1+S[USER;cHct1:(0.32/(cHct1+0.05))]==>2Hct1+Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Hct1+S[USER;cHct1:(0.64/(cHct1+0.05))]==>2Hct1+Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 6",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+Cdc20+S[USER;cHct1:((-1*2/(1*cHct1-1.05)))]==>Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 7",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+Clb5_T+S[USER;cHct1:(0.32/(1*cHct1+0.05))]==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 8",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+Clb2_T+S[USER;cHct1:(0.64/(1*cHct1+0.05))]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 9",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+Cln2+S[USER;cHct1:(0.64/(1*cHct1+0.05))]==>Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dHct1/dt term 10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Hct1+S[USER;cHct1,cp_mass:(0.0128*cp_mass/(6*cHct1+1*cp_mass*(cHct1+1e-30)+0.05*cp_mass+0.30000000000000004))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 1",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb2_Sic1==>3Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 2",
+     ""
+    ],
+    [
+     "0.07",
+     "0",
+     "0",
+     "Clb2_Sic1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 3",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb5_Sic1==>2Clb2_Sic1+Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_T+Sic1_T==>Clb2_Sic1+Clb2_T+Sic1_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb2_Sic1+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>3Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 6",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb2_T==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 7",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_Sic1+Sic1_T==>Sic1_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 8 (consumes Clb2_Sic1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_T,cClb5_Sic1:((-1*50*cClb2_T*cClb5_Sic1))]==>Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 9",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "Clb2_Sic1+Cdc20==>Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 10",
+     ""
+    ],
+    [
+     "1.99",
+     "0",
+     "0",
+     "Clb2_Sic1+Hct1==>Hct1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 11",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>2Clb2_Sic1+Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 12",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb5_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 13",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Cln2+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 14",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb2_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 15",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(cSic1_T+0.05))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_Sic1/dt term 16",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(1*cSic1_T*cp_mass+6*cSic1_T+0.05*cp_mass+0.30000000000000004))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 1",
+     ""
+    ],
+    [
+     "0.02",
+     "0",
+     "0",
+     "source==>Sic1_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 2",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Sic1_T==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Cdc20+S[USER;cCdc20,cClb2_Sic1,cClb2_T:(0.020000000000000004/(-0.9*cCdc20-0.22*cClb2_Sic1+0.22*cClb2_T+(0.4*cCdc20^2+0.08000000000000002*cCdc20*cClb2_Sic1-0.08000000000000002*cCdc20*cClb2_T-0.12*cCdc20+(-0.9*cCdc20-0.22*cClb2_Sic1+0.22*cClb2_T+0.33)^2)^0.5+0.33))]==>Sic1_T+Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Sic1_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>2Sic1_T+Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Sic1_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>2Sic1_T+Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 6",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sic1_T+Clb5_T+S[USER;cSic1_T:(0.3/(1*cSic1_T+0.05))]==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 7",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sic1_T+Cln2+S[USER;cSic1_T:(0.3/(1*cSic1_T+0.05))]==>Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 8",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sic1_T+Clb2_T+S[USER;cSic1_T:(0.0201/(1*cSic1_T+0.05))]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 9",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sic1_T+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(1*cSic1_T+0.05))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSic1_T/dt term 10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Sic1_T+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(6*cSic1_T+1*cp_mass*(cSic1_T+1e-30)+0.05*cp_mass+0.30000000000000004))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 1",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb5_Sic1+Clb5_Sic1==>3Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 2",
+     ""
+    ],
+    [
+     "0.16",
+     "0",
+     "0",
+     "Clb5_Sic1==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 3",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb5_Sic1==>2Clb5_Sic1+Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb5_T+Sic1_T==>Clb5_Sic1+Clb5_T+Sic1_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>3Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 6",
+     ""
+    ],
+    [
+     "0.25",
+     "0",
+     "0",
+     "Clb5_Sic1+Cdc20==>Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 7 (consumes Clb5_Sic1)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1,cClb5_T:((-1*50*cClb2_Sic1*cClb5_T))]==>Clb5_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 8",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb5_Sic1+Clb5_T==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 9",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "Clb5_Sic1+Sic1_T==>Sic1_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 10",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>2Clb5_Sic1+Clb2_Sic1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 11",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Clb5_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 12",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Cln2+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 13",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+Clb2_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 14",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(cSic1_T+0.05))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_Sic1/dt term 15",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb5_Sic1+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(1*cSic1_T*cp_mass+6*cSic1_T+0.05*cp_mass+0.30000000000000004))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb5_T/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCdc20,cClb2_Sic1,cClb2_T,cClb5_Sic1,cClb5_T,cCln2,cp_mass:(-cClb5_T*(0.25*cCdc20+0.1)+cp_mass*(0.02*(-0.01*cClb5_Sic1+0.01*cClb5_T+0.02*cCln2+0.004050000000000001*cp_mass+0.030000000000000002*cp_mass/(1*cp_mass+6))/(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+(-(-0.02*cClb5_Sic1+0.02*cClb5_T+0.04*cCln2+0.008100000000000001*cp_mass+0.060000000000000005*cp_mass/(1*cp_mass+6))*(-6*cClb2_Sic1+6*cClb2_T+0.5*cClb5_Sic1-0.5*cClb5_T-1*cCln2-0.2025*cp_mass-1.5*cp_mass/(1*cp_mass+6)+0.5)+(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+0.505)^2)^0.5+0.505)+0.006))]==>Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_mass:(0.002*cp_mass)]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 2",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Clb2_T==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 3",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "Clb2_T+Cdc20==>Cdc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 4",
+     ""
+    ],
+    [
+     "1.99",
+     "0",
+     "0",
+     "Clb2_T+Hct1==>Hct1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_T+S[USER;cClb2_Sic1,cClb2_T,cp_mass:(0.1*cp_mass/((4*cClb2_Sic1^2-8*cClb2_Sic1*cClb2_T+0.6*cClb2_Sic1+4*cClb2_T^2-0.6*cClb2_T+0.09)^0.5+0.3))]==>2Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dClb2_T/dt term 6 (consumes Clb2_T)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1,cClb2_T,cp_mass:((-1*0.1*cClb2_Sic1*cp_mass/((4*cClb2_Sic1^2-8*cClb2_Sic1*cClb2_T+0.6*cClb2_Sic1+4*cClb2_T^2-0.6*cClb2_T+0.09)^0.5+0.3)))]==>Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dmass/dt term 1",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_mass:(0.005776*cp_mass)]==>p_mass",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dORI/dt term 1",
+     ""
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "Clb5_T==>p_ORI+Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dORI/dt term 2",
+     ""
+    ],
+    [
+     "0.8",
+     "0",
+     "0",
+     "Clb2_T==>p_ORI+Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dORI/dt term 3 (consumes p_ORI)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb5_Sic1:((-1*2*cClb5_Sic1))]==>p_ORI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dORI/dt term 4",
+     ""
+    ],
+    [
+     "0.06",
+     "0",
+     "0",
+     "p_ORI==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dORI/dt term 5 (consumes p_ORI)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1:((-1*0.8*cClb2_Sic1))]==>p_ORI",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dBUD/dt term 1",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "Clb5_T==>p_BUD+Clb5_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dBUD/dt term 2",
+     ""
+    ],
+    [
+     "0.3",
+     "0",
+     "0",
+     "Cln2==>p_BUD+Cln2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dBUD/dt term 3",
+     ""
+    ],
+    [
+     "0.06",
+     "0",
+     "0",
+     "p_BUD==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dBUD/dt term 4 (consumes p_BUD)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb5_Sic1:((-1*0.3*cClb5_Sic1))]==>p_BUD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dBUD/dt term 5",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cp_mass:(0.006*cp_mass/(1*cp_mass+6))]==>p_BUD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSPN/dt term 1",
+     ""
+    ],
+    [
+     "0.06",
+     "0",
+     "0",
+     "p_SPN==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSPN/dt term 2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Clb2_T+S[USER;cClb2_Sic1,cClb2_T:(0.08/(-cClb2_Sic1+cClb2_T+0.2))]==>p_SPN+Clb2_T",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "rate rule dSPN/dt term 3 (consumes p_SPN)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cClb2_Sic1,cClb2_T:((-1*0.08*cClb2_Sic1/(-cClb2_Sic1+cClb2_T+0.2)))]==>p_SPN",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "Cln2",
+     "0",
+     "0.0078",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cln2 [Cln2]",
+     ""
+    ],
+    [
+     "Cdc20",
+     "0",
+     "0.6848",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cdc20 [Cdc20]",
+     ""
+    ],
+    [
+     "Cdc20_T",
+     "0",
+     "0.8332",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cdc20_T [Cdc20_T]",
+     ""
+    ],
+    [
+     "Hct1",
+     "0",
+     "0.9946",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Hct1 [Hct1]",
+     ""
+    ],
+    [
+     "Hct1_T",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "1",
+     "Hct1_T [Hct1_T]",
+     ""
+    ],
+    [
+     "Clb2_Sic1",
+     "0",
+     "0.079",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Clb2_Sic1 [Clb2_Sic1]",
+     ""
+    ],
+    [
+     "Sic1_T",
+     "0",
+     "0.1231",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Sic1_T [Sic1_T]",
+     ""
+    ],
+    [
+     "Clb5_Sic1",
+     "0",
+     "0.0207",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Clb5_Sic1 [Clb5_Sic1]",
+     ""
+    ],
+    [
+     "Bck2_0",
+     "0",
+     "0.0027",
+     "Y",
+     "0",
+     "No",
+     "0.0027",
+     "Bck2_0 [Bck2_0]",
+     ""
+    ],
+    [
+     "Cln3_max",
+     "0",
+     "0.02",
+     "Y",
+     "0",
+     "No",
+     "0.02",
+     "Cln3_max [Cln3_max]",
+     ""
+    ],
+    [
+     "Clb5_T",
+     "0",
+     "0.0614",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Clb5_T [Clb5_T]",
+     ""
+    ],
+    [
+     "Clb2_T",
+     "0",
+     "0.2342",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Clb2_T [Clb2_T]",
+     ""
+    ],
+    [
+     "p_mass",
+     "0",
+     "0.6608",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter mass [mass]",
+     ""
+    ],
+    [
+     "p_ORI",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter ORI [ORI]",
+     ""
+    ],
+    [
+     "p_BUD",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter BUD [BUD]",
+     ""
+    ],
+    [
+     "p_SPN",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "parameter SPN [SPN]",
+     ""
+    ],
+    [
+     "p_END_M",
+     "0",
+     "2000",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter END_M [END_M]",
+     ""
+    ],
+    [
+     "p_START_S",
+     "0",
+     "1000",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter START_S [START_S]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.5000000005",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "175",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.5000000005",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Chen2000_CellCycle for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"p_SPN\", \"p_END_M\", \"Clb2_T\", \"Clb2_Sic1\", \"p_mass\", \"p_BUD\", \"p_ORI\", \"p_START_S\", \"Clb5_T\", \"Clb5_Sic1\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, true, false, true }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: Event_detection_for_END_M"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (C[ix[1]] >= 1.0) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { t } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1] end"
+    ],
+    [
+     " -- event 2: Event_detection_for_Cell_Division_and_BUD_SPN_reset"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return (((C[ix[3]] - C[ix[4]])) < 0.3) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { (math.exp((((-1.0) * 0.005776) * (((1.026 / 0.005776) - 32.0)))) * C[ix[5]]), 0.0, 0.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[5]] = v[1]; C[ix[6]] = v[2]; C[ix[1]] = v[3] end"
+    ],
+    [
+     " -- event 3: Event_detection_for_START_S"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return (C[ix[7]] > 1.0) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { t, (t + 1000.0) } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[8]] = v[1]; C[ix[2]] = v[2] end"
+    ],
+    [
+     " -- event 4: Event_detection_for_ORI_reset"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return ((((C[ix[3]] - C[ix[4]])) + ((C[ix[9]] - C[ix[10]]))) < 0.2) end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[7]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

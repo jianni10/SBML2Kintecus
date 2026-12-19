@@ -1,0 +1,99 @@
+#			Model Description SpreadSheet	
+#			Zi2011_TGF-beta_Pathway  (source file BIOMD0000000342_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			re1	
+0.0167	0	0	source==>T1R_surf	
+#			re2	
+0.333	0	0	T1R_surf==>T1R_endo	
+#			re3	
+0.0333	0	0	T1R_endo==>T1R_surf	
+#			re4	
+0.00256	0	0	T1R_endo==>sink	
+#			re5	
+0.0190076	0	0	source==>T2R_surf	
+#			re6	
+0.333	0	0	T2R_surf==>T2R_endo	
+#			re7	
+0.0333	0	0	T2R_endo==>T2R_surf	
+#			re8	
+0.0132	0	0	T2R_endo==>sink	
+#			re9	
+1	0	0	T1R_surf+T2R_surf+S[USER;cTGF_beta_ex:(117.897*cTGF_beta_ex)]==>LRC_surf	
+#			re10	
+0.333	0	0	LRC_surf==>LRC_endo	
+#			re11	
+0.00256	0	0	LRC_endo==>sink	
+#			re12	
+0.0438111	0	0	LRC_endo==>T1R_endo+T2R_endo+TGF_beta_endo	
+#			re13	
+0.347	0	0	TGF_beta_endo==>sink	
+#			re14 (volume 2.3e-12)	
+0.156	0	0	Smad2c==>sink	
+#			re14 (volume 1e-12)	
+1	0	0	source+S[USER;cSmad2c:(0.3588*cSmad2c)]==>Smad2n	
+#			re15 (volume 2.3e-12)	
+1	0	0	source+S[USER;cSmad2n:(0.33173913043478265*cSmad2n)]==>Smad2c	
+#			re15 (volume 1e-12)	
+0.763	0	0	Smad2n==>sink	
+#			re16 (volume 2.3e-12)	
+0.156	0	0	Smad4c==>sink	
+#			re16 (volume 1e-12)	
+1	0	0	source+S[USER;cSmad4c:(0.3588*cSmad4c)]==>Smad4n	
+#			re17 (volume 2.3e-12)	
+1	0	0	source+S[USER;cSmad4n:(0.15608695652173912*cSmad4n)]==>Smad4c	
+#			re17 (volume 1e-12)	
+0.359	0	0	Smad4n==>sink	
+#			re18	
+0.0488268	0	0	Smad2c+LRC_endo==>PSmad2c+LRC_endo	
+#			re19 (volume 2.3e-12)	
+0.156	0	0	PSmad2c==>sink	
+#			re19 (volume 1e-12)	
+1	0	0	source+S[USER;cPSmad2c:(0.3588*cPSmad2c)]==>PSmad2n	
+#			re20 (volume 2.3e-12)	
+1	0	0	source+S[USER;cPSmad2n:(0.33173913043478265*cPSmad2n)]==>PSmad2c	
+#			re20 (volume 1e-12)	
+0.763	0	0	PSmad2n==>sink	
+#			re21 term 1/2	
+1	0	0	PSmad2_Smad4_c==>PSmad2c+Smad4c	
+#			re21 term 2/2	
+0.198472	0	0	PSmad2c+Smad4c==>PSmad2_Smad4_c	
+#			re22 (volume 2.3e-12)	
+0.889	0	0	PSmad2_Smad4_c==>sink	
+#			re22 (volume 1e-12)	
+1	0	0	source+S[USER;cPSmad2_Smad4_c:(2.0447*cPSmad2_Smad4_c)]==>PSmad2_Smad4_n	
+#			re23 term 1/2	
+1	0	0	PSmad2_Smad4_n==>PSmad2n+Smad4n	
+#			re23 term 2/2	
+0.198472	0	0	PSmad2n+Smad4n==>PSmad2_Smad4_n	
+#			re24	
+0.394	0	0	PSmad2n==>Smad2n	
+#			re25 term 1/2	
+0.198472	0	0	PSmad2c+PSmad2c==>PSmad2_PSmad2_c	
+#			re25 term 2/2	
+1	0	0	PSmad2_PSmad2_c==>2PSmad2c	
+#			re26 (volume 2.3e-12)	
+0.889	0	0	PSmad2_PSmad2_c==>sink	
+#			re26 (volume 1e-12)	
+1	0	0	source+S[USER;cPSmad2_PSmad2_c:(2.0447*cPSmad2_PSmad2_c)]==>PSmad2_PSmad2_n	
+#			re27 term 1/2	
+1	0	0	PSmad2_PSmad2_n==>2PSmad2n	
+#			re27 term 2/2	
+0.198472	0	0	PSmad2n+PSmad2n==>PSmad2_PSmad2_n	
+#			re28 term 1/3	
+1	0	0	LRC_surf+S[USER;cPSmad2_Smad4_n:(0.0233678*cPSmad2_Smad4_n)]==>sink	
+#			re28 term 2/3	
+1	0	0	LRC_surf+S[USER;cPSmad2n:(0.0233678*cPSmad2n)]==>sink	
+#			re28 term 3/3	
+1	0	0	LRC_surf+S[USER;cPSmad2_PSmad2_n:(0.0467356*cPSmad2_PSmad2_n)]==>sink	
+#			re29 term 1/2	
+0.0505413	0	0	TGF_beta_ex==>TGF_beta_ns	
+#			re29 term 2/2	
+2.03305917141	0	0	TGF_beta_ns==>TGF_beta_ex	
+#			re9_vv_Vmed	
+1	0	0	TGF_beta_ex+S[USER;cT1R_surf,cT2R_surf,TIME:(0.13558155*cT1R_surf*cT2R_surf*exp(0.00025803024752255765*TIME))]==>sink	
+#			vvdil_TGF_beta_ex	
+1	0	0	TGF_beta_ex+S[USER;TIME:(0.00025803024752255754*exp((-1*0.000258030247522558*TIME))*exp(0.00025803024752255765*TIME))]==>2TGF_beta_ex	
+#			vvdil_TGF_beta_ns	
+1	0	0	TGF_beta_ns+S[USER;TIME:(0.00025803024752255754*exp((-1*0.000258030247522558*TIME))*exp(0.00025803024752255765*TIME))]==>2TGF_beta_ns	
+END				

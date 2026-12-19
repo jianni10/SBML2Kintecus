@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Hong2009_CircadianClock  (BIOMD0000000216, curated BioModels; source file BIOMD0000000216_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			r2	
+1	0	0	source+S[USER;cTF:(1*cTF^2/(cTF^2+0.09))]==>M1	
+#			r3	
+0.1	0	0	M1==>sink	
+#			r4	
+0.5	0	0	M1==>CP+M1	
+#			r5	
+0.525	0	0	CP==>sink	
+#			r6	
+100	0	0	CP+CP==>CP2	
+#			r7	
+0.01	0	0	CP2==>2CP	
+#			r8	
+1	0	0	CP+S[USER;cCP,cCP2,cIC:(10/(1*cCP+2*cCP2+2*cIC+0.05))]==>sink	
+#			r10	
+0.01	0	0	IC==>CP2+TF	
+#			r11	
+0.0525	0	0	CP2==>sink	
+#			r12	
+20	0	0	CP2+TF==>IC	
+#			r13	
+1	0	0	CP2+S[USER;cCP,cCP2,cIC:(0.1/(1*cCP+2*cCP2+2*cIC+0.05))]==>sink	
+#			r15	
+0.0525	0	0	IC==>TF	
+#			r17	
+1	0	0	IC+S[USER;cCP,cCP2,cIC:(0.1/(1*cCP+2*cCP2+2*cIC+0.05))]==>TF	
+END				

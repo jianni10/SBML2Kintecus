@@ -1,0 +1,2241 @@
+{
+ "version": 3,
+ "created": "2026-12-04T02:32:21.389055+00:00",
+ "description": "Conradie2010_RPControl_CellCycle\nSBML events: 4 event(s) run by the Lua script EVENTS.LUA; Kintecus locates each event during the integration (switch -LUA:EVENTS.LUA:EV) and applies it at its firing time; needs the Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...) or later.\nBioModels BIOMD0000000265 (curated). SBML file: BIOMD0000000265_url.xml.\nSimulation: 0 to 30 time units (release setting (BIOMD0000000265)), sampling 0.03.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 3.75e-05 of species peak (worst: CE; Kintecus 2026-12-03 Lua event-location build (md5 6aee4d3e...), -INT:5; reference rows within half a sampling interval of an event firing not compared)\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'var6', which changes continuously)\n  [info] v13 term 2/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v13 term 3/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v13 term 4/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v14 term 2/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v14 term 3/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v14 term 4/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v20 term 3/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v20 term 4/4: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v21 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v21 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v23 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v24: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v26 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] v27: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 4 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000265: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): p_Flag = Flag; p_r31switch = r31switch; source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Conradie2010_RPControl_CellCycle  (source file BIOMD0000000265_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v1",
+     ""
+    ],
+    [
+     "0.25",
+     "0",
+     "0",
+     "ERG==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v2",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "DRG==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v3",
+     ""
+    ],
+    [
+     "5",
+     "0",
+     "0",
+     "CD==>P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v4",
+     ""
+    ],
+    [
+     "5",
+     "0",
+     "0",
+     "CYCD==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v5",
+     ""
+    ],
+    [
+     "1000",
+     "0",
+     "0",
+     "CYCE+P27==>CE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v6",
+     ""
+    ],
+    [
+     "1000",
+     "0",
+     "0",
+     "CYCA+P27==>CA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v7",
+     ""
+    ],
+    [
+     "1000",
+     "0",
+     "0",
+     "CYCD+P27==>CD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v8",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CD==>CYCD+P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v9",
+     ""
+    ],
+    [
+     "20",
+     "0",
+     "0",
+     "CYCA+CDc20==>CDc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v10",
+     ""
+    ],
+    [
+     "20",
+     "0",
+     "0",
+     "CA+CDc20==>P27+CDc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v11",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CE==>CYCE+P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v12",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CA==>CYCA+P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v13 term 1/4",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "CE==>P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v13 term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CE+CYCA+S[USER;cCE,cCYCE:(2/(1*cCE+1*cCYCE+0.1))]==>P27+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v13 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CE+CYCE+S[USER;cCE,cCYCE:(2/(1*cCE+1*cCYCE+0.1))]==>P27+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v13 term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CE+CYCB+S[USER;cCE,cCYCE:(0.1/(1*cCE+1*cCYCE+0.1))]==>P27+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v14 term 1/4",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "CYCE==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v14 term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCE+CYCE+S[USER;cCE,cCYCE:(2/(1*cCE+1*cCYCE+0.1))]==>CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v14 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCE+CYCA+S[USER;cCE,cCYCE:(2/(1*cCE+1*cCYCE+0.1))]==>CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v14 term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCE+CYCB+S[USER;cCE,cCYCE:(0.1/(1*cCE+1*cCYCE+0.1))]==>CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v15 term 1/4",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "P27==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v15 term 2/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "P27+CYCA==>CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v15 term 3/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "P27+CYCE==>CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v15 term 4/4",
+     ""
+    ],
+    [
+     "100",
+     "0",
+     "0",
+     "P27+CYCB==>CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v16 term 1/4",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CE==>CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v16 term 2/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CE+CYCA==>CYCE+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v16 term 3/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CE+CYCE==>2CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v16 term 4/4",
+     ""
+    ],
+    [
+     "100",
+     "0",
+     "0",
+     "CE+CYCB==>CYCE+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v17 term 1/4",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CD==>CYCD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v17 term 2/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CD+CYCA==>CYCD+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v17 term 3/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CD+CYCE==>CYCD+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v17 term 4/4",
+     ""
+    ],
+    [
+     "100",
+     "0",
+     "0",
+     "CD+CYCB==>CYCD+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v18 term 1/4",
+     ""
+    ],
+    [
+     "10",
+     "0",
+     "0",
+     "CA==>CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v18 term 2/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CA+CYCA==>2CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v18 term 3/4",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "CA+CYCE==>CYCA+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v18 term 4/4",
+     ""
+    ],
+    [
+     "100",
+     "0",
+     "0",
+     "CA+CYCB==>CYCA+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v19 term 1/3",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "CYCB==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v19 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCB+CDc20==>CDc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v19 term 3/3",
+     ""
+    ],
+    [
+     "19.95",
+     "0",
+     "0",
+     "CYCB+CDh1==>CDh1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v20 term 1/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cCDh1:(7.5/(1.01-cCDh1))]==>CDh1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v20 term 2/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDc20+S[USER;cCDh1:(140/(1.01-cCDh1))]==>CDh1+CDc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v20 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDh1+S[USER;cCDh1:((-1*7.5/(1*cCDh1-1.01)))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v20 term 4/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDh1+CDc20+S[USER;cCDh1:((-1*140/(1*cCDh1-1.01)))]==>CDc20",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v21 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDh1+CYCB+S[USER;cCDh1:(40/(1*cCDh1+0.01))]==>CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v21 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDh1+CYCA+S[USER;cCDh1:(12/(1*cCDh1+0.01))]==>CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v22",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "PPX==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v23 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCB+S[USER;cIEP:(0.7/(1.01-cIEP))]==>IEP+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v23 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "IEP+CYCB+S[USER;cIEP:((-1*0.7/(1*cIEP-1.01)))]==>CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v24",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "IEP+PPX+S[USER;cIEP:(1.8/(1*cIEP+0.01))]==>PPX",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v25",
+     ""
+    ],
+    [
+     "1.5",
+     "0",
+     "0",
+     "CDc20T==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v26 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDc20T+IEP+S[USER;cCDc20,cCDc20T:(5/(-cCDc20+cCDc20T+0.005))]==>CDc20+CDc20T+IEP",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v26 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDc20+IEP+S[USER;cCDc20,cCDc20T:((-1*5/(1*cCDc20-1*cCDc20T-0.005)))]==>IEP",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v27",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CDc20+S[USER;cCDc20:(2.5/(1*cCDc20+0.005))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v28",
+     ""
+    ],
+    [
+     "1.5",
+     "0",
+     "0",
+     "CDc20==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v29 term 1/5",
+     ""
+    ],
+    [
+     "30",
+     "0",
+     "0",
+     "var5+CYCA==>var1+var2+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v29 term 2/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var5+CYCB==>var1+var2+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v29 term 3/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var5+CYCE==>var1+var2+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v29 term 4/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var5+CD==>var1+var2+CD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v29 term 5/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var5+CYCD==>var1+var2+CYCD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v30 term 1/5",
+     ""
+    ],
+    [
+     "30",
+     "0",
+     "0",
+     "var6+CYCA==>var1+var3+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v30 term 2/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var6+CYCB==>var1+var3+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v30 term 3/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var6+CYCE==>var1+var3+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v30 term 4/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var6+CD==>var1+var3+CD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v30 term 5/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var6+CYCD==>var1+var3+CYCD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v31",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "MASS+S[USER;cp_r31switch:(0.2*cp_r31switch)]==>GM+MASS",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v32",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "GM==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v33",
+     ""
+    ],
+    [
+     "0.061",
+     "0",
+     "0",
+     "GM==>MASS+GM",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v34",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cDRG:(0.25/(99.99999999999999*cDRG^2+1))]==>ERG",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v35",
+     ""
+    ],
+    [
+     "1.5",
+     "0",
+     "0",
+     "CYCB==>CDc20T+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v36",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "MASS+var2==>CYCA+MASS+var2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v37",
+     ""
+    ],
+    [
+     "0.05",
+     "0",
+     "0",
+     "source==>PPX",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v38",
+     ""
+    ],
+    [
+     "0.6",
+     "0",
+     "0",
+     "var2==>CYCE+var2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v39",
+     ""
+    ],
+    [
+     "2.5",
+     "0",
+     "0",
+     "DRG==>CYCD+DRG",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v40",
+     ""
+    ],
+    [
+     "20",
+     "0",
+     "0",
+     "source==>P27",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v41 term 1/2",
+     ""
+    ],
+    [
+     "0.35",
+     "0",
+     "0",
+     "ERG==>DRG+ERG",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v41 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "DRG+DRG+S[USER;cDRG:(10/(1*cDRG^2+0.09))]==>3DRG",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v42 term 1/2",
+     ""
+    ],
+    [
+     "0.1",
+     "0",
+     "0",
+     "source==>CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v42 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "CYCB+CYCB+S[USER;cCYCB:(0.6/(1*cCYCB^2+0.010000000000000002))]==>3CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v43 term 1/5",
+     ""
+    ],
+    [
+     "30",
+     "0",
+     "0",
+     "var4+CYCA==>var1+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v43 term 2/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var4+CYCB==>var1+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v43 term 3/5",
+     ""
+    ],
+    [
+     "50",
+     "0",
+     "0",
+     "var4+CYCE==>var1+CYCE",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v43 term 4/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var4+CD==>var1+CD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v43 term 5/5",
+     ""
+    ],
+    [
+     "33",
+     "0",
+     "0",
+     "var4+CYCD==>var1+CYCD",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v44",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var1+S[USER;cCYCA,cCYCB,cCYCE:(20/(25*cCYCA+2*cCYCB+25*cCYCE+1))]==>var4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v45",
+     ""
+    ],
+    [
+     "200",
+     "0",
+     "0",
+     "var5==>var2+var4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v46 term 1/3",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "var2==>var3",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v46 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var2+CYCA==>var3+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v46 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var2+CYCB==>var3+CYCB",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v47",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var3==>var2",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v48",
+     ""
+    ],
+    [
+     "10000",
+     "0",
+     "0",
+     "var2+var4==>var5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v49",
+     ""
+    ],
+    [
+     "200",
+     "0",
+     "0",
+     "var6==>var3+var4",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v50",
+     ""
+    ],
+    [
+     "10000",
+     "0",
+     "0",
+     "var3+var4==>var6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v51",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var6==>var5",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v52 term 1/3",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "var5==>var6",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v52 term 2/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var5+CYCA==>var6+CYCA",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "v52 term 3/3",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "var5+CYCB==>var6+CYCB",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "CDc20",
+     "0",
+     "0.00220177",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cdc20 [CDc20]",
+     ""
+    ],
+    [
+     "CDh1",
+     "0",
+     "0.000653278",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Cdh1 [CDh1]",
+     ""
+    ],
+    [
+     "CYCA",
+     "0",
+     "1.4094",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cyclin A:Cdk2 [CYCA]",
+     ""
+    ],
+    [
+     "CYCB",
+     "0",
+     "2.72898",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cyclin B:Cdk2 [CYCB]",
+     ""
+    ],
+    [
+     "CYCD",
+     "0",
+     "0.43929",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cyclin D:Cdk2 [CYCD]",
+     ""
+    ],
+    [
+     "CYCE",
+     "0",
+     "0.0229112",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "cyclin E:Cdk2 [CYCE]",
+     ""
+    ],
+    [
+     "DRG",
+     "0",
+     "0.900533",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "delayed-response genes [DRG]",
+     ""
+    ],
+    [
+     "var2",
+     "0",
+     "0.989986",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "E2F [var2]",
+     ""
+    ],
+    [
+     "var5",
+     "0",
+     "0.00478911",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "E2F:Rb [var5]",
+     ""
+    ],
+    [
+     "ERG",
+     "0",
+     "0.0121809",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "early-response genes [ERG]",
+     ""
+    ],
+    [
+     "GM",
+     "0",
+     "1.35565",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "general machinery for protein synthesis [GM]",
+     ""
+    ],
+    [
+     "var1",
+     "0",
+     "9.97574",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "hypophosphorylated Rb [var1]",
+     ""
+    ],
+    [
+     "CDc20T",
+     "0",
+     "2.36733",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "inactive Cdc20 [CDc20T]",
+     ""
+    ],
+    [
+     "MASS",
+     "0",
+     "1.68776",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "mass [MASS]",
+     ""
+    ],
+    [
+     "P27",
+     "0",
+     "0.00922806",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "P27 [P27]",
+     ""
+    ],
+    [
+     "CA",
+     "0",
+     "0.0356927",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "P27:cyclin A:Cdk2 [CA]",
+     ""
+    ],
+    [
+     "CD",
+     "0",
+     "0.010976",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "P27:cyclin D:Cdk2 [CD]",
+     ""
+    ],
+    [
+     "CE",
+     "0",
+     "0.000542587",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "P27:cyclin E:Cdk2 [CE]",
+     ""
+    ],
+    [
+     "var3",
+     "0",
+     "3.98594",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "phosphorylated E2F [var3]",
+     ""
+    ],
+    [
+     "var6",
+     "0",
+     "0.0192822",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "phosphorylated E2F:Rb [var6]",
+     ""
+    ],
+    [
+     "IEP",
+     "0",
+     "0.154655",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "phosphorylated intermediary enzyme [IEP]",
+     ""
+    ],
+    [
+     "PPX",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "PPX [PPX]",
+     ""
+    ],
+    [
+     "var4",
+     "0",
+     "0.000190871",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "retinoblastoma protein (Rb) [var4]",
+     ""
+    ],
+    [
+     "p_Flag",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter Flag [Flag]",
+     ""
+    ],
+    [
+     "p_r31switch",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "parameter r31switch [r31switch]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "0.03000000003",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "30",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "0.03000000003",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Conradie2010_RPControl_CellCycle for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"var4\", \"var5\", \"var6\", \"var1\", \"p_r31switch\", \"CDh1\", \"p_Flag\", \"GM\", \"MASS\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false, true, false, false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: r31Ifpart1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return ((((C[ix[1]] + C[ix[2]]) + C[ix[3]]) * ((((C[ix[4]] + C[ix[1]]) + C[ix[2]]) + C[ix[3]]) ^ (-1.0))) > 0.8) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { 0.0 } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 2: r31Ifpart2"
+    ],
+    [
+     "EV[2] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[2].trig = function(t, C) return ((((C[ix[1]] + C[ix[2]]) + C[ix[3]]) * ((((C[ix[4]] + C[ix[1]]) + C[ix[2]]) + C[ix[3]]) ^ (-1.0))) < 0.8) end"
+    ],
+    [
+     "EV[2].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[2].apply = function(C, v) C[ix[5]] = v[1] end"
+    ],
+    [
+     " -- event 3: divisionEvent"
+    ],
+    [
+     "EV[3] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[3].trig = function(t, C) return ((C[ix[6]] > 0.2) and (C[ix[7]] == 1.0)) end"
+    ],
+    [
+     "EV[3].vals = function(t, C) return { (0.5 * C[ix[8]]), (0.5 * C[ix[9]]), 2.0 } end"
+    ],
+    [
+     "EV[3].apply = function(C, v) C[ix[8]] = v[1]; C[ix[9]] = v[2]; C[ix[7]] = v[3] end"
+    ],
+    [
+     " -- event 4: checkEvent"
+    ],
+    [
+     "EV[4] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[4].trig = function(t, C) return ((C[ix[6]] < 0.2) and (C[ix[7]] == 2.0)) end"
+    ],
+    [
+     "EV[4].vals = function(t, C) return { 1.0 } end"
+    ],
+    [
+     "EV[4].apply = function(C, v) C[ix[7]] = v[1] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

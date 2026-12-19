@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Lavigne2021 - Non-spatial model of viral infection dynamics and interferon response of well-mixed viral infection  (BIOMD0000001021, curated BioModels; source file Lavigne2021 - ODE model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Infection	
+5e-10	0	0	Target_cells+Virions==>Infected_cells+Virions	
+#			Refractory_state term 1/2	
+1	0	0	Refractory_cells==>Target_cells	
+#			Refractory_state term 2/2	
+5e-10	0	0	Target_cells+IFN==>Refractory_cells+IFN	
+#			Antiviral_response term 1/2	
+2	0	0	Infected_cells==>Infected_cells_antiviral	
+#			Antiviral_response term 2/2	
+5e-10	0	0	Infected_cells+IFN==>Infected_cells_antiviral+IFN	
+#			Infected_cell_death	
+4	0	0	Infected_cells==>sink	
+#			Antiviral_infected_cell_death	
+4	0	0	Infected_cells_antiviral==>sink	
+#			Virus_release term 1/2	
+2400	0	0	Infected_cells==>Virions+Infected_cells	
+#			Virus_release term 2/2	
+239.99999999999994	0	0	Infected_cells_antiviral==>Virions+Infected_cells_antiviral	
+#			IFN_release term 1/2	
+2400	0	0	Infected_cells==>IFN+Infected_cells	
+#			IFN_release term 2/2	
+2400	0	0	Infected_cells_antiviral==>IFN+Infected_cells_antiviral	
+#			Virus_clearence	
+14	0	0	Virions==>sink	
+#			IFN_clearence	
+14	0	0	IFN==>sink	
+END				

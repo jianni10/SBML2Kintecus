@@ -1,0 +1,81 @@
+#			Model Description SpreadSheet	
+#			Leber2016 - Expanded model of Tfh-Tfr differentiation - Helicobacter pylori infection  (BIOMD0000000625, curated BioModels; source file BIOMD0000000625_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			NaiveCD4_Source	
+100	0	0	source==>NaiveCD4	
+#			NaiveCD4_Death	
+0.035655	0	0	NaiveCD4==>sink	
+#			nTreg_Source	
+10	0	0	source==>nTreg	
+#			nTreg_Death	
+0.03	0	0	nTreg==>sink	
+#			Tfh_Differentiation	
+1	0	0	NaiveCD4+Bcl6+S[USER;cIL10:(0.364318/(cIL10+0.1))]==>Tfh+Bcl6	
+#			Tfr_Differentiation term 1/2	
+0.0555708	0	0	nTreg+Bcl6==>Tfr+Bcl6	
+#			Tfr_Differentiation term 2/2	
+0.111444	0	0	nTreg+CXCR5==>Tfr+CXCR5	
+#			Tfh_Death	
+0.03	0	0	Tfh==>sink	
+#			Tfr_Death	
+0.03	0	0	Tfr==>sink	
+#			Bcl6_Activation term 1/2	
+1	0	0	STAT3+S[USER;cBlimp1,cRXR:(3.2195/(1.36752*cBlimp1*cRXR+0.171350256*cBlimp1+0.27351767520000003*cRXR+0.03427176470256))]==>Bcl6+STAT3	
+#			Bcl6_Activation term 2/2	
+1	0	0	ICOS+S[USER;cBlimp1,cRXR:(3.24417/(1.36752*cBlimp1*cRXR+0.171350256*cBlimp1+0.27351767520000003*cRXR+0.03427176470256))]==>Bcl6+ICOS	
+#			Blimp1_Activation	
+1	0	0	Tfr+S[USER;cBcl6:(3.59995/(cBcl6+2.386))]==>Blimp1+Tfr	
+#			FoxP3_Activation	
+0.1	0	0	nTreg==>FoxP3+nTreg	
+#			STAT3_Activation term 1/2	
+0.1	0	0	IL21==>STAT3+IL21	
+#			STAT3_Activation term 2/2	
+0.1253	0	0	IL6==>STAT3+IL6	
+#			CXCR5_Production term 1/2	
+1	0	0	Tfr+S[USER;cBlimp1:(2.92243/(cBlimp1+0.0539319))]==>CXCR5+Tfr	
+#			CXCR5_Production term 2/2	
+1	0	0	Tfh+S[USER;cBlimp1:(3.0403/(cBlimp1+0.0539319))]==>CXCR5+Tfh	
+#			ICOS_Production	
+0.01787	0	0	Tfh==>ICOS+Tfh	
+#			IL4_Production	
+0.014555	0	0	Tfh==>IL4+Tfh	
+#			IL6_Production	
+1	0	0	source+S[USER;cIL4:(0.9901/(cIL4+0.43475))]==>IL6	
+#			IL10_Production	
+0.0677	0	0	Tfr==>IL10+Tfr	
+#			Bcl6_Degradation	
+0.16373	0	0	Bcl6==>sink	
+#			Blimp1_Degradation	
+0.1106	0	0	Blimp1==>sink	
+#			FoxP3_Degradation	
+0.1	0	0	FoxP3==>sink	
+#			STAT3_Degradation	
+0.1	0	0	STAT3==>sink	
+#			CXCR5_Degradation	
+0.1	0	0	CXCR5==>sink	
+#			ICOS_Degradation	
+0.1	0	0	ICOS==>sink	
+#			IL4_Degradation	
+0.1	0	0	IL4==>sink	
+#			IL6_Degradation	
+0.69675	0	0	IL6==>sink	
+#			IL10_Degradation	
+0.1	0	0	IL10==>sink	
+#			IL21_Degradation	
+0.1	0	0	IL21==>sink	
+#			IL21_Production	
+0.06005	0	0	Tfh==>IL21+Tfh	
+#			TGFb_Production	
+0.1	0	0	IL10==>TGFb+IL10	
+#			TGFb_Degradation	
+0.1	0	0	TGFb==>sink	
+#			RXR_Activation	
+1	0	0	TGFb+S[USER;cTgif1:(0.05/(cTgif1+3.04985))]==>RXR+TGFb	
+#			Tgif1_Production	
+0.1	0	0	Tfh==>Tgif1+Tfh	
+#			RXR_Degradation	
+0.08465	0	0	RXR==>sink	
+#			Tgif1_Degradation	
+0.1	0	0	Tgif1==>sink	
+END				

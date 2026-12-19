@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Sandip2013 - Modeling the dynamics of hepatitis C virus with combined antiviral drug therapy: interferon and ribavirin.  (BIOMD0000000892, curated BioModels; source file Sandip2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Formation_of_target_cells term 1/2	
+1	0	0	source==>T1	
+#			Formation_of_target_cells term 2/2	
+1	0	0	T1+S[USER;cT1:(1.9899999447222223-5.527777777777778e-8*cT1)]==>2T1	
+#			Removal_of_target_cell term 1/2	
+0.01	0	0	T1==>sink	
+#			Removal_of_target_cell term 2/2	
+1.3499999999999998e-7	0	0	T1+VI==>VI	
+#			Formation_infected_cell	
+1.3499999999999998e-7	0	0	T1+VI==>I+T1+VI	
+#			Removal_of_infected_cell	
+1	0	0	I==>sink	
+#			Formation_of_infected_virion	
+1.74	0	0	I==>VI+I	
+#			Removal_of_infected_virion	
+6	0	0	VI==>sink	
+#			Formation_of_non_infected_virion	
+1.16	0	0	I==>VNI+I	
+#			Removal_of_non_infected_virion	
+6	0	0	VNI==>sink	
+END				

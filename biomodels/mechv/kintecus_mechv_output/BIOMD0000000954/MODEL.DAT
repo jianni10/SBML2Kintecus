@@ -1,0 +1,321 @@
+#			Model Description SpreadSheet	
+#			Pandey2018-reversible transition between quiescence and proliferation  (BIOMD0000000954, curated BioModels; source file Pandey2018_wildtype.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_for_Myc_production	
+0.1	0	0	source==>Myc	
+#			reaction_for_Myc_decay	
+0.1	0	0	Myc==>sink	
+#			reaction_for_CycDT_production term 1/2	
+0.004	0	0	source==>CycDT	
+#			reaction_for_CycDT_production term 2/2	
+0.004	0	0	Myc==>CycDT+Myc	
+#			reaction_CycDT_decay	
+0.008	0	0	CycDT==>sink	
+#			reaction_for_CycET_production term 1/2	
+0.0001	0	0	source==>CycET	
+#			reaction_for_CycET_production term 2/2	
+1	0	0	source+S[USER;cComp1,cComp2,cE2FT:(0.004*(-cComp1-cComp2+cE2FT)/(-cComp1-cComp2+cE2FT+0.25))]==>CycET	
+#			reaction_CycET_decay term 1/3	
+0.001	0	0	CycET==>sink	
+#			reaction_CycET_decay term 2/3	
+0.01	0	0	CycET+CycAT==>CycAT	
+#			reaction_CycET_decay term 3/3	
+0.01	0	0	CycACki+CycET==>2CycET+CycACki	
+#			reaction_for_CycAT_production	
+1	0	0	source+S[USER;cComp1,cComp2,cE2FT:(0.008*(-cComp1-cComp2+cE2FT)/(-cComp1-cComp2+cE2FT+0.1))]==>CycAT	
+#			reaction_CycAT_decay term 1/2	
+0.004	0	0	CycAT==>sink	
+#			reaction_CycAT_decay term 2/2	
+0.5	0	0	CycAT+Cdh1==>Cdh1	
+#			reaction_for_E2FT_production term 1/2	
+0.0003	0	0	source==>E2FT	
+#			reaction_for_E2FT_production term 2/2	
+1	0	0	source+S[USER;cComp1,cComp2,cE2FT:(0.004*(-cComp1-cComp2+cE2FT)/(-cComp1-cComp2+cE2FT+0.25))]==>E2FT	
+#			reaction_E2FT_decay term 1/3	
+0.003	0	0	E2FT==>sink	
+#			reaction_E2FT_decay term 2/3	
+0.01	0	0	E2FT+CycAT==>CycAT	
+#			reaction_E2FT_decay term 3/3	
+0.01	0	0	CycACki+E2FT==>2E2FT+CycACki	
+#			reaction_Comp1_production term 1/12	
+100	0	0	E2FT==>Comp1+E2FT	
+#			reaction_Comp1_production term 2/12	
+1	0	0	Comp1+S[USER;cComp1:(100*cComp1-100)]==>2Comp1	
+#			reaction_Comp1_production term 3/12	
+1	0	0	Comp2+S[USER;cComp2:(100*cComp2-100+1/(cComp2+0.05))]==>Comp1+Comp2	
+#			reaction_Comp1_production term 4/12	
+100	0	0	Comp1+Rbp==>2Comp1+Rbp	
+#			reaction_Comp1_production term 5/12	
+100	0	0	Comp1+Rbpp==>2Comp1+Rbpp	
+#			reaction_Comp1_production term 6/12	
+100	0	0	Comp2+Rbp==>Comp1+Comp2+Rbp	
+#			reaction_Comp1_production term 7/12	
+100	0	0	Comp2+Rbpp==>Comp1+Comp2+Rbpp	
+#			reaction_Comp1_production term 8/12	
+200	0	0	Comp1+Comp2==>2Comp1+Comp2	
+#			reaction_Comp1_production term 9/12	
+100	0	0	Comp1+E2FT==>E2FT	
+#			reaction_Comp1_production term 10/12 (consumes Comp1)	
+1	0	0	source+S[USER;cComp2,cE2FT:((-1*100*cComp2*cE2FT))]==>Comp1	
+#			reaction_Comp1_production term 11/12 (consumes Comp1)	
+1	0	0	source+S[USER;cE2FT,cRbp:((-1*100*cE2FT*cRbp))]==>Comp1	
+#			reaction_Comp1_production term 12/12 (consumes Comp1)	
+1	0	0	source+S[USER;cE2FT,cRbpp:((-1*100*cE2FT*cRbpp))]==>Comp1	
+#			reaction_Comp1_decay term 1/9	
+1.003	0	0	Comp1==>sink	
+#			reaction_Comp1_decay term 2/9	
+0.01	0	0	Comp1+CycAT==>CycAT	
+#			reaction_Comp1_decay term 3/9	
+0.01	0	0	Comp1+CycACki==>2Comp1+CycACki	
+#			reaction_Comp1_decay term 4/9	
+1	0	0	Comp1+CycAT+S[USER;cComp1:(0.5/(1*cComp1+0.5))]==>CycAT	
+#			reaction_Comp1_decay term 5/9	
+1	0	0	Comp1+CycET+S[USER;cComp1:(0.5/(1*cComp1+0.5))]==>CycET	
+#			reaction_Comp1_decay term 6/9	
+1	0	0	Comp1+CycDT+S[USER;cComp1:(5/(1*cComp1+0.01))]==>CycDT	
+#			reaction_Comp1_decay term 7/9	
+1	0	0	Comp1+CycACki+S[USER;cComp1:(0.5/(cComp1+0.5))]==>2Comp1+CycACki	
+#			reaction_Comp1_decay term 8/9	
+1	0	0	Comp1+CycECki+S[USER;cComp1:(0.5/(cComp1+0.5))]==>2Comp1+CycECki	
+#			reaction_Comp1_decay term 9/9	
+1	0	0	Comp1+CycDCki+S[USER;cComp1:(5/(cComp1+0.01))]==>2Comp1+CycDCki	
+#			reaction_for_Comp2_production term 1/5	
+100	0	0	E2FT+Rbp==>Comp2+E2FT+Rbp	
+#			reaction_for_Comp2_production term 2/5 (consumes Comp2)	
+1	0	0	source+S[USER;cComp1,cRbp:((-1*100*cComp1*cRbp))]==>Comp2	
+#			reaction_for_Comp2_production term 3/5	
+100	0	0	Comp2+Rbp==>Rbp	
+#			reaction_for_Comp2_production term 4/5	
+1	0	0	Comp1+CycDT+S[USER;cComp1:(5/(cComp1+0.01))]==>Comp2+Comp1+CycDT	
+#			reaction_for_Comp2_production term 5/5 (consumes Comp2)	
+1	0	0	source+S[USER;cComp1,cCycDCki:((-1*5*cComp1*cCycDCki/(cComp1+0.01)))]==>Comp2	
+#			reaction_Comp2_decay term 1/8	
+1.003	0	0	Comp2==>sink	
+#			reaction_Comp2_decay term 2/8	
+1	0	0	Comp2+S[USER;cComp2:(1/(1*cComp2+0.05))]==>sink	
+#			reaction_Comp2_decay term 3/8	
+0.01	0	0	Comp2+CycAT==>CycAT	
+#			reaction_Comp2_decay term 4/8	
+0.01	0	0	Comp2+CycACki==>2Comp2+CycACki	
+#			reaction_Comp2_decay term 5/8	
+1	0	0	Comp2+CycAT+S[USER;cComp2:(2/(1*cComp2+0.05))]==>CycAT	
+#			reaction_Comp2_decay term 6/8	
+1	0	0	Comp2+CycET+S[USER;cComp2:(2/(1*cComp2+0.05))]==>CycET	
+#			reaction_Comp2_decay term 7/8	
+1	0	0	Comp2+CycACki+S[USER;cComp2:(2/(cComp2+0.05))]==>2Comp2+CycACki	
+#			reaction_Comp2_decay term 8/8	
+1	0	0	Comp2+CycECki+S[USER;cComp2:(2/(cComp2+0.05))]==>2Comp2+CycECki	
+#			reactionfor_Rbp_production term 1/5	
+1.003	0	0	Comp2==>Rbp+Comp2	
+#			reactionfor_Rbp_production term 2/5	
+1	0	0	CycDT+S[USER;cComp1,cComp2,cRbp,cRbpp:(5*(-cComp1-cComp2-cRbp-cRbpp+1)/(-cComp1-cComp2-cRbp-cRbpp+1.01))]==>Rbp+CycDT	
+#			reactionfor_Rbp_production term 3/5	
+0.01	0	0	Comp2+CycAT==>Rbp+Comp2+CycAT	
+#			reactionfor_Rbp_production term 4/5	
+1	0	0	CycDCki+S[USER;cComp1,cComp2,cRbp,cRbpp:(5*(cComp1+cComp2+cRbp+cRbpp-1)/(-cComp1-cComp2-cRbp-cRbpp+1.01))]==>Rbp+CycDCki	
+#			reactionfor_Rbp_production term 5/5 (consumes Rbp)	
+1	0	0	source+S[USER;cComp2,cCycACki:((-1*0.01*cComp2*cCycACki))]==>Rbp	
+#			reaction_for_Rbp_decay term 1/8	
+1	0	0	Rbp+S[USER;cRbp:(1/(1*cRbp+0.01))]==>sink	
+#			reaction_for_Rbp_decay term 2/8	
+100	0	0	Rbp+E2FT==>E2FT	
+#			reaction_for_Rbp_decay term 3/8	
+100	0	0	Comp1+Rbp==>2Rbp+Comp1	
+#			reaction_for_Rbp_decay term 4/8	
+100	0	0	Comp2+Rbp==>2Rbp+Comp2	
+#			reaction_for_Rbp_decay term 5/8	
+1	0	0	Rbp+CycAT+S[USER;cRbp:(2/(1*cRbp+0.05))]==>CycAT	
+#			reaction_for_Rbp_decay term 6/8	
+1	0	0	Rbp+CycET+S[USER;cRbp:(2/(1*cRbp+0.05))]==>CycET	
+#			reaction_for_Rbp_decay term 7/8	
+1	0	0	CycACki+Rbp+S[USER;cRbp:(2/(cRbp+0.05))]==>2Rbp+CycACki	
+#			reaction_for_Rbp_decay term 8/8	
+1	0	0	CycECki+Rbp+S[USER;cRbp:(2/(cRbp+0.05))]==>2Rbp+CycECki	
+#			reaction_for_CkiT_production	
+0.04	0	0	source==>CkiT	
+#			reaction_for_CkiT_decay term 1/5	
+0.2	0	0	CkiT==>sink	
+#			reaction_for_CkiT_decay term 2/5	
+1	0	0	CkiT+CycAT+UbI==>CycAT+UbI	
+#			reaction_for_CkiT_decay term 3/5	
+1	0	0	CkiT+CycET+UbI==>CycET+UbI	
+#			reaction_for_CkiT_decay term 4/5	
+1	0	0	CkiT+CycACki+UbI==>2CkiT+CycACki+UbI	
+#			reaction_for_CkiT_decay term 5/5	
+1	0	0	CkiT+CycECki+UbI==>2CkiT+CycECki+UbI	
+#			reaction_for_CycECki_production term 1/8	
+100	0	0	CycECki+CycECki==>3CycECki	
+#			reaction_for_CycECki_production term 2/8	
+100	0	0	CkiT+CycET==>CycECki+CkiT+CycET	
+#			reaction_for_CycECki_production term 3/8	
+100	0	0	CycACki+CycECki==>2CycECki+CycACki	
+#			reaction_for_CycECki_production term 4/8	
+100	0	0	CycDCki+CycECki==>2CycECki+CycDCki	
+#			reaction_for_CycECki_production term 5/8	
+100	0	0	CycECki+CkiT==>CkiT	
+#			reaction_for_CycECki_production term 6/8 (consumes CycECki)	
+1	0	0	source+S[USER;cCycACki,cCycET:((-1*100*cCycACki*cCycET))]==>CycECki	
+#			reaction_for_CycECki_production term 7/8 (consumes CycECki)	
+1	0	0	source+S[USER;cCycDCki,cCycET:((-1*100*cCycDCki*cCycET))]==>CycECki	
+#			reaction_for_CycECki_production term 8/8	
+100	0	0	CycECki+CycET==>CycET	
+#			reaction_for_CycECki_decay term 1/7	
+0.301	0	0	CycECki==>sink	
+#			reaction_for_CycECki_decay term 2/7	
+0.01	0	0	CycECki+CycAT==>CycAT	
+#			reaction_for_CycECki_decay term 3/7	
+1	0	0	UbI+CycECki+CycECki==>3CycECki+UbI	
+#			reaction_for_CycECki_decay term 4/7	
+0.01	0	0	CycACki+CycECki==>2CycECki+CycACki	
+#			reaction_for_CycECki_decay term 5/7	
+1	0	0	CycECki+CycAT+UbI==>CycAT+UbI	
+#			reaction_for_CycECki_decay term 6/7	
+1	0	0	CycECki+CycET+UbI==>CycET+UbI	
+#			reaction_for_CycECki_decay term 7/7	
+1	0	0	CycACki+CycECki+UbI==>2CycECki+CycACki+UbI	
+#			reaction_for_CycDCki_production term 1/8	
+100	0	0	CycDCki+CycDCki==>3CycDCki	
+#			reaction_for_CycDCki_production term 2/8	
+100	0	0	CkiT+CycDT==>CycDCki+CkiT+CycDT	
+#			reaction_for_CycDCki_production term 3/8	
+100	0	0	CycACki+CycDCki==>2CycDCki+CycACki	
+#			reaction_for_CycDCki_production term 4/8	
+100	0	0	CycDCki+CycECki==>2CycDCki+CycECki	
+#			reaction_for_CycDCki_production term 5/8	
+100	0	0	CycDCki+CkiT==>CkiT	
+#			reaction_for_CycDCki_production term 6/8 (consumes CycDCki)	
+1	0	0	source+S[USER;cCycACki,cCycDT:((-1*100*cCycACki*cCycDT))]==>CycDCki	
+#			reaction_for_CycDCki_production term 7/8	
+100	0	0	CycDCki+CycDT==>CycDT	
+#			reaction_for_CycDCki_production term 8/8 (consumes CycDCki)	
+1	0	0	source+S[USER;cCycDT,cCycECki:((-1*100*cCycDT*cCycECki))]==>CycDCki	
+#			reaction_for_CycDCki_decay term 1/5	
+0.308	0	0	CycDCki==>sink	
+#			reaction_for_CycDCki_decay term 2/5	
+1	0	0	CycDCki+CycAT+UbI==>CycAT+UbI	
+#			reaction_for_CycDCki_decay term 3/5	
+1	0	0	CycDCki+CycET+UbI==>CycET+UbI	
+#			reaction_for_CycDCki_decay term 4/5	
+1	0	0	CycACki+CycDCki+UbI==>2CycDCki+CycACki+UbI	
+#			reaction_for_CycDCki_decay term 5/5	
+1	0	0	CycDCki+CycECki+UbI==>2CycDCki+CycECki+UbI	
+#			reaction_for_CycACki_production term 1/8	
+100	0	0	CycACki+CycACki==>3CycACki	
+#			reaction_for_CycACki_production term 2/8	
+100	0	0	CkiT+CycAT==>CycACki+CkiT+CycAT	
+#			reaction_for_CycACki_production term 3/8	
+100	0	0	CycACki+CycDCki==>2CycACki+CycDCki	
+#			reaction_for_CycACki_production term 4/8	
+100	0	0	CycACki+CycECki==>2CycACki+CycECki	
+#			reaction_for_CycACki_production term 5/8	
+100	0	0	CycACki+CkiT==>CkiT	
+#			reaction_for_CycACki_production term 6/8	
+100	0	0	CycACki+CycAT==>CycAT	
+#			reaction_for_CycACki_production term 7/8 (consumes CycACki)	
+1	0	0	source+S[USER;cCycAT,cCycDCki:((-1*100*cCycAT*cCycDCki))]==>CycACki	
+#			reaction_for_CycACki_production term 8/8 (consumes CycACki)	
+1	0	0	source+S[USER;cCycAT,cCycECki:((-1*100*cCycAT*cCycECki))]==>CycACki	
+#			reaction_for_CycACki_decay term 1/6	
+0.304	0	0	CycACki==>sink	
+#			reaction_for_CycACki_decay term 2/6	
+0.5	0	0	CycACki+Cdh1==>Cdh1	
+#			reaction_for_CycACki_decay term 3/6	
+1	0	0	UbI+CycACki+CycACki==>3CycACki+UbI	
+#			reaction_for_CycACki_decay term 4/6	
+1	0	0	CycACki+CycAT+UbI==>CycAT+UbI	
+#			reaction_for_CycACki_decay term 5/6	
+1	0	0	CycACki+CycET+UbI==>CycET+UbI	
+#			reaction_for_CycACki_decay term 6/6	
+1	0	0	CycACki+CycECki+UbI==>2CycACki+CycECki+UbI	
+#			reaction_for_Cdh1dp_production	
+1	0	0	source+S[USER;cCdh1dp:(0.1*(1-cCdh1dp)/(1.02-cCdh1dp))]==>Cdh1dp	
+#			reaction_for_Cdh1dp_decay term 1/4	
+1	0	0	Cdh1dp+CycET+S[USER;cCdh1dp:(0.14/(1*cCdh1dp+0.25))]==>CycET	
+#			reaction_for_Cdh1dp_decay term 2/4	
+1	0	0	Cdh1dp+CycAT+S[USER;cCdh1dp:(0.2/(1*cCdh1dp+0.25))]==>CycAT	
+#			reaction_for_Cdh1dp_decay term 3/4	
+1	0	0	Cdh1dp+CycECki+S[USER;cCdh1dp:(0.14/(cCdh1dp+0.25))]==>2Cdh1dp+CycECki	
+#			reaction_for_Cdh1dp_decay term 4/4	
+1	0	0	Cdh1dp+CycACki+S[USER;cCdh1dp:(0.2/(cCdh1dp+0.25))]==>2Cdh1dp+CycACki	
+#			reaction_for_Emi1T_production	
+1	0	0	source+S[USER;cComp1,cComp2,cE2FT:(0.45*(-cComp1-cComp2+cE2FT)/(-cComp1-cComp2+cE2FT+0.1))]==>Emi1T	
+#			reaction_for_Emi1T_decay term 1/2	
+0.2	0	0	Emi1T==>sink	
+#			reaction_for_Emi1T_decay term 2/2	
+2	0	0	Emi1T+Cdh1==>Cdh1	
+#			reaction_for_EmiC_production term 1/3	
+100	0	0	Emi1T==>EmiC+Emi1T	
+#			reaction_for_EmiC_production term 2/3	
+1	0	0	EmiC+S[USER;cEmiC:(100*cEmiC-100)]==>2EmiC	
+#			reaction_for_EmiC_production term 3/3	
+100	0	0	EmiC+Emi1T==>Emi1T	
+#			reaction_for_EmiC_decay term 1/2	
+0.30000000000000004	0	0	EmiC==>sink	
+#			reaction_for_EmiC_decay term 2/2	
+2	0	0	EmiC+Cdh1==>Cdh1	
+#			reaction_for_Cdh1_production term 1/6	
+1	0	0	source+S[USER;cCdh1dp:(0.1/(1.02-cCdh1dp))]==>Cdh1	
+#			reaction_for_Cdh1_production term 2/6	
+0.30000000000000004	0	0	Cdh1dp==>Cdh1+Cdh1dp	
+#			reaction_for_Cdh1_production term 3/6	
+2	0	0	Cdh1+Cdh1==>Cdh1	
+#			reaction_for_Cdh1_production term 4/6	
+0.30000000000000004	0	0	Cdh1==>sink	
+#			reaction_for_Cdh1_production term 5/6	
+1	0	0	Cdh1+S[USER;cCdh1dp:(2*cCdh1dp-0.1/(1.02-cCdh1dp))]==>2Cdh1	
+#			reaction_for_Cdh1_production term 6/6 (consumes Cdh1)	
+1	0	0	source+S[USER;cCdh1dp,cEmiC:((-1*0.1*cEmiC/(1.02-cCdh1dp)))]==>Cdh1	
+#			reaction_for_Cdh1_decay term 1/6	
+100	0	0	Cdh1+Emi1T==>Emi1T	
+#			reaction_for_Cdh1_decay term 2/6	
+100	0	0	Cdh1+EmiC==>2Cdh1+EmiC	
+#			reaction_for_Cdh1_decay term 3/6	
+1	0	0	Cdh1+CycET+S[USER;cCdh1dp:(0.14/(cCdh1dp+0.25))]==>CycET	
+#			reaction_for_Cdh1_decay term 4/6	
+1	0	0	Cdh1+CycAT+S[USER;cCdh1dp:(0.2/(cCdh1dp+0.25))]==>CycAT	
+#			reaction_for_Cdh1_decay term 5/6	
+1	0	0	Cdh1+CycECki+S[USER;cCdh1dp:(0.14/(cCdh1dp+0.25))]==>2Cdh1+CycECki	
+#			reaction_for_Cdh1_decay term 6/6	
+1	0	0	Cdh1+CycACki+S[USER;cCdh1dp:(0.2/(cCdh1dp+0.25))]==>2Cdh1+CycACki	
+#			reaction_for_UbI_production	
+0.004	0	0	source==>UbI	
+#			reaction_for_UbI_decay term 1/2	
+0.002	0	0	UbI==>sink	
+#			reaction_for_UbI_decay term 2/2	
+0.2	0	0	UbI+Cdh1==>Cdh1	
+#			reaction_for_Rbpp_production term 1/16	
+1	0	0	CycAT+S[USER;cComp1,cComp2,cRbp,cRbpp:(0.5*(-cComp1-cComp2-cRbp-cRbpp+1)/(-cComp1-cComp2-cRbp-cRbpp+1.5))]==>Rbpp+CycAT	
+#			reaction_for_Rbpp_production term 2/16	
+1	0	0	CycET+S[USER;cComp1,cComp2,cRbp,cRbpp:(0.5*(-cComp1-cComp2-cRbp-cRbpp+1)/(-cComp1-cComp2-cRbp-cRbpp+1.5))]==>Rbpp+CycET	
+#			reaction_for_Rbpp_production term 3/16	
+1	0	0	CycACki+S[USER;cComp1,cComp2,cRbp,cRbpp:(0.5*(cComp1+cComp2+cRbp+cRbpp-1)/(-cComp1-cComp2-cRbp-cRbpp+1.5))]==>Rbpp+CycACki	
+#			reaction_for_Rbpp_production term 4/16	
+1	0	0	CycECki+S[USER;cComp1,cComp2,cRbp,cRbpp:(0.5*(cComp1+cComp2+cRbp+cRbpp-1)/(-cComp1-cComp2-cRbp-cRbpp+1.5))]==>Rbpp+CycECki	
+#			reaction_for_Rbpp_production term 5/16	
+1	0	0	Comp1+CycAT+S[USER;cComp1:(0.5/(cComp1+0.5))]==>Rbpp+Comp1+CycAT	
+#			reaction_for_Rbpp_production term 6/16	
+1	0	0	Comp1+CycET+S[USER;cComp1:(0.5/(cComp1+0.5))]==>Rbpp+Comp1+CycET	
+#			reaction_for_Rbpp_production term 7/16	
+1	0	0	Comp2+CycAT+S[USER;cComp2:(2/(cComp2+0.05))]==>Rbpp+Comp2+CycAT	
+#			reaction_for_Rbpp_production term 8/16	
+1	0	0	Comp2+CycET+S[USER;cComp2:(2/(cComp2+0.05))]==>Rbpp+Comp2+CycET	
+#			reaction_for_Rbpp_production term 9/16	
+1	0	0	CycAT+Rbp+S[USER;cRbp:(2/(cRbp+0.05))]==>Rbpp+CycAT+Rbp	
+#			reaction_for_Rbpp_production term 10/16	
+1	0	0	CycET+Rbp+S[USER;cRbp:(2/(cRbp+0.05))]==>Rbpp+CycET+Rbp	
+#			reaction_for_Rbpp_production term 11/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cComp1,cCycACki:((-1*0.5*cComp1*cCycACki/(cComp1+0.5)))]==>Rbpp	
+#			reaction_for_Rbpp_production term 12/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cComp1,cCycECki:((-1*0.5*cComp1*cCycECki/(cComp1+0.5)))]==>Rbpp	
+#			reaction_for_Rbpp_production term 13/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cComp2,cCycACki:((-1*2*cComp2*cCycACki/(cComp2+0.05)))]==>Rbpp	
+#			reaction_for_Rbpp_production term 14/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cComp2,cCycECki:((-1*2*cComp2*cCycECki/(cComp2+0.05)))]==>Rbpp	
+#			reaction_for_Rbpp_production term 15/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cCycACki,cRbp:((-1*2*cCycACki*cRbp/(cRbp+0.05)))]==>Rbpp	
+#			reaction_for_Rbpp_production term 16/16 (consumes Rbpp)	
+1	0	0	source+S[USER;cCycECki,cRbp:((-1*2*cCycECki*cRbp/(cRbp+0.05)))]==>Rbpp	
+#			reaction_for_Rbpp_decay	
+1	0	0	Rbpp+S[USER;cRbpp:(0.1/(1*cRbpp+0.05))]==>sink	
+END				

@@ -1,0 +1,1520 @@
+{
+ "version": 3,
+ "created": "2026-12-11T05:35:42.526681+00:00",
+ "description": "Calzone2007_CellCycle\nBioModels BIOMD0000000144 (curated). SBML file: BIOMD0000000144_url.xml.\nSimulation: 0 to 2000 time units (dynamics: 14 nuclear divisions by t = 247, settled by t = 1500; was 0 to 100000), sampling 2. Maximum Integration Time 2 so no 2.7-unit FZYa window above the event threshold is stepped over.\nRun switches: -ig:mass -INT:5:10:0 -obeymaxint -LUA:EVENTS.LUA:EV\nVerification against libRoadRunner (SBML reference): PASS, max |difference| = 9.40e-05 of species peak (worst: IEa_1; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5:10:0)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua events).\nLua events 2026-12-11: the state-triggered nuclear-division event (FZYa >= 0.5: N x 1.95 and the nuclear species diluted) is now EVENTS.LUA, located by Kintecus (-LUA:EVENTS.LUA:EV); Maximum Integration Time 2 so no FZYa window above the threshold (2.7 time units) is stepped over; duration 2000 (was 100000, no curated SED-ML: the 14 divisions end by t = 247). All 14 divisions match libRoadRunner.\nSBML time units are used unchanged as Kintecus seconds.\nConversion notes:\n  [info] events not unrolled as time events (trigger uses 'FZYa', which changes continuously)\n  [info] species 'Wee1Pc' is defined by an assignment rule; not a Kintecus state (not output)\n  [info] R_8 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_8 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_10 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_13: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_14: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] _20 term 2/4: rate order differs from the stoichiometry; consumed on separate line(s) - Wee1Pn: zero order, signed\n  [info] _20 term 4/4: rate order differs from the stoichiometry; consumed on separate line(s) - Wee1Pn: zero order, signed\n  [info] R_37: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_40: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_41 term 1/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_41 term 2/2: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_42: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_43: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] R_44: rate is not proportional to its reactants; divided form used with 1/(c+1e-30) so an empty species is not consumed\n  [info] 1 event(s) written to the Lua script EVENTS.LUA (Kintecus switch -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)\n  [note] BIOMD0000000144: duration, sampling, switches and accuracy of the released (verified) pack used (--no-release-settings to choose them here)\n  [note] Lua events located by Kintecus during the integration (-LUA:EVENTS.LUA:EV)\nRenamed species (Kintecus name = SBML id): source = __source__; sink = __sink__",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5:10:0 -obeymaxint -LUA:EVENTS.LUA:EV",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Calzone2007_CellCycle  (source file BIOMD0000000144_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Converted from SBML by sbml2kintpack.py",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_1",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "source==>MPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_2 term 1/2",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "preMPFc==>MPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_2 term 2/2",
+     ""
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "preMPFc+StgPc==>MPFc+StgPc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_3 term 1/2",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "MPFc==>preMPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_3 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "MPFc+Wee1c==>preMPFc+Wee1c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_6",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "preMPFc==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_7",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "MPFc==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_8 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1c+S[USER;cWee1c:(0.01/(1*cWee1c+0.05))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_8 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1c+MPFc+S[USER;cWee1c:(1/(1*cWee1c+0.05))]==>MPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_9",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cN,cWee1Pn,cWee1c,cWee1n:(1*(-0.3*cWee1c+0.3*(-7e-5*cN*(cWee1Pn+cWee1n)+0.8)/(1-7e-5*cN))/(-cWee1c+0.05+(-7e-5*cN*(cWee1Pn+cWee1n)+0.8)/(1-7e-5*cN)))]==>Wee1c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_10 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Stgm+S[USER;cStgm:(0.002/(1*cStgm+0.05))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_10 term 2/2",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "Stgm+Xp==>Xp",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_13",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Stgc+MPFc+S[USER;cStgc:(1/(1*cStgc+0.05))]==>StgPc+MPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_14",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "StgPc+S[USER;cStgPc:(0.3/(1*cStgPc+0.05))]==>Stgc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_19",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "MPFc+N+S[USER;cN:(1.05e-5/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_16",
+     ""
+    ],
+    [
+     "0.15",
+     "0",
+     "0",
+     "MPFc==>MPFn+MPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_20",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "preMPFc+N+S[USER;cN:(1.05e-5/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_18",
+     ""
+    ],
+    [
+     "0.15",
+     "0",
+     "0",
+     "preMPFc==>preMPFn+preMPFc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_21",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Wee1Pn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_20 term 1/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cN:(0.032/(1-7e-5*cN))]==>Wee1Pn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_20 term 2/4 (consumes Wee1Pn)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cWee1c:((-1*0.04*cWee1c))]==>Wee1Pn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_20 term 3/4",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1Pn+N+S[USER;cN:(2.8e-6/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_20 term 4/4 (consumes Wee1Pn)",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "source+S[USER;cN,cWee1n:((-1*2.8e-6*cN*cWee1n/(1-7e-5*cN)))]==>Wee1Pn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_23",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "Wee1n==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_22",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "N+Wee1n+S[USER;cN:(7e-7/(1-7e-5*cN))]==>Wee1c+N+Wee1n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_24",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1c+N+S[USER;cN:(2.8e-6/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_24",
+     ""
+    ],
+    [
+     "0.04",
+     "0",
+     "0",
+     "Wee1c==>Wee1n+Wee1c",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_25",
+     ""
+    ],
+    [
+     "0.02",
+     "0",
+     "0",
+     "StgPn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_26",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "N+StgPn+S[USER;cN:(1.4e-6/(1-7e-5*cN))]==>StgPc+N+StgPn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_26",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "StgPc+N+S[USER;cN:(5.6e-6/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_28",
+     ""
+    ],
+    [
+     "0.08",
+     "0",
+     "0",
+     "StgPc==>StgPn+StgPc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_27",
+     ""
+    ],
+    [
+     "0.02",
+     "0",
+     "0",
+     "Stgn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_30",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "N+Stgn+S[USER;cN:(1.4e-6/(1-7e-5*cN))]==>Stgc+N+Stgn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_28",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Stgc+N+S[USER;cN:(5.6e-6/(1-7e-5*cN))]==>N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_32",
+     ""
+    ],
+    [
+     "0.08",
+     "0",
+     "0",
+     "Stgc==>Stgn+Stgc",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_29 term 1/2",
+     ""
+    ],
+    [
+     "0.2",
+     "0",
+     "0",
+     "preMPFn==>MPFn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_29 term 2/2",
+     ""
+    ],
+    [
+     "2",
+     "0",
+     "0",
+     "preMPFn+StgPn==>MPFn+StgPn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_30 term 1/2",
+     ""
+    ],
+    [
+     "0.005",
+     "0",
+     "0",
+     "MPFn==>preMPFn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_30 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "MPFn+Wee1n==>preMPFn+Wee1n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_33 term 1/2",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "preMPFn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_33 term 2/2",
+     ""
+    ],
+    [
+     "1.5",
+     "0",
+     "0",
+     "preMPFn+FZYa==>FZYa",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_34 term 1/2",
+     ""
+    ],
+    [
+     "0.01",
+     "0",
+     "0",
+     "MPFn==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_34 term 2/2",
+     ""
+    ],
+    [
+     "1.5",
+     "0",
+     "0",
+     "MPFn+FZYa==>FZYa",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_37",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "IEa_1+S[USER;cIEa_1:(0.4/(1*cIEa_1+0.01))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_38",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "MPFn+S[USER;cIEa_1:(1*(1-1*cIEa_1)/(1.01-cIEa_1))]==>IEa_1+MPFn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_39",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "IEa_1+S[USER;cFZYa:(1*(1-cFZYa)/(1.01-cFZYa))]==>FZYa+IEa_1",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_40",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "FZYa+S[USER;cFZYa:(0.2/(1*cFZYa+0.01))]==>sink",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_41 term 1/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1n+S[USER;cWee1n:(0.01/(1*cWee1n+0.05))]==>Wee1Pn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_41 term 2/2",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1n+MPFn+S[USER;cWee1n:(1/(1*cWee1n+0.05))]==>Wee1Pn+MPFn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_42",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Wee1Pn+S[USER;cWee1Pn:(0.3/(1*cWee1Pn+0.05))]==>Wee1n",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_43",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "Stgn+MPFn+S[USER;cStgn:(1/(1*cStgn+0.05))]==>StgPn+MPFn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "R_44",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "StgPn+S[USER;cStgPn:(0.3/(1*cStgPn+0.05))]==>Stgn",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_50",
+     ""
+    ],
+    [
+     "0.0005",
+     "0",
+     "0",
+     "N==>Xm+N",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "_51",
+     ""
+    ],
+    [
+     "0.001",
+     "0",
+     "0",
+     "Xm==>Xp+Xm",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "species": {
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "MPFc",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MPFc [MPFc]",
+     ""
+    ],
+    [
+     "preMPFc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "preMPFc [preMPFc]",
+     ""
+    ],
+    [
+     "StgPc",
+     "0",
+     "0.8",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "StgPc [StgPc]",
+     ""
+    ],
+    [
+     "Wee1c",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wee1c [Wee1c]",
+     ""
+    ],
+    [
+     "Stgm",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Stgm [Stgm]",
+     ""
+    ],
+    [
+     "Xp",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Xp [Xp]",
+     ""
+    ],
+    [
+     "Stgc",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Stgc [Stgc]",
+     ""
+    ],
+    [
+     "Xm",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Xm [Xm]",
+     ""
+    ],
+    [
+     "MPFn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "MPFn [MPFn]",
+     ""
+    ],
+    [
+     "preMPFn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "preMPFn [preMPFn]",
+     ""
+    ],
+    [
+     "Wee1Pn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wee1Pn [Wee1Pn]",
+     ""
+    ],
+    [
+     "Wee1n",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Wee1n [Wee1n]",
+     ""
+    ],
+    [
+     "StgPn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "StgPn [StgPn]",
+     ""
+    ],
+    [
+     "Stgn",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "Stgn [Stgn]",
+     ""
+    ],
+    [
+     "FZYa",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "FZYa [FZYa]",
+     ""
+    ],
+    [
+     "IEa_1",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "IEa_1 [IEa_1]",
+     ""
+    ],
+    [
+     "N",
+     "0",
+     "1",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "N [N]",
+     ""
+    ],
+    [
+     "source",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing consumed [__source__]",
+     ""
+    ],
+    [
+     "sink",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "1",
+     "constant 1.0: nothing produced [__sink__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "parm": {
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ],
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "2",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "2000",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "2",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "therm": {
+   "cols": [
+    "DB Filename",
+    "Input Format",
+    "MAP Fields",
+    "Special Switches",
+    "Reservation List",
+    ""
+   ],
+   "rows": []
+  },
+  "fitdata": {
+   "cols": [],
+   "rows": []
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "EVENTS.LUA",
+   "key": "O_EVENTS.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[["
+    ],
+    [
+     " EVENTS.LUA : the SBML events of Model_generated_by_BIOCHAM for Kintecus"
+    ],
+    [
+     " (written by sbml2kin_batch.py; run with -LUA:EVENTS.LUA:<spacing>, Kintecus Lua build 2026-11-29c or later)"
+    ],
+    [
+     " --"
+    ],
+    [
+     " Kintecus calls step(K, 1, 0) every <spacing> time units (the -LUA switch). Each call evaluates every"
+    ],
+    [
+     " event trigger from the current concentrations; an event fires when its trigger turns from false"
+    ],
+    [
+     " to true, so it fires at the first call after the SBML firing time (within one Lua spacing)."
+    ],
+    [
+     " Assigned values are taken at trigger time unless the SBML says otherwise; delayed events wait"
+    ],
+    [
+     " in a queue. Concentrations are K.conc[i]; shifted states (value + shift) are converted here."
+    ],
+    [
+     " With -LUA:EVENTS.LUA:EV Kintecus instead asks step(K, 4, 0) after each step whether an event is due,"
+    ],
+    [
+     " narrows the step down to the firing time, and calls step(K, 1, 0) there; step(K, 5, 0) marks an"
+    ],
+    [
+     " accepted step with no event."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local NAMES = { \"FZYa\", \"N\", \"MPFn\", \"preMPFn\", \"Wee1n\", \"Wee1Pn\", \"Wee1c\", \"Stgn\", \"StgPc\", \"Stgc\", \"StgPn\", \"MPFc\" }"
+    ],
+    [
+     "local ix = {}                 -- ix[k] = number of species NAMES[k] (set in init)"
+    ],
+    [
+     "local prev = nil              -- trigger values at the previous call"
+    ],
+    [
+     "local PREV0 = { false }   -- trigger values at t = 0 (from the initial values)"
+    ],
+    [
+     "local queue = {}              -- delayed events: { t = firing time, e = event, v = values or nil }"
+    ],
+    [
+     "local function pw(...)        -- SBML piecewise(value1, cond1, value2, cond2, ..., otherwise)"
+    ],
+    [
+     "  local n, a = select('#', ...), { ... }"
+    ],
+    [
+     "  for k = 1, n - 1, 2 do if a[k + 1] then return a[k] end end"
+    ],
+    [
+     "  if n % 2 == 1 then return a[n] end"
+    ],
+    [
+     "  return 0 / 0"
+    ],
+    [
+     "end"
+    ],
+    [
+     "local EV = {}"
+    ],
+    [
+     " -- event 1: event1"
+    ],
+    [
+     "EV[1] = { at_trigger = true, persistent = true }"
+    ],
+    [
+     "EV[1].trig = function(t, C) return (C[ix[1]] >= 0.5) end"
+    ],
+    [
+     "EV[1].vals = function(t, C) return { (1.95 * C[ix[2]]), (C[ix[3]] / 1.95), (C[ix[4]] / 1.95), (C[ix[5]] / 1.95), (C[ix[6]] / 1.95), (C[ix[7]] * ((1.0 - (C[ix[2]] * 7e-05)) / (1.0 - ((1.95 * C[ix[2]]) * 7e-05)))), (C[ix[8]] / 1.95), (C[ix[9]] * ((1.0 - (C[ix[2]] * 7e-05)) / (1.0 - ((1.95 * C[ix[2]]) * 7e-05)))), (C[ix[10]] * ((1.0 - (C[ix[2]] * 7e-05)) / (1.0 - ((1.95 * C[ix[2]]) * 7e-05)))), (C[ix[11]] / 1.95), (C[ix[12]] * ((1.0 - (C[ix[2]] * 7e-05)) / (1.0 - ((1.95 * C[ix[2]]) * 7e-05)))) } end"
+    ],
+    [
+     "EV[1].apply = function(C, v) C[ix[2]] = v[1]; C[ix[3]] = v[2]; C[ix[4]] = v[3]; C[ix[5]] = v[4]; C[ix[6]] = v[5]; C[ix[7]] = v[6]; C[ix[8]] = v[7]; C[ix[9]] = v[8]; C[ix[10]] = v[9]; C[ix[11]] = v[10]; C[ix[12]] = v[11] end"
+    ],
+    [
+     "function init(K)                 -- once, with the initial values: species numbers, triggers at t = 0"
+    ],
+    [
+     "  for k, nm in ipairs(NAMES) do"
+    ],
+    [
+     "    ix[k] = K.idx[nm]"
+    ],
+    [
+     "    if not ix[k] then error('species ' .. nm .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  prev = {}                          -- t = 0 events are already in the initial values"
+    ],
+    [
+     "  for i, e in ipairs(EV) do"
+    ],
+    [
+     "    if PREV0[i] ~= nil then prev[i] = PREV0[i] else prev[i] = e.trig(K.time, K.conc) end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall == 2 then error(string.format('no rate is defined in this script for S[LUA;%d]', irxn)) end"
+    ],
+    [
+     "  if icall == 4 or icall == 5 then      -- -LUA:script:EV: Kintecus locates the events itself"
+    ],
+    [
+     "    local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "    if prev == nil then init(K) end"
+    ],
+    [
+     "    if icall == 5 then                  -- accepted step, no event: remember the trigger values"
+    ],
+    [
+     "      for i, e in ipairs(EV) do"
+    ],
+    [
+     "        local now = e.trig(t, C)"
+    ],
+    [
+     "        if not now and not e.persistent then"
+    ],
+    [
+     "          for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "        end"
+    ],
+    [
+     "        prev[i] = now"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      return 0"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for i, e in ipairs(EV) do         -- icall = 4: is an event due at K.time? (K is not changed)"
+    ],
+    [
+     "      if e.trig(t, C) and not prev[i] then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, q in ipairs(queue) do"
+    ],
+    [
+     "      if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then return 1 end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    return 0"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  -- a hair past K.time: a call exactly at t = 50 counts as past 50 for a trigger t > 50"
+    ],
+    [
+     "  local t, C = K.time + 1e-9 * math.max(1, math.abs(K.time)), K.conc"
+    ],
+    [
+     "  if prev == nil then init(K) return 0 end"
+    ],
+    [
+     "  if t <= 0 then return 0 end         -- a call at t = 0 changes nothing"
+    ],
+    [
+     "  local changed = 0"
+    ],
+    [
+     "  local k = 1                           -- delayed events now due"
+    ],
+    [
+     "  while k <= #queue do"
+    ],
+    [
+     "    local q = queue[k]"
+    ],
+    [
+     "    if t >= q.t - 1e-12 * math.max(1, math.abs(q.t)) then"
+    ],
+    [
+     "      local e = EV[q.e]"
+    ],
+    [
+     "      e.apply(C, q.v or e.vals(t, C)); changed = 1"
+    ],
+    [
+     "      table.remove(queue, k)"
+    ],
+    [
+     "    else"
+    ],
+    [
+     "      k = k + 1"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for pass = 1, 20 do                   -- an assignment can trigger another event at the same time"
+    ],
+    [
+     "    local fire = {}"
+    ],
+    [
+     "    for i, e in ipairs(EV) do"
+    ],
+    [
+     "      local now = e.trig(t, C)"
+    ],
+    [
+     "      if now and not prev[i] then fire[#fire + 1] = i end"
+    ],
+    [
+     "      if not now and not e.persistent then  -- a non-persistent event is cancelled"
+    ],
+    [
+     "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "      prev[i] = now"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    if #fire == 0 then break end"
+    ],
+    [
+     "    local todo = {}                     -- values of all events fired now, taken before any is applied"
+    ],
+    [
+     "    for _, i in ipairs(fire) do"
+    ],
+    [
+     "      local e = EV[i]"
+    ],
+    [
+     "      local d = e.delay and e.delay(t, C) or 0"
+    ],
+    [
+     "      if d > 0 then"
+    ],
+    [
+     "        queue[#queue + 1] = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }"
+    ],
+    [
+     "      else"
+    ],
+    [
+     "        todo[#todo + 1] = { i, e.vals(t, C) }"
+    ],
+    [
+     "      end"
+    ],
+    [
+     "    end"
+    ],
+    [
+     "    for _, x in ipairs(todo) do EV[x[1]].apply(C, x[2]); changed = 1 end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  return changed"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

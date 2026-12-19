@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Anderson2015 - Qualitative behavior of systems of tumor-CD4+-cytokine interactions with treatments  (BIOMD0000000813, curated BioModels; source file Anderson2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	x_Tumor_Cells+S[USER;cx_Tumor_Cells:(0.03-2.9999999999999997e-5*cx_Tumor_Cells)]==>2x_Tumor_Cells	
+#			Tumor_Killing	
+1	0	0	x_Tumor_Cells+z_Cytokine+S[USER;cx_Tumor_Cells:(0.1/(1*cx_Tumor_Cells+1))]==>z_Cytokine	
+#			CD4_Production	
+1	0	0	x_Tumor_Cells+y_CD4_T_Cells+S[USER;cx_Tumor_Cells:(0.02/(cx_Tumor_Cells+10))]==>2y_CD4_T_Cells+x_Tumor_Cells	
+#			CD4_Death	
+0.02	0	0	y_CD4_T_Cells==>sink	
+#			CD4_Treatment	
+10	0	0	source==>y_CD4_T_Cells	
+#			Cytokine_Production	
+1	0	0	x_Tumor_Cells+y_CD4_T_Cells+S[USER;cx_Tumor_Cells:(0.1/(cx_Tumor_Cells+0.1))]==>z_Cytokine+x_Tumor_Cells+y_CD4_T_Cells	
+#			Cytokine_Loss	
+47	0	0	z_Cytokine==>sink	
+END				

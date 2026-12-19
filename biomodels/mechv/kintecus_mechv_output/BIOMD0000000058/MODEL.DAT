@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Bindschadler2001_coupled_Ca_oscillators  (BIOMD0000000058, curated BioModels; source file BIOMD0000000058_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Jreceptor_Cell1	
+1	0	0	source+S[USER;cc1,ch1:(16675812.254263679*cc1^4*ch1^4/((cc1+6)^4*(27.779999999999998*cc1/(cc1+6)+44/(cc1+50))^4))]==>c1	
+#			Jpump_Cell1	
+1	0	0	c1+c1+S[USER;cc1:(1.2/(1*(cc1+1e-30)^2+0.0324))]==>c1	
+#			Jleak_Cell1	
+0.2	0	0	source==>c1	
+#			Inactivated_to_S_Cell1 term 1/2	
+1	0	0	source+S[USER;cc1:(1.6/(cc1+1.6))]==>h1	
+#			Inactivated_to_S_Cell1 term 2/2	
+1	0	0	h1+S[USER;cc1:(1.6/(cc1+1.6))]==>sink	
+#			Open_to_Inactivated_Cell1 term 1/2	
+1	0	0	h1+c1+S[USER;cc1:(736.17/(27.779999999999998*cc1^3/(cc1+6)+44*cc1^2/(cc1+50)+1555.68*cc1^2/(cc1+6)+2464*cc1/(cc1+50)+8334*cc1/(cc1+6)+13200/(cc1+50)))]==>c1	
+#			Open_to_Inactivated_Cell1 term 2/2	
+1	0	0	h1+c1+c1+S[USER;cc1:(555.6/(27.779999999999998*cc1^3/(cc1+6)+44*cc1^2/(cc1+50)+1555.68*cc1^2/(cc1+6)+2464*cc1/(cc1+50)+8334*cc1/(cc1+6)+13200/(cc1+50)))]==>2c1	
+#			Jreceptor_Cell2	
+1	0	0	source+S[USER;cc2,ch2:(16675812.254263679*cc2^4*ch2^4/((cc2+6)^4*(27.779999999999998*cc2/(cc2+6)+44/(cc2+50))^4))]==>c2	
+#			Jpump_Cell2	
+1	0	0	c2+c2+S[USER;cc2:(1.2/(1*(cc2+1e-30)^2+0.0324))]==>c2	
+#			Jleak_Cell2	
+0.2	0	0	source==>c2	
+#			Inactivated_to_S_Cell2 term 1/2	
+1	0	0	source+S[USER;cc2:(1.6/(cc2+1.6))]==>h2	
+#			Inactivated_to_S_Cell2 term 2/2	
+1	0	0	h2+S[USER;cc2:(1.6/(cc2+1.6))]==>sink	
+#			Open_to_Inactivated_Cell2 term 1/2	
+1	0	0	h2+c2+S[USER;cc2:(736.17/(27.779999999999998*cc2^3/(cc2+6)+44*cc2^2/(cc2+50)+1555.68*cc2^2/(cc2+6)+2464*cc2/(cc2+50)+8334*cc2/(cc2+6)+13200/(cc2+50)))]==>c2	
+#			Open_to_Inactivated_Cell2 term 2/2	
+1	0	0	h2+c2+c2+S[USER;cc2:(555.6/(27.779999999999998*cc2^3/(cc2+6)+44*cc2^2/(cc2+50)+1555.68*cc2^2/(cc2+6)+2464*cc2/(cc2+50)+8334*cc2/(cc2+6)+13200/(cc2+50)))]==>2c2	
+#			diffusion term 1/2	
+0.01	0	0	c2==>c1	
+#			diffusion term 2/2	
+0.01	0	0	c1==>c2	
+END				

@@ -1,0 +1,65 @@
+#			Model Description SpreadSheet	
+#			Suh2004_KCNQ_Regulation  (source file BIOMD0000000081_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			PIP5kinase	
+1	0	0	PIP_M+S[USER;cATP_C:((0.05954716981132076*cATP_C+0.02977358490566038)/(1*cATP_C+300.5))]==>PIP2_M	
+#			PIP5kinase (consumes ATP_C)	
+1	0	0	source+S[USER;cATP_C,cPIP_M:((-1*5.93506641509434e-5*cPIP_M/(1+300/(cATP_C+0.5))))]==>ATP_C	
+#			IP3Phosphatase consumption of ip3_C	
+0.30099966673536	0	0	ip3_C==>sink	
+#			PIP2binding term 1/2	
+0.25	0	0	PIP2xKCNQ_M==>KCNQsites_M+PIP2_M	
+#			PIP2binding term 2/2	
+0.00025	0	0	KCNQsites_M+PIP2_M==>PIP2xKCNQ_M	
+#			MgonGGTPgS	
+4.2	0	0	GGTPgS_M==>GGTPgSMg_M	
+#			GGTPase	
+1.7931753554502372	0	0	GGTPMg_M==>GGDP_M	
+#			GTPon term 1/3	
+45	0	0	G_M==>GGTP_M	
+#			GTPon term 2/3	
+0.08	0	0	GGTP_M==>G_M	
+#			GTPon term 3/3	
+1	0	0	source+S[USER;cG_M,TIME:(2.0074166417083545*cG_M*exp((-1*0.00833333333333333*TIME)))]==>G_M	
+#			GTPon term 3/3 (consumes GGTP_M)	
+1	0	0	source+S[USER;cG_M,TIME:((-1*2.0074166417083545*cG_M*exp((-1*0.00833333333333333*TIME))))]==>GGTP_M	
+#			GTPgSon term 1/2	
+0.005	0	0	GGTPgS_M==>0.0009967GTPgS_C+G_M	
+#			GTPgSon term 2/2	
+1	0	0	G_M+0.0009967GTPgS_C+S[USER;cGTPgS_C:(0.006*cGTPgS_C^0.9990033)]==>GGTPgS_M	
+#			GDPbSon term 1/3	
+0.1	0	0	GGDPbS_M==>0.0009967GDPbS_C+G_M	
+#			GDPbSon term 2/3	
+1	0	0	G_M+0.0009967GDPbS_C+S[USER;cGDPbS_C:(0.28*cGDPbS_C^0.9990033)]==>GGDPbS_M	
+#			GDPbSon term 3/3	
+1	0	0	GGDPbS_M+S[USER;coxoM_EX:(2/(1+8/(coxoM_EX+1e-5)))]==>0.0009967GDPbS_C+G_M	
+#			MgGTPon	
+6.3	0	0	GGTP_M==>GGTPMg_M	
+#			GDPdissoc term 1/3	
+0.001	0	0	GGDP_M==>0.0009967GDP_C+G_M	
+#			GDPdissoc term 2/3	
+1	0	0	GGDP_M+S[USER;coxoM_EX:(0.5/(1+8/(coxoM_EX+1e-5)))]==>0.0009967GDP_C+G_M	
+#			GDPdissoc term 3/3	
+1	0	0	G_M+0.0009967GDP_C+S[USER;cGDP_C:(0.003*cGDP_C^0.9990033)]==>GGDP_M	
+#			PIP2_5Pase	
+0.004952830188679245	0	0	PIP2_M==>PIP_M	
+#			PLC term 1/4	
+0.0036	0	0	PIP2_M==>0.0009967ip3_C	
+#			PLC term 2/4	
+0.024	0	0	PIP2_M+GGDPAlF4Mg_M==>0.0009967ip3_C+GGDPAlF4Mg_M	
+#			PLC term 3/4	
+0.024	0	0	PIP2_M+GGTPMg_M==>0.0009967ip3_C+GGTPMg_M	
+#			PLC term 4/4	
+0.024	0	0	PIP2_M+GGTPgSMg_M==>0.0009967ip3_C+GGTPgSMg_M	
+#			AlF4on term 1/2	
+0.005	0	0	GGDPAlF4_M==>0.0009967AlF4_C+GGDP_M	
+#			AlF4on term 2/2	
+1	0	0	GGDP_M+0.0009967AlF4_C+S[USER;cAlF4_C:(7e-6*cAlF4_C^0.9990033)]==>GGDPAlF4_M	
+#			PI4Kinase	
+1	0	0	PI_M+S[USER;cATP_C:((9.924528301886793e-5*cATP_C+4.962264150943397e-5)/(1*cATP_C+1000.5))]==>PIP_M	
+#			PI4Kinase (consumes ATP_C)	
+1	0	0	source+S[USER;cATP_C,cPI_M:((-1*9.891777358490568e-8*cPI_M/(1+1000/(cATP_C+0.5))))]==>ATP_C	
+#			MgonGDPAlF4	
+4.2	0	0	GGDPAlF4_M==>GGDPAlF4Mg_M	
+END				

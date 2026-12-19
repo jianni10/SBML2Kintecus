@@ -1,0 +1,1668 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:19:21 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:UTP is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:PPi is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:UMP is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:NH4 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:KG is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:NADPH is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:NADP is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:AZglu1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:AZgln1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:P_i is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     25
+
+ Total Species in this model:     25
+
+ Total Reactions in this model:     28
+
+ Total Reactions in this model:     28
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+
+
+
+
+ Adding in an additional           22  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    1 [    6 ]
+
+    2 [    8 ]
+
+  [
+
+ PII+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(11.3507147352333*cGLN*c
+
+ PIIUMP+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+10.86091
+
+ 8816865953*cGLN*(cPII+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cPII+
+
+ 0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*cPII
+
+ UMP3+0.000972))]==>PIIUMP]
+
+  [
+
+ PIIUMP+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.0011
+
+ 904761904762*cGLN*cPIIUMP2+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.0700833333333333
+
+ 4*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PII+GLN]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    3 [   10 ]
+
+    4 [   12 ]
+
+  [
+
+ PIIUMP+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*c
+
+ GLN*cPII+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cP
+
+ II+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*c
+
+ PIIUMP3+0.000972))]==>PIIUMP2]
+
+  [
+
+ PIIUMP2+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP2+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP+GLN]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    5 [   14 ]
+
+    6 [   16 ]
+
+  [
+
+ PIIUMP2+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*
+
+ cGLN*cPII+11.3507147352333*cGLN*cPIIUMP+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP2+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*c
+
+ PII+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*
+
+ cPIIUMP3+0.000972))]==>PIIUMP3]
+
+  [
+
+ PIIUMP3+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP2+1.0011904761904762*
+
+ cGLN*(cPIIUMP3+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP2+GLN]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    7 [   18 ]
+
+   13 [   36 ]
+
+  [
+
+ GS+PII+S[USER;cGLN,cGS,cPII:(1.6197790621359247e-18/(861740.9126527336*cGLN*cPI
+
+ I*(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+
+
+ 0.0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.1696748
+
+ 56349594*cPII+0.001703))]==>AMP+PII]
+
+ -=> Reverse [
+
+ AMP+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(7.493436998095834e-18/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+PII]
+
+  [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.865441971314214e-12*cPIIUMP3/(1*c
+
+ AMP+42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPI
+
+ I*cPIIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cP
+
+ II+29318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP
+
+ 3+22.502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.791
+
+ 9436*cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191
+
+ 667*cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP
+
+ +1e-30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    8 [   20 ]
+
+   13 [   36 ]
+
+  [
+
+ GS+GLN+S[USER;cGLN,cGS,cPII:(0.265904879555281/(861740.9126527336*cGLN*cPII*(cG
+
+ S+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0.001
+
+ 7531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.169674856349
+
+ 594*cPII+0.001703))]==>AMP+GLN]
+
+ -=> Reverse [
+
+ AMP+GLN+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(31.12061206120612/(1*cAMP+42439812792.9
+
+ 522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+145612
+
+ 430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.50645898
+
+ 1516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.502250225022
+
+ 504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPIIUMP
+
+ 3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAMP+1e
+
+ -30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.2292038
+
+ 49594427*cPIIUMP3+0.0002015))]==>GS+GLN]
+
+  [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.865441971314214e-12*cPIIUMP3/(1*c
+
+ AMP+42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPI
+
+ I*cPIIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cP
+
+ II+29318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP
+
+ 3+22.502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.791
+
+ 9436*cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191
+
+ 667*cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP
+
+ +1e-30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+    9 [   22 ]
+
+   13 [   36 ]
+
+  [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+ -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.865441971314214e-12*cPIIUMP3/(1*c
+
+ AMP+42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPI
+
+ I*cPIIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cP
+
+ II+29318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP
+
+ 3+22.502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.791
+
+ 9436*cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191
+
+ 667*cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP
+
+ +1e-30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R1+(1)R2
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    2 [    8 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ PII+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(11.3507147352333*cGLN*c
+
+ PIIUMP+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+10.86091
+
+ 8816865953*cGLN*(cPII+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cPII+
+
+ 0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*cPII
+
+ UMP3+0.000972))]==>PIIUMP]
+
+  [
+
+ PIIUMP+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.0011
+
+ 904761904762*cGLN*cPIIUMP2+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.0700833333333333
+
+ 4*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PII+GLN]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R3+(1)R4
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    3 [   10 ]
+
++    4 [   12 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ PIIUMP+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*c
+
+ GLN*cPII+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cP
+
+ II+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*c
+
+ PIIUMP3+0.000972))]==>PIIUMP2]
+
+  [
+
+ PIIUMP2+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP2+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP+GLN]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R5+(1)R6
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    5 [   14 ]
+
++    6 [   16 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ PIIUMP2+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*
+
+ cGLN*cPII+11.3507147352333*cGLN*cPIIUMP+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP2+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*c
+
+ PII+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*
+
+ cPIIUMP3+0.000972))]==>PIIUMP3]
+
+  [
+
+ PIIUMP3+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP2+1.0011904761904762*
+
+ cGLN*(cPIIUMP3+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP2+GLN]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R9+(1)R10
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    9 [   22 ] [   30 ]
+
++   10 [   24 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+ -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  [
+
+ AMP+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(18381.251593554047/(1*cAMP+42439812
+
+ 792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+1
+
+ 45612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.506
+
+ 458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.5022502
+
+ 25022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cP
+
+ IIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cA
+
+ MP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.22
+
+ 9203849594427*cPIIUMP3+0.0002015))]==>GS+PIIUMP3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R9+(1)R11
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    9 [   22 ] [   30 ]
+
++   11 [   32 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+ -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  [
+
+ AMP+PII+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(8.290024120520367e-14/(1*cAMP+4
+
+ 2439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPI
+
+ IUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29
+
+ 318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.
+
+ 502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*
+
+ cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*c
+
+ PII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-3
+
+ 0)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+PII+PIIUMP3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R9+(1)R12
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    9 [   22 ] [   30 ]
+
++   12 [   34 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+ -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  [
+
+ AMP+GLN+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.2447171917160602e-17/(1*cAMP+
+
+ 42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cP
+
+ IIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+2
+
+ 9318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22
+
+ .502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436
+
+ *cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*
+
+ cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-
+
+ 30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PIIUMP3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R9+(1)R13
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    9 [   22 ] [   30 ]
+
++   13 [   36 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+ -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.865441971314214e-12*cPIIUMP3/(1*c
+
+ AMP+42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPI
+
+ I*cPIIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cP
+
+ II+29318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP
+
+ 3+22.502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.791
+
+ 9436*cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191
+
+ 667*cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP
+
+ +1e-30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+  17.14   17.14   17.14   17.14   17.14   17.14   17.14    0.00    0.00    0.00
+
+
+
+     11      12
+
+   0.00    0.00
+
+******************************************************************************
+
+ IERR=           1
+
+  ===============================================================
+
+  First LP algorithm has detected more than one solution..
+
+  Will try and find those extra solutions for this test:
+
+===============================================================
+
+WARNING: Although a solution has been found for the
+
+linear programming part, it may be incomplete
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+  17.1 17.1 17.1 17.1 17.1 17.1 17.1  0.0  0.0  0.0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R1+(1)R2+(1)R3+(1)R4+(1)R5+(1)R6+(4)R9+(1)R10+(1)R11+(1)R12+(1)R13
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    2 [    8 ]
+
++    3 [   10 ]
+
++    4 [   12 ]
+
++    5 [   14 ]
+
++    6 [   16 ]
+
++    9 [   22 ] [   30 ]
+
++   10 [   24 ]
+
++   11 [   32 ]
+
++   12 [   34 ]
+
++   13 [   36 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [
+
+ PII+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(11.3507147352333*cGLN*c
+
+ PIIUMP+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+10.86091
+
+ 8816865953*cGLN*(cPII+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cPII+
+
+ 0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*cPII
+
+ UMP3+0.000972))]==>PIIUMP]
+
+  + [
+
+ PIIUMP+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.0011
+
+ 904761904762*cGLN*cPIIUMP2+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.0700833333333333
+
+ 4*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PII+GLN]
+
+  + [
+
+ PIIUMP+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*c
+
+ GLN*cPII+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cP
+
+ II+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*c
+
+ PIIUMP3+0.000972))]==>PIIUMP2]
+
+  + [
+
+ PIIUMP2+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP2+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP+GLN]
+
+  + [
+
+ PIIUMP2+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(10.860918816865953*
+
+ cGLN*cPII+11.3507147352333*cGLN*cPIIUMP+0.4897959183673469*cGLN*cPIIUMP3+11.350
+
+ 7147352333*cGLN*(cPIIUMP2+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*c
+
+ PII+0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*
+
+ cPIIUMP3+0.000972))]==>PIIUMP3]
+
+  + [
+
+ PIIUMP3+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.001
+
+ 1904761904762*cGLN*cPIIUMP+1.0011904761904762*cGLN*cPIIUMP2+1.0011904761904762*
+
+ cGLN*(cPIIUMP3+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.070083333333333
+
+ 34*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PIIUMP2+GLN]
+
+  + [
+
+ GS+GLN+PII+S[USER;cGLN,cGS,cPII:(9961.457810582679/(861740.9126527336*cGLN*cPII
+
+ *(cGS+1e-30)+1467.5447742476053*cGLN*cPII+1.0294420424130122*cGLN*(cGS+1e-30)+0
+
+ .0017531397982293597*cGLN+1*cGS+32395.581242718494*cPII*(cGS+1e-30)+55.16967485
+
+ 6349594*cPII+0.001703))]==>AMP+GLN+PII]
+
+  -=> Reverse [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(362194.0295209237/(1*cAMP+424398127
+
+ 92.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+14
+
+ 5612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.5064
+
+ 58981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.50225022
+
+ 5022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cPI
+
+ IUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cAM
+
+ P+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.229
+
+ 203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+  + [
+
+ AMP+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(18381.251593554047/(1*cAMP+42439812
+
+ 792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPIIUMP3+1
+
+ 45612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29318.506
+
+ 458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.5022502
+
+ 25022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*cPII*cP
+
+ IIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*cPII*(cA
+
+ MP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-30)+2.22
+
+ 9203849594427*cPIIUMP3+0.0002015))]==>GS+PIIUMP3]
+
+  + [
+
+ AMP+PII+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(8.290024120520367e-14/(1*cAMP+4
+
+ 2439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cPI
+
+ IUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+29
+
+ 318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22.
+
+ 502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436*
+
+ cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*c
+
+ PII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-3
+
+ 0)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+PII+PIIUMP3]
+
+  + [
+
+ AMP+GLN+PIIUMP3+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.2447171917160602e-17/(1*cAMP+
+
+ 42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPII*cP
+
+ IIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cPII+2
+
+ 9318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP3+22
+
+ .502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.7919436
+
+ *cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191667*
+
+ cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP+1e-
+
+ 30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PIIUMP3]
+
+  + [
+
+ AMP+GLN+PII+S[USER;cAMP,cGLN,cPII,cPIIUMP3:(1.865441971314214e-12*cPIIUMP3/(1*c
+
+ AMP+42439812792.9522*cGLN*cPII*cPIIUMP3*(cAMP+1e-30)+8551622.277779868*cGLN*cPI
+
+ I*cPIIUMP3+145612430.37702408*cGLN*cPII*(cAMP+1e-30)+29340.904720970353*cGLN*cP
+
+ II+29318.506458981516*cGLN*cPIIUMP3*(cAMP+1e-30)+5.907679051484775*cGLN*cPIIUMP
+
+ 3+22.502250225022504*cGLN*(cAMP+1e-30)+0.004534203420342034*cGLN+1879610955.791
+
+ 9436*cPII*cPIIUMP3*(cAMP+1e-30)+378741.6075920766*cPII*cPIIUMP3+149868.73996191
+
+ 667*cPII*(cAMP+1e-30)+30.198551102326206*cPII+11063.046399972343*cPIIUMP3*(cAMP
+
+ +1e-30)+2.229203849594427*cPIIUMP3+0.0002015))]==>GS+GLN+PII]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+ 120.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R1+(1)R2
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    2 [    8 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [
+
+ PII+S[USER;cGLN,cPII,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0411/(11.3507147352333*cGLN*c
+
+ PIIUMP+11.3507147352333*cGLN*cPIIUMP2+0.4897959183673469*cGLN*cPIIUMP3+10.86091
+
+ 8816865953*cGLN*(cPII+1e-30)+0.013885714285714284*cGLN+0.7602643171806167*cPII+
+
+ 0.7945500314663311*cPIIUMP+0.7945500314663311*cPIIUMP2+0.03428571428571429*cPII
+
+ UMP3+0.000972))]==>PIIUMP]
+
+  + [
+
+ PIIUMP+GLN+S[USER;cGLN,cPIIUMP,cPIIUMP2,cPIIUMP3:(0.0032999999999999995/(1.0011
+
+ 904761904762*cGLN*cPIIUMP2+1.0011904761904762*cGLN*cPIIUMP3+1.0011904761904762*
+
+ cGLN*(cPIIUMP+1e-30)+0.0023*cGLN+0.07008333333333334*cPIIUMP+0.0700833333333333
+
+ 4*cPIIUMP2+0.07008333333333334*cPIIUMP3+0.000161))]==>PII+GLN]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:19:22 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  1 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

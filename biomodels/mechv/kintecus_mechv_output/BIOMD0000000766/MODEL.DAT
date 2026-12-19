@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Macnamara2015/1 - virotherapy full model  (BIOMD0000000766, curated BioModels; source file Macnamara2015_1.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth term 1/2	
+1	0	0	U+S[USER;cU:(0.927-5.098449015509845e-9*cU)]==>2U	
+#			tumor_growth term 2/2	
+5.098449015509845e-9	0	0	U+I==>I	
+#			tumor_infection	
+1	0	0	U+V+S[USER;cU:(0.0038/(1*cU+1))]==>I+V	
+#			tumor_killing	
+1	0	0	U+E1+S[USER;cE1:(2/(cE1+1000))]==>E1	
+#			infected_tumor_death	
+1	0	0	I==>sink	
+#			infected_tumor_killing	
+1	0	0	I+E1+S[USER;cE1:(2/(cE1+1000))]==>E1	
+#			memory_cell_growth	
+1	0	0	M1+V+S[USER;cM1,cV:(2.5*(1-0.0001*cM1)/(cV+10000))]==>2M1+V	
+#			effector_growth term 1/2	
+1	0	0	M1+U+S[USER;cU,cV:(0.4/(cU+cV+10000))]==>E1+M1+U	
+#			effector_growth term 2/2	
+1	0	0	M1+V+S[USER;cU,cV:(0.4/(cU+cV+10000))]==>E1+M1+V	
+#			effector_death	
+0.1	0	0	E1==>sink	
+#			effector_exhaustion	
+5e-9	0	0	E1+U==>U	
+#			virus_burst	
+1000	0	0	I==>V+I	
+#			virus_clearance	
+2.042	0	0	V==>sink	
+END				

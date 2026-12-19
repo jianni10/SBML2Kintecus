@@ -1,0 +1,644 @@
+{
+ "version": 3,
+ "created": "2026-12-11T04:57:17.833090+00:00",
+ "description": "Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional-signaling regulatory network\nBioModels BIOMD0000000593 (curated). SBML file: BIOMD0000000593_url.xml.\nSimulation: 0 to 1920 time units (64 experiments x 30 synchronous updates; the output row at time k + 1 is state k), sampling 1.\nRun switches: -ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1\nVerification against an independent Python evaluation of the SBML-qual transitions, same schedule (libRoadRunner cannot simulate SBML-qual): PASS, max |difference| = 0.00e+00 of species peak (worst: TBET; Kintecus 2026-12-08b build (md5 e93dddff...), -INT:5)\nIndependent check of this deck: not available (the SciPy deck checker does not run Lua scripts).\nLogical (SBML-qual) model 2026-12-11: SBML-qual logical network, not convertible before. Every node is a species holding its level 0/1; a dummy reaction keeps Kintecus running and LOGIC.LUA (-LUA:LOGIC.LUA:1) updates the network once per second (synchronous update), one experiment per combination of the external inputs (18 nodes, 6 external inputs: 64 experiments; 302 steady states in 25 patterns, the 25 columns of the GINsim picture in the curation notes). Kintecus matches the Python evaluation exactly, row by row (qual2kin.py).\nLogical model (2026-12-11): the SBML-qual network (18 nodes, 18 transitions) has no kinetics. A dummy reaction dummyA ==> dummyB keeps Kintecus running, and LOGIC.LUA updates every node once per second (synchronous update). One experiment per combination of the external inputs (IFNGe, IL2e, IL4e, IL21e, TGFBe, IL10e), the other nodes starting at 0. The model has 302 steady states in all (every one of the 2^18 states checked); the experiments reach 45 of them and 19 end in a cycle.\nSteady states (nodes in the order TBET, IFNG, GATA3, IL2, IL4, RORGT, IL21, FOXP3, TGFB, IL10, BCL6, IL9, IFNGe, IL2e, IL4e, IL21e, TGFBe, IL10e): 000000000000000000; 000000000100000001; 000000000100000101; 000000000100010001; 000000000100010101; 000000000100100001; 000000000100100101; 000000000100110001; 000000000100110101; 000000001000000000; 000000001000000010; 000000001100000000; 000000001100000001; 000000001100000010; 000000001100000011; 000000001100000100; 000000001100000101; 000000001100000110; 000000001100000111; 000000001100010000; 000000001100010001; 000000001100010010; 000000001100010011; 000000001100010100; 000000001100010101; 000000001100010110; 000000001100010111; 000000001100100000; 000000001100100001; 000000001100100010; 000000001100100011; 000000001100100100; 000000001100100101; 000000001100100110; 000000001100100111; 000000001100110000; 000000001100110001; 000000001100110010; 000000001100110011; 000000001100110100; 000000001100110101; 000000001100110110; 000000001100110111; 000000100010000000; 000000100010000100; 000000100010001000; 000000100010001100; 000000100010010000; 000000100010010100; 000000100010011000; 000000100010011100; 000000100010100000; 000000100010100100; 000000100010101000; 000000100010101100; 000000100010110000; 000000100010110100; 000000100010111000; 000000100010111100; 000001101000000010; 000001101000000110; 000001101000001010; 000001101000001110; 000001101000010010; 000001101000010110; 000001101000011010; 000001101000011110; 000001101000100010; 000001101000100110; 000001101000101010; 000001101000101110; 000001101000110010; 000001101000110110; 000001101000111010; 000001101000111110; 000010000000001000; 000010000000001100; 000010000000101000; 000010000000101100; 000010000100001001; 000010000100001101; 000010000100011001; 000010000100011101; 000010000100101001; 000010000100101101; 000010000100111001; 000010000100111101; 000010001001001000; 000010001001001010; 000010001001001100; 000010001001001110; 000010001001101000; 000010001001101010; 000010001001101100; 000010001001101110; 000010001101001000; 000010001101001001; 000010001101001010; 000010001101001011; 000010001101001100; 000010001101001101; 000010001101001110; 000010001101001111; 000010001101011000; 000010001101011001; 000010001101011010; 000010001101011011; 000010001101011100; 000010001101011101; 000010001101011110; 000010001101011111; 000010001101101000; 000010001101101001; 000010001101101010; 000010001101101011; 000010001101101100; 000010001101101101; 000010001101101110; 000010001101101111; 000010001101111000; 000010001101111001; 000010001101111010; 000010001101111011; 000010001101111100; 000010001101111101; 000010001101111110; 000010001101111111; 000100000000000000; 000100000000000100; 000100000000010000; 000100000000010100; 000100011000010000; 000100011000010010; 000100011000010100; 000100011000010110; 000110011001011000; 000110011001011010; 000110011001011100; 000110011001011110; 000110011001111000; 000110011001111010; 000110011001111100; 000110011001111110; 001000000000000000; 001000000100000000; 001000000100000001; 001000000100000100; 001000000100000101; 001000000100010000; 001000000100010001; 001000000100010100; 001000000100010101; 001000000100100000; 001000000100100001; 001000000100100100; 001000000100100101; 001000000100110000; 001000000100110001; 001000000100110100; 001000000100110101; 001010000000000000; 001010000000000100; 001010000000001000; 001010000000001100; 001010000000100000; 001010000000100100; 001010000000101000; 001010000000101100; 001010000100000000; 001010000100000001; 001010000100000100; 001010000100000101; 001010000100001000; 001010000100001001; 001010000100001100; 001010000100001101; 001010000100010000; 001010000100010001; 001010000100010100; 001010000100010101; 001010000100011000; 001010000100011001; 001010000100011100; 001010000100011101; 001010000100100000; 001010000100100001; 001010000100100100; 001010000100100101; 001010000100101000; 001010000100101001; 001010000100101100; 001010000100101101; 001010000100110000; 001010000100110001; 001010000100110100; 001010000100110101; 001010000100111000; 001010000100111001; 001010000100111100; 001010000100111101; 001110000000000000; 001110000000000100; 001110000000001000; 001110000000001100; 001110000000010000; 001110000000010100; 001110000000011000; 001110000000011100; 001110000000100000; 001110000000100100; 001110000000101000; 001110000000101100; 001110000000110000; 001110000000110100; 001110000000111000; 001110000000111100; 010000000010100000; 010000000010100100; 010000000010101000; 010000000010101100; 010000000010110000; 010000000010110100; 010000000010111000; 010000000010111100; 100000000100000001; 100000000100000101; 100000000100010001; 100000000100010101; 100000000100100001; 100000000100100101; 100000000100110001; 100000000100110101; 100000001000000000; 100000001000000010; 100000001100000000; 100000001100000001; 100000001100000010; 100000001100000011; 100000001100000100; 100000001100000101; 100000001100000110; 100000001100000111; 100000001100010000; 100000001100010001; 100000001100010010; 100000001100010011; 100000001100010100; 100000001100010101; 100000001100010110; 100000001100010111; 100000001100100000; 100000001100100001; 100000001100100010; 100000001100100011; 100000001100100100; 100000001100100101; 100000001100100110; 100000001100100111; 100000001100110000; 100000001100110001; 100000001100110010; 100000001100110011; 100000001100110100; 100000001100110101; 100000001100110110; 100000001100110111; 100100011000010000; 100100011000010010; 100100011000010100; 100100011000010110; 110000000000000000; 110000000000000100; 110000000000001000; 110000000000001100; 110000000000010000; 110000000000010100; 110000000000011000; 110000000000011100; 110000000000100000; 110000000000100100; 110000000000101000; 110000000000101100; 110000000000110000; 110000000000110100; 110000000000111000; 110000000000111100; 110000001000100000; 110000001000100010; 110000001000100100; 110000001000100110; 110000001000101000; 110000001000101010; 110000001000101100; 110000001000101110; 110000001000110000; 110000001000110010; 110000001000110100; 110000001000110110; 110000001000111000; 110000001000111010; 110000001000111100; 110000001000111110\nlibRoadRunner cannot simulate SBML-qual models; the reference is an independent Python evaluation of the transitions with the same schedule.",
+ "settings": {
+  "kpath": "",
+  "switches": "-ig:mass -INT:5 -obeymaxint -LUA:LOGIC.LUA:1",
+  "nation": false
+ },
+ "grids": {
+  "model": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "Model Description SpreadSheet",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional-signaling regulatory network  (source file BIOMD0000000593_url.xml)",
+     ""
+    ],
+    [
+     "#",
+     "",
+     "",
+     "Logical (SBML-qual) model: a dummy reaction keeps time moving; LOGIC.LUA updates the network",
+     ""
+    ],
+    [
+     "#",
+     "T^m",
+     "Ea",
+     "Reaction",
+     "Comments"
+    ],
+    [
+     "1e-6",
+     "0",
+     "0",
+     "dummyA==>dummyB",
+     "dummy reaction (no effect on the nodes)"
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Rate Const (A)",
+    "T^m",
+    "Ea",
+    "Reaction Equation",
+    "Comments"
+   ]
+  },
+  "species": {
+   "rows": [
+    [
+     "#",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Species Description Spreadsheet",
+     ""
+    ],
+    [
+     "# Species",
+     "Residence",
+     "Initial",
+     "Display",
+     "External",
+     "Species Special",
+     "Constant File?",
+     "Comments",
+     ""
+    ],
+    [
+     "TBET",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TBET: level 0/1 (set by LOGIC.LUA) [TBET]",
+     ""
+    ],
+    [
+     "IFNG",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IFNG: level 0/1 (set by LOGIC.LUA) [IFNG]",
+     ""
+    ],
+    [
+     "GATA3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node GATA3: level 0/1 (set by LOGIC.LUA) [GATA3]",
+     ""
+    ],
+    [
+     "IL2",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL2: level 0/1 (set by LOGIC.LUA) [IL2]",
+     ""
+    ],
+    [
+     "IL4",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL4: level 0/1 (set by LOGIC.LUA) [IL4]",
+     ""
+    ],
+    [
+     "RORGT",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node RORGT: level 0/1 (set by LOGIC.LUA) [RORGT]",
+     ""
+    ],
+    [
+     "IL21",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL21: level 0/1 (set by LOGIC.LUA) [IL21]",
+     ""
+    ],
+    [
+     "FOXP3",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node FOXP3: level 0/1 (set by LOGIC.LUA) [FOXP3]",
+     ""
+    ],
+    [
+     "TGFB",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TGFB: level 0/1 (set by LOGIC.LUA) [TGFB]",
+     ""
+    ],
+    [
+     "IL10",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL10: level 0/1 (set by LOGIC.LUA) [IL10]",
+     ""
+    ],
+    [
+     "BCL6",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node BCL6: level 0/1 (set by LOGIC.LUA) [BCL6]",
+     ""
+    ],
+    [
+     "IL9",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL9: level 0/1 (set by LOGIC.LUA) [IL9]",
+     ""
+    ],
+    [
+     "IFNGe",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IFNGe: level 0/1 (set by LOGIC.LUA) - external input [IFNGe]",
+     ""
+    ],
+    [
+     "IL2e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL2e: level 0/1 (set by LOGIC.LUA) - external input [IL2e]",
+     ""
+    ],
+    [
+     "IL4e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL4e: level 0/1 (set by LOGIC.LUA) - external input [IL4e]",
+     ""
+    ],
+    [
+     "IL21e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL21e: level 0/1 (set by LOGIC.LUA) - external input [IL21e]",
+     ""
+    ],
+    [
+     "TGFBe",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node TGFBe: level 0/1 (set by LOGIC.LUA) - external input [TGFBe]",
+     ""
+    ],
+    [
+     "IL10e",
+     "0",
+     "0",
+     "Y",
+     "0",
+     "No",
+     "No",
+     "node IL10e: level 0/1 (set by LOGIC.LUA) - external input [IL10e]",
+     ""
+    ],
+    [
+     "dummyA",
+     "0",
+     "1",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction: keeps the integrator running [__dummy__]",
+     ""
+    ],
+    [
+     "dummyB",
+     "0",
+     "0",
+     "N",
+     "0",
+     "No",
+     "No",
+     "dummy reaction product [__dummy__]",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Species",
+    "Residence (CSTR,s)",
+    "Initial Conc.",
+    "Display (Y/N)",
+    "External Conc.",
+    "SSA? (Y/N)",
+    "Const File/#/No",
+    "Comments",
+    ""
+   ]
+  },
+  "parm": {
+   "rows": [
+    [
+     "#",
+     "Parameter Description SpreadSheet",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "# Starting Integration Time",
+     "Maximum Integration Time",
+     "Ea UNITS (Kcal, KJ,J,CAL,K)",
+     "Conc. Units(moles/L, moles/cc, molecules/cc)",
+     "X0",
+     ""
+    ],
+    [
+     "1e-6",
+     "1",
+     "KCAL",
+     "MOLES/LITER",
+     "0",
+     ""
+    ],
+    [
+     "#Temperature (K) or Filename",
+     "Pressure (Constant ? (Yes/No) )",
+     "Volume Profile (Filename/No)",
+     "External Heat Source",
+     "X0",
+     ""
+    ],
+    [
+     "298",
+     "NOPE",
+     "NO",
+     "No",
+     "0",
+     ""
+    ],
+    [
+     "#       DAYS",
+     "Hours",
+     "Minutes",
+     "Seconds",
+     "PicoSeconds",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1920",
+     "0",
+     ""
+    ],
+    [
+     "#hv(filename)",
+     "Sampling Interval (s)",
+     "Percent(%)",
+     "Accuracy",
+     "X0",
+     ""
+    ],
+    [
+     "None1",
+     "1",
+     "0",
+     "1e-8",
+     "0",
+     ""
+    ],
+    [
+     "# CSTR/PFR inlet Flow Temperature",
+     "X0",
+     "X0",
+     "X0",
+     "X0",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "END",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cols": [
+    "Starting Time",
+    "Max Time",
+    "Ea Units",
+    "Conc Units",
+    "X0",
+    ""
+   ]
+  }
+ },
+ "ofiles": [
+  {
+   "filename": "LOGIC.LUA",
+   "key": "O_LOGIC.LUA",
+   "cols": [
+    "Col1"
+   ],
+   "rows": [
+    [
+     " --[[ LOGIC.LUA : Martinez-Sanchez2015 - T CD4+ lymphocyte transcriptional-signaling regulatory network (BIOMD0000000593), generated 2026-12-11."
+    ],
+    [
+     " A logical (Boolean) network from an SBML-qual file: every node is a species holding its level, 0 or 1."
+    ],
+    [
+     " Kintecus keeps time moving with a dummy reaction (dummyA ==> dummyB); this script (-LUA:LOGIC.LUA:1)"
+    ],
+    [
+     " is called every second and updates every node at once from the previous state (synchronous update)."
+    ],
+    [
+     " The run is 64 experiments, one for each combination of the external inputs"
+    ],
+    [
+     " (IFNGe, IL2e, IL4e, IL21e, TGFBe, IL10e); each starts with all other nodes at 0 and lasts 30 updates. The call at"
+    ],
+    [
+     " t = k s sets state k, which shows in the output row at t = k + 1 s."
+    ],
+    [
+     "]]"
+    ],
+    [
+     "local STEPS = 30"
+    ],
+    [
+     "local NODES = { \"TBET\", \"IFNG\", \"GATA3\", \"IL2\", \"IL4\", \"RORGT\", \"IL21\", \"FOXP3\", \"TGFB\", \"IL10\", \"BCL6\", \"IL9\", \"IFNGe\", \"IL2e\", \"IL4e\", \"IL21e\", \"TGFBe\", \"IL10e\" }"
+    ],
+    [
+     "local INPUTS = { \"IFNGe\", \"IL2e\", \"IL4e\", \"IL21e\", \"TGFBe\", \"IL10e\" }"
+    ],
+    [
+     "local L = {}                    -- the levels now, by node name"
+    ],
+    [
+     "local ix = {}"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function update()         -- one synchronous step: every node from the previous state"
+    ],
+    [
+     "  local N = {}"
+    ],
+    [
+     "  N[\"TBET\"] = (((L[\"IFNG\"] == 1) or (L[\"TBET\"] == 1)) and (not ((L[\"IL4\"] == 1) or (L[\"GATA3\"] == 1) or (L[\"IL21\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IFNG\"] = (((L[\"IFNGe\"] == 1) or (((L[\"IFNG\"] == 1) or (L[\"TBET\"] == 1)) and (not ((L[\"GATA3\"] == 1) or (L[\"TGFB\"] == 1) or (L[\"BCL6\"] == 1))))) and (not ((L[\"IL21\"] == 1) or (L[\"IL4\"] == 1) or (L[\"IL10\"] == 1) or (L[\"IL9\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"GATA3\"] = ((((L[\"IL2\"] == 1) and (L[\"IL4\"] == 1)) or (L[\"GATA3\"] == 1)) and (not ((L[\"TBET\"] == 1) or (L[\"TGFB\"] == 1) or (L[\"IL21\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IL2\"] = (((L[\"IL2e\"] == 1) or ((L[\"IL2\"] == 1) and (L[\"FOXP3\"] == 0))) and (not ((L[\"IFNG\"] == 1) or (L[\"IL21\"] == 1) or (L[\"IL10\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IL4\"] = (((L[\"IL4e\"] == 1) or ((L[\"GATA3\"] == 1) and ((L[\"IL2\"] == 1) or (L[\"IL4\"] == 1)) and (L[\"TBET\"] == 0))) and (not ((L[\"IFNG\"] == 1) or (L[\"IL21\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"RORGT\"] = (((L[\"IL21\"] == 1) and (L[\"TGFB\"] == 1)) and (not ((L[\"TBET\"] == 1) or (L[\"FOXP3\"] == 1) or (L[\"GATA3\"] == 1) or (L[\"BCL6\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IL21\"] = (((L[\"IL21e\"] == 1) or (L[\"IL21\"] == 1) or (L[\"RORGT\"] == 1) or (L[\"BCL6\"] == 1)) and (not ((L[\"IFNG\"] == 1) or (L[\"IL4\"] == 1) or (L[\"IL10\"] == 1) or (L[\"IL2\"] == 1) or (L[\"IL9\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"FOXP3\"] = (((L[\"IL2\"] == 1) and ((L[\"TGFB\"] == 1) or (L[\"FOXP3\"] == 1))) and (not ((L[\"IL21\"] == 1) or (L[\"RORGT\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"TGFB\"] = ((L[\"TGFBe\"] == 1) or (((L[\"TGFB\"] == 1) or (L[\"FOXP3\"] == 1)) and (L[\"IL21\"] == 0))) and 1 or 0"
+    ],
+    [
+     "  N[\"IL10\"] = ((L[\"IL10e\"] == 1) or ((L[\"IL10\"] == 1) and ((L[\"IFNG\"] == 1) or (L[\"IL21\"] == 1) or (L[\"TGFB\"] == 1) or (L[\"GATA3\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"BCL6\"] = (((L[\"IL21\"] == 1) or (L[\"IFNG\"] == 1)) and (not ((L[\"TBET\"] == 1) or (L[\"IL2\"] == 1) or (L[\"TGFB\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IL9\"] = (((L[\"IL4\"] == 1) and (((L[\"IL10\"] == 1) and (L[\"IL2\"] == 1)) or (L[\"TGFB\"] == 1))) and (not ((L[\"IFNG\"] == 1) or (L[\"IL21\"] == 1)))) and 1 or 0"
+    ],
+    [
+     "  N[\"IFNGe\"] = (L[\"IFNGe\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"IL2e\"] = (L[\"IL2e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"IL4e\"] = (L[\"IL4e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"IL21e\"] = (L[\"IL21e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"TGFBe\"] = (L[\"TGFBe\"] == 1) and 1 or 0"
+    ],
+    [
+     "  N[\"IL10e\"] = (L[\"IL10e\"] == 1) and 1 or 0"
+    ],
+    [
+     "  L = N"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "local function start(e)         -- experiment e (0, 1, ...): inputs from the bits of e, all else 0"
+    ],
+    [
+     "  for _, n in ipairs(NODES) do L[n] = 0 end"
+    ],
+    [
+     "  for j, n in ipairs(INPUTS) do"
+    ],
+    [
+     "    L[n] = (e // 2 ^ (#INPUTS - j)) % 2"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function init(K)"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do"
+    ],
+    [
+     "    ix[j] = K.idx[n]"
+    ],
+    [
+     "    if not ix[j] then error('species ' .. n .. ' is not in the model') end"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "end"
+    ],
+    [
+     " --"
+    ],
+    [
+     "function step(K, icall, irxn)"
+    ],
+    [
+     "  if icall ~= 1 then return 0 end"
+    ],
+    [
+     "  local k = math.floor(K.time + 0.5)          -- state number to set"
+    ],
+    [
+     "  if k >= 1920 then return 0 end"
+    ],
+    [
+     "  if k % STEPS == 0 then"
+    ],
+    [
+     "    start(k // STEPS)"
+    ],
+    [
+     "  else"
+    ],
+    [
+     "    if k == 1 then start(0) end               -- state 0 is the starting values"
+    ],
+    [
+     "    update()"
+    ],
+    [
+     "  end"
+    ],
+    [
+     "  for j, n in ipairs(NODES) do K.conc[ix[j]] = L[n] end"
+    ],
+    [
+     "  return 1"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Mukandavire2020 - SEIR model of early COVID-19 transmission in South Africa  (BIOMD0000000978, curated BioModels; source file Mukandavire2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Exposed term 1/2	
+3.5914640072593985e-8	0	0	Susceptible+Infected==>Exposed+Infected	
+#			Susceptible_to_Exposed term 2/2	
+1	0	0	source+S[USER;cInfected,cSusceptible,cp_epsilon:(3.5914640072593985e-8*cInfected*cSusceptible*cp_epsilon)]==>Susceptible	
+#			Susceptible_to_Exposed term 2/2 (consumes Exposed)	
+1	0	0	source+S[USER;cInfected,cSusceptible,cp_epsilon:((-1*3.5914640072593985e-8*cInfected*cSusceptible*cp_epsilon))]==>Exposed	
+#			Exposed_to_Infected	
+0.311	0	0	Exposed==>Infected	
+#			Infected_to_Recovered	
+0.3389830508	0	0	Infected==>Recovered	
+END				

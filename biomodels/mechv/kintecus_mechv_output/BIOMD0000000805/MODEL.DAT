@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Al-Husari2013 - pH and lactate in tumor  (BIOMD0000000805, curated BioModels; source file Al-Husari2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			H_leak term 1/2	
+0.017174	0	0	He==>Hi	
+#			H_leak term 2/2	
+0.017174	0	0	Hi==>He	
+#			H_antiporter	
+1	0	0	source+S[USER;cHe,cHi:(1*(-17174*cHe+17174*cHi)*((-cHe+cHi)/(2*(abs(cHe-cHi)+1e-300))+0.5))]==>He	
+#			H_antiporter (consumes Hi)	
+1	0	0	source+S[USER;cHe,cHi:((-1*1*(-17174*cHe+17174*cHi)*((-cHe+cHi)/(2*(abs(cHe-cHi)+1e-300))+0.5)))]==>Hi	
+#			MCT term 1/2	
+76042.40000000001	0	0	Hi+Li==>He+Le	
+#			MCT term 2/2	
+76042.40000000001	0	0	He+Le==>Hi+Li	
+#			glycolysis_H	
+1	0	0	source+S[USER;cHi:(7904.4/(cHi+1))]==>Hi	
+#			H__source	
+7999.6	0	0	source==>Hi	
+#			removal_of_H	
+30136.166769420124	0	0	He==>sink	
+#			lactate_source	
+1	0	0	source==>Li	
+#			lactate_degradation	
+1	0	0	Li==>sink	
+#			removal_of_lactate	
+0.4284599575030271	0	0	Le==>sink	
+#			glycolysis_L	
+1	0	0	source+S[USER;cHi:(0.5646/(cHi+1))]==>Li	
+END				

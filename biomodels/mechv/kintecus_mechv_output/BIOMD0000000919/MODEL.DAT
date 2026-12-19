@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Ledzewicz2013 - On optimal chemotherapy with a strongly targeted agent for a model of tumor immune system interactions with generalized logistic growth  (BIOMD0000000919, curated BioModels; source file Ledzewicz2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			a_constant_rate_of_influx_of_T_cells_generated_through_the_primary_organs	
+0.1181	0	0	source==>y	
+#			Natural_death_of_T_cells	
+0.37451	0	0	y==>sink	
+#			Tumor_immune_interaction_on_the_immune_system	
+1	0	0	x+y+S[USER;cx:(0.00484-1.27776e-5*cx)]==>2y+x	
+#			Elimination_effect_of_the_tumor_immune_interaction_on_the_cancer_volume	
+1	0	0	x+y==>y	
+#			Increase_in_tumor_volume	
+1	0	0	x+S[USER;cx:(0.5599-0.0007178205128205127*cx)]==>2x	
+END				

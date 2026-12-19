@@ -1,0 +1,1192 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:20:17 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:GAR is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:NADPH is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:BET is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:DUMP is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:Fol is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:H2O2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:CO is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:HCHO is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW3 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW4 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW5 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:SW6 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     52
+
+ Total Species in this model:     52
+
+ Total Reactions in this model:     87
+
+ Total Reactions in this model:     87
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+INFO: i=m, no reactions with loops.
+
+
+
+=========================================================================
+
+Microscopic reversibility test SKIPPED because of INVALID LOOPS.
+
+=========================================================================
+
+
+
+
+
+ Adding in an additional           61  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   41 [  100 ]
+
+   47 [  114 ]
+
+   49 [  120 ]
+
+   57 [  140 ]
+
+   59 [  144 ]
+
+   60 [  146 ]
+
+  [
+
+ c_5mf+hcy+S[USER;cc_5mf,chcy:(500/(1*cc_5mf+25*chcy+1*(cc_5mf+1e-30)*(chcy+1e-3
+
+ 0)+25))]==>c_thf+met]
+
+  [c_thf==>c_2cf]
+
+  [
+
+ c_2cf+S[USER;cc_2cf,csah,csam:((-1*19080000/(-660*cc_2cf+66*csah*(cc_2cf+1e-30)
+
+ +3300*csah-66*csam*(cc_2cf+1e-30)-3300*csam-33000)))]==>c_5mf]
+
+  [
+
+ met+sam+sam+S[USER;cc_gsg,cmet,csam:(6489188.640000001*cmet^0.20999999999999996
+
+ /(1*cc_gsg*csam^2*(cmet+1e-30)^1.21+300*cc_gsg*csam^2+129600*cc_gsg*(cmet+1e-30
+
+ )^1.21+38880000*cc_gsg+4030*csam^2*(cmet+1e-30)^1.21+1209000*csam^2+522288000*(
+
+ cmet+1e-30)^1.21+156686400000))]==>3sam]
+
+  [sam+S[USER;csah,csam:(180/(1*csah+1*csam+1.4))]==>sah]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   42 [  102 ]
+
+   47 [  114 ]
+
+   48 [  118 ]
+
+  [c_dhf+S[USER;cc_dhf:(100000/(54*cc_dhf+27))]==>c_thf]
+
+  [c_thf==>c_2cf]
+
+  [c_2cf+S[USER;cc_2cf:(100000/(26.3*cc_2cf+368.2))]==>c_dhf]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   43 [  104 ]
+
+   47 [  114 ]
+
+   50 [  122 ]
+
+   51 [  126 ]
+
+  [c_10f+S[USER;cc_10f:(500/(1*cc_10f+20))]==>c_thf]
+
+  [c_thf==>c_2cf]
+
+  [c_2cf+S[USER;cc_2cf:(80000/(1*cc_2cf+2))]==>c_1cf]
+
+  [c_1cf+S[USER;cc_1cf:(500000/(1*cc_1cf+250))]==>c_10f]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   44 [  106 ]
+
+   47 [  114 ]
+
+   50 [  122 ]
+
+   51 [  126 ]
+
+   52 [  130 ]
+
+  [c_10f+S[USER;cc_10f:(243000/(530*cc_10f+2597))]==>aic+c_thf]
+
+  [c_thf==>c_2cf]
+
+  [c_2cf+S[USER;cc_2cf:(80000/(1*cc_2cf+2))]==>c_1cf]
+
+  [c_1cf+S[USER;cc_1cf:(500000/(1*cc_1cf+250))]==>c_10f]
+
+  [
+
+ aic+c_10f+S[USER;caic,cc_10f:(55000/(5.9*caic+100*cc_10f+1*(caic+1e-30)*(cc_10f
+
+ +1e-30)+590))]==>c_thf]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R23+(1)R26+(1)R30+(1)R31
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   23 [   54 ]
+
++   26 [   64 ] [   66 ]
+
++   30 [   74 ] [   76 ]
+
++   31 [   78 ] [   80 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [m_10f+S[USER;cm_10f:(1050/(1*cm_10f+20))]==>m_thf]
+
+  [m_thf==>m_2cf]
+
+ -=> Reverse [m_2cf==>m_thf]
+
+  [m_2cf+S[USER;cm_2cf:(180000/(1*cm_2cf+2))]==>m_1cf]
+
+ -=> Reverse [m_1cf+S[USER;cm_1cf:(594000/(1*cm_1cf+10))]==>m_2cf]
+
+  [m_1cf+S[USER;cm_1cf:(790000/(1*cm_1cf+250))]==>m_10f]
+
+ -=> Reverse [m_10f+S[USER;cm_10f:(20000/(1*cm_10f+100))]==>m_1cf]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R26+(1)R27+(0)R40-()R69+(0)R70-()R72+(0)R73-()R74
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   26 [   64 ] [   66 ]
+
++   27 [   68 ]
+
++   40 [   98 ]
+
+-   69 [  166 ]
+
++   70 [  168 ]
+
+-   72 [  172 ] [  174 ]
+
++   73 [  176 ]
+
+-   74 [  178 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [m_thf==>m_2cf]
+
+ -=> Reverse [m_2cf==>m_thf]
+
+  [
+
+ m_gly+m_thf+S[USER;cm_gly,cm_thf:(15000/(50*cm_gly+3400*cm_thf+1*(cm_gly+1e-30)
+
+ *(cm_thf+1e-30)+170000))]==>m_2cf]
+
+  [c_gly+S[USER;cc_gly:(10000/(1*cc_gly+5700))]==>3m_gly]
+
+  [
+
+ source+S[USER;cc_gly,cc_gsh,cglc:(1*(5400*cc_gly*cglc-0.9642857142857143*cc_gsh
+
+ )/(cc_gly*(cglc+22)+0.03333333333333333*cc_gsh+300*cglc+6600))]==>c_gsh]
+
+  [
+
+ source+S[USER;cc_gly,cc_gsh,cglc:((-1*1*(5400*cc_gly*cglc-0.9642857142857143*cc
+
+ _gsh)/(cc_gly*(cglc+22)+0.03333333333333333*cc_gsh+300*cglc+6600)))]==>c_gly]
+
+  [
+
+ c_gsh+c_gsh+S[USER;cc_gsh:(450/(2660*cc_gsh+1*(cc_gsh+1e-30)^2+1768900))]==>c_g
+
+ sg]
+
+ -=> Reverse [c_gsg+S[USER;cc_gsg:(44625/(60.4*cc_gsg+6462.8))]==>2c_gsh]
+
+  [c_gsh==>sink]
+
+  [c_gsg==>sink]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R41+(1)R47+(1)R49+(1)R57+(1)R59+(1)R60
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   41 [  100 ]
+
++   47 [  114 ] [  116 ]
+
++   49 [  120 ]
+
++   57 [  140 ]
+
++   59 [  144 ]
+
++   60 [  146 ] [  148 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [
+
+ c_5mf+hcy+S[USER;cc_5mf,chcy:(500/(1*cc_5mf+25*chcy+1*(cc_5mf+1e-30)*(chcy+1e-3
+
+ 0)+25))]==>c_thf+met]
+
+  [c_thf==>c_2cf]
+
+ -=> Reverse [c_2cf==>c_thf]
+
+  [
+
+ c_2cf+S[USER;cc_2cf,csah,csam:((-1*19080000/(-660*cc_2cf+66*csah*(cc_2cf+1e-30)
+
+ +3300*csah-66*csam*(cc_2cf+1e-30)-3300*csam-33000)))]==>c_5mf]
+
+  [
+
+ met+sam+sam+S[USER;cc_gsg,cmet,csam:(6489188.640000001*cmet^0.20999999999999996
+
+ /(1*cc_gsg*csam^2*(cmet+1e-30)^1.21+300*cc_gsg*csam^2+129600*cc_gsg*(cmet+1e-30
+
+ )^1.21+38880000*cc_gsg+4030*csam^2*(cmet+1e-30)^1.21+1209000*csam^2+522288000*(
+
+ cmet+1e-30)^1.21+156686400000))]==>3sam]
+
+  [sam+S[USER;csah,csam:(180/(1*csah+1*csam+1.4))]==>sah]
+
+  [sah+S[USER;csah:(320/(1*csah+6.5))]==>hcy]
+
+ -=> Reverse [hcy+S[USER;chcy:(4530/(1*chcy+150))]==>sah]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R42+(1)R47+(1)R48
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   42 [  102 ]
+
++   47 [  114 ] [  116 ]
+
++   48 [  118 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [c_dhf+S[USER;cc_dhf:(100000/(54*cc_dhf+27))]==>c_thf]
+
+  [c_thf==>c_2cf]
+
+ -=> Reverse [c_2cf==>c_thf]
+
+  [c_2cf+S[USER;cc_2cf:(100000/(26.3*cc_2cf+368.2))]==>c_dhf]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R43+(1)R47+(1)R50+(1)R51
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   43 [  104 ]
+
++   47 [  114 ] [  116 ]
+
++   50 [  122 ] [  124 ]
+
++   51 [  126 ] [  128 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [c_10f+S[USER;cc_10f:(500/(1*cc_10f+20))]==>c_thf]
+
+  [c_thf==>c_2cf]
+
+ -=> Reverse [c_2cf==>c_thf]
+
+  [c_2cf+S[USER;cc_2cf:(80000/(1*cc_2cf+2))]==>c_1cf]
+
+ -=> Reverse [c_1cf+S[USER;cc_1cf:(600000/(1*cc_1cf+10))]==>c_2cf]
+
+  [c_1cf+S[USER;cc_1cf:(500000/(1*cc_1cf+250))]==>c_10f]
+
+ -=> Reverse [c_10f+S[USER;cc_10f:(20000/(1*cc_10f+100))]==>c_1cf]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R44+(2)R47+(2)R50+(2)R51+(1)R52
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   44 [  106 ]
+
++   47 [  114 ] [  116 ]
+
++   50 [  122 ] [  124 ]
+
++   51 [  126 ] [  128 ]
+
++   52 [  130 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [c_10f+S[USER;cc_10f:(243000/(530*cc_10f+2597))]==>aic+c_thf]
+
+  [c_thf==>c_2cf]
+
+ -=> Reverse [c_2cf==>c_thf]
+
+  [c_2cf+S[USER;cc_2cf:(80000/(1*cc_2cf+2))]==>c_1cf]
+
+ -=> Reverse [c_1cf+S[USER;cc_1cf:(600000/(1*cc_1cf+10))]==>c_2cf]
+
+  [c_1cf+S[USER;cc_1cf:(500000/(1*cc_1cf+250))]==>c_10f]
+
+ -=> Reverse [c_10f+S[USER;cc_10f:(20000/(1*cc_10f+100))]==>c_1cf]
+
+  [
+
+ aic+c_10f+S[USER;caic,cc_10f:(55000/(5.9*caic+100*cc_10f+1*(caic+1e-30)*(cc_10f
+
+ +1e-30)+590))]==>c_thf]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+
+
+ *** WARNING  ERROR 1 from D_DENSE_LP.  Some constraints were discarded
+
+ ***          because they were too linearly dependent on other active
+
+ ***          constraints.
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00   12.00   12.00   12.00
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+   0.00    0.00    0.00    0.00    0.00    0.00    0.00   24.00   12.00   12.00
+
+
+
+     31      32      33      34      35      36      37      38      39
+
+  12.00    0.00    0.00   24.00    0.00    0.00    0.00    0.00    0.00
+
+******************************************************************************
+
+ IERR=           3
+
+WARNING: There were problems finding a solution to the LP
+
+linear programming part, it may be incomplete.
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0 12.0 12.0 12.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 24.0 12.0 12.0 12.0  0.
+
+0  0.0 24.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           1
+
+ ----------------------------------------------------------------------
+
+ LP has found another solution and will now test that LP solution::
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:20:19 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  2 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

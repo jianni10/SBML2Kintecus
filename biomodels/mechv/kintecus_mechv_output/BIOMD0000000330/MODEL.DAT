@@ -1,0 +1,43 @@
+#			Model Description SpreadSheet	
+#			Larsen2004_CalciumSpiking  (BIOMD0000000330, curated BioModels; source file BIOMD0000000330_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dG_alpha/dt term 1	
+0.35	0	0	source==>G_alpha	
+#			rate rule dG_alpha/dt term 2	
+1	0	0	G_alpha+Ca_cyt+S[USER;cG_alpha:(1.24/(1*cG_alpha+0.7))]==>Ca_cyt	
+#			rate rule dG_alpha/dt term 3	
+1	0	0	G_alpha+PLC+S[USER;cG_alpha:(0.0001/(1*cG_alpha+0.783))]==>PLC	
+#			rate rule dPLC/dt term 1	
+5.82	0	0	G_alpha==>PLC+G_alpha	
+#			rate rule dPLC/dt term 2	
+1	0	0	PLC+S[USER;cPLC:(32.24/(1*cPLC+29.09))]==>sink	
+#			rate rule dCa_cyt/dt term 1	
+0.76	0	0	PLC==>Ca_cyt+PLC	
+#			rate rule dCa_cyt/dt term 2	
+1	0	0	Ca_cyt+Ca_cyt+S[USER;cCa_cyt:(1.5/(1*cCa_cyt+1.5))]==>Ca_cyt	
+#			rate rule dCa_cyt/dt term 3	
+1	0	0	Ca_cyt+S[USER;cCa_cyt:(79*cCa_cyt^7/(1*(cCa_cyt+1e-30)^8+256))]==>sink	
+#			rate rule dCa_cyt/dt term 4	
+1	0	0	Ca_cyt+S[USER;cCa_cyt:(149/(1*cCa_cyt+0.16))]==>sink	
+#			rate rule dCa_cyt/dt term 5	
+1	0	0	Ca_cyt+S[USER;cCa_cyt:(20.9/(1*cCa_cyt+0.05))]==>sink	
+#			rate rule dCa_cyt/dt term 6	
+1	0	0	Ca_cyt+Ca_mit+S[USER;cCa_cyt:(1.5/(cCa_cyt+1.5))]==>2Ca_cyt+Ca_mit	
+#			rate rule dCa_cyt/dt term 7	
+1	0	0	Ca_cyt+Ca_cyt+S[USER;cPLC:(0.93*cPLC^4/(cPLC^4+50.59318992632099))]==>Ca_cyt	
+#			rate rule dCa_cyt/dt term 8	
+1	0	0	Ca_ER+Ca_cyt+S[USER;cPLC:(0.93*cPLC^4/(cPLC^4+50.59318992632099))]==>2Ca_cyt+Ca_ER	
+#			rate rule dCa_ER/dt term 1	
+1	0	0	Ca_cyt+S[USER;cCa_cyt:(20.9/(cCa_cyt+0.05))]==>Ca_ER+Ca_cyt	
+#			rate rule dCa_ER/dt term 2	
+1	0	0	Ca_cyt+Ca_cyt+S[USER;cPLC:(0.93*cPLC^4/(cPLC^4+50.59318992632099))]==>Ca_ER+2Ca_cyt	
+#			rate rule dCa_ER/dt term 3	
+1	0	0	Ca_ER+Ca_cyt+S[USER;cPLC:(0.93*cPLC^4/(cPLC^4+50.59318992632099))]==>Ca_cyt	
+#			rate rule dCa_mit/dt term 1	
+1	0	0	Ca_cyt+Ca_cyt+S[USER;cCa_cyt:(1.5/(cCa_cyt+1.5))]==>Ca_mit+2Ca_cyt	
+#			rate rule dCa_mit/dt term 2	
+1	0	0	source+S[USER;cCa_cyt:(79*cCa_cyt^8/(cCa_cyt^8+256))]==>Ca_mit	
+#			rate rule dCa_mit/dt term 3	
+1	0	0	Ca_mit+Ca_cyt+S[USER;cCa_cyt:(1.5/(cCa_cyt+1.5))]==>Ca_cyt	
+END				
