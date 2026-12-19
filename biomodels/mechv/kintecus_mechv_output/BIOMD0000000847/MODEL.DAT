@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Adams2019 - The regulatory role of shikimate in plant phenylalanine metabolism  (BIOMD0000000847, curated BioModels; source file Adams2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			a_0_Shikimate_Biosynthesis	
+25	0	0	source==>X_1	
+#			V_1_Phenylalanine_Biosynthesis_Shikimate	
+1	0	0	X_1+S[USER;cX_1,cX_2:(100/(1*cX_1+0.1*cX_2+0.1))]==>X_2	
+#			V_3_Caffeoyl_Shikimate_Biosynthesis	
+1	0	0	X_2+X_3+S[USER;cX_2,cX_3:(75/(0.1*cX_2+1*cX_3+1*(cX_2+1e-30)*(cX_3+1e-30)+0.1))]==>X_4	
+#			V_4_Mass_Release_Monolignol_Pathway	
+1	0	0	X_4+S[USER;cX_4:(75/(1*cX_4+1))]==>X_3	
+#			V_5_Phenylalanine_To_Protein	
+1	0	0	X_2+S[USER;cX_2:(5/(1*cX_2+1))]==>sink	
+#			V_2_Shikimate_Transport term 1/2	
+1	0	0	X_1+S[USER;cX_1:(2/(1*cX_1+100))]==>X_3	
+#			V_2_Shikimate_Transport term 2/2	
+1	0	0	X_3+S[USER;cX_3:(1.5/(1*cX_3+100))]==>X_1	
+END				

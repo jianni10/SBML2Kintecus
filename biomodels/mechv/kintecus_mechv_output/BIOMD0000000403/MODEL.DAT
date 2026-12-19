@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Ayati2010_BoneRemodelingDynamics_WithTumour+DrugTreatment  (BIOMD0000000403, curated BioModels; source file BIOMD0000000403_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dC/dt term 1	
+0.2	0	0	C==>sink	
+#			rate rule dC/dt term 2	
+1	0	0	source+S[USER;cB,cC,cTumour:(3*cC^(5.500000000000001e-5*cTumour+1.1)/cB^0.5)]==>C	
+#			rate rule dB/dt term 1	
+1	0	0	B+S[USER;cSW1:(0.001*cSW1-0.02)]==>2B	
+#			rate rule dB/dt term 2	
+1	0	0	source+S[USER;cB,cC,cTumour:(4*cC/cB^(0.002*cTumour))]==>B	
+#			rate rule dz/dt term 1	
+1	0	0	source+S[USER;cB:(0.0006395*(cB/2+abs(cB-315.90148867241885)/2-157.95074433620943))]==>z	
+#			rate rule dz/dt term 2 (consumes z)	
+1	0	0	source+S[USER;cC:((-1*0.0748*(cC/2+abs(cC-4.993809961573606)/2-2.496904980786803)))]==>z	
+#			rate rule dTumour/dt term 1	
+1	0	0	Tumour+S[USER;cSW1,cTumour:((0.005-0.008*cSW1)*log(100/cTumour))]==>2Tumour	
+END				

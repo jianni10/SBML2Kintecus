@@ -1,0 +1,51 @@
+#			Model Description SpreadSheet	
+#			Wan2020 - risk estimation and prediction of the transmission of COVID-19 in maninland China excluding Hubei province  (BIOMD0000000981, curated BioModels; source file Wan2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Exposed term 1/2	
+1	0	0	Susceptible+Infected+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible,cTotal_reported_cases:(2.178959717*exp((-1*0.00028286*cTotal_reported_cases))/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Exposed+Infected	
+#			Susceptible_to_Exposed term 2/2	
+1	0	0	Susceptible+Asymptomatic+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible,cTotal_reported_cases:(1.76467410600679*exp((-1*0.00028286*cTotal_reported_cases))/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Exposed+Asymptomatic	
+#			Susceptible_to_isolated term 1/2	
+1	0	0	Susceptible+Infected+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(1.2727139719999998/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Susceptible_isolated+Infected	
+#			Susceptible_to_isolated term 2/2	
+1	0	0	Susceptible+Quarantined+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(46.8433566/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Susceptible_isolated+Quarantined	
+#			Isolated_to_Susceptible	
+0.07142857	0	0	Susceptible_isolated==>Susceptible	
+#			Exposed_to_Infected	
+0.12746306799999998	0	0	Exposed==>Infected	
+#			Exposed_to_Asymptomatic	
+0.06484693200000001	0	0	Exposed==>Asymptomatic	
+#			Exposed_to_Quarantined term 1/2	
+1	0	0	Exposed+Infected+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(1.2727139719999998/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Quarantined+Infected	
+#			Exposed_to_Quarantined term 2/2	
+1	0	0	Exposed+Quarantined+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(46.8433566/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>2Quarantined	
+#			Infected_to_Hospitalised	
+0.47218	0	0	Infected==>Hospitalised	
+#			Infected_to_dead	
+0.00055888	0	0	Infected==>sink	
+#			Infected_to_Recovered	
+0.15796	0	0	Infected==>Recovered	
+#			Infected_to_Quarantined term 1/2	
+1	0	0	Infected+Infected+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(1.2727139719999998/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Quarantined+Infected	
+#			Infected_to_Quarantined term 2/2	
+1	0	0	Infected+Quarantined+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(46.8433566/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>2Quarantined	
+#			Asymptomatic_to_Recovered	
+0.55671	0	0	Asymptomatic==>Recovered	
+#			Asymptomatic_to_Quarantined term 1/2	
+1	0	0	Asymptomatic+Infected+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(1.2727139719999998/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>Quarantined+Infected	
+#			Asymptomatic_to_Quarantined term 2/2	
+1	0	0	Asymptomatic+Quarantined+S[USER;cAsymptomatic,cExposed,cInfected,cRecovered,cSusceptible:(46.8433566/(1*cAsymptomatic+1*cExposed+1*cInfected+1*cRecovered+1*cSusceptible+1e-30))]==>2Quarantined	
+#			Quarantined_to_Hospitalised	
+17.379	0	0	Quarantined==>Hospitalised	
+#			Hospitalised_to_Deceased	
+0.00055888	0	0	Hospitalised==>Deceased	
+#			Hospitalised_to_Recovered	
+0.035352	0	0	Hospitalised==>Recovered	
+#			rate rule dRecovered_from_hospitals/dt term 1	
+0.035352	0	0	Hospitalised==>Recovered_from_hospitals+Hospitalised	
+#			rate rule dTotal_reported_cases/dt term 1	
+17.379	0	0	Quarantined==>Total_reported_cases+Quarantined	
+#			rate rule dTotal_reported_cases/dt term 2	
+0.47218	0	0	Infected==>Total_reported_cases+Infected	
+END				

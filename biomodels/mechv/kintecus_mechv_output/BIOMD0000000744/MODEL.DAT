@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Hu2019 - Pancreatic cancer dynamics  (BIOMD0000000744, curated BioModels; source file Hu2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PCC_growth	
+1	0	0	x+S[USER;cx:(0.0195-1.989e-13*cx)]==>2x	
+#			PCC_activation_by_PSC	
+1	0	0	x+y+S[USER;cx:(3.482115e-12-3.5517572999999997e-23*cx)]==>2x+y	
+#			PCC_death	
+1	0	0	x+z+S[USER;cw:(0.96/(cw+100000000))]==>z	
+#			PSC_growth	
+1	0	0	y+S[USER;cy:(0.00195-3.4821149999999996e-12*cy)]==>2y	
+#			PSC_activation_by_tp_cytokine	
+1	0	0	w+y+S[USER;cw,cy:(0.125*(1-1.7857e-9*cy)/(cw+56000000000))]==>2y+w	
+#			PSC_death	
+0.015	0	0	y==>sink	
+#			effector_production	
+1	0	0	v+z+S[USER;cv,cw:(124.5/(cv*cw+1000000*cv+20000000000*cw+2e16))]==>2z+v	
+#			effector_prolif	
+3500	0	0	source==>z	
+#			effector_death	
+0.02	0	0	z==>sink	
+#			tp_cytokine_production	
+1	0	0	x+z+S[USER;cx:(5.85/(cx+1000000))]==>w+x+z	
+#			tp_decay	
+0.034	0	0	w==>sink	
+#			tp_stimulation_by_PSC	
+1	0	0	x+y+S[USER;cv:(12500/(cv+89000000000))]==>w+x+y	
+#			ts_production	
+1	0	0	x+z+S[USER;cx:(7.3/(cx+1000000))]==>v+x+z	
+#			ts_decay	
+0.034	0	0	v==>sink	
+END				

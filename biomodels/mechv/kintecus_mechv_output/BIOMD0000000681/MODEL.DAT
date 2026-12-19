@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Waugh2006 - Diabetic Wound Healing - Treated and Untreated Macrophage Dynamics  (BIOMD0000000681, curated BioModels; source file BIOMD0000000681_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dphi_I/dt term 1	
+1	0	0	source+S[USER;cp_alpha:(1.75*cp_alpha)]==>phi_I	
+#			rate rule dphi_I/dt term 2	
+6.93e-5	0	0	phi_I+phi_I==>phi_I	
+#			rate rule dphi_I/dt term 3	
+0.16535000000000002	0	0	phi_I==>sink	
+#			rate rule dphi_I/dt term 4	
+1	0	0	source+S[USER;cT1,cp_alpha:(cp_alpha*(6.41*cT1+21.94*cT1^2-2.47*cT1^3))]==>phi_I	
+#			rate rule dphi_I/dt term 5	
+6.93e-5	0	0	phi_I+phi_R==>phi_R	
+#			rate rule dphi_R/dt term 1	
+1.75	0	0	source==>phi_R	
+#			rate rule dphi_R/dt term 2	
+1	0	0	source+S[USER;cT1:(6.41*cT1+21.94*cT1^2-2.47*cT1^3)]==>phi_R	
+#			rate rule dphi_R/dt term 3 (consumes phi_R)	
+1	0	0	source+S[USER;cp_alpha:((-1*1.75*cp_alpha))]==>phi_R	
+#			rate rule dphi_R/dt term 4	
+6.93e-5	0	0	phi_R+phi_R==>phi_R	
+#			rate rule dphi_R/dt term 5	
+0.16535000000000002	0	0	phi_R==>sink	
+#			rate rule dphi_R/dt term 6	
+1	0	0	source+S[USER;cT1,cp_alpha:(cp_alpha*(-6.41*cT1-21.94*cT1^2+2.47*cT1^3))]==>phi_R	
+#			rate rule dphi_R/dt term 7	
+6.93e-5	0	0	phi_R+phi_I==>phi_I	
+#			rate rule dT/dt term 1	
+0.07	0	0	phi_I==>T1+phi_I	
+#			rate rule dT/dt term 2	
+9.1	0	0	T1==>sink	
+END				

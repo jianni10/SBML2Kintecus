@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Brown2004 - NGF and EGF signaling  (BIOMD0000000033, curated BioModels; source file BIOMD0000000033_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			EGFBindingReaction	
+2.18503e-5	0	0	EGF+freeEGFReceptor==>boundEGFReceptor	
+#			EGFUnbindingReaction	
+0.0121008	0	0	boundEGFReceptor==>EGF+freeEGFReceptor	
+#			NGFBindingReaction	
+1.38209e-7	0	0	freeNGFReceptor+NGF==>boundNGFReceptor	
+#			NGFUnbindingReaction	
+0.00723811	0	0	boundNGFReceptor==>NGF+freeNGFReceptor	
+#			SosActivationByEGFReaction	
+1	0	0	SosInactive+boundEGFReceptor+S[USER;cSosInactive:(694.731/(1*cSosInactive+6086070))]==>SosActive+boundEGFReceptor	
+#			SosActivationByNGFReaction	
+1	0	0	SosInactive+boundNGFReceptor+S[USER;cSosInactive:(389.428/(1*cSosInactive+2112.66))]==>SosActive+boundNGFReceptor	
+#			SosDeactivationReaction	
+1	0	0	SosActive+P90RskActive+S[USER;cSosActive:(1611.97/(1*cSosActive+896896))]==>SosInactive+P90RskActive	
+#			RasActivationReaction	
+1	0	0	RasInactive+SosActive+S[USER;cRasInactive:(32.344/(1*cRasInactive+35954.3))]==>RasActive+SosActive	
+#			RasDeactivationReaction	
+1	0	0	RasActive+S[USER;cRasActive:(181123200/(1*cRasActive+1432410))]==>RasInactive	
+#			Raf1ByRasActivationReaction	
+1	0	0	Raf1Inactive+RasActive+S[USER;cRaf1Inactive:(0.884096/(1*cRaf1Inactive+62464.6))]==>Raf1Active+RasActive	
+#			MekbyRaf1ActivationReaction	
+1	0	0	MekInactive+Raf1Active+S[USER;cMekInactive:(185.759/(1*cMekInactive+4768350))]==>MekActive+Raf1Active	
+#			MekbyBRafActivationReaction	
+1	0	0	MekInactive+BRafActive+S[USER;cMekInactive:(125.089/(1*cMekInactive+157948))]==>MekActive+BRafActive	
+#			ErkActivationReaction	
+1	0	0	ErkInactive+MekActive+S[USER;cErkInactive:(9.85367/(1*cErkInactive+1007340))]==>ErkActive+MekActive	
+#			MekDeactivationReaction	
+1	0	0	MekActive+S[USER;cMekActive:(339891.6/(1*cMekActive+518753))]==>MekInactive	
+#			ErkDeactivationReaction	
+1	0	0	ErkActive+S[USER;cErkActive:(1066944/(1*cErkActive+3496490))]==>ErkInactive	
+#			Raf1byPPtaseDeactivationReaction	
+1	0	0	Raf1Active+S[USER;cRaf1Active:(15159.48/(1*cRaf1Active+1061.71))]==>Raf1Inactive	
+#			P90RskActivationReaction	
+1	0	0	P90RskInactive+ErkActive+S[USER;cP90RskInactive:(0.0213697/(1*cP90RskInactive+763523))]==>P90RskActive+ErkActive	
+#			PI3KbyEGFRActivationReaction	
+1	0	0	PI3KInactive+boundEGFReceptor+S[USER;cPI3KInactive:(10.6737/(1*cPI3KInactive+184912))]==>PI3KActive+boundEGFReceptor	
+#			PI3KbyRasActivationReaction	
+1	0	0	PI3KInactive+RasActive+S[USER;cPI3KInactive:(0.0771067/(1*cPI3KInactive+272056))]==>PI3KActive+RasActive	
+#			AktActivationReaction	
+1	0	0	AktInactive+PI3KActive+S[USER;cAktInactive:(0.0566279/(1*cAktInactive+653951))]==>AktActive+PI3KActive	
+#			Raf1ByAktDeactivationReaction	
+1	0	0	Raf1Active+AktActive+S[USER;cRaf1Active:(15.1212/(1*cRaf1Active+119355))]==>Raf1Inactive+AktActive	
+#			C3GActivationReaction	
+1	0	0	C3GInactive+boundNGFReceptor+S[USER;cC3GInactive:(146.912/(1*cC3GInactive+12876.2))]==>C3GActive+boundNGFReceptor	
+#			Rap1ActivationReaction	
+1	0	0	Rap1Inactive+C3GActive+S[USER;cRap1Inactive:(1.40145/(1*cRap1Inactive+10965.6))]==>Rap1Active+C3GActive	
+#			Rap1DeactivationReaction	
+1	0	0	Rap1Active+S[USER;cRap1Active:(3271800/(1*cRap1Active+295990))]==>Rap1Inactive	
+#			BRafByRap1ActivationReaction	
+1	0	0	BRafInactive+Rap1Active+S[USER;cBRafInactive:(2.20995/(1*cBRafInactive+1025460))]==>BRafActive+Rap1Active	
+#			BRafbyPPtaseDeactivationReaction	
+1	0	0	BRafActive+S[USER;cBRafActive:(52954440/(1*cBRafActive+10879500))]==>BRafInactive	
+END				

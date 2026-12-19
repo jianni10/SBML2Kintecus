@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Sarkar2020 - SAIR model of COVID-19 transmission with quarantine measures in India  (BIOMD0000000977, curated BioModels; source file Sarkar2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Susceptible_quarantined	
+1	0	0	Susceptible+Infected+S[USER;cAsymptomatic,cExposed_quarantined,cInfected,cRecovered,cSusceptible,cSusceptible_quarantined:(0.5697684517/(1*cAsymptomatic+1*cExposed_quarantined+1*cInfected+1*cRecovered+1*cSusceptible+1*cSusceptible_quarantined+1e-30))]==>Susceptible_quarantined+Infected	
+#			Infected_to_Recovered	
+0.0286	0	0	Infected==>Recovered	
+#			Susceptible_quarantined_to_Susceptible	
+0.04167	0	0	Susceptible_quarantined==>Susceptible	
+#			Susceptible_to_Asymptomatic	
+1	0	0	Susceptible+Infected+S[USER;cAsymptomatic,cExposed_quarantined,cInfected,cRecovered,cSusceptible,cSusceptible_quarantined:(8.8745684517/(1*cAsymptomatic+1*cExposed_quarantined+1*cInfected+1*cRecovered+1*cSusceptible+1*cSusceptible_quarantined+1e-30))]==>Asymptomatic+Infected	
+#			Susceptible_to_Infected_quarantined	
+1	0	0	Susceptible+Infected+S[USER;cAsymptomatic,cExposed_quarantined,cInfected,cRecovered,cSusceptible,cSusceptible_quarantined:(4.1743485483/(1*cAsymptomatic+1*cExposed_quarantined+1*cInfected+1*cRecovered+1*cSusceptible+1*cSusceptible_quarantined+1e-30))]==>Exposed_quarantined+Infected	
+#			Asymptomatic_to_Infected	
+0.0168	0	0	Asymptomatic==>Infected	
+#			Asymptomatic_to_Recovered	
+0.71	0	0	Asymptomatic==>Recovered	
+#			Infected_to_Infected_quarantined	
+0.07151	0	0	Infected==>Exposed_quarantined	
+#			Infected_quarantined_to_Recovered	
+0.13369	0	0	Exposed_quarantined==>Recovered	
+END				

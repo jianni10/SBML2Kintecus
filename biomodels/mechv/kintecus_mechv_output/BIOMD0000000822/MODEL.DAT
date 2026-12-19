@@ -1,0 +1,41 @@
+#			Model Description SpreadSheet	
+#			Dorvash2019 - Dynamic modeling of signal transduction by mTOR complexes in cancer  (BIOMD0000000822, curated BioModels; source file Dorvash2019 - Dynamic modeling of signal transduction by mTOR complexes in cancer.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Absorption_of_Rapamycin	
+1	0	0	source+S[USER;cp_Rapamycin_Dose:(2.77*cp_Rapamycin_Dose)]==>Cytosolic_Rapamycin	
+#			Elimination_of_rapamycin	
+0.0718632	0	0	Cytosolic_Rapamycin==>sink	
+#			Synthesis_of_mTOR	
+1.6e-27	0	0	source==>mTOR	
+#			Degradation_of_mTOR	
+1e-8	0	0	mTOR==>sink	
+#			Synthesis_of_Raptor	
+2.15e-27	0	0	source==>Raptor	
+#			Degradation_of_Raptor	
+1e-8	0	0	Raptor==>sink	
+#			Synthesis_of_Rictor	
+5.9e-28	0	0	source==>Rictor	
+#			Degradation_of_Rictor	
+1e-8	0	0	Rictor==>sink	
+#			mTORC1_formation_and_dissociation term 1/2	
+0.08333	0	0	mTORC1==>Raptor+mTOR	
+#			mTORC1_formation_and_dissociation term 2/2	
+16666666	0	0	Raptor+mTOR==>mTORC1	
+#			mTORC2_formation_and_dissociation term 1/2	
+0.08333	0	0	mTORC2==>Rictor+mTOR	
+#			mTORC2_formation_and_dissociation term 2/2	
+16666666	0	0	Rictor+mTOR==>mTORC2	
+#			mTOR___Rapamycin_association_sequestration_and_dissociation term 1/2	
+0.022	0	0	mTOR_Rapamycin==>Cytosolic_Rapamycin+mTOR	
+#			mTOR___Rapamycin_association_sequestration_and_dissociation term 2/2	
+1920000	0	0	Cytosolic_Rapamycin+mTOR==>mTOR_Rapamycin	
+#			mTORC1___Rapamycin_association_sequestration_and_dissociation term 1/2	
+0.022	0	0	mTORC1_Rapamycin==>Cytosolic_Rapamycin+mTORC1	
+#			mTORC1___Rapamycin_association_sequestration_and_dissociation term 2/2	
+1920000	0	0	Cytosolic_Rapamycin+mTORC1==>mTORC1_Rapamycin	
+#			Releasing_Raptor_from_mTORC1___rapamycin_complex term 1/2	
+0.01	0	0	mTORC1_Rapamycin==>Raptor+mTOR_Rapamycin	
+#			Releasing_Raptor_from_mTORC1___rapamycin_complex term 2/2	
+1e-5	0	0	Raptor+mTOR_Rapamycin==>mTORC1_Rapamycin	
+END				

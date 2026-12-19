@@ -154,6 +154,36 @@ MERGE_OPPOSITE = os.environ.get("KIN_MERGE_OPPOSITE", "1") == "1"
 TIME_SWITCH = os.environ.get("KIN_TIME_SWITCH", "1") == "1"   # time-only conditions -> switch species
 PRINT_NEG_FIX = os.environ.get("KIN_PRINT_NEG_FIX", "1") == "1"   # parenthesize -1*(sum) (wrong as -1*a+b before 11-07)
 NATIVE_TIME = os.environ.get("KIN_NATIVE_TIME", "1") == "1"   # USER reads Kintecus TIME (needs the 2026-11-23e build); 0 = TIME_ pseudo-species for older builds
+KEEP_ROOT = os.environ.get("KIN_KEEP_ROOT", "0") == "1"   # variant flag +keeproot (2026-12-14): square roots kept whole
+                                                            # while rates are cancelled/expanded (0056 Goldbeter-Koshland)
+
+
+def _is_root(e):
+    return isinstance(e, sp.Pow) and e.exp.is_Number and not e.exp.is_Integer and e.base.is_Add
+
+
+def hide_roots(u):
+    """With KEEP_ROOT: replace each x^(p/q) of a sum x by a placeholder symbol, so that sp.cancel and sp.expand_mul
+    treat it as one factor. Without it they also multiply out the radicand: the Goldbeter-Koshland
+    root((Vi - Va + Ja*Vi + Ji*Va)^2 - 4*(Vi - Va)*Ji*Va), never negative as written, became a polynomial in the
+    species whose rounding goes below 0 near a switch (sqrt -> NaN; 0056 at t = 4.45). Returns (expr, restore)."""
+    if not KEEP_ROOT:
+        return u, (lambda c: c)
+    back = {}
+    def _h(e):
+        d = sp.Dummy(); back[d] = e
+        return d
+    try:
+        u2 = u.replace(_is_root, _h)
+    except Exception:
+        return u, (lambda c: c)
+    def restore(c):
+        for _ in range(10):
+            if not (c.free_symbols & set(back)):
+                break
+            c = c.xreplace(back)
+        return c
+    return u2, restore
 TSWITCH_MAX = 60   # see Converter._merge_opposite
 
 
@@ -316,9 +346,11 @@ class MathConv:
             return out
         if t == T.AST_LOGICAL_NOT:
             return 1 - self.conv(n.getChild(0))
-        if t == T.AST_LOGICAL_XOR:
-            a, b = self.conv(n.getChild(0)), self.conv(n.getChild(1))
-            return a + b - 2 * a * b
+        if t == T.AST_LOGICAL_XOR:              # n-ary: true when an odd number of arguments is true (2026-12-14;
+            out = sp.Integer(0)                  # before: only the first two arguments - SBML Test Suite 00201)
+            for i in range(n.getNumChildren()):
+                c = self.conv(n.getChild(i)); out = out + c - 2 * out * c
+            return out
         if t == T.AST_CONSTANT_TRUE:
             return sp.Integer(1)
         if t == T.AST_CONSTANT_FALSE:
@@ -587,7 +619,8 @@ def safe_cancel(u):
         u2 = u.replace(lambda e: isinstance(e, sp.exp), _hide) if WHOLE_EXP else u
     except Exception:
         u2, back = u, {}
-    c = sp.cancel(u2)
+    u2, _unroot = hide_roots(u2)
+    c = _unroot(sp.cancel(u2))
     for _ in range(10):
         if not back or not (c.free_symbols & set(back)):
             break
@@ -1358,7 +1391,8 @@ class Converter:
         if sp.count_ops(v) > 150:                  # expansion of large nested laws can explode
             return self._merge_opposite(list(sp.Add.make_args(v)), v) if len(sp.Add.make_args(v)) <= 40 else [v]
         try:
-            ex = sp.expand_mul(v)
+            v2, _unroot = hide_roots(v)
+            ex = _unroot(sp.expand_mul(v2))
         except Exception:
             ex = v
         terms = list(sp.Add.make_args(ex))

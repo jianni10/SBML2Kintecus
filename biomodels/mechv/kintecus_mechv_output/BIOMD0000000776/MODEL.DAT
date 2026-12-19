@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Monro2008 - chemotherapy resistance  (BIOMD0000000776, curated BioModels; source file Monro2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			sensitive_cell_growth	
+1	0	0	S1+S[USER;cR1,cS1:(0.005928*log(5e-13*cR1+5e-13*cS1))]==>sink	
+#			sensitive_cell_death	
+1	0	0	S1+S[USER;cR1,cS1:(0.011856*log(5e-13*cR1+5e-13*cS1))]==>2S1	
+#			resistance	
+1	0	0	source+S[USER;cR1,cS1:((-1*0.005928*(-1e-6*cR1+1e-6*cS1)*log(5e-13*cR1+5e-13*cS1)))]==>R1	
+#			resistance (consumes S1)	
+1	0	0	source+S[USER;cR1,cS1:(0.005928*(-1e-6*cR1+1e-6*cS1)*log(5e-13*cR1+5e-13*cS1))]==>S1	
+#			resistant_cell_growth	
+1	0	0	R1+S[USER;cR1,cS1:(0.005928*log(5e-13*cR1+5e-13*cS1))]==>sink	
+END				

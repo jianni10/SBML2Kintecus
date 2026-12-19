@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Wang2007 - ATP induced intracellular Calcium Oscillation  (BIOMD0000000145, curated BioModels; source file BIOMD0000000145_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1	
+0.1	0	0	source==>Galpha_GTP	
+#			R2	
+3.4	0	0	Galpha_GTP==>2Galpha_GTP	
+#			R3	
+1	0	0	Galpha_GTP+APLC+S[USER;cAPLC:(4/(cAPLC+4))]==>APLC	
+#			R4	
+1	0	0	Galpha_GTP+Ca_Cyt+IP3+S[USER;cCa_Cyt,cIP3:(4.5/(cCa_Cyt*cIP3+10*cCa_Cyt+200*cIP3+2000))]==>Ca_Cyt+IP3	
+#			R5 term 1/2	
+1	0	0	source+S[USER;cGalpha_GTP,cIP3:(12*cGalpha_GTP^4*cIP3^2/(cGalpha_GTP^4*cIP3^2+100*cGalpha_GTP^4+390625*cIP3^2+39062500))]==>APLC	
+#			R5 term 2/2	
+1	0	0	APLC+S[USER;cGalpha_GTP,cIP3:(1.2*cGalpha_GTP^4*cIP3^2/(cGalpha_GTP^4*cIP3^2+100*cGalpha_GTP^4+390625*cIP3^2+39062500))]==>sink	
+#			R6	
+0.12	0	0	APLC==>sink	
+#			R7	
+14	0	0	APLC==>IP3+APLC	
+#			R8	
+2	0	0	IP3==>sink	
+#			R9 term 1/2	
+1	0	0	0.01Ca_Cyt+S[USER;cCa_Cyt:(600*cCa_Cyt^0.99/(1*cCa_Cyt+1000))]==>0.001Ca_ER	
+#			R9 term 2/2	
+1	0	0	0.001Ca_ER+S[USER;cCa_ER,cIP3:(10500*cCa_ER^2.999*cIP3^3/(1*cIP3^3*(cCa_ER+1e-30)^3+421875*cIP3^3+15625*(cCa_ER+1e-30)^3+6591796875))]==>0.01Ca_Cyt	
+#			R10	
+1	0	0	0.05Ca_Cyt+S[USER;cCa_Cyt:(3000*cCa_Cyt^0.95/(1*cCa_Cyt+2000))]==>sink	
+#			R11	
+260	0	0	source==>0.05Ca_Cyt	
+END				

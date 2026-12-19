@@ -1,0 +1,161 @@
+#			Model Description SpreadSheet	
+#			Chen2000_CellCycle  (source file BIOMD0000000675.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dCln2/dt term 1	
+1	0	0	source+S[USER;cClb2_Sic1,cClb2_T,cClb5_Sic1,cClb5_T,cCln2,cp_mass:(-0.1*cCln2+0.05*cp_mass*(-0.01*cClb5_Sic1+0.01*cClb5_T+0.02*cCln2+0.004050000000000001*cp_mass+0.030000000000000002*cp_mass/(1*cp_mass+6))/(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+(-(-0.02*cClb5_Sic1+0.02*cClb5_T+0.04*cCln2+0.008100000000000001*cp_mass+0.060000000000000005*cp_mass/(1*cp_mass+6))*(-6*cClb2_Sic1+6*cClb2_T+0.5*cClb5_Sic1-0.5*cClb5_T-1*cCln2-0.2025*cp_mass-1.5*cp_mass/(1*cp_mass+6)+0.5)+(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+0.505)^2)^0.5+0.505))]==>Cln2	
+#			rate rule dCdc20/dt term 1	
+1	0	0	source+S[USER;cCdc20,cCdc20_T,TIME,cp_END_M,cp_START_S:(-cCdc20*(10*((-TIME+cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*((TIME-cp_START_S)/(2*(abs(TIME-cp_START_S)+1e-300))+0.5)+(-((-TIME+cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*((TIME-cp_START_S)/(2*(abs(TIME-cp_START_S)+1e-300))+0.5)+1)*((0.5+(-TIME+cp_END_M+12)/(2*(abs(-TIME+cp_END_M+12)+1e-300)))*((TIME-cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)*(-0.8250000000000001*TIME+0.8250000000000001*cp_END_M+10)-0.1*(0.5+(-TIME+cp_END_M+12)/(2*(abs(-TIME+cp_END_M+12)+1e-300)))*((TIME-cp_END_M)/(2*(abs(TIME-cp_END_M)+1e-300))+0.5)+0.1)+0.08)-1*cCdc20+1*cCdc20_T)]==>Cdc20	
+#			rate rule dCdc20_T/dt term 1	
+0.005	0	0	source==>Cdc20_T	
+#			rate rule dCdc20_T/dt term 2	
+0.06	0	0	Clb2_T==>Cdc20_T+Clb2_T	
+#			rate rule dCdc20_T/dt term 3 (consumes Cdc20_T)	
+1	0	0	source+S[USER;cClb2_Sic1:((-1*0.06*cClb2_Sic1))]==>Cdc20_T	
+#			rate rule dCdc20_T/dt term 4	
+0.08	0	0	Cdc20_T==>sink	
+#			rate rule dHct1/dt term 1	
+1	0	0	source+S[USER;cHct1:(0.04/(1.05-cHct1))]==>Hct1	
+#			rate rule dHct1/dt term 2	
+1	0	0	Cdc20+S[USER;cHct1:(2/(1.05-cHct1))]==>Hct1+Cdc20	
+#			rate rule dHct1/dt term 3	
+1	0	0	Hct1+S[USER;cHct1:((-1*0.04/(1*cHct1-1.05)))]==>sink	
+#			rate rule dHct1/dt term 4	
+1	0	0	Clb5_Sic1+Hct1+S[USER;cHct1:(0.32/(cHct1+0.05))]==>2Hct1+Clb5_Sic1	
+#			rate rule dHct1/dt term 5	
+1	0	0	Clb2_Sic1+Hct1+S[USER;cHct1:(0.64/(cHct1+0.05))]==>2Hct1+Clb2_Sic1	
+#			rate rule dHct1/dt term 6	
+1	0	0	Hct1+Cdc20+S[USER;cHct1:((-1*2/(1*cHct1-1.05)))]==>Cdc20	
+#			rate rule dHct1/dt term 7	
+1	0	0	Hct1+Clb5_T+S[USER;cHct1:(0.32/(1*cHct1+0.05))]==>Clb5_T	
+#			rate rule dHct1/dt term 8	
+1	0	0	Hct1+Clb2_T+S[USER;cHct1:(0.64/(1*cHct1+0.05))]==>Clb2_T	
+#			rate rule dHct1/dt term 9	
+1	0	0	Hct1+Cln2+S[USER;cHct1:(0.64/(1*cHct1+0.05))]==>Cln2	
+#			rate rule dHct1/dt term 10	
+1	0	0	Hct1+S[USER;cHct1,cp_mass:(0.0128*cp_mass/(6*cHct1+1*cp_mass*(cHct1+1e-30)+0.05*cp_mass+0.30000000000000004))]==>sink	
+#			rate rule dClb2_Sic1/dt term 1	
+50	0	0	Clb2_Sic1+Clb2_Sic1==>3Clb2_Sic1	
+#			rate rule dClb2_Sic1/dt term 2	
+0.07	0	0	Clb2_Sic1==>sink	
+#			rate rule dClb2_Sic1/dt term 3	
+50	0	0	Clb2_Sic1+Clb5_Sic1==>2Clb2_Sic1+Clb5_Sic1	
+#			rate rule dClb2_Sic1/dt term 4	
+50	0	0	Clb2_T+Sic1_T==>Clb2_Sic1+Clb2_T+Sic1_T	
+#			rate rule dClb2_Sic1/dt term 5	
+1	0	0	Clb2_Sic1+Clb2_Sic1+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>3Clb2_Sic1	
+#			rate rule dClb2_Sic1/dt term 6	
+50	0	0	Clb2_Sic1+Clb2_T==>Clb2_T	
+#			rate rule dClb2_Sic1/dt term 7	
+50	0	0	Clb2_Sic1+Sic1_T==>Sic1_T	
+#			rate rule dClb2_Sic1/dt term 8 (consumes Clb2_Sic1)	
+1	0	0	source+S[USER;cClb2_T,cClb5_Sic1:((-1*50*cClb2_T*cClb5_Sic1))]==>Clb2_Sic1	
+#			rate rule dClb2_Sic1/dt term 9	
+0.05	0	0	Clb2_Sic1+Cdc20==>Cdc20	
+#			rate rule dClb2_Sic1/dt term 10	
+1.99	0	0	Clb2_Sic1+Hct1==>Hct1	
+#			rate rule dClb2_Sic1/dt term 11	
+1	0	0	Clb2_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>2Clb2_Sic1+Clb5_Sic1	
+#			rate rule dClb2_Sic1/dt term 12	
+1	0	0	Clb2_Sic1+Clb5_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Clb5_T	
+#			rate rule dClb2_Sic1/dt term 13	
+1	0	0	Clb2_Sic1+Cln2+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Cln2	
+#			rate rule dClb2_Sic1/dt term 14	
+1	0	0	Clb2_Sic1+Clb2_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>Clb2_T	
+#			rate rule dClb2_Sic1/dt term 15	
+1	0	0	Clb2_Sic1+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(cSic1_T+0.05))]==>sink	
+#			rate rule dClb2_Sic1/dt term 16	
+1	0	0	Clb2_Sic1+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(1*cSic1_T*cp_mass+6*cSic1_T+0.05*cp_mass+0.30000000000000004))]==>sink	
+#			rate rule dSic1_T/dt term 1	
+0.02	0	0	source==>Sic1_T	
+#			rate rule dSic1_T/dt term 2	
+0.01	0	0	Sic1_T==>sink	
+#			rate rule dSic1_T/dt term 3	
+1	0	0	Cdc20+S[USER;cCdc20,cClb2_Sic1,cClb2_T:(0.020000000000000004/(-0.9*cCdc20-0.22*cClb2_Sic1+0.22*cClb2_T+(0.4*cCdc20^2+0.08000000000000002*cCdc20*cClb2_Sic1-0.08000000000000002*cCdc20*cClb2_T-0.12*cCdc20+(-0.9*cCdc20-0.22*cClb2_Sic1+0.22*cClb2_T+0.33)^2)^0.5+0.33))]==>Sic1_T+Cdc20	
+#			rate rule dSic1_T/dt term 4	
+1	0	0	Clb5_Sic1+Sic1_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>2Sic1_T+Clb5_Sic1	
+#			rate rule dSic1_T/dt term 5	
+1	0	0	Clb2_Sic1+Sic1_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>2Sic1_T+Clb2_Sic1	
+#			rate rule dSic1_T/dt term 6	
+1	0	0	Sic1_T+Clb5_T+S[USER;cSic1_T:(0.3/(1*cSic1_T+0.05))]==>Clb5_T	
+#			rate rule dSic1_T/dt term 7	
+1	0	0	Sic1_T+Cln2+S[USER;cSic1_T:(0.3/(1*cSic1_T+0.05))]==>Cln2	
+#			rate rule dSic1_T/dt term 8	
+1	0	0	Sic1_T+Clb2_T+S[USER;cSic1_T:(0.0201/(1*cSic1_T+0.05))]==>Clb2_T	
+#			rate rule dSic1_T/dt term 9	
+1	0	0	Sic1_T+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(1*cSic1_T+0.05))]==>sink	
+#			rate rule dSic1_T/dt term 10	
+1	0	0	Sic1_T+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(6*cSic1_T+1*cp_mass*(cSic1_T+1e-30)+0.05*cp_mass+0.30000000000000004))]==>sink	
+#			rate rule dClb5_Sic1/dt term 1	
+50	0	0	Clb5_Sic1+Clb5_Sic1==>3Clb5_Sic1	
+#			rate rule dClb5_Sic1/dt term 2	
+0.16	0	0	Clb5_Sic1==>sink	
+#			rate rule dClb5_Sic1/dt term 3	
+50	0	0	Clb2_Sic1+Clb5_Sic1==>2Clb5_Sic1+Clb2_Sic1	
+#			rate rule dClb5_Sic1/dt term 4	
+50	0	0	Clb5_T+Sic1_T==>Clb5_Sic1+Clb5_T+Sic1_T	
+#			rate rule dClb5_Sic1/dt term 5	
+1	0	0	Clb5_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>3Clb5_Sic1	
+#			rate rule dClb5_Sic1/dt term 6	
+0.25	0	0	Clb5_Sic1+Cdc20==>Cdc20	
+#			rate rule dClb5_Sic1/dt term 7 (consumes Clb5_Sic1)	
+1	0	0	source+S[USER;cClb2_Sic1,cClb5_T:((-1*50*cClb2_Sic1*cClb5_T))]==>Clb5_Sic1	
+#			rate rule dClb5_Sic1/dt term 8	
+50	0	0	Clb5_Sic1+Clb5_T==>Clb5_T	
+#			rate rule dClb5_Sic1/dt term 9	
+50	0	0	Clb5_Sic1+Sic1_T==>Sic1_T	
+#			rate rule dClb5_Sic1/dt term 10	
+1	0	0	Clb2_Sic1+Clb5_Sic1+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>2Clb5_Sic1+Clb2_Sic1	
+#			rate rule dClb5_Sic1/dt term 11	
+1	0	0	Clb5_Sic1+Clb5_T+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Clb5_T	
+#			rate rule dClb5_Sic1/dt term 12	
+1	0	0	Clb5_Sic1+Cln2+S[USER;cSic1_T:(0.3/(cSic1_T+0.05))]==>Cln2	
+#			rate rule dClb5_Sic1/dt term 13	
+1	0	0	Clb5_Sic1+Clb2_T+S[USER;cSic1_T:(0.0201/(cSic1_T+0.05))]==>Clb2_T	
+#			rate rule dClb5_Sic1/dt term 14	
+1	0	0	Clb5_Sic1+S[USER;cSic1_T,cp_mass:(0.0016200000000000001*cp_mass/(cSic1_T+0.05))]==>sink	
+#			rate rule dClb5_Sic1/dt term 15	
+1	0	0	Clb5_Sic1+S[USER;cSic1_T,cp_mass:(0.12*cp_mass/(1*cSic1_T*cp_mass+6*cSic1_T+0.05*cp_mass+0.30000000000000004))]==>sink	
+#			rate rule dClb5_T/dt term 1	
+1	0	0	source+S[USER;cCdc20,cClb2_Sic1,cClb2_T,cClb5_Sic1,cClb5_T,cCln2,cp_mass:(-cClb5_T*(0.25*cCdc20+0.1)+cp_mass*(0.02*(-0.01*cClb5_Sic1+0.01*cClb5_T+0.02*cCln2+0.004050000000000001*cp_mass+0.030000000000000002*cp_mass/(1*cp_mass+6))/(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+(-(-0.02*cClb5_Sic1+0.02*cClb5_T+0.04*cCln2+0.008100000000000001*cp_mass+0.060000000000000005*cp_mass/(1*cp_mass+6))*(-6*cClb2_Sic1+6*cClb2_T+0.5*cClb5_Sic1-0.5*cClb5_T-1*cCln2-0.2025*cp_mass-1.5*cp_mass/(1*cp_mass+6)+0.5)+(-6.06*cClb2_Sic1+6.06*cClb2_T+0.495*cClb5_Sic1-0.495*cClb5_T-0.99*cCln2-0.20047500000000001*cp_mass-1.485*cp_mass/(1*cp_mass+6)+0.505)^2)^0.5+0.505)+0.006))]==>Clb5_T	
+#			rate rule dClb2_T/dt term 1	
+1	0	0	source+S[USER;cp_mass:(0.002*cp_mass)]==>Clb2_T	
+#			rate rule dClb2_T/dt term 2	
+0.01	0	0	Clb2_T==>sink	
+#			rate rule dClb2_T/dt term 3	
+0.05	0	0	Clb2_T+Cdc20==>Cdc20	
+#			rate rule dClb2_T/dt term 4	
+1.99	0	0	Clb2_T+Hct1==>Hct1	
+#			rate rule dClb2_T/dt term 5	
+1	0	0	Clb2_T+S[USER;cClb2_Sic1,cClb2_T,cp_mass:(0.1*cp_mass/((4*cClb2_Sic1^2-8*cClb2_Sic1*cClb2_T+0.6*cClb2_Sic1+4*cClb2_T^2-0.6*cClb2_T+0.09)^0.5+0.3))]==>2Clb2_T	
+#			rate rule dClb2_T/dt term 6 (consumes Clb2_T)	
+1	0	0	source+S[USER;cClb2_Sic1,cClb2_T,cp_mass:((-1*0.1*cClb2_Sic1*cp_mass/((4*cClb2_Sic1^2-8*cClb2_Sic1*cClb2_T+0.6*cClb2_Sic1+4*cClb2_T^2-0.6*cClb2_T+0.09)^0.5+0.3)))]==>Clb2_T	
+#			rate rule dmass/dt term 1	
+1	0	0	source+S[USER;cp_mass:(0.005776*cp_mass)]==>p_mass	
+#			rate rule dORI/dt term 1	
+2	0	0	Clb5_T==>p_ORI+Clb5_T	
+#			rate rule dORI/dt term 2	
+0.8	0	0	Clb2_T==>p_ORI+Clb2_T	
+#			rate rule dORI/dt term 3 (consumes p_ORI)	
+1	0	0	source+S[USER;cClb5_Sic1:((-1*2*cClb5_Sic1))]==>p_ORI	
+#			rate rule dORI/dt term 4	
+0.06	0	0	p_ORI==>sink	
+#			rate rule dORI/dt term 5 (consumes p_ORI)	
+1	0	0	source+S[USER;cClb2_Sic1:((-1*0.8*cClb2_Sic1))]==>p_ORI	
+#			rate rule dBUD/dt term 1	
+0.3	0	0	Clb5_T==>p_BUD+Clb5_T	
+#			rate rule dBUD/dt term 2	
+0.3	0	0	Cln2==>p_BUD+Cln2	
+#			rate rule dBUD/dt term 3	
+0.06	0	0	p_BUD==>sink	
+#			rate rule dBUD/dt term 4 (consumes p_BUD)	
+1	0	0	source+S[USER;cClb5_Sic1:((-1*0.3*cClb5_Sic1))]==>p_BUD	
+#			rate rule dBUD/dt term 5	
+1	0	0	source+S[USER;cp_mass:(0.006*cp_mass/(1*cp_mass+6))]==>p_BUD	
+#			rate rule dSPN/dt term 1	
+0.06	0	0	p_SPN==>sink	
+#			rate rule dSPN/dt term 2	
+1	0	0	Clb2_T+S[USER;cClb2_Sic1,cClb2_T:(0.08/(-cClb2_Sic1+cClb2_T+0.2))]==>p_SPN+Clb2_T	
+#			rate rule dSPN/dt term 3 (consumes p_SPN)	
+1	0	0	source+S[USER;cClb2_Sic1,cClb2_T:((-1*0.08*cClb2_Sic1/(-cClb2_Sic1+cClb2_T+0.2)))]==>p_SPN	
+END				

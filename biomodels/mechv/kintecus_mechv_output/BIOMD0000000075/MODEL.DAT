@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Xu2003 - Phosphoinositide turnover  (BIOMD0000000075, curated BioModels; source file BIOMD0000000075_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PIPSyn term 1/2	
+1	0	0	PI_PM+S[USER;cPIP_PM:(0.0031954999999999996*(exp(1-0.00035001750087504374*cPIP_PM)-1)*((2857-cPIP_PM)/(2*(abs(cPIP_PM-2857)+1e-300))+0.5))]==>PIP_PM	
+#			PIPSyn term 2/2	
+1	0	0	PI_PM+S[USER;cSW1,TIME:(0.019*cSW1*exp(0.05-1*TIME))]==>PIP_PM	
+#			PIP2_hyd (volume 0.5555555555556)	
+2.4	0	0	PIP2_PM+PLC_act_PM==>DAG_PM+PLC_act_PM	
+#			PIP2_hyd (volume 1)	
+1	0	0	source+S[USER;cPIP2_PM,cPLC_act_PM:(1.3333333333334398*cPIP2_PM*cPLC_act_PM)]==>IP3_Cyt	
+#			PLCact term 1/2	
+0.1	0	0	PLC_act_PM==>PLC_PM	
+#			PLCact term 2/2	
+1	0	0	PLC_PM+S[USER;cSW1,TIME:(0.0005*cSW1*exp(0.05-1*TIME))]==>PLC_act_PM	
+#			PIP2_PH term 1/2 (volume 1)	
+1	0	0	source+S[USER;cPIP2_PHGFP_PM:(0.133333333333344*cPIP2_PHGFP_PM)]==>PH_GFP_Cyt	
+#			PIP2_PH term 2/2 (volume 1)	
+1	0	0	PH_GFP_Cyt+S[USER;cPIP2_PM:(0.00011074197120709618*cPIP2_PM)]==>sink	
+#			PIP2_PH term 1/2 (volume 0.5555555555556)	
+0.24	0	0	PIP2_PHGFP_PM==>PIP2_PM	
+#			PIP2_PH term 2/2 (volume 0.5555555555556)	
+1	0	0	PIP2_PM+S[USER;cPH_GFP_Cyt:(0.0001993355481727572*cPH_GFP_Cyt)]==>PIP2_PHGFP_PM	
+#			IP3deg term 1/2	
+7.705600000000011	0	0	source==>IP3_Cyt	
+#			IP3deg term 2/2	
+0.08	0	0	IP3_Cyt==>sink	
+#			PIP2Syn term 1/2	
+1	0	0	PIP_PM+S[USER;cPIP2_PM:(0.027888*(exp(1-0.00025*cPIP2_PM)-1)*((4000-cPIP2_PM)/(2*(abs(cPIP2_PM-4000)+1e-300))+0.5))]==>PIP2_PM	
+#			PIP2Syn term 2/2	
+1	0	0	PIP_PM+S[USER;cSW1,TIME:(0.92*cSW1*exp(0.05-1*TIME))]==>PIP2_PM	
+#			IP3_PHGFP term 1/2	
+20	0	0	IP3_PHGFP_Cyt==>IP3_Cyt+PH_GFP_Cyt	
+#			IP3_PHGFP term 2/2	
+0.0166112956810631	0	0	IP3_Cyt+PH_GFP_Cyt==>IP3_PHGFP_Cyt	
+END				

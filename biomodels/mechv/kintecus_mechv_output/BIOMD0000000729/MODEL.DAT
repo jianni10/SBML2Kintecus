@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Goldbeter1996 - Cyclin Cdc2 kinase Oscillations  (BIOMD0000000729, curated BioModels; source file Goldbeter1996.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Cyclin_synthesis	
+0.05	0	0	source==>C	
+#			Cyclin_degradation	
+1	0	0	C+X+S[USER;cC:(0.25/(1*cC+0.02))]==>X	
+#			Cyclin_decay	
+0.01	0	0	C==>sink	
+#			Cdc2_kinase_activation	
+1	0	0	C+S[USER;cC,cM1:(3*(1-cM1)/((1.01-cM1)*(cC+0.5)))]==>M1+C	
+#			Cdc2_kinase_inactivation	
+1	0	0	M1+S[USER;cM1:(1.5/(1*cM1+0.01))]==>sink	
+#			X_activation	
+1	0	0	M1+S[USER;cX:(1*(1-cX)/(1.01-cX))]==>X+M1	
+#			X_inactivation	
+1	0	0	X+S[USER;cX:(0.5/(1*cX+0.01))]==>sink	
+END				

@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Munz2009 - Zombie SIZRC  (BIOMD0000000882, curated BioModels; source file munz2000.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Birth	
+0.05	0	0	source==>Susceptible	
+#			Zombification term 1/2	
+0.0001	0	0	Removal==>Zombie+Removal	
+#			Zombification term 2/2	
+0.0095	0	0	Susceptible+Zombie==>2Zombie+Susceptible	
+#			Susceptible_to_Zombie_or_death term 1/2	
+0.0001	0	0	Susceptible==>sink	
+#			Susceptible_to_Zombie_or_death term 2/2	
+0.0095	0	0	Susceptible+Zombie==>Zombie	
+#			Removal_of_zombie_or_susceptible term 1/2	
+0.0001	0	0	Susceptible==>Removal+Susceptible	
+#			Removal_of_zombie_or_susceptible term 2/2	
+0.005	0	0	Susceptible+Zombie==>Removal+Susceptible+Zombie	
+#			Resurrection_to_Zombie	
+0.0001	0	0	Removal==>sink	
+#			Death_from_Zombie	
+0.005	0	0	Zombie+Susceptible==>Susceptible	
+END				

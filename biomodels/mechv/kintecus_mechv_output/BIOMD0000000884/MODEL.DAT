@@ -1,0 +1,35 @@
+#			Model Description SpreadSheet	
+#			Cortes2019 - Optimality of the spontaneous prophage induction rate.  (BIOMD0000000884, curated BioModels; source file Cortes2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Production_of_Lysogens term 1/2	
+0.99	0	0	L==>2L	
+#			Production_of_Lysogens term 2/2	
+3e-8	0	0	U+V==>L+U+V	
+#			Removal_of_Lysogens term 1/4	
+0.0001	0	0	L==>sink	
+#			Removal_of_Lysogens term 2/4	
+1	0	0	L+L+S[USER;cL,cU:(0.9899/(1*cL+1*cU+1e-30))]==>L	
+#			Removal_of_Lysogens term 3/4	
+1	0	0	L+U+S[USER;cL,cU:(1/(1*cL+1*cU+1e-30))]==>U	
+#			Removal_of_Lysogens term 4/4	
+1	0	0	L+U+V+S[USER;cL,cU:(6.999999999999999e-8/(cL+cU))]==>2L+U+V	
+#			Production_of_uninfected_cells	
+1	0	0	U==>2U	
+#			Removal_of_uninfected_cells term 1/4	
+1	0	0	U+U+S[USER;cL,cU:(1/(1*cL+1*cU+1e-30))]==>U	
+#			Removal_of_uninfected_cells term 2/4	
+1e-7	0	0	U+V==>V	
+#			Removal_of_uninfected_cells term 3/4	
+1	0	0	U+L+S[USER;cL,cU:(0.9899/(1*cL+1*cU+1e-30))]==>L	
+#			Removal_of_uninfected_cells term 4/4	
+1	0	0	V+U+U+S[USER;cL,cU:(6.999999999999999e-8/(cL+cU))]==>3U+V	
+#			Production_of_viruses term 1/2	
+0.015000000000000001	0	0	L==>V+L	
+#			Production_of_viruses term 2/2	
+1.05e-5	0	0	U+V==>2V+U	
+#			Removal_of_viruses term 1/2	
+0.001	0	0	V==>sink	
+#			Removal_of_viruses term 2/2	
+1e-7	0	0	V+L==>L	
+END				

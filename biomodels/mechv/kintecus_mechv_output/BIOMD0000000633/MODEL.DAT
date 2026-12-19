@@ -1,0 +1,153 @@
+#			Model Description SpreadSheet	
+#			Bulik2016 - Regulation of hepatic glucose metabolism  (BIOMD0000000633, curated BioModels; source file BIOMD0000000633_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			ALD	
+1	0	0	source+S[USER;cdhap,cfru16bp,cgap:(778000000*(-10.1010101010101*cdhap*cgap+cfru16bp)/(250*cfru16bp+(2.6315789473684212*cdhap+1)*(2.0833333333333335*cgap+1)))]==>dhap+gap	
+#			ALD (consumes fru16bp)	
+1	0	0	source+S[USER;cdhap,cfru16bp,cgap:((-1*778000000*(-10.1010101010101*cdhap*cgap+cfru16bp)/(250*cfru16bp+(2.6315789473684212*cdhap+1)*(2.0833333333333335*cgap+1))))]==>fru16bp	
+#			EN	
+1	0	0	source+S[USER;cpep,cpg2:(19400000000*(-0.5882352941176471*cpep+cpg2)/(3.225806451612903*cpep+7.142857142857142*cpg2+1))]==>pep	
+#			EN (consumes pg2)	
+1	0	0	source+S[USER;cpep,cpg2:((-1*19400000000*(-0.5882352941176471*cpep+cpg2)/(3.225806451612903*cpep+7.142857142857142*cpg2+1)))]==>pg2	
+#			FBP1 term 1/2	
+1	0	0	fru16bp+S[USER;cfru16bp,cfru26bp:(28885.60464253254/(112.43276742642861*cfru16bp+580783.2220412793*cfru26bp^1.26*(cfru16bp+1e-30)+1103.4881218784308*cfru26bp^1.26+0.21362225811021437))]==>fru6p	
+#			FBP1 term 2/2	
+1	0	0	fru16bp+S[USER;cfru16bp,cfru26bp:(314.39535746746117/(112.43276742642861*cfru16bp+580783.2220412793*cfru26bp^1.26*(cfru16bp+1e-30)+1684.2713439197098*cfru26bp^1.26+0.32605502553664295))]==>fru6p	
+#			GAPDH	
+1	0	0	source+S[USER;cbpg13,cgap:(292000000*(-10*cbpg13+5.6499999999999995*cgap)/(116.66666666666666*cbpg13+7542.857142857141*cgap+264.16666666666663))]==>bpg13	
+#			GAPDH (consumes gap)	
+1	0	0	source+S[USER;cbpg13,cgap:((-1*292000000*(-10*cbpg13+5.6499999999999995*cgap)/(116.66666666666666*cbpg13+7542.857142857141*cgap+264.16666666666663)))]==>gap	
+#			GK term 1/2	
+1	0	0	glc+S[USER;cglc:(8980.263157894737*cglc^4.2/(27872.07872414759*(cglc+1e-30)^1.5+27*(cglc+1e-30)^3.7+1*(cglc+1e-30)^5.2+752546.1255519849))]==>Q1	
+#			GK term 2/2	
+1	0	0	source+S[USER;cfru6p,cglc:(6735.1973684210525*cfru6p*cglc^5.2/(27872.07872414759*cfru6p*cglc^1.5+27*cfru6p*cglc^3.7+cfru6p*cglc^5.2+752546.1255519849*cfru6p+139.36039362073794*cglc^1.5+0.135*cglc^3.7+0.005*cglc^5.2+3762.7306277599246))]==>glc	
+#			GK term 2/2 (consumes Q1)	
+1	0	0	source+S[USER;cfru6p,cglc:((-1*6735.1973684210525*cfru6p*cglc^5.2/(27872.07872414759*cfru6p*cglc^1.5+27*cfru6p*cglc^3.7+cfru6p*cglc^5.2+752546.1255519849*cfru6p+139.36039362073794*cglc^1.5+0.135*cglc^3.7+0.005*cglc^5.2+3762.7306277599246)))]==>Q1	
+#			GLCT_ER	
+1	0	0	source+S[USER;cglc,cglc_er:(19400000000*(cglc-cglc_er)/(0.7299270072992701*cglc+0.819672131147541*cglc_er+1))]==>glc_er	
+#			GLCT_ER (consumes glc)	
+1	0	0	source+S[USER;cglc,cglc_er:((-1*19400000000*(cglc-cglc_er)/(0.7299270072992701*cglc+0.819672131147541*cglc_er+1)))]==>glc	
+#			GLUT2	
+1	0	0	source+S[USER;cglc:(90.9*(4-cglc)/(0.057803468208092484*cglc+1.2312138728323698))]==>glc	
+#			GP	
+1	0	0	Q2+S[USER;cQ2,cglc1p:((0.20549249889229507*cQ2^2-0.19301349684451885*cQ2*cglc1p+0.5137237551413933*cQ2-0.0025653761501589875*cglc1p^2-0.48926071918227937*cglc1p)/(3.2629947089947087*cQ2+0.007542857142857144*cglc1p^2+0.5870603174603175*cglc1p*(cQ2+1e-30)+1.4607085714285715*cglc1p+0.7588359788359788*(cQ2+1e-30)^2+3.4147619047619044))]==>glc1p	
+#			G6P_ER	
+1	0	0	glc6p_er+S[USER;cglc6p_er:(457/(1*cglc6p_er+1.84))]==>glc_er	
+#			GPI	
+1	0	0	source+S[USER;cQ1,cfru6p:(1070000000*(cQ1-3.3333333333333335*cfru6p)/(18.181818181818183*cQ1+8.333333333333334*cfru6p+1))]==>fru6p	
+#			GPI (consumes Q1)	
+1	0	0	source+S[USER;cQ1,cfru6p:((-1*1070000000*(cQ1-3.3333333333333335*cfru6p)/(18.181818181818183*cQ1+8.333333333333334*cfru6p+1)))]==>Q1	
+#			G1PI	
+1	0	0	source+S[USER;cQ1,cglc1p:(77800000*(-0.0617283950617284*cQ1+cglc1p)/(22.22222222222222*cQ1+1.4925373134328357*cglc1p+1))]==>Q1	
+#			G1PI (consumes glc1p)	
+1	0	0	source+S[USER;cQ1,cglc1p:((-1*77800000*(-0.0617283950617284*cQ1+cglc1p)/(22.22222222222222*cQ1+1.4925373134328357*cglc1p+1)))]==>glc1p	
+#			G6PT_ER	
+1	0	0	source+S[USER;cQ1,cglc6p_er:(19400000000*(cQ1-cglc6p_er)/(0.8928571428571428*cQ1+0.8928571428571428*cglc6p_er+1))]==>glc6p_er	
+#			G6PT_ER (consumes Q1)	
+1	0	0	source+S[USER;cQ1,cglc6p_er:((-1*19400000000*(cQ1-cglc6p_er)/(0.8928571428571428*cQ1+0.8928571428571428*cglc6p_er+1)))]==>Q1	
+#			GS	
+1	0	0	Q3+S[USER;cQ1,cQ2,cQ3:((116*cQ1^2*cQ2*cQ3+23.32489678584324*cQ1^2*cQ2-34800*cQ1^2*cQ3-6997.469035752972*cQ1^2+11.251999999999999*cQ1*cQ2*cQ3+6.984102535499411*cQ1*cQ2-3375.6*cQ1*cQ3-2095.2307606498234*cQ1+0.07307999999999999*cQ2*cQ3+0.14108428734994066*cQ2-21.924*cQ3-42.3252862049822)/(1*cQ1^2*cQ2*(cQ3+1e-30)^2+0.5*cQ1^2*cQ2*(cQ3+1e-30)+0.06*cQ1^2*cQ2-330*cQ1^2*(cQ3+1e-30)^2-165*cQ1^2*(cQ3+1e-30)-19.8*cQ1^2+0.097*cQ1*cQ2*(cQ3+1e-30)^2+2.9383*cQ1*cQ2*(cQ3+1e-30)+0.5847600000000001*cQ1*cQ2-32.01*cQ1*(cQ3+1e-30)^2-969.639*cQ1*(cQ3+1e-30)-192.9708*cQ1+0.00063*cQ2*(cQ3+1e-30)^2+0.021357*cQ2*(cQ3+1e-30)+0.0325584*cQ2-7.04781*cQ3-0.2079*(cQ3+1e-30)^2-10.744271999999999))]==>Q2+udp	
+#			LACT	
+1	0	0	source+S[USER;clac:(583*(1-clac)/(0.4132231404958678*clac+1.4132231404958677))]==>lac	
+#			LDH	
+1	0	0	source+S[USER;clac,cpyr:(156000000000*(-0.00012555555555555554*clac+0.001*cpyr)/(0.3131313131313131*clac+7.111111111111112*cpyr+11.339393939393938))]==>lac	
+#			LDH (consumes pyr)	
+1	0	0	source+S[USER;clac,cpyr:((-1*156000000000*(-0.00012555555555555554*clac+0.001*cpyr)/(0.3131313131313131*clac+7.111111111111112*cpyr+11.339393939393938)))]==>pyr	
+#			MALT	
+1	0	0	source+S[USER;cmal,cmal_mito:(1940*(-8*cmal+5*cmal_mito)/(13.619916051526994*cmal+9.27775365465335*cmal_mito+10.21985815602837))]==>mal	
+#			MALT (consumes mal_mito)	
+1	0	0	source+S[USER;cmal,cmal_mito:((-1*11640*(-8*cmal+5*cmal_mito)/(13.619916051526994*cmal+9.27775365465335*cmal_mito+10.21985815602837)))]==>mal_mito	
+#			MDH	
+1	0	0	source+S[USER;cmal,coa:(1940000000*(1.13*cmal-33.333333333333336*coa)/(9.920255183413076*cmal+11.800699300699302*coa+10.950742240215924))]==>oa	
+#			MDH (consumes mal)	
+1	0	0	source+S[USER;cmal,coa:((-1*1940000000*(1.13*cmal-33.333333333333336*coa)/(9.920255183413076*cmal+11.800699300699302*coa+10.950742240215924)))]==>mal	
+#			MDH_mito	
+1	0	0	source+S[USER;cmal_mito,coa_mito:(697000000000*(0.046*cmal_mito-129.03225806451613*coa_mito)/(5.353535353535353*cmal_mito+64.1711229946524*coa_mito+1.8575757575757577))]==>oa_mito	
+#			MDH_mito (consumes mal_mito)	
+1	0	0	source+S[USER;cmal_mito,coa_mito:((-1*697000000000*(0.046*cmal_mito-129.03225806451613*coa_mito)/(5.353535353535353*cmal_mito+64.1711229946524*coa_mito+1.8575757575757577)))]==>mal_mito	
+#			NDK_GTP	
+1	0	0	source+S[USER;cgdp,cgtp:(194000000000*(3.25*cgdp-0.5*cgtp)/(111.08416201794809*cgdp+86.03174603174602*cgtp+15.348370927318294))]==>gtp	
+#			NDK_GTP (consumes gdp)	
+1	0	0	source+S[USER;cgdp,cgtp:((-1*194000000000*(3.25*cgdp-0.5*cgtp)/(111.08416201794809*cgdp+86.03174603174602*cgtp+15.348370927318294)))]==>gdp	
+#			NDK_UTP	
+1	0	0	source+S[USER;cudp,cutp:(19400000*(3.25*cudp-0.5*cutp)/(18.12425801345469*cudp+0.806547619047619*cutp+15.348370927318294))]==>utp	
+#			NDK_UTP (consumes udp)	
+1	0	0	source+S[USER;cudp,cutp:((-1*19400000*(3.25*cudp-0.5*cutp)/(18.12425801345469*cudp+0.806547619047619*cutp+15.348370927318294)))]==>udp	
+#			NDK_GTP_mito	
+1	0	0	source+S[USER;cgdp_mito,cgtp_mito:(19400000*(17.5*cgdp_mito-7.5*cgtp_mito)/(320.615796519411*cgdp_mito+691.5981735159818*cgtp_mito+114.28189470209607))]==>gtp_mito	
+#			NDK_GTP_mito (consumes gdp_mito)	
+1	0	0	source+S[USER;cgdp_mito,cgtp_mito:((-1*19400000*(17.5*cgdp_mito-7.5*cgtp_mito)/(320.615796519411*cgdp_mito+691.5981735159818*cgtp_mito+114.28189470209607)))]==>gdp_mito	
+#			PC term 1/2	
+1	0	0	pyr_mito+S[USER;cpyr_mito:(314125/(162.288*cpyr_mito+53.555040000000005))]==>oa_mito	
+#			PC term 2/2	
+1	0	0	oa_mito+S[USER;cpyr_mito:(32885.49618320611/(162.288*cpyr_mito+53.555040000000005))]==>pyr_mito	
+#			PEPCK	
+1	0	0	source+S[USER;cgdp,cgtp,coa,cpep:(1000000*(-0.045454545454545456*cgdp*cpep+cgtp*coa)/(5.1876046901172534*(50*cgdp+1)*(2.5*cpep+1)+(47.61904761904761*cgtp+1)*(41.666666666666664*coa+1)-1))]==>gdp+pep	
+#			PEPCK (consumes gtp)	
+1	0	0	source+S[USER;cgdp,cgtp,coa,cpep:((-1*1000000*(-0.045454545454545456*cgdp*cpep+cgtp*coa)/(5.1876046901172534*(50*cgdp+1)*(2.5*cpep+1)+(47.61904761904761*cgtp+1)*(41.666666666666664*coa+1)-1)))]==>gtp	
+#			PEPCK (consumes oa)	
+1	0	0	source+S[USER;cgdp,cgtp,coa,cpep:((-1*1000000*(-0.045454545454545456*cgdp*cpep+cgtp*coa)/(5.1876046901172534*(50*cgdp+1)*(2.5*cpep+1)+(47.61904761904761*cgtp+1)*(41.666666666666664*coa+1)-1)))]==>oa	
+#			PEPCK_mito	
+1	0	0	source+S[USER;cgdp_mito,cgtp_mito,coa_mito,cpep_mito:(1410000*(-0.03125*cgdp_mito*cpep_mito+cgtp_mito*coa_mito)/(5.716981132075471*(50*cgdp_mito+1)*(2.5*cpep_mito+1)+(45.45454545454546*cgtp_mito+1)*(117.6470588235294*coa_mito+1)-1))]==>gdp_mito+pep_mito	
+#			PEPCK_mito (consumes gtp_mito)	
+1	0	0	source+S[USER;cgdp_mito,cgtp_mito,coa_mito,cpep_mito:((-1*1410000*(-0.03125*cgdp_mito*cpep_mito+cgtp_mito*coa_mito)/(5.716981132075471*(50*cgdp_mito+1)*(2.5*cpep_mito+1)+(45.45454545454546*cgtp_mito+1)*(117.6470588235294*coa_mito+1)-1)))]==>gtp_mito	
+#			PEPCK_mito (consumes oa_mito)	
+1	0	0	source+S[USER;cgdp_mito,cgtp_mito,coa_mito,cpep_mito:((-1*1410000*(-0.03125*cgdp_mito*cpep_mito+cgtp_mito*coa_mito)/(5.716981132075471*(50*cgdp_mito+1)*(2.5*cpep_mito+1)+(45.45454545454546*cgtp_mito+1)*(117.6470588235294*coa_mito+1)-1)))]==>oa_mito	
+#			PEPT	
+1	0	0	source+S[USER;cpep,cpep_mito:(194000*(-0.002133687943170204*cpep+cpep_mito)/(10*cpep+10*cpep_mito+1))]==>pep	
+#			PEPT (consumes pep_mito)	
+1	0	0	source+S[USER;cpep,cpep_mito:((-1*1164000*(-0.002133687943170204*cpep+cpep_mito)/(10*cpep+10*cpep_mito+1)))]==>pep_mito	
+#			PFK1	
+1	0	0	source+S[USER;cfru26bp,cfru6p:(249600*cfru6p^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592)*(1-111.56640625/((6.3*cfru26bp/(cfru26bp+0.54)+0.7)^4+111.56640625))/((cfru6p^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592)+(-0.9593247545498786*cfru26bp^1.2/(cfru26bp^1.2+0.001527056185622215)+1.0427442984237811)^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592))*(0.2*cfru26bp/(cfru26bp+0.0027)+3.25)))]==>fru16bp	
+#			PFK1 (consumes fru6p)	
+1	0	0	source+S[USER;cfru26bp,cfru6p:((-1*249600*cfru6p^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592)*(1-111.56640625/((6.3*cfru26bp/(cfru26bp+0.54)+0.7)^4+111.56640625))/((cfru6p^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592)+(-0.9593247545498786*cfru26bp^1.2/(cfru26bp^1.2+0.001527056185622215)+1.0427442984237811)^(-0.929864458958229*cfru26bp^4/(cfru26bp^4+1.9448099999999997e-11)+2.513147186373592))*(0.2*cfru26bp/(cfru26bp+0.0027)+3.25))))]==>fru6p	
+#			PFK2 term 1/4	
+1	0	0	fru6p+S[USER;cfru6p:(1.509682208191356*cfru6p^0.30000000000000004/(1*(cfru6p+1e-30)^1.3+0.0042551868654615))]==>fru26bp	
+#			PFK2 term 2/4	
+1	0	0	fru6p+S[USER;cfru6p:(129.4576299390214*cfru6p/(1*(cfru6p+1e-30)^2+0.0025000000000000005))]==>fru26bp	
+#			PFK2 term 3/4	
+1	0	0	source+S[USER;cfru6p,cpep:(1.2832298769626524*cfru6p^1.3*cpep/(cfru6p^1.3*cpep+0.25*cfru6p^1.3+0.0042551868654615*cpep+0.001063796716365375))]==>fru6p	
+#			PFK2 term 3/4 (consumes fru26bp)	
+1	0	0	source+S[USER;cfru6p,cpep:((-1*1.2832298769626524*cfru6p^1.3*cpep/(cfru6p^1.3*cpep+0.25*cfru6p^1.3+0.0042551868654615*cpep+0.001063796716365375)))]==>fru26bp	
+#			PFK2 term 4/4	
+1	0	0	source+S[USER;cfru6p,cpep:(110.03898544816819*cfru6p^2*cpep/(cfru6p^2*cpep+0.25*cfru6p^2+0.0025000000000000005*cpep+0.0006250000000000001))]==>fru6p	
+#			PFK2 term 4/4 (consumes fru26bp)	
+1	0	0	source+S[USER;cfru6p,cpep:((-1*110.03898544816819*cfru6p^2*cpep/(cfru6p^2*cpep+0.25*cfru6p^2+0.0025000000000000005*cpep+0.0006250000000000001)))]==>fru26bp	
+#			FBP2 term 1/2	
+1	0	0	fru26bp+S[USER;cfru26bp,cfru6p:(543.0889366010399/(1*cfru26bp+100*cfru6p*(cfru26bp+1e-30)+0.05*cfru6p+0.0005))]==>fru6p	
+#			FBP2 term 2/2	
+1	0	0	fru26bp+S[USER;cfru26bp,cfru6p:(5.9110633989601435/(1*cfru26bp+285.7142857142857*cfru6p*(cfru26bp+1e-30)+2.857142857142857*cfru6p+0.01))]==>fru6p	
+#			PGK	
+1	0	0	source+S[USER;cbpg13,cpg3:(19400000000*(0.5*cbpg13-0.0017759562841530056*cpg3)/(1103.8961038961038*cbpg13+8.813131313131313*cpg3+15.970238095238097))]==>pg3	
+#			PGK (consumes bpg13)	
+1	0	0	source+S[USER;cbpg13,cpg3:((-1*19400000000*(0.5*cbpg13-0.0017759562841530056*cpg3)/(1103.8961038961038*cbpg13+8.813131313131313*cpg3+15.970238095238097)))]==>bpg13	
+#			PGM	
+1	0	0	source+S[USER;cpg2,cpg3:(19400000000*(-10.416666666666666*cpg2+cpg3)/(4.166666666666667*cpg2+1.923076923076923*cpg3+1))]==>pg2	
+#			PGM (consumes pg3)	
+1	0	0	source+S[USER;cpg2,cpg3:((-1*19400000000*(-10.416666666666666*cpg2+cpg3)/(4.166666666666667*cpg2+1.923076923076923*cpg3+1)))]==>pg3	
+#			PK term 1/2	
+1	0	0	pep+S[USER;cfru16bp,cpep:(7627.820998193111*cpep^1.9/(1*(cpep+1e-30)^2.9+178543.5110611655*(-cfru16bp/(cfru16bp+0.0095)+1)^2.9))]==>pyr	
+#			PK term 2/2	
+1	0	0	pep+S[USER;cfru16bp,cpep:((91.87809533295669*cfru16bp+0.7166491435970622)/(1*cfru16bp*(cpep+1e-30)+0.0078*cpep+0.0043095))]==>pyr	
+#			PyrMalT	
+1	0	0	source+S[USER;cmal,cmal_mito,cpyr,cpyr_mito:(19400*(-cmal*cpyr_mito+cmal_mito*cpyr)/((1.4285714285714286*cmal+1)*(1.1904761904761905*cpyr_mito+1)+(1.4285714285714286*cmal_mito+1)*(1.1904761904761905*cpyr+1)-1))]==>mal+6pyr_mito	
+#			PyrMalT (consumes mal_mito)	
+1	0	0	source+S[USER;cmal,cmal_mito,cpyr,cpyr_mito:((-1*116400*(-cmal*cpyr_mito+cmal_mito*cpyr)/((1.4285714285714286*cmal+1)*(1.1904761904761905*cpyr_mito+1)+(1.4285714285714286*cmal_mito+1)*(1.1904761904761905*cpyr+1)-1)))]==>mal_mito	
+#			PyrMalT (consumes pyr)	
+1	0	0	source+S[USER;cmal,cmal_mito,cpyr,cpyr_mito:((-1*19400*(-cmal*cpyr_mito+cmal_mito*cpyr)/((1.4285714285714286*cmal+1)*(1.1904761904761905*cpyr_mito+1)+(1.4285714285714286*cmal_mito+1)*(1.1904761904761905*cpyr+1)-1)))]==>pyr	
+#			PyrT	
+1	0	0	source+S[USER;cpyr,cpyr_mito:(194000000*(0.0001*cpyr-6e-5*cpyr_mito)/(6.666666666666667*cpyr+6.666666666666667*cpyr_mito+1))]==>6pyr_mito	
+#			PyrT (consumes pyr)	
+1	0	0	source+S[USER;cpyr,cpyr_mito:((-1*194000000*(0.0001*cpyr-6e-5*cpyr_mito)/(6.666666666666667*cpyr+6.666666666666667*cpyr_mito+1)))]==>pyr	
+#			TPI	
+1	0	0	source+S[USER;cdhap,cgap:(194000000*(cdhap-22.002200220022004*cgap)/(1.6949152542372883*cdhap+2.4096385542168677*cgap+1))]==>gap	
+#			TPI (consumes dhap)	
+1	0	0	source+S[USER;cdhap,cgap:((-1*194000000*(cdhap-22.002200220022004*cgap)/(1.6949152542372883*cdhap+2.4096385542168677*cgap+1)))]==>dhap	
+#			UGT	
+1	0	0	source+S[USER;cQ3,cglc1p,cutp:(7780000000*(-0.02562459961563101*cQ3+cglc1p*cutp)/(18.253968253968253*cQ3+(18.181818181818183*cglc1p+1)*(5*cutp+1)+0.09523809523809523))]==>Q3	
+#			UGT (consumes glc1p)	
+1	0	0	source+S[USER;cQ3,cglc1p,cutp:((-1*7780000000*(-0.02562459961563101*cQ3+cglc1p*cutp)/(18.253968253968253*cQ3+(18.181818181818183*cglc1p+1)*(5*cutp+1)+0.09523809523809523)))]==>glc1p	
+#			UGT (consumes utp)	
+1	0	0	source+S[USER;cQ3,cglc1p,cutp:((-1*7780000000*(-0.02562459961563101*cQ3+cglc1p*cutp)/(18.253968253968253*cQ3+(18.181818181818183*cglc1p+1)*(5*cutp+1)+0.09523809523809523)))]==>utp	
+END				

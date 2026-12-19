@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Chakrabarty2010 - A control theory approach to cancer remission aided by an optimal therapy  (BIOMD0000000777, curated BioModels; source file Chakrabarty2010.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	M_Tumor_Cells+S[USER;cM_Tumor_Cells:(0.18-3.6e-8*cM_Tumor_Cells)]==>2M_Tumor_Cells	
+#			Tumor_Killing_T_Cells	
+1.101e-7	0	0	M_Tumor_Cells+N_CTL==>N_CTL	
+#			CTL_Death	
+0.0412	0	0	N_CTL==>sink	
+#			CTL_Decay	
+3.422e-10	0	0	N_CTL+M_Tumor_Cells==>M_Tumor_Cells	
+#			THL_Growth	
+1	0	0	Z_THL+S[USER;cZ_THL:(0.0245-2.45e-9*cZ_THL)]==>2Z_THL	
+#			Tumor_Killing_ACI	
+0.05	0	0	M_Tumor_Cells==>sink	
+END				

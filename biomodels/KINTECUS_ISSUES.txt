@@ -224,9 +224,46 @@ INTERFACE NOTES
     wherever a value should be 0. Suggested fix: keep exact zeros at 0 (apply the lower bound only to values that
     are not 0). Repro: repros/ZERO_FLOOR_SEEDS_0611. Converter workaround: variant +zeropin (0611, 0608, 0235 pass;
     0608 also runs in 13 s instead of stalling after 89 min).
+    PARTLY FIXED (builds of 2026-12-13d and 2026-12-14c): new switch -cfloor:VALUE:MODE sets the lower bound that is
+    applied when integrator values are copied to the concentrations: MODE 0 = the old behavior (|c| < VALUE -> VALUE),
+    1 = set to 0, 2 = raise to VALUE but keep an exact 0 at 0. Default 1e-55, mode 2. The switch works in any position
+    on the command line (an earlier build reset it when another switch followed). Results (repro, Accuracy 1e-8):
+    -INT:1 keeps E at <= 2.0e-43 with the default; mode 1 with VALUE 1e-40 or higher keeps it at exactly 0. The E that
+    remains comes from integrator noise of about 2e-80 (it scales with -y, not with VALUE), which mode 2 lifts to
+    VALUE. -INT:5 still takes off with the default (E = 1); -cfloor:1e-100:1 holds it at <= 4.8e-42. Mode 1 (set to 0)
+    as the default broke 0424, 0565, 0578 and 0994 on -INT:1 (stalls), so mode 2 stays the default; +zeropin stays the
+    converter workaround for 0611, 0608, 0235. All 1050 packs give the same result and error as before on 2026-12-13d.
+    DASPK (-INT:5) in molecules/cc now uses RTOL = Accuracy instead of 1.0: an exact A==>B test at A0 = 1e12
+    molecules/cc went from 0.84% to 0.00082% off; moles/liter is unchanged (0.095% at A0 = 1, 0.84% at 1e-10 M,
+    limited by ATOL = 1e-8 M; -INT:5:59:x sets ATOL). build_checks.py runs these tests on a new build in a minute.
 45. NEW (2026-12-11) CONC.TXT writes 3-digit exponents without the 'E' (Fortran E format): 0.253420+211 for
     0.253420E+211, 0.100000-120 for 1E-121. Excel and most readers take these as text. kintcheck now reads both forms
     (0608: x_4 reaches 2.5e210 in the SBML too). Suggested fix: an ES/E...E3 edit descriptor (0.253420E+211).
+    Still present in 2026-12-14c. kdiff2.py (the test.txt regression diff) also reads both forms since 2026-12-12.
+46. NEW FEATURE (build 2026-12-14c): -linprog:SOLVER:FILE.mps[:MAXITER] solves a linear program from a fixed-format MPS
+    file (IMSL READ_MPS, then DENSE_LP, DLPRS or SLPRS) without reading MODEL/SPECIES/PARM.DAT; results in LINPROG.TXT
+    (objective, status, every variable and every dual value). SOLVER 0 = automatic: DENSE_LP first when rows x columns
+    <= 250000, otherwise SLPRS, then the others until one gives a checked solution. The routine checks the file before
+    IMSL sees it (status 7 with the line number and reason) and checks the solution itself (every row and bound within
+    1e-6; status 5 otherwise). Used for the 5 flux-balance BioModels (4_linear_programs): all match the reference
+    optimum to 4.1e-10 or better. Parsing in 2026-12-14c: SOLVER 4, 5 or x, MAXITER -5 or abc, and -linprog alone are
+    rejected (FATAL #899); MAXITER may be left out (then 20,000,000). Still to tidy: MAXITER 0 is rejected (KIN_LINPROG
+    takes 0 as 'use the default'), '-linprog:1' with no file name passes an undefined name (status 1 '????...'
+    instead of FATAL #899), and one message says 'givien'.
+47. (2026-12-14, -linprog) IMSL SLPRS stops with FATAL ERROR 46 ('dependent rows or columns in the basis matrix') on
+    the genome-scale models 1062 and 1063: their stoichiometric matrices have linearly dependent rows (conserved
+    moieties). DENSE_LP discards such rows (IERR 2, 'constraints discarded') and solves both; SOLVER 0 falls back to it
+    automatically (1063: 31 s in all). DLPRS solves 1046, 1061 and 1064 (1 s, 70 s, 20 s) but had not finished 1062
+    after 25 minutes. For genome-scale models use SOLVER 0 or 1.
+48. NEW (2026-12-14, build 2026-12-14c) The Constant column of SPECIES.DAT is read in single precision (REAL*4); the
+    Initial column is read in double. A constant species given as 0.1000000001 is held as 0.10000000149, so a USER
+    term (cA-0.1)*1e9 gives 1.49012 instead of 1.0; with Constant = No and the same Initial value it gives 1.0, and
+    species passed to USER lines during the integration keep full double precision. Effect on the released packs:
+    constant species are off by up to 6e-8 relative (far below the 4% rule), but an expression that subtracts two
+    nearly equal constants can lose all its digits. Suggest reading the Constant column into REAL*8 as the Initial
+    column is. Found while checking BIOMD0000000111, whose term (slp1T - slp1)/(slp1T - slp1 + 0.001) has a
+    denominator near 6.5e-9 (that model itself is now PASS with -INT:4 at accuracy 1e-10; the slp1 branch is lost by
+    -INT:1 at 1e-8 or 1e-10, a conditioning problem of the model, not a Kintecus fault).
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000

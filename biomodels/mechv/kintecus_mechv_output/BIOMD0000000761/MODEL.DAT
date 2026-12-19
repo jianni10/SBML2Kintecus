@@ -1,0 +1,35 @@
+#			Model Description SpreadSheet	
+#			Cappuccio2006 - Cancer immunotherapy by interleukin-21  (BIOMD0000000761, curated BioModels; source file Cappuccio2006 v2.0.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			IL_21_Clearance_Rate	
+10	0	0	U==>sink	
+#			IL_21_Production_by_Tumor	
+1	0	0	source+S[USER;cZ:(634*cZ^1.5)]==>U	
+#			NK_Cell_Population_Growth	
+0.095	0	0	X==>2X	
+#			NK_Cell_Population_Growth_IL_21_Inhibition term 1/2	
+1	0	0	X+S[USER;cU,cX:(0.051300000000000005*cX/(0.01*cU+1.054))]==>sink	
+#			NK_Cell_Population_Growth_IL_21_Inhibition term 2/2	
+1	0	0	X+U+S[USER;cU,cX:(0.095*cX/(0.01*cU+1.054))]==>U	
+#			CD8_Population_Growth	
+0.26	0	0	Y==>2Y	
+#			CD8_Population_Growth_Inhibition	
+1	0	0	Y+S[USER;cM1,cY:(0.26*cY/(0.003*cM1/(0.0007050197405527354*cM1+1)+0.066))]==>sink	
+#			CD8_Memory_Formation	
+0.58	0	0	U==>M1+U	
+#			CD8_Memory_Loss	
+0.014	0	0	M1==>sink	
+#			Cytotoxic_Protein_Secretion	
+1	0	0	U+S[USER;cU:(1/(cU+0.1))]==>P1+U	
+#			Cytotoxic_Protein_Degradation	
+0.08	0	0	P1==>sink	
+#			Tumor_Killing_By_NK_Cells	
+0.05	0	0	Z+P1+X==>P1+X	
+#			Tumor_Killing_By_CD8_Cells	
+0.0485	0	0	Z+P1+Y==>P1+Y	
+#			Tumor_Growth	
+5.1	0	0	source==>Z	
+#			Tumor_Growth_Exponential	
+1	0	0	source+S[USER;cZ:(1e-6*cZ)]==>Z	
+END				

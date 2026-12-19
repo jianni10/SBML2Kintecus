@@ -1,0 +1,239 @@
+#			Model Description SpreadSheet	
+#			Hui2016 - Age-related changes in articular cartilage  (BIOMD0000000560, curated BioModels; source file BIOMD0000000560_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			CaspaseActivation	
+1e-7	0	0	Bax+Caspase_I==>Bax+Caspase_A	
+#			CaspaseActivationByBeclin_I	
+8.3e-7	0	0	Beclin_I+Caspase_I==>Beclin_I+Caspase_A	
+#			CaspaseActivationBy_p38	
+8e-7	0	0	Caspase_I+p38_P==>Caspase_A+p38_P	
+#			CaspaseInactivation1	
+0.0003	0	0	Caspase_A==>Caspase_I	
+#			InhibitCaspase2	
+0.0003	0	0	Bcl2_Beclin+Caspase_A==>Bcl2_Beclin+Caspase_I	
+#			InhibitCaspase3	
+0.0003	0	0	Bcl2+Caspase_A==>Bcl2+Caspase_I	
+#			ActivateLysosome	
+1e-8	0	0	Beclin+Lys_I==>Beclin+Lys_A	
+#			InhibitLysosome	
+7e-6	0	0	Lys_A==>Lys_I	
+#			Bcl2Synthesis	
+0.002	0	0	source==>Bcl2	
+#			Bcl2Degradation	
+0.000167	0	0	Bcl2==>sink	
+#			Bcl2DegradationStressInduced	
+0.00167	0	0	Bcl2+ROS==>ROS	
+#			Bcl2DegradationCaspaseInduced	
+0.00167	0	0	Bcl2+Caspase_A==>Caspase_A	
+#			Bax_Bcl2Binding	
+1.67	0	0	Bax+Bcl2==>Bax_Bcl2	
+#			Bax_Bcl2Release	
+0.00167	0	0	Bax_Bcl2==>Bax+Bcl2	
+#			Bcl2_BeclinBinding	
+7.5e-5	0	0	Bcl2+Beclin==>Bcl2_Beclin	
+#			Bcl2_BeclinRelease	
+0.0005	0	0	Bcl2_Beclin==>Bcl2+Beclin	
+#			Bcl2_Beclin_I_Binding	
+7.5e-5	0	0	Bcl2+Beclin_I==>Bcl2_Beclin_I	
+#			Bcl2_Beclin_I_Release	
+0.0005	0	0	Bcl2_Beclin_I==>Bcl2+Beclin_I	
+#			BeclinInactivation	
+5e-10	0	0	Beclin==>Beclin_I	
+#			BeclinInactivationByCaspase	
+1e-8	0	0	Beclin+Caspase_A==>Beclin_I+Caspase_A	
+#			BeclinBindingToBax_Bcl2	
+1.67e-5	0	0	Bax_Bcl2+Beclin==>Bax_Bcl2_Beclin	
+#			BeclinIBindingToBax_Bcl2	
+1.67e-5	0	0	Bax_Bcl2+Beclin_I==>Bax_Bcl2_Beclin_I	
+#			BaxBindingToBcl2_Beclin	
+0.000167	0	0	Bax+Bcl2_Beclin==>Bax_Bcl2_Beclin	
+#			BaxBindingToBcl2_BeclinI	
+0.000167	0	0	Bax+Bcl2_Beclin_I==>Bax_Bcl2_Beclin_I	
+#			BaxDissociation_Bax_Bcl2_Beclin	
+0.00167	0	0	Bax_Bcl2_Beclin==>Bax+Bcl2_Beclin	
+#			BaxDissociation_Bax_Bcl2_Beclin_I	
+0.00167	0	0	Bax_Bcl2_Beclin_I==>Bax+Bcl2_Beclin_I	
+#			BeclinDissociation_Bax_Bcl2_Beclin	
+0.0167	0	0	Bax_Bcl2_Beclin==>Bax_Bcl2+Beclin	
+#			Beclin_I_Dissociation_Bax_Bcl2_Beclin	
+0.0167	0	0	Bax_Bcl2_Beclin_I==>Bax_Bcl2+Beclin_I	
+#			ROS_generation	
+0.0005	0	0	source==>ROS	
+#			ROS_removal	
+0.000383	0	0	ROS==>sink	
+#			Protein_Damage_by_ROS	
+1	0	0	ROS+S[USER;cROS:(0.012/(1*cROS+10))]==>DamP+ROS	
+#			Removal_DamP_by_Autophagy	
+4e-5	0	0	DamP+Lys_A==>Lys_A	
+#			Production_of_AGEproducts	
+1e-6	0	0	source==>AGEprod	
+#			RAGE_activation	
+0.001	0	0	AGEprod==>AGEprod+RAGE	
+#			ROS_production_by_RAGE	
+0.0004	0	0	RAGE==>RAGE+ROS	
+#			IkB_degradation_via_ROS	
+1e-6	0	0	IkB_NFkB+ROS==>NFkB+ROS	
+#			IkB_degradation_via_IL1	
+1e-6	0	0	IL1+IkB_NFkB==>IL1+NFkB	
+#			NFkB_inactivation	
+0.1	0	0	IkB+NFkB==>IkB_NFkB	
+#			RAGE_inactivation	
+0.001	0	0	RAGE==>sink	
+#			RAGE_upregulation_byNFkB	
+0.0001	0	0	NFkB_P==>NFkB_P+RAGE	
+#			IL1_production	
+0.005	0	0	NFkB_P==>IL1+NFkB_P	
+#			IL1_degradation	
+0.005	0	0	IL1==>sink	
+#			IkB_production	
+0.001	0	0	NFkB_P==>IkB+NFkB_P	
+#			MMP13_production	
+3.2e-5	0	0	IL1==>IL1+proMMP13	
+#			MMP13_removal	
+6.4e-6	0	0	MMP13==>sink	
+#			MMP2_production	
+5e-6	0	0	IL1==>IL1+proMMP2	
+#			MMP_activation	
+1e-7	0	0	proMMP2==>MMP2	
+#			MMP2_degradation	
+6.4e-6	0	0	MMP2==>sink	
+#			ADAMTS5_production	
+0.0005	0	0	IL1==>ADAMTS5+IL1	
+#			ADAMTS5_removal	
+5e-5	0	0	ADAMTS5==>sink	
+#			Aggrecan_degradation	
+1e-9	0	0	ADAMTS5+Aggrecan_Collagen2==>ADAMTS5+AggFrag+Collagen2	
+#			Collagen_degradation	
+1e-8	0	0	Collagen2+MMP13==>ColFrag+MMP13	
+#			ROS_production_by_DamP	
+0.0001	0	0	DamP==>DamP+ROS	
+#			SOD_synthesis	
+0.002	0	0	NFkB_P==>NFkB_P+SOD	
+#			SOD_degradation	
+0.001	0	0	SOD==>sink	
+#			ROS_removal_by_SOD	
+0.0001	0	0	ROS+SOD==>SOD	
+#			p38_phosphorylation	
+1e-7	0	0	IL1+p38==>IL1+p38_P	
+#			p38_phosphorylation_via_ROS	
+0.0001	0	0	ROS+p38==>ROS+p38_P	
+#			p38_dephosphorylation	
+0.01	0	0	p38_P==>p38	
+#			NFkB_activation	
+0.001	0	0	NFkB+p38_P==>NFkB_P+p38_P	
+#			NFkB_dephosphorylation	
+0.01	0	0	NFkB_P==>NFkB	
+#			ROS_production_by_p38_P	
+0.0001	0	0	p38_P==>ROS+p38_P	
+#			Lysosome_damage_by_ROS	
+1	0	0	Lys_A+ROS+S[USER;cROS:(5e-6/(1*cROS+10))]==>Lys_I+ROS	
+#			IntegrinActivationByMechanicalStress	
+4e-7	0	0	source==>Integrin+IntegrinCount	
+#			IntegrinInactivation	
+0.0005	0	0	Integrin==>sink	
+#			Alk5Synthesis	
+5e-6	0	0	source==>Alk5	
+#			TgfbActivationByIntegrin	
+0.001	0	0	Integrin+Tgfb_I==>Integrin+Tgfb_A	
+#			TgfbActivationByMMP2	
+1e-7	0	0	MMP2+Tgfb_I==>MMP2+Tgfb_A	
+#			TgfbInactivation	
+0.05	0	0	Tgfb_A==>Tgfb_I	
+#			Alk5Dimerisation	
+1	0	0	source+S[USER;cAlk5:(0.0001*cAlk5*(1*cAlk5-1))]==>Alk5_dimer	
+#			Alk5Dimerisation (consumes Alk5)	
+1	0	0	Alk5+S[USER;cAlk5:(0.0002*cAlk5-0.0002)]==>sink	
+#			Alk5Dedimerisation	
+0.001	0	0	Alk5_dimer==>2Alk5	
+#			Alk1Alk5Binding	
+5e-5	0	0	Alk1+Alk5==>Alk1_Alk5	
+#			Alk1Alk5Release	
+0.01	0	0	Alk1_Alk5==>Alk1+Alk5	
+#			TgfbReceptorBindingAlk5	
+3e-5	0	0	Alk5_dimer+Tgfb_A==>Tgfb_Alk5_dimer	
+#			TgfbReceptorRelease	
+1e-6	0	0	Tgfb_Alk5_dimer==>Alk5_dimer+Tgfb_A	
+#			Tgfb_Alk5_BindingSmad7	
+2e-5	0	0	Smad7+Tgfb_Alk5_dimer==>Tgfb_Alk5_dimer_Smad7	
+#			Tgfb_Alk5_Smad7Release	
+1e-6	0	0	Tgfb_Alk5_dimer_Smad7==>Smad7+Tgfb_Alk5_dimer	
+#			Alk5_Smad7Degradation	
+1e-5	0	0	Tgfb_Alk5_dimer_Smad7==>Tgfb_I	
+#			TgfbReceptorBindingAlk1	
+2e-5	0	0	Alk1_Alk5+Tgfb_A==>Tgfb_Alk1_Alk5	
+#			TgfbAlk1Release	
+1e-6	0	0	Tgfb_Alk1_Alk5==>Alk1_Alk5+Tgfb_A	
+#			Smad2Phosphorylation	
+4e-5	0	0	Smad2+Tgfb_Alk5_dimer==>Smad2_P+Tgfb_Alk5_dimer	
+#			Smad2Smad4Binding	
+0.0001	0	0	Smad2_P+Smad4==>Smad2_P_Smad4	
+#			Smad2PSmad4Release	
+0.0167	0	0	Smad2_P_Smad4==>Smad2_P+Smad4	
+#			Smad2DephosphorylationNuc	
+0.006	0	0	Smad2_P==>Smad2	
+#			Smad7Synthesis	
+1e-5	0	0	Smad2_P_Smad4==>Smad2_P_Smad4+Smad7	
+#			Sox9Activation	
+5e-6	0	0	Smad2_P_Smad4+Sox9==>Smad2_P_Smad4+Sox9_A	
+#			Sox9Inactivation	
+0.0015	0	0	Sox9_A==>Sox9	
+#			Sox9BasalTranscription	
+1e-5	0	0	source==>Sox9mRNA	
+#			Sox9EnhancedTranscription	
+5e-6	0	0	Sox9_A==>Sox9_A+Sox9mRNA	
+#			Sox9mRNA_Degradation	
+0.0001	0	0	Sox9mRNA==>sink	
+#			Sox9Translation	
+0.00048	0	0	Sox9mRNA==>Sox9+Sox9mRNA	
+#			Sox9Degradation	
+4.8e-5	0	0	Sox9==>sink	
+#			Collagen2EnhancedTranscriptionBySox9	
+1e-6	0	0	Sox9_A==>Col2mRNA+Sox9_A	
+#			Collagen2TranscriptionBySmad2Smad4	
+1e-6	0	0	Smad2_P_Smad4==>Col2mRNA+Smad2_P_Smad4	
+#			Col2mRNA_Degradation	
+1.07e-5	0	0	Col2mRNA==>sink	
+#			Collagen2Translation	
+1e-7	0	0	Col2mRNA==>Col2mRNA+Collagen2	
+#			AggrecanEnhancedTranscription	
+4.6e-6	0	0	Sox9_A==>AcanmRNA+Sox9_A	
+#			AcanmRNA_Degradation	
+9e-6	0	0	AcanmRNA==>sink	
+#			AggrecanTranslation	
+1e-6	0	0	AcanmRNA==>AcanmRNA+Aggrecan	
+#			AggrecanCollagen2Binding	
+0.0001	0	0	Aggrecan+Collagen2==>Aggrecan_Collagen2	
+#			Runx2_InhibitionBySmad2	
+0.0005	0	0	Runx2_A+Smad2_P_Smad4==>Runx2_I+Smad2_P_Smad4	
+#			Alk5Degradation	
+4e-7	0	0	Alk5==>sink	
+#			Smad1Activation	
+2e-5	0	0	Smad1+Tgfb_Alk1_Alk5==>Smad1_P+Tgfb_Alk1_Alk5	
+#			Smad1Dephosphorylation	
+0.0005	0	0	Smad1_P==>Smad1	
+#			Smad1DephosphorylationViaSmad7	
+0.0006	0	0	Smad1_P+Smad7==>Smad1+Smad7	
+#			Smad1Smad4Binding	
+5e-5	0	0	Smad1_P+Smad4==>Smad1_P_Smad4	
+#			Smad1Smad4Release	
+0.0167	0	0	Smad1_P_Smad4==>Smad1_P+Smad4	
+#			Runx2ActivationBySmad1	
+0.001	0	0	Runx2_I+Smad1_P_Smad4==>Runx2_A+Smad1_P_Smad4	
+#			MMP13InductionByRunx2	
+1.5e-6	0	0	Runx2_A==>Runx2_A+proMMP13	
+#			Alk1Synthesis	
+5e-6	0	0	source==>Alk1	
+#			Alk1Degradation	
+1.2e-8	0	0	Alk1==>sink	
+#			MMP13Activation	
+0.0001	0	0	proMMP13==>MMP13	
+#			Tgfb_Alk1_Alk5_BindingSmad7	
+0.5	0	0	Smad7+Tgfb_Alk1_Alk5==>Tgfb_Alk1_Alk5_Smad7	
+#			Tgfb_Alk1_Alk5_Smad7Release	
+0.001	0	0	Tgfb_Alk1_Alk5_Smad7==>Smad7+Tgfb_Alk1_Alk5	
+#			Alk1_Smad7Degradation	
+5e-6	0	0	Tgfb_Alk1_Alk5_Smad7==>Tgfb_I	
+#			Smad7Degradation	
+0.005	0	0	Smad7==>sink	
+END				

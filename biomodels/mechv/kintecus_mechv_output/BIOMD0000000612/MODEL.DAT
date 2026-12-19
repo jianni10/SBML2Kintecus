@@ -1,0 +1,157 @@
+#			Model Description SpreadSheet	
+#			Proctor2016 - Circadian rhythm of PTH and the dynamics of signaling molecules on bone remodeling  (source file BIOMD0000000612_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Unloading	
+0.00035	0	0	LOAD==>sink	
+#			Osteocyte_activation	
+0.004	0	0	LOAD+Ocy_I==>LOAD+Ocy_A	
+#			Osteocyte_activation_by_PTH	
+0.08	0	0	Ocy_I_PTH==>Ocy_A+PTH	
+#			Osteocyte_inactivation	
+2e-5	0	0	Ocy_A==>Ocy_I	
+#			Ocy_I_bound_by_PTH	
+1	0	0	Ocy_I+PTH+PTH+S[USER;cPTH:(0.008/(1*(cPTH+1e-30)^2+10000))]==>Ocy_I_PTH+PTH	
+#			Ocy_I_PTH_release	
+0.005	0	0	Ocy_I_PTH==>Ocy_I+PTH	
+#			Ocy_apoptosis	
+1e-8	0	0	Ocy_I==>sink	
+#			Sost_secretion	
+0.00075	0	0	Ocy_I==>Ocy_I+Sost	
+#			Sost_degradation	
+0.004	0	0	Sost==>sink	
+#			Wnt_activation	
+0.03	0	0	Wnt_I==>Wnt_A	
+#			Wnt_activation_by_PTH	
+0.001	0	0	Ob_m_PTH+Wnt_I==>Ob_m_PTH+Wnt_A	
+#			Inactivation_of_Wnt_by_Sost	
+1	0	0	Sost+Sost+Wnt_A+S[USER;cSost:(0.8/(1*(cSost+1e-30)^2+2500))]==>2Sost+Wnt_I	
+#			MSC_differentiation_to_Ob_pro	
+1	0	0	source+S[USER;cWnt_A:(0.065*cWnt_A^2/(1*cWnt_A^2+2500))]==>Ob_pro	
+#			Osteoblast_progenitor_differentiation_by_Tgfb	
+1	0	0	Ob_pro+Tgfb_A+Tgfb_A+S[USER;cTgfb_A:(0.05/(1*(cTgfb_A+1e-30)^2+2500))]==>Ob_p+2Tgfb_A	
+#			Ob_precursor_differentiation	
+0.0001	0	0	Ob_p==>Ob_m	
+#			Ob_p_binding_by_PTH	
+1	0	0	Ob_p+PTH+PTH+S[USER;cPTH:(0.0003/(1*(cPTH+1e-30)^2+10000))]==>Ob_p_PTH+PTH	
+#			Ob_p_PTH_release	
+0.005	0	0	Ob_p_PTH==>Ob_p+PTH	
+#			Ob_p_Tgfb_binding	
+0.0002	0	0	Ob_p+Tgfb_A==>Ob_p_Tgfb_A	
+#			Ob_p_Tgfb_release	
+0.01	0	0	Ob_p_Tgfb_A==>Ob_p+Tgfb_A	
+#			Ob_maturation_to_Ocy	
+2e-9	0	0	Ob_m==>Ocy_I	
+#			Ob_maturation_to_Ocy_by_Tgfb	
+1	0	0	Ob_m+Tgfb_A+Tgfb_A+S[USER;cTgfb_A:(1e-8/(1*(cTgfb_A+1e-30)^2+2500))]==>Ocy_I+2Tgfb_A	
+#			Ob_m_bound_by_PTH	
+1	0	0	Ob_m+PTH+PTH+S[USER;cPTH:(0.02/(1*(cPTH+1e-30)^2+10000))]==>Ob_m_PTH+PTH	
+#			Ob_m_PTH_release	
+0.005	0	0	Ob_m_PTH==>Ob_m+PTH	
+#			Ob_m_apoptosis	
+1	0	0	Bax+Bax+Ob_m+S[USER;cBax:(0.00024/(1*(cBax+1e-30)^2+2500))]==>2Bax	
+#			Ob_m_PTH_apoptosis	
+1	0	0	Bax+Bax+Ob_m_PTH+S[USER;cBax:(0.00024/(1*(cBax+1e-30)^2+2500))]==>2Bax+PTH	
+#			HSC_differentiation_to_Ocl_p	
+1	0	0	source+S[USER;cMCSF:(0.0055000000000000005*cMCSF^2/(1*cMCSF^2+2500))]==>Ocl_p	
+#			Ocl_p_apoptosis	
+1e-5	0	0	Ocl_p==>sink	
+#			Ocl_p_RANKL_binding	
+0.001	0	0	Ocl_p+RANKL==>Ocl_p_RANKL	
+#			Ocl_p_RANKL_release	
+0.001	0	0	Ocl_p_RANKL==>Ocl_p+RANKL	
+#			Osteoclast_precursor_differentiation	
+8e-5	0	0	Ocl_p_RANKL==>Ocl_m	
+#			RANKL_inhibition	
+0.001	0	0	OPG+RANKL==>OPG_RANKL	
+#			OPG_RANKL_dissociation	
+0.001	0	0	OPG_RANKL==>OPG+RANKL	
+#			OPG_RANKL_degradation	
+1e-5	0	0	OPG_RANKL==>sink	
+#			Osteoclast_apoptosis	
+6.5e-5	0	0	Ocl_m==>sink	
+#			RANKL_degradation	
+3e-5	0	0	RANKL==>sink	
+#			OPG_degradation	
+4e-6	0	0	OPG==>sink	
+#			MCSF_secretion_by_MSC	
+0.001	0	0	source==>MCSF	
+#			MCSF_secretion_by_Ob_pro	
+1e-5	0	0	Ob_pro==>MCSF+Ob_pro	
+#			MCSF_secretion_by_Ob_p	
+1e-5	0	0	Ob_p==>MCSF+Ob_p	
+#			MCSF_secretion_by_Ob_p_PTH	
+1e-5	0	0	Ob_p_PTH==>MCSF+Ob_p_PTH	
+#			MCSF_secretion_by_Ob_m	
+1e-5	0	0	Ob_m==>MCSF+Ob_m	
+#			MCSF_secretion_by_Ob_m_PTH	
+1e-5	0	0	Ob_m_PTH==>MCSF+Ob_m_PTH	
+#			MCSF_degradation	
+0.0001	0	0	MCSF==>sink	
+#			OPG_secretion_by_Ob_p	
+2e-6	0	0	Ob_p==>OPG+Ob_p	
+#			OPG_secretion_by_Ob_p_PTH	
+1e-6	0	0	Ob_p_PTH==>OPG+Ob_p_PTH	
+#			OPG_secretion_by_Ob_m	
+1e-5	0	0	Ob_m==>OPG+Ob_m	
+#			RANKL_secretion_by_Ocy_A	
+1e-6	0	0	Ocy_A==>Ocy_A+RANKL	
+#			RANKL_secretion_by_Ocy_I	
+1e-7	0	0	Ocy_I==>Ocy_I+RANKL	
+#			RANKL_secretion_by_MSCs	
+9.999999999999999e-5	0	0	source==>RANKL	
+#			RANKL_secretion_by_Ob_p	
+3e-6	0	0	Ob_p==>Ob_p+RANKL	
+#			RANKL_secretion_by_Ob_p_Tgfb_A	
+4e-6	0	0	Ob_p_Tgfb_A==>Ob_p_Tgfb_A+RANKL	
+#			RANKL_secretion_by_Ob_p_PTH	
+2e-5	0	0	Ob_p_PTH==>Ob_p_PTH+RANKL	
+#			RANKL_secretion_by_Ob_pro	
+7e-6	0	0	Ob_pro==>Ob_pro+RANKL	
+#			RANKL_secretion_by_Ob_m	
+1e-7	0	0	Ob_m==>Ob_m+RANKL	
+#			RANKL_secretion_by_Ob_m_PTH_enhanced	
+1e-6	0	0	Ob_m_PTH==>Ob_m_PTH+RANKL	
+#			Tgfb_secretion_by_Obm	
+5e-5	0	0	Ob_m==>Ob_m+Tgfb_I	
+#			Tgfb_activation	
+2e-7	0	0	Ocl_m+Tgfb_I==>Ocl_m+Tgfb_A	
+#			Tgfb_degradation	
+5e-5	0	0	Tgfb_A==>sink	
+#			Tgfb_degradation_by_PTH	
+1.7e-5	0	0	Ob_m_PTH+Tgfb_A==>Ob_m_PTH	
+#			PTH_production	
+0.02	0	0	source==>PTH	
+#			PTH_degradation	
+0.002	0	0	PTH==>sink	
+#			CREB_activation	
+1	0	0	CREB+Ob_m_PTH+Ob_m_PTH+S[USER;cOb_m_PTH:(0.009/(1*(cOb_m_PTH+1e-30)^2+10000))]==>CREB_P+2Ob_m_PTH	
+#			CREB_inactivation	
+0.0001	0	0	CREB_P==>CREB	
+#			CREB_Runx2_binding	
+0.01	0	0	CREB_P+Runx2==>CREB_Runx2	
+#			CREB_Runx2_release	
+0.01	0	0	CREB_Runx2==>CREB_P+Runx2	
+#			Bcl2_synthesis	
+0.005	0	0	CREB_Runx2==>Bcl2+CREB_Runx2	
+#			Bcl2_degradation	
+0.0025	0	0	Bcl2==>sink	
+#			Bax_Bcl2_binding	
+0.01	0	0	Bax+Bcl2==>Bax_Bcl2	
+#			Bax_Bcl2_release	
+0.5	0	0	Bax_Bcl2==>Bax+Bcl2	
+#			Runx2_synthesis	
+0.005	0	0	source==>Runx2	
+#			Runx2_degradation_via_PTH	
+0.003	0	0	Ob_m_PTH+Runx2==>Ob_m_PTH	
+#			Runx2_degradation	
+0.0001	0	0	Runx2==>sink	
+#			Bone_formation	
+3.07e-6	0	0	Ob_m==>Bone+Ob_m+newbone	
+#			Bone_formation_Obm_PTH	
+3.07e-6	0	0	Ob_m_PTH==>Bone+Ob_m_PTH+newbone	
+#			Bone_degradation	
+6.5e-9	0	0	Bone+Ocl_m==>Ocl_m	
+#			Xsynthesis	
+0.01157	0	0	source==>X	
+END				

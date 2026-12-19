@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Collier1996 - Delta Notch intercellular signalling and lateral inhibition  (BIOMD0000001047, curated BioModels; source file delta_notch.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			notch1_activation	
+1	0	0	source+S[USER;cdelta2:(1*cdelta2^2/(cdelta2^2+0.01))]==>notch1	
+#			notch2_activation	
+1	0	0	source+S[USER;cdelta1:(1*cdelta1^2/(cdelta1^2+0.01))]==>notch2	
+#			delta2_activation	
+1	0	0	source+S[USER;cnotch2:(1/(100*cnotch2^2+1))]==>delta2	
+#			delta1_activation	
+1	0	0	source+S[USER;cnotch1:(1/(100*cnotch1^2+1))]==>delta1	
+#			delta1_inhibition	
+1	0	0	delta1==>sink	
+#			delta2_inhibition	
+1	0	0	delta2==>sink	
+#			notch1_inhibition	
+1	0	0	notch1==>sink	
+#			notch2_inhibition	
+1	0	0	notch2==>sink	
+END				

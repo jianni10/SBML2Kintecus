@@ -1,0 +1,303 @@
+#			Model Description SpreadSheet	
+#			Winter2017 - Brain Energy Metabolism with PPP  (source file BIOMD0000000627_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			reaction_2	
+1	0	0	Q4+S[USER;cspecies_6:(0.01/(50*cspecies_6+1))]==>Q1+species_6	
+#			reaction_2 (consumes species_4)	
+1	0	0	source+S[USER;cQ4,cspecies_6:((-1*0.01*cQ4/(50*cspecies_6+1)))]==>species_4	
+#			reaction_5	
+1	0	0	species_3+species_7+S[USER;cspecies_3,cspecies_7:(0.44/(1*(cspecies_7+1e-30)*((cspecies_3+1e-30)^4+1)+0.18*((cspecies_3+1e-30)^4+1)))]==>ADP_neurons+2species_9	
+#			reaction_6	
+1	0	0	Q4+species_8+S[USER;cQ4,cspecies_8:(0.2/(1*(cspecies_8+1e-30)*((cQ4+1e-30)^4+1)+0.18*((cQ4+1e-30)^4+1)))]==>Q1+2species_10	
+#			reaction_7	
+1	0	0	ADP_neurons+NAD_neurons+species_9+S[USER;cspecies_11:(10/cspecies_11)]==>species_11+species_12+species_3	
+#			reaction_8	
+1	0	0	Q1+NAD_astrocytes+species_10+S[USER;cspecies_13:(3/cspecies_13)]==>species_13+species_14+Q4	
+#			reaction_9	
+44	0	0	ADP_neurons+species_12==>species_15+species_3	
+#			reaction_10	
+20	0	0	Q1+species_14==>Q2+Q4	
+#			reaction_13 (volume 0.45)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:(0.1*cADP_neurons*cspecies_15*cspecies_16*(1-1/(exp(100-5*cspecies_3/cADP_neurons)+1))/((1*cADP_neurons+0.00107)*(1*cspecies_15+0.0632)*(1*cspecies_16+0.0029658)))]==>NAD_neurons+15species_3	
+#			reaction_13 (volume 0.45) (consumes ADP_neurons)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:((-1*1.5*cADP_neurons*cspecies_15*cspecies_16*(1-1/(exp(100-5*cspecies_3/cADP_neurons)+1))/((1*cADP_neurons+0.00107)*(1*cspecies_15+0.0632)*(1*cspecies_16+0.0029658))))]==>ADP_neurons	
+#			reaction_13 (volume 0.45) (consumes species_11)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:((-1*0.1*cADP_neurons*cspecies_15*cspecies_16*(1-1/(exp(100-5*cspecies_3/cADP_neurons)+1))/((1*cADP_neurons+0.00107)*(1*cspecies_15+0.0632)*(1*cspecies_16+0.0029658))))]==>species_11	
+#			reaction_13 (volume 0.45) (consumes species_15)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:((-1*0.1*cADP_neurons*cspecies_15*cspecies_16*(1-1/(exp(100-5*cspecies_3/cADP_neurons)+1))/((1*cADP_neurons+0.00107)*(1*cspecies_15+0.0632)*(1*cspecies_16+0.0029658))))]==>species_15	
+#			reaction_13 (volume 0.45) (consumes species_16)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:((-1*0.30000000000000004*cADP_neurons*cspecies_15*cspecies_16*(1-1/(exp(100-5*cspecies_3/cADP_neurons)+1))/((1*cADP_neurons+0.00107)*(1*cspecies_15+0.0632)*(1*cspecies_16+0.0029658))))]==>species_16	
+#			reaction_13 term 1/2 (volume 0.0055)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16:(8.181818181818183*cADP_neurons*cspecies_15*cspecies_16/(1*cADP_neurons*cspecies_15*cspecies_16+0.0029658*cADP_neurons*cspecies_15+0.0632*cADP_neurons*cspecies_16+0.00018743856000000004*cADP_neurons+0.00107*cspecies_15*cspecies_16+3.173406e-6*cspecies_15+6.7624e-5*cspecies_16+2.0055925920000002e-7))]==>3species_24	
+#			reaction_13 term 2/2 (volume 0.0055) (consumes species_24)	
+1	0	0	source+S[USER;cADP_neurons,cspecies_15,cspecies_16,cspecies_3:((-1*24.54545454545455*cADP_neurons*cspecies_15*cspecies_16/(1*cADP_neurons*cspecies_15*cspecies_16*exp(100-5*cspecies_3/cADP_neurons)+1*cADP_neurons*cspecies_15*cspecies_16+0.0029658*cADP_neurons*cspecies_15*exp(100-5*cspecies_3/cADP_neurons)+0.0029658*cADP_neurons*cspecies_15+0.0632*cADP_neurons*cspecies_16*exp(100-5*cspecies_3/cADP_neurons)+0.0632*cADP_neurons*cspecies_16+0.00018743856000000004*cADP_neurons*exp(100-5*cspecies_3/cADP_neurons)+0.00018743856000000004*cADP_neurons+0.00107*cspecies_15*cspecies_16*exp(100-5*cspecies_3/cADP_neurons)+0.00107*cspecies_15*cspecies_16+3.173406e-6*cspecies_15*exp(100-5*cspecies_3/cADP_neurons)+3.173406e-6*cspecies_15+6.7624e-5*cspecies_16*exp(100-5*cspecies_3/cADP_neurons)+6.7624e-5*cspecies_16+2.0055925920000002e-7*exp(100-5*cspecies_3/cADP_neurons)+2.0055925920000002e-7)))]==>species_24	
+#			reaction_14 (volume 0.25)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:(0.01*cQ1*cQ2*cQ3*(1-1/(exp(100-5*cQ4/cQ1)+1))/((1*cQ1+0.00107)*(1*cQ2+0.0632)*(1*cQ3+0.0029658)))]==>NAD_astrocytes+15Q4	
+#			reaction_14 (volume 0.25) (consumes Q1)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:((-1*0.15*cQ1*cQ2*cQ3*(1-1/(exp(100-5*cQ4/cQ1)+1))/((1*cQ1+0.00107)*(1*cQ2+0.0632)*(1*cQ3+0.0029658))))]==>Q1	
+#			reaction_14 (volume 0.25) (consumes species_13)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:((-1*0.01*cQ1*cQ2*cQ3*(1-1/(exp(100-5*cQ4/cQ1)+1))/((1*cQ1+0.00107)*(1*cQ2+0.0632)*(1*cQ3+0.0029658))))]==>species_13	
+#			reaction_14 (volume 0.25) (consumes Q2)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:((-1*0.01*cQ1*cQ2*cQ3*(1-1/(exp(100-5*cQ4/cQ1)+1))/((1*cQ1+0.00107)*(1*cQ2+0.0632)*(1*cQ3+0.0029658))))]==>Q2	
+#			reaction_14 (volume 0.25) (consumes Q3)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:((-1*0.03*cQ1*cQ2*cQ3*(1-1/(exp(100-5*cQ4/cQ1)+1))/((1*cQ1+0.00107)*(1*cQ2+0.0632)*(1*cQ3+0.0029658))))]==>Q3	
+#			reaction_14 term 1/2 (volume 0.0055)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3:(0.4545454545454546*cQ1*cQ2*cQ3/(1*cQ1*cQ2*cQ3+0.0029658*cQ1*cQ2+0.0632*cQ1*cQ3+0.00018743856000000004*cQ1+0.00107*cQ2*cQ3+3.173406e-6*cQ2+6.7624e-5*cQ3+2.0055925920000002e-7))]==>3species_24	
+#			reaction_14 term 2/2 (volume 0.0055) (consumes species_24)	
+1	0	0	source+S[USER;cQ1,cQ2,cQ3,cQ4:((-1*1.3636363636363638*cQ1*cQ2*cQ3/(1*cQ1*cQ2*cQ3*exp(100-5*cQ4/cQ1)+1*cQ1*cQ2*cQ3+0.0029658*cQ1*cQ2*exp(100-5*cQ4/cQ1)+0.0029658*cQ1*cQ2+0.0632*cQ1*cQ3*exp(100-5*cQ4/cQ1)+0.0632*cQ1*cQ3+0.00018743856000000004*cQ1*exp(100-5*cQ4/cQ1)+0.00018743856000000004*cQ1+0.00107*cQ2*cQ3*exp(100-5*cQ4/cQ1)+0.00107*cQ2*cQ3+3.173406e-6*cQ2*exp(100-5*cQ4/cQ1)+3.173406e-6*cQ2+6.7624e-5*cQ3*exp(100-5*cQ4/cQ1)+6.7624e-5*cQ3+2.0055925920000002e-7*exp(100-5*cQ4/cQ1)+2.0055925920000002e-7)))]==>species_24	
+#			reaction_17 term 1/2 (volume 0.45)	
+1	0	0	source+S[USER;cspecies_27:(3922.5*cspecies_27/(1*cspecies_27+9))]==>species_1	
+#			reaction_17 term 2/2 (volume 0.45)	
+1	0	0	species_1+S[USER;cspecies_1:(3922.5/(1*cspecies_1+9))]==>sink	
+#			reaction_17 term 1/2 (volume 0.2)	
+1	0	0	species_27+S[USER;cspecies_27:(8825.625/(1*cspecies_27+9))]==>sink	
+#			reaction_17 term 2/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_1:(8825.625*cspecies_1/(1*cspecies_1+9))]==>species_27	
+#			reaction_18 term 1/2 (volume 0.2)	
+1	0	0	species_27+S[USER;cspecies_27:(956.25/(1*cspecies_27+9))]==>sink	
+#			reaction_18 term 2/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_4:(956.25*cspecies_4/(1*cspecies_4+9))]==>species_27	
+#			reaction_18 term 1/2 (volume 0.25)	
+1	0	0	source+S[USER;cspecies_27:(765*cspecies_27/(1*cspecies_27+9))]==>species_4	
+#			reaction_18 term 2/2 (volume 0.25)	
+1	0	0	species_4+S[USER;cspecies_4:(765/(1*cspecies_4+9))]==>sink	
+#			reaction_19 term 1/2 (volume 0.0055)	
+1	0	0	species_25+S[USER;cspecies_25:(3.2181818181818183/(1*cspecies_25+9))]==>sink	
+#			reaction_19 term 2/2 (volume 0.0055)	
+1	0	0	source+S[USER;cspecies_27:(3.2181818181818183*cspecies_27/(1*cspecies_27+9))]==>species_25	
+#			reaction_19 term 1/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_25:(0.0885*cspecies_25/(1*cspecies_25+9))]==>species_27	
+#			reaction_19 term 2/2 (volume 0.2)	
+1	0	0	species_27+S[USER;cspecies_27:(0.0885/(1*cspecies_27+9))]==>sink	
+#			reaction_20 term 1/2 (volume 0.0055)	
+1	0	0	species_25+S[USER;cspecies_25:(0.3170454545454545/(1*cspecies_25+9))]==>sink	
+#			reaction_20 term 2/2 (volume 0.0055)	
+1	0	0	source+S[USER;cspecies_4:(0.3170454545454545*cspecies_4/(1*cspecies_4+9))]==>species_25	
+#			reaction_20 term 1/2 (volume 0.25)	
+1	0	0	source+S[USER;cspecies_25:(0.006974999999999999*cspecies_25/(1*cspecies_25+9))]==>species_4	
+#			reaction_20 term 2/2 (volume 0.25)	
+1	0	0	species_4+S[USER;cspecies_4:(0.006974999999999999/(1*cspecies_4+9))]==>sink	
+#			reaction_21 term 1/2 (volume 0.0055)	
+1	0	0	source+S[USER;cspecies_28:(0.21354545454545457*cspecies_28/(1*cspecies_28+0.5))]==>species_26	
+#			reaction_21 term 2/2 (volume 0.0055)	
+1	0	0	species_26+S[USER;cspecies_26:(0.21354545454545457/(1*cspecies_26+0.5))]==>sink	
+#			reaction_21 term 1/2 (volume 0.2)	
+1	0	0	species_28+S[USER;cspecies_28:(0.0058725/(1*cspecies_28+0.5))]==>sink	
+#			reaction_21 term 2/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_26:(0.0058725*cspecies_26/(1*cspecies_26+0.5))]==>species_28	
+#			reaction_22 term 1/2 (volume 0.45)	
+1	0	0	source+S[USER;cspecies_28:(0.09666666666666666*cspecies_28/(1*cspecies_28+0.5))]==>species_18	
+#			reaction_22 term 2/2 (volume 0.45)	
+1	0	0	species_18+S[USER;cspecies_18:(0.09666666666666666/(1*cspecies_18+0.5))]==>sink	
+#			reaction_22 term 1/2 (volume 0.2)	
+1	0	0	species_28+S[USER;cspecies_28:(0.2175/(1*cspecies_28+0.5))]==>sink	
+#			reaction_22 term 2/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_18:(0.2175*cspecies_18/(1*cspecies_18+0.5))]==>species_28	
+#			reaction_23 term 1/2 (volume 0.25)	
+1	0	0	species_19+S[USER;cspecies_19:(0.056999999999999995/(1*cspecies_19+0.5))]==>sink	
+#			reaction_23 term 2/2 (volume 0.25)	
+1	0	0	source+S[USER;cspecies_28:(0.056999999999999995*cspecies_28/(1*cspecies_28+0.5))]==>species_19	
+#			reaction_23 term 1/2 (volume 0.2)	
+1	0	0	source+S[USER;cspecies_19:(0.07125*cspecies_19/(1*cspecies_19+0.5))]==>species_28	
+#			reaction_23 term 2/2 (volume 0.2)	
+1	0	0	species_28+S[USER;cspecies_28:(0.07125/(1*cspecies_28+0.5))]==>sink	
+#			reaction_24 term 1/2 (volume 0.25)	
+1	0	0	species_19+S[USER;cspecies_19:(0.00435/(1*cspecies_19+0.5))]==>sink	
+#			reaction_24 term 2/2 (volume 0.25)	
+1	0	0	source+S[USER;cspecies_26:(0.00435*cspecies_26/(1*cspecies_26+0.5))]==>species_19	
+#			reaction_24 term 1/2 (volume 0.0055)	
+1	0	0	source+S[USER;cspecies_19:(0.19772727272727272*cspecies_19/(1*cspecies_19+0.5))]==>species_26	
+#			reaction_24 term 2/2 (volume 0.0055)	
+1	0	0	species_26+S[USER;cspecies_26:(0.19772727272727272/(1*cspecies_26+0.5))]==>sink	
+#			O2_exchange_capillary_neurons term 1/2 (volume 0.45)	
+1	0	0	source+S[USER;cspecies_23:(0.03971/(-1+8.6/cspecies_23)^0.3663003663003663)]==>species_16	
+#			O2_exchange_capillary_neurons term 2/2 (volume 0.45)	
+1.1	0	0	species_16==>sink	
+#			O2_exchange_capillary_neurons term 1/2 (volume 0.0055)	
+1	0	0	species_23+S[USER;cspecies_23:(3.2490000000000006/((-1+8.6/(cspecies_23+1e-30))^0.3663003663003663*(cspecies_23+1e-30)))]==>sink	
+#			O2_exchange_capillary_neurons term 2/2 (volume 0.0055)	
+1	0	0	source+S[USER;cspecies_16:(90.00000000000001*cspecies_16)]==>species_23	
+#			O2_exchange_capillary_astrocytes term 1/2 (volume 0.25)	
+1	0	0	source+S[USER;cspecies_23:(0.031768/(-1+8.6/cspecies_23)^0.3663003663003663)]==>Q3	
+#			O2_exchange_capillary_astrocytes term 2/2 (volume 0.25)	
+0.8799999999999999	0	0	Q3==>sink	
+#			O2_exchange_capillary_astrocytes term 1/2 (volume 0.0055)	
+1	0	0	species_23+S[USER;cspecies_23:(1.444/((-1+8.6/(cspecies_23+1e-30))^0.3663003663003663*(cspecies_23+1e-30)))]==>sink	
+#			O2_exchange_capillary_astrocytes term 2/2 (volume 0.0055)	
+1	0	0	source+S[USER;cQ3:(40*cQ3)]==>species_23	
+#			Blood_flow_contribution_to_capillary_O2 term 1/2	
+1	0	0	source+S[USER;TIME:(36.39272727272735-15.284945454545486/(exp(1125.0057-4.59186*TIME)+1)+15.284945454545486/(exp(913.78014-4.59186*TIME)+1))]==>species_23	
+#			Blood_flow_contribution_to_capillary_O2 term 2/2	
+1	0	0	species_23+S[USER;TIME:(-4.363636363636364+1.8327272727272728/(exp(1125.0057-4.59186*TIME)+1)-1.8327272727272728/(exp(913.78014-4.59186*TIME)+1))]==>2species_23	
+#			Blood_flow_contribution_to_capillary_GLC term 1/2	
+1	0	0	source+S[USER;TIME:(20.94545454545471-8.797090909090977/(exp(1125.0057-4.59186*TIME)+1)+8.797090909090977/(exp(913.78014-4.59186*TIME)+1))]==>species_25	
+#			Blood_flow_contribution_to_capillary_GLC term 2/2	
+1	0	0	species_25+S[USER;TIME:(-4.363636363636364+1.8327272727272728/(exp(1125.0057-4.59186*TIME)+1)-1.8327272727272728/(exp(913.78014-4.59186*TIME)+1))]==>2species_25	
+#			Blood_flow_contribution_to_capillary_LAC term 1/2 (consumes species_26)	
+1	0	0	source+S[USER;TIME:(1.365818181818182-0.5736436363636364/(exp(1125.0057-4.59186*TIME)+1)+0.5736436363636364/(exp(913.78014-4.59186*TIME)+1))]==>species_26	
+#			Blood_flow_contribution_to_capillary_LAC term 2/2	
+1	0	0	species_26+S[USER;TIME:(4.363636363636364-1.8327272727272728/(exp(1125.0057-4.59186*TIME)+1)+1.8327272727272728/(exp(913.78014-4.59186*TIME)+1))]==>sink	
+#			Flow_of_CO2_between_capillary_and_vessel__artery_ term 1/2 (consumes species_24)	
+1	0	0	source+S[USER;TIME:(5.236363636363668-2.199272727272741/(exp(1125.0057-4.59186*TIME)+1)+2.199272727272741/(exp(913.78014-4.59186*TIME)+1))]==>species_24	
+#			Flow_of_CO2_between_capillary_and_vessel__artery_ term 2/2	
+1	0	0	species_24+S[USER;TIME:(4.363636363636364-1.8327272727272728/(exp(1125.0057-4.59186*TIME)+1)+1.8327272727272728/(exp(913.78014-4.59186*TIME)+1))]==>sink	
+#			vPUMP_neurons	
+1	0	0	species_3+S[USER;cNa__neurons,cspecies_3:(0.02853*cNa__neurons/(2.356823002592505*cspecies_3+1))]==>ADP_neurons	
+#			vPUMP_neurons (consumes Na__neurons)	
+1	0	0	Na__neurons+S[USER;cspecies_3:(0.08559*cspecies_3/(2.356823002592505*cspecies_3+1))]==>sink	
+#			vPUMP_astrocytes	
+1	0	0	Q4+S[USER;cNa__astrocytes,cQ4:(0.013314*cNa__astrocytes/(2.356823002592505*cQ4+1))]==>Q1	
+#			vPUMP_astrocytes (consumes Na__astrocytes)	
+1	0	0	Na__astrocytes+S[USER;cQ4:(0.039942*cQ4/(2.356823002592505*cQ4+1))]==>sink	
+#			vLEAK_Na_neurons term 1/2	
+0.25461139896373053	0	0	source==>Na__neurons	
+#			vLEAK_Na_neurons term 2/2	
+1	0	0	source+S[USER;cNa__neurons:(0.0971458390829284*log(150/cNa__neurons))]==>Na__neurons	
+#			vLEAK_Na_astrocytes term 1/2	
+0.11881865284974093	0	0	source==>Na__astrocytes	
+#			vLEAK_Na_astrocytes term 2/2	
+1	0	0	source+S[USER;cNa__astrocytes:(0.04533472490536659*log(150/cNa__astrocytes))]==>Na__astrocytes	
+#			vSTIM	
+1	0	0	source+S[USER;cSW1,cSW2,TIME:(1*((0.72*TIME-144)*exp(100-0.5*TIME)+0.041)*(1*cSW1*cSW2-1*cSW1-1*cSW2+1))]==>Na__neurons	
+#			vGLU_ne	
+1	0	0	GLU_neurons+S[USER;cGLU_neurons,cSW1,cSW2,TIME:((0.054*cSW1*cSW2*TIME*exp(100-0.5*TIME)-10.799999999999999*cSW1*cSW2*exp(100-0.5*TIME)+0.003075*cSW1*cSW2-0.054*cSW1*TIME*exp(100-0.5*TIME)+10.799999999999999*cSW1*exp(100-0.5*TIME)-0.003075*cSW1-0.054*cSW2*TIME*exp(100-0.5*TIME)+10.799999999999999*cSW2*exp(100-0.5*TIME)-0.003075*cSW2+0.054*TIME*exp(100-0.5*TIME)-10.799999999999999*exp(100-0.5*TIME)+0.003075)/(1*cGLU_neurons+0.05))]==>sink	
+#			inflow_of_dHb term 1/2	
+1	0	0	source+S[USER;TIME:(0.20016000000000042-0.08406720000000018/(exp(1125.0057-4.59186*TIME)+1)+0.08406720000000018/(exp(913.78014-4.59186*TIME)+1))]==>dHb	
+#			inflow_of_dHb term 2/2	
+1	0	0	species_23+S[USER;TIME:(-0.024+0.01008/(exp(1125.0057-4.59186*TIME)+1)-0.01008/(exp(913.78014-4.59186*TIME)+1))]==>dHb+species_23	
+#			outflow_of_dHb	
+1	0	0	dHb+S[USER;TIME,cp_venous_balloon:(0.012*(227.34943086157082*(0.012-0.00504/(exp(1125.0057-4.59186*TIME)+1)+0.00504/(exp(913.78014-4.59186*TIME)+1))/cp_venous_balloon^0.5+1780.341469493849*cp_venous_balloon^2)/(cp_venous_balloon*(2.72819317033885/cp_venous_balloon^0.5+1)))]==>sink	
+#			ATPase_neurons	
+1	0	0	species_3+S[USER;cspecies_3:(0.07/(1*cspecies_3+0.001))]==>ADP_neurons	
+#			ATPase_astrocytes	
+1	0	0	Q4+S[USER;cQ4:(0.035/(1*cQ4+0.001))]==>Q1	
+#			AK_neurons term 1/2	
+1000	0	0	ADP_neurons+ADP_neurons==>AMP_neurons+species_3	
+#			AK_neurons term 2/2	
+920	0	0	AMP_neurons+species_3==>2ADP_neurons	
+#			AK_astrocytes term 1/2	
+1000	0	0	Q1+Q1==>AMP_astrocytes+Q4	
+#			AK_astrocytes term 2/2	
+920	0	0	AMP_astrocytes+Q4==>2Q1	
+#			CK_astrocytes_forward__R01881 term 1/2	
+0.5	0	0	Q1+species_22==>Cr_astrocytes+Q4	
+#			CK_astrocytes_forward__R01881 term 2/2	
+0.01	0	0	Cr_astrocytes+Q4==>Q1+species_22	
+#			CK_neurons_forward__R01881 term 1/2	
+0.5	0	0	ADP_neurons+species_21==>Cr_neurons+species_3	
+#			CK_neurons_forward__R01881 term 2/2	
+0.01	0	0	Cr_neurons+species_3==>ADP_neurons+species_21	
+#			LDH_astrocytes_forward__R00703 term 1/2	
+780	0	0	species_13+Q2==>NAD_astrocytes+species_19	
+#			LDH_astrocytes_forward__R00703 term 2/2	
+32	0	0	NAD_astrocytes+species_19==>species_13+Q2	
+#			LDH_neurons_forward__R00703 term 1/2	
+2000	0	0	species_11+species_15==>NAD_neurons+species_18	
+#			LDH_neurons_forward__R00703 term 2/2	
+15	0	0	NAD_neurons+species_18==>species_11+species_15	
+#			ZWF_astrocytes__R02736	
+1	0	0	source+S[USER;cG6L_astrocytes,cNADPH_astrocytes,cNADP_astrocytes,cspecies_6:(319313834.8110838*(-4.3655921489190794e-5*cG6L_astrocytes*cNADPH_astrocytes+1*cNADP_astrocytes*cspecies_6)/((55.26938297260849*cG6L_astrocytes+1)*(1987.518384545057*cNADPH_astrocytes+1)+(75978.60442499393*cNADP_astrocytes+1)*(14463.574932889012*cspecies_6+1)-1))]==>G6L_astrocytes+NADPH_astrocytes	
+#			ZWF_astrocytes__R02736 (consumes NADP_astrocytes)	
+1	0	0	source+S[USER;cG6L_astrocytes,cNADPH_astrocytes,cNADP_astrocytes,cspecies_6:((-1*319313834.8110838*(-4.3655921489190794e-5*cG6L_astrocytes*cNADPH_astrocytes+1*cNADP_astrocytes*cspecies_6)/((55.26938297260849*cG6L_astrocytes+1)*(1987.518384545057*cNADPH_astrocytes+1)+(75978.60442499393*cNADP_astrocytes+1)*(14463.574932889012*cspecies_6+1)-1)))]==>NADP_astrocytes	
+#			ZWF_astrocytes__R02736 (consumes species_6)	
+1	0	0	source+S[USER;cG6L_astrocytes,cNADPH_astrocytes,cNADP_astrocytes,cspecies_6:((-1*319313834.8110838*(-4.3655921489190794e-5*cG6L_astrocytes*cNADPH_astrocytes+1*cNADP_astrocytes*cspecies_6)/((55.26938297260849*cG6L_astrocytes+1)*(1987.518384545057*cNADPH_astrocytes+1)+(75978.60442499393*cNADP_astrocytes+1)*(14463.574932889012*cspecies_6+1)-1)))]==>species_6	
+#			ZWF_neurons__R02736	
+1	0	0	source+S[USER;cG6L_neurons,cNADPH_neurons,cNADP_neurons,cspecies_2:(644471738.0859641*(-4.3655921489190794e-5*cG6L_neurons*cNADPH_neurons+1*cNADP_neurons*cspecies_2)/((55.26938297260849*cG6L_neurons+1)*(1987.518384545057*cNADPH_neurons+1)+(75978.60442499393*cNADP_neurons+1)*(14463.574932889012*cspecies_2+1)-1))]==>G6L_neurons+NADPH_neurons	
+#			ZWF_neurons__R02736 (consumes NADP_neurons)	
+1	0	0	source+S[USER;cG6L_neurons,cNADPH_neurons,cNADP_neurons,cspecies_2:((-1*644471738.0859641*(-4.3655921489190794e-5*cG6L_neurons*cNADPH_neurons+1*cNADP_neurons*cspecies_2)/((55.26938297260849*cG6L_neurons+1)*(1987.518384545057*cNADPH_neurons+1)+(75978.60442499393*cNADP_neurons+1)*(14463.574932889012*cspecies_2+1)-1)))]==>NADP_neurons	
+#			ZWF_neurons__R02736 (consumes species_2)	
+1	0	0	source+S[USER;cG6L_neurons,cNADPH_neurons,cNADP_neurons,cspecies_2:((-1*644471738.0859641*(-4.3655921489190794e-5*cG6L_neurons*cNADPH_neurons+1*cNADP_neurons*cspecies_2)/((55.26938297260849*cG6L_neurons+1)*(1987.518384545057*cNADPH_neurons+1)+(75978.60442499393*cNADP_neurons+1)*(14463.574932889012*cspecies_2+1)-1)))]==>species_2	
+#			SOL_neurons__R02035	
+1	0	0	source+S[USER;cG6L_neurons,cP6G_neurons:(20.60343112329494*(1*cG6L_neurons-1.882622266903124e-6*cP6G_neurons)/(55.26938297260849*cG6L_neurons+0.43741087753370256*cP6G_neurons+1))]==>P6G_neurons	
+#			SOL_neurons__R02035 (consumes G6L_neurons)	
+1	0	0	source+S[USER;cG6L_neurons,cP6G_neurons:((-1*20.60343112329494*(1*cG6L_neurons-1.882622266903124e-6*cP6G_neurons)/(55.26938297260849*cG6L_neurons+0.43741087753370256*cP6G_neurons+1)))]==>G6L_neurons	
+#			SOL_astrocytes__R02035	
+1	0	0	source+S[USER;cG6L_astrocytes,cP6G_astrocytes:(10.208310304423762*(1*cG6L_astrocytes-1.882622266903124e-6*cP6G_astrocytes)/(55.26938297260849*cG6L_astrocytes+0.43741087753370256*cP6G_astrocytes+1))]==>P6G_astrocytes	
+#			SOL_astrocytes__R02035 (consumes G6L_astrocytes)	
+1	0	0	source+S[USER;cG6L_astrocytes,cP6G_astrocytes:((-1*10.208310304423762*(1*cG6L_astrocytes-1.882622266903124e-6*cP6G_astrocytes)/(55.26938297260849*cG6L_astrocytes+0.43741087753370256*cP6G_astrocytes+1)))]==>G6L_astrocytes	
+#			GND_neurons___R01528	
+1	0	0	source+S[USER;cNADPH_neurons,cNADP_neurons,cP6G_neurons,cRu5P_neurons:(26418460377.636528*(-2.4478605698619408e-8*cNADPH_neurons*cRu5P_neurons+1*cNADP_neurons*cP6G_neurons)/((1987.518384545057*cNADPH_neurons+1)*(18.615768673012163*cRu5P_neurons+1)+(321498.9567358854*cNADP_neurons+1)*(30919.451736281808*cP6G_neurons+1)-1))]==>NADPH_neurons+Ru5P_neurons	
+#			GND_neurons___R01528 (consumes NADP_neurons)	
+1	0	0	source+S[USER;cNADPH_neurons,cNADP_neurons,cP6G_neurons,cRu5P_neurons:((-1*26418460377.636528*(-2.4478605698619408e-8*cNADPH_neurons*cRu5P_neurons+1*cNADP_neurons*cP6G_neurons)/((1987.518384545057*cNADPH_neurons+1)*(18.615768673012163*cRu5P_neurons+1)+(321498.9567358854*cNADP_neurons+1)*(30919.451736281808*cP6G_neurons+1)-1)))]==>NADP_neurons	
+#			GND_neurons___R01528 (consumes P6G_neurons)	
+1	0	0	source+S[USER;cNADPH_neurons,cNADP_neurons,cP6G_neurons,cRu5P_neurons:((-1*26418460377.636528*(-2.4478605698619408e-8*cNADPH_neurons*cRu5P_neurons+1*cNADP_neurons*cP6G_neurons)/((1987.518384545057*cNADPH_neurons+1)*(18.615768673012163*cRu5P_neurons+1)+(321498.9567358854*cNADP_neurons+1)*(30919.451736281808*cP6G_neurons+1)-1)))]==>P6G_neurons	
+#			GND_astrocytes__R01528	
+1	0	0	source+S[USER;cNADPH_astrocytes,cNADP_astrocytes,cP6G_astrocytes,cRu5P_astrocytes:(13089446302.53174*(-2.4478605698619408e-8*cNADPH_astrocytes*cRu5P_astrocytes+1*cNADP_astrocytes*cP6G_astrocytes)/((18.615768673012163*cNADPH_astrocytes+1)*(1987.518384545057*cRu5P_astrocytes+1)+(321498.9567358854*cNADP_astrocytes+1)*(30919.451736281808*cP6G_astrocytes+1)-1))]==>NADPH_astrocytes+Ru5P_astrocytes	
+#			GND_astrocytes__R01528 (consumes NADP_astrocytes)	
+1	0	0	source+S[USER;cNADPH_astrocytes,cNADP_astrocytes,cP6G_astrocytes,cRu5P_astrocytes:((-1*13089446302.53174*(-2.4478605698619408e-8*cNADPH_astrocytes*cRu5P_astrocytes+1*cNADP_astrocytes*cP6G_astrocytes)/((18.615768673012163*cNADPH_astrocytes+1)*(1987.518384545057*cRu5P_astrocytes+1)+(321498.9567358854*cNADP_astrocytes+1)*(30919.451736281808*cP6G_astrocytes+1)-1)))]==>NADP_astrocytes	
+#			GND_astrocytes__R01528 (consumes P6G_astrocytes)	
+1	0	0	source+S[USER;cNADPH_astrocytes,cNADP_astrocytes,cP6G_astrocytes,cRu5P_astrocytes:((-1*13089446302.53174*(-2.4478605698619408e-8*cNADPH_astrocytes*cRu5P_astrocytes+1*cNADP_astrocytes*cP6G_astrocytes)/((18.615768673012163*cNADPH_astrocytes+1)*(1987.518384545057*cRu5P_astrocytes+1)+(321498.9567358854*cNADP_astrocytes+1)*(30919.451736281808*cP6G_astrocytes+1)-1)))]==>P6G_astrocytes	
+#			RPE_neurons__R01529	
+1	0	0	source+S[USER;cRu5P_neurons,cX5P_neurons:(0.29153224530370697*(1*cRu5P_neurons-0.025472904471513652*cX5P_neurons)/(18.615768673012163*cRu5P_neurons+1.6583692923074882*cX5P_neurons+1))]==>X5P_neurons	
+#			RPE_neurons__R01529 (consumes Ru5P_neurons)	
+1	0	0	source+S[USER;cRu5P_neurons,cX5P_neurons:((-1*0.29153224530370697*(1*cRu5P_neurons-0.025472904471513652*cX5P_neurons)/(18.615768673012163*cRu5P_neurons+1.6583692923074882*cX5P_neurons+1)))]==>Ru5P_neurons	
+#			RPE_astrocytes__R01529	
+1	0	0	source+S[USER;cRu5P_astrocytes,cX5P_astrocytes:(0.14444440307606962*(1*cRu5P_astrocytes-0.025472904471513652*cX5P_astrocytes)/(18.615768673012163*cRu5P_astrocytes+1.6583692923074882*cX5P_astrocytes+1))]==>X5P_astrocytes	
+#			RPE_astrocytes__R01529 (consumes Ru5P_astrocytes)	
+1	0	0	source+S[USER;cRu5P_astrocytes,cX5P_astrocytes:((-1*0.14444440307606962*(1*cRu5P_astrocytes-0.025472904471513652*cX5P_astrocytes)/(18.615768673012163*cRu5P_astrocytes+1.6583692923074882*cX5P_astrocytes+1)))]==>Ru5P_astrocytes	
+#			RKI_astrocytes__R01056	
+1	0	0	source+S[USER;cR5P_astrocytes,cRu5P_astrocytes:(0.015301863996917228*(-0.028206039477172852*cR5P_astrocytes+1*cRu5P_astrocytes)/(1.2845858687846918*cR5P_astrocytes+18.615768673012163*cRu5P_astrocytes+1))]==>R5P_astrocytes	
+#			RKI_astrocytes__R01056 (consumes Ru5P_astrocytes)	
+1	0	0	source+S[USER;cR5P_astrocytes,cRu5P_astrocytes:((-1*0.015301863996917228*(-0.028206039477172852*cR5P_astrocytes+1*cRu5P_astrocytes)/(1.2845858687846918*cR5P_astrocytes+18.615768673012163*cRu5P_astrocytes+1)))]==>Ru5P_astrocytes	
+#			RKI_neurons__R01056	
+1	0	0	source+S[USER;cR5P_neurons,cRu5P_neurons:(0.030883746386213908*(-0.028206039477172852*cR5P_neurons+1*cRu5P_neurons)/(1.2845858687846918*cR5P_neurons+18.615768673012163*cRu5P_neurons+1))]==>R5P_neurons	
+#			RKI_neurons__R01056 (consumes Ru5P_neurons)	
+1	0	0	source+S[USER;cR5P_neurons,cRu5P_neurons:((-1*0.030883746386213908*(-0.028206039477172852*cR5P_neurons+1*cRu5P_neurons)/(1.2845858687846918*cR5P_neurons+18.615768673012163*cRu5P_neurons+1)))]==>Ru5P_neurons	
+#			TKL_1_astrocytes__R01641	
+1	0	0	source+S[USER;cR5P_astrocytes,cS7P_astrocytes,cX5P_astrocytes,cspecies_10:(2403.416416322781*(1*cR5P_astrocytes*cX5P_astrocytes-6.050082583627266e-7*cS7P_astrocytes*cspecies_10)/((1708.2716220209877*cR5P_astrocytes+1)*(5759.539236861051*cX5P_astrocytes+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1))]==>S7P_astrocytes+species_10	
+#			TKL_1_astrocytes__R01641 (consumes R5P_astrocytes)	
+1	0	0	source+S[USER;cR5P_astrocytes,cS7P_astrocytes,cX5P_astrocytes,cspecies_10:((-1*2403.416416322781*(1*cR5P_astrocytes*cX5P_astrocytes-6.050082583627266e-7*cS7P_astrocytes*cspecies_10)/((1708.2716220209877*cR5P_astrocytes+1)*(5759.539236861051*cX5P_astrocytes+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1)))]==>R5P_astrocytes	
+#			TKL_1_astrocytes__R01641 (consumes X5P_astrocytes)	
+1	0	0	source+S[USER;cR5P_astrocytes,cS7P_astrocytes,cX5P_astrocytes,cspecies_10:((-1*2403.416416322781*(1*cR5P_astrocytes*cX5P_astrocytes-6.050082583627266e-7*cS7P_astrocytes*cspecies_10)/((1708.2716220209877*cR5P_astrocytes+1)*(5759.539236861051*cX5P_astrocytes+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1)))]==>X5P_astrocytes	
+#			TKL_1_neurons__R01641	
+1	0	0	source+S[USER;cR5P_neurons,cS7P_neurons,cX5P_neurons,cspecies_9:(4850.822364234076*(1*cR5P_neurons*cX5P_neurons-6.050082583627266e-7*cS7P_neurons*cspecies_9)/((1708.2716220209877*cR5P_neurons+1)*(5759.539236861051*cX5P_neurons+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1))]==>S7P_neurons+species_9	
+#			TKL_1_neurons__R01641 (consumes R5P_neurons)	
+1	0	0	source+S[USER;cR5P_neurons,cS7P_neurons,cX5P_neurons,cspecies_9:((-1*4850.822364234076*(1*cR5P_neurons*cX5P_neurons-6.050082583627266e-7*cS7P_neurons*cspecies_9)/((1708.2716220209877*cR5P_neurons+1)*(5759.539236861051*cX5P_neurons+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1)))]==>R5P_neurons	
+#			TKL_1_neurons__R01641 (consumes X5P_neurons)	
+1	0	0	source+S[USER;cR5P_neurons,cS7P_neurons,cX5P_neurons,cspecies_9:((-1*4850.822364234076*(1*cR5P_neurons*cX5P_neurons-6.050082583627266e-7*cS7P_neurons*cspecies_9)/((1708.2716220209877*cR5P_neurons+1)*(5759.539236861051*cX5P_neurons+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1)))]==>X5P_neurons	
+#			TAL_astrocytes__R01827	
+1	0	0	source+S[USER;cE4P_astrocytes,cS7P_astrocytes,cspecies_10,cspecies_8:(0.24770317702822048*(-3.087162958983953*cE4P_astrocytes*cspecies_8+1*cS7P_astrocytes*cspecies_10)/((9.117349404181216*cE4P_astrocytes+1)*(12.503985645424478*cspecies_8+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1))]==>E4P_astrocytes+species_8	
+#			TAL_astrocytes__R01827 (consumes S7P_astrocytes)	
+1	0	0	source+S[USER;cE4P_astrocytes,cS7P_astrocytes,cspecies_10,cspecies_8:((-1*0.24770317702822048*(-3.087162958983953*cE4P_astrocytes*cspecies_8+1*cS7P_astrocytes*cspecies_10)/((9.117349404181216*cE4P_astrocytes+1)*(12.503985645424478*cspecies_8+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1)))]==>S7P_astrocytes	
+#			TAL_astrocytes__R01827 (consumes species_10)	
+1	0	0	source+S[USER;cE4P_astrocytes,cS7P_astrocytes,cspecies_10,cspecies_8:((-1*0.24770317702822048*(-3.087162958983953*cE4P_astrocytes*cspecies_8+1*cS7P_astrocytes*cspecies_10)/((9.117349404181216*cE4P_astrocytes+1)*(12.503985645424478*cspecies_8+1)+(5.1865336839430105*cS7P_astrocytes+1)*(5.940605822981827*cspecies_10+1)-1)))]==>species_10	
+#			TAL_neurons__R01827	
+1	0	0	source+S[USER;cE4P_neurons,cS7P_neurons,cspecies_7,cspecies_9:(0.49993867454563806*(-3.087162958983953*cE4P_neurons*cspecies_7+1*cS7P_neurons*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(12.503985645424478*cspecies_7+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1))]==>E4P_neurons+species_7	
+#			TAL_neurons__R01827 (consumes S7P_neurons)	
+1	0	0	source+S[USER;cE4P_neurons,cS7P_neurons,cspecies_7,cspecies_9:((-1*0.49993867454563806*(-3.087162958983953*cE4P_neurons*cspecies_7+1*cS7P_neurons*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(12.503985645424478*cspecies_7+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1)))]==>S7P_neurons	
+#			TAL_neurons__R01827 (consumes species_9)	
+1	0	0	source+S[USER;cE4P_neurons,cS7P_neurons,cspecies_7,cspecies_9:((-1*0.49993867454563806*(-3.087162958983953*cE4P_neurons*cspecies_7+1*cS7P_neurons*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(12.503985645424478*cspecies_7+1)+(5.1865336839430105*cS7P_neurons+1)*(5.940605822981827*cspecies_9+1)-1)))]==>species_9	
+#			TKL_2_astrocytes__R01830	
+1	0	0	source+S[USER;cE4P_astrocytes,cX5P_astrocytes,cspecies_10,cspecies_8:(0.010185742116181533*(-12.85737061627949*cE4P_astrocytes*cX5P_astrocytes+1*cspecies_10*cspecies_8)/((9.117349404181216*cE4P_astrocytes+1)*(1.6583692923074882*cX5P_astrocytes+1)+(5.940605822981827*cspecies_10+1)*(12.503985645424478*cspecies_8+1)-1))]==>E4P_astrocytes+X5P_astrocytes	
+#			TKL_2_astrocytes__R01830 (consumes species_10)	
+1	0	0	source+S[USER;cE4P_astrocytes,cX5P_astrocytes,cspecies_10,cspecies_8:((-1*0.010185742116181533*(-12.85737061627949*cE4P_astrocytes*cX5P_astrocytes+1*cspecies_10*cspecies_8)/((9.117349404181216*cE4P_astrocytes+1)*(1.6583692923074882*cX5P_astrocytes+1)+(5.940605822981827*cspecies_10+1)*(12.503985645424478*cspecies_8+1)-1)))]==>species_10	
+#			TKL_2_astrocytes__R01830 (consumes species_8)	
+1	0	0	source+S[USER;cE4P_astrocytes,cX5P_astrocytes,cspecies_10,cspecies_8:((-1*0.010185742116181533*(-12.85737061627949*cE4P_astrocytes*cX5P_astrocytes+1*cspecies_10*cspecies_8)/((9.117349404181216*cE4P_astrocytes+1)*(1.6583692923074882*cX5P_astrocytes+1)+(5.940605822981827*cspecies_10+1)*(12.503985645424478*cspecies_8+1)-1)))]==>species_8	
+#			TKL_2_neurons__R01830	
+1	0	0	source+S[USER;cE4P_neurons,cX5P_neurons,cspecies_7,cspecies_9:(0.020557930169701647*(-12.85737061627949*cE4P_neurons*cX5P_neurons+1*cspecies_7*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(1.6583692923074882*cX5P_neurons+1)+(12.503985645424478*cspecies_7+1)*(5.940605822981827*cspecies_9+1)-1))]==>E4P_neurons+X5P_neurons	
+#			TKL_2_neurons__R01830 (consumes species_7)	
+1	0	0	source+S[USER;cE4P_neurons,cX5P_neurons,cspecies_7,cspecies_9:((-1*0.020557930169701647*(-12.85737061627949*cE4P_neurons*cX5P_neurons+1*cspecies_7*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(1.6583692923074882*cX5P_neurons+1)+(12.503985645424478*cspecies_7+1)*(5.940605822981827*cspecies_9+1)-1)))]==>species_7	
+#			TKL_2_neurons__R01830 (consumes species_9)	
+1	0	0	source+S[USER;cE4P_neurons,cX5P_neurons,cspecies_7,cspecies_9:((-1*0.020557930169701647*(-12.85737061627949*cE4P_neurons*cX5P_neurons+1*cspecies_7*cspecies_9)/((9.117349404181216*cE4P_neurons+1)*(1.6583692923074882*cX5P_neurons+1)+(12.503985645424478*cspecies_7+1)*(5.940605822981827*cspecies_9+1)-1)))]==>species_9	
+#			NADPH_oxidase_neurons__R07172	
+0.000423283	0	0	NADPH_neurons==>NADP_neurons	
+#			NADPH_oxidase_astrocytes__R07172	
+0.000209722	0	0	NADPH_astrocytes==>NADP_astrocytes	
+#			PGI_astrocytes__R02740___HS term 1/2	
+931.69	0	0	species_6==>species_8	
+#			PGI_astrocytes__R02740___HS term 2/2	
+2273.32	0	0	species_8==>species_6	
+#			HK_neurons__R01786___HeinrichSchuster	
+1	0	0	species_3+S[USER;cspecies_2:(0.022/(50*cspecies_2+1))]==>ADP_neurons+species_2	
+#			HK_neurons__R01786___HeinrichSchuster (consumes species_1)	
+1	0	0	source+S[USER;cspecies_2,cspecies_3:((-1*0.022*cspecies_3/(50*cspecies_2+1)))]==>species_1	
+#			PGI_neurons__R02740___HS term 1/2	
+931.69	0	0	species_2==>species_7	
+#			PGI_neurons__R02740___HS term 2/2	
+2273.32	0	0	species_7==>species_2	
+#			rate rule dvenous_balloon/dt term 1	
+1	0	0	source+S[USER;TIME:(0.012-0.00504/(exp(1125.0057-4.59186*TIME)+1)+0.00504/(exp(913.78014-4.59186*TIME)+1))]==>p_venous_balloon	
+#			rate rule dvenous_balloon/dt term 2	
+1	0	0	source+S[USER;TIME,cp_venous_balloon:(-21.36409763392619*cp_venous_balloon^2/(2.72819317033885/cp_venous_balloon^0.5+1)+0.013750093578507804/(1*cp_venous_balloon^0.5*exp(1125.0057-4.59186*TIME)+1*cp_venous_balloon^0.5+2.72819317033885*exp(1125.0057-4.59186*TIME)+2.72819317033885)-0.013750093578507804/(1*cp_venous_balloon^0.5*exp(913.78014-4.59186*TIME)+1*cp_venous_balloon^0.5+2.72819317033885*exp(913.78014-4.59186*TIME)+2.72819317033885)-0.0327383180440662/(1*cp_venous_balloon^0.5+2.72819317033885))]==>p_venous_balloon	
+END				

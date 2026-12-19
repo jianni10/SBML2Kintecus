@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Merola2008 - An insight into tumor dormancy equilibrium via the analysis of its domain of attraction  (BIOMD0000000911, curated BioModels; source file Merola2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Increase_in_the_density_of_tumor_cel term 1/2	
+10	0	0	source==>M1	
+#			Increase_in_the_density_of_tumor_cel term 2/2	
+1	0	0	M1+S[USER;cM1:(0.9-1.125*cM1)]==>2M1	
+#			Removal_of_tumor_cell_from_the_system	
+0.3	0	0	M1+N==>N	
+#			Activation_and_transfer_of_predator_cells_like_CTL_NK_and_macrophage	
+0.1	0	0	N+Z==>2N+Z	
+#			Removal_of_hunting_predator_cell	
+0.02	0	0	N==>sink	
+#			Converstion_of_hunting_to_resting_predator_cell	
+1	0	0	Z+S[USER;cZ:(0.8-1.142857142857143*cZ)]==>2Z	
+#			Removal_of_resting_predator_cells term 1/2	
+0.03	0	0	Z==>sink	
+#			Removal_of_resting_predator_cells term 2/2	
+0.1	0	0	Z+N==>N	
+END				

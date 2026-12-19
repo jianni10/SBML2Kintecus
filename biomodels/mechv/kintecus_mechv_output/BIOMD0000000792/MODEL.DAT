@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Hu2019 - Modeling Pancreatic Cancer Dynamics with Immunotherapy  (BIOMD0000000792, curated BioModels; source file Hu2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PCC_Tumor_Growth term 1/2	
+1	0	0	x_PCC+S[USER;cx_PCC:(0.0195-1.989e-13*cx_PCC)]==>2x_PCC	
+#			PCC_Tumor_Growth term 2/2	
+1	0	0	x_PCC+y_PSC+S[USER;cx_PCC:(1.7857e-12-1.821414e-23*cx_PCC)]==>2x_PCC+y_PSC	
+#			PCC_Tumor_Killing	
+1	0	0	x_PCC+z_Effector_Cells+S[USER;cw_TPC:(0.96/(cw_TPC+1000000000))]==>z_Effector_Cells	
+#			PSC_Tumor_Growth term 1/2	
+1	0	0	y_PSC+S[USER;cy_PSC:(0.00195-3.4821149999999996e-12*cy_PSC)]==>2y_PSC	
+#			PSC_Tumor_Growth term 2/2	
+1	0	0	w_TPC+y_PSC+S[USER;cw_TPC,cy_PSC:(1*(0.125-2.232125e-10*cy_PSC)/(cw_TPC+56000000000))]==>2y_PSC+w_TPC	
+#			PSC_Natural_Death	
+0.015	0	0	y_PSC==>sink	
+#			Effector_Cells_Production	
+1	0	0	v_TSC+z_Effector_Cells+S[USER;cv_TSC,cw_TPC:(124.5/(cv_TSC*cw_TPC+1000000*cv_TSC+20000000000*cw_TPC+2e16))]==>2z_Effector_Cells+v_TSC	
+#			Effector_Cells_Apoptosis	
+0.02	0	0	z_Effector_Cells==>sink	
+#			Effector_Cells_Production_Constant	
+3500	0	0	source==>z_Effector_Cells	
+#			TPC_Production	
+0.1	0	0	source==>w_TPC	
+#			TPC_Decay	
+0.034	0	0	w_TPC==>sink	
+#			TPC_Production_PSC	
+1	0	0	x_PCC+y_PSC+S[USER;cv_TSC:(12500/(cv_TSC+89000000000))]==>w_TPC+x_PCC+y_PSC	
+#			TSC_Production	
+1	0	0	x_PCC+z_Effector_Cells+S[USER;cx_PCC:(7.3/(cx_PCC+1000000))]==>v_TSC+x_PCC+z_Effector_Cells	
+#			TSC_Decay	
+0.034	0	0	v_TSC==>sink	
+#			siRNA_Decay	
+0.66	0	0	R_siRNA==>sink	
+#			siRNA_Dose	
+50000000000	0	0	source==>R_siRNA	
+END				

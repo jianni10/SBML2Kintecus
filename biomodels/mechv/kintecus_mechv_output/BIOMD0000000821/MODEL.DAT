@@ -1,0 +1,15 @@
+#			Model Description SpreadSheet	
+#			Yazdjer2019 - reinforcement learning-based control of tumor growth under anti-angiogenic therapy  (BIOMD0000000821, curated BioModels; source file Yazdjer2019 - reinforcement learning-based control of tumor growth under anti-angiogenic therapy.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	tumor_volume_x_1+S[USER;cendothelial_volume_x_2,ctumor_volume_x_1:(0.192*log(ctumor_volume_x_1/cendothelial_volume_x_2))]==>sink	
+#			stimulatory_effect	
+5.85	0	0	tumor_volume_x_1==>endothelial_volume_x_2+tumor_volume_x_1	
+#			inhibition_effect	
+1	0	0	endothelial_volume_x_2+S[USER;ctumor_volume_x_1:(0.00873*ctumor_volume_x_1^0.6666666666666666)]==>sink	
+#			drug_kill	
+0.66	0	0	endothelial_volume_x_2+concentrationofadministra3==>concentrationofadministra3	
+#			inhibitor_clearance	
+1.3	0	0	concentrationofadministra3==>sink	
+END				

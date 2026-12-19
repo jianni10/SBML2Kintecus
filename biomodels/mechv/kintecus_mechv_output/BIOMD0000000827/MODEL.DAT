@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Ito2019 - gefitnib resistance of lung adenocarcinoma caused by MET amplification  (BIOMD0000000827, curated BioModels; source file Ito2019 - gefitnib resistance of lung adenocarcinoma caused by MET amplification.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			EGFR_EGFR_formation term 1/2	
+11500000000	0	0	X_1_EGFR+X_1_EGFR==>X_4_EGFR_EGFR	
+#			EGFR_EGFR_formation term 2/2	
+1.24	0	0	X_4_EGFR_EGFR==>2X_1_EGFR	
+#			ErbB3_ErbB3_formation term 1/2	
+950000000000	0	0	X_2_ErbB3+X_2_ErbB3==>X_6_ErbB3_ErbB3	
+#			ErbB3_ErbB3_formation term 2/2	
+1.08	0	0	X_6_ErbB3_ErbB3==>2X_2_ErbB3	
+#			EGFR_ErbB3_formation term 1/2	
+1	0	0	X_5_EGFR_ErbB3==>X_2_ErbB3+X_1_EGFR	
+#			EGFR_ErbB3_formation term 2/2	
+240000000000	0	0	X_2_ErbB3+X_1_EGFR==>X_5_EGFR_ErbB3	
+#			MET_MET_formation term 1/2	
+1300000000000	0	0	X_3_MET+X_3_MET==>X_7_MET_MET	
+#			MET_MET_formation term 2/2	
+1	0	0	X_7_MET_MET==>2X_3_MET	
+#			MET_MET_transformation term 1/2	
+0.045	0	0	X_7_MET_MET==>X_10_p_MET_MET	
+#			MET_MET_transformation term 2/2	
+0.028	0	0	X_10_p_MET_MET==>X_7_MET_MET	
+#			phosphorylation_1	
+10000000000	0	0	X_5_EGFR_ErbB3+X_10_p_MET_MET==>X_10_p_MET_MET+X_8_p_EGFR_ErbB3	
+#			phosphorylation_2	
+10000000000	0	0	X_6_ErbB3_ErbB3+X_10_p_MET_MET==>X_10_p_MET_MET+X_9_p_ErbB3_ErbB3	
+#			gefitinib_1	
+0.028	0	0	X_8_p_EGFR_ErbB3==>X_5_EGFR_ErbB3	
+#			gefitnib_2	
+0.028	0	0	X_9_p_ErbB3_ErbB3==>X_6_ErbB3_ErbB3	
+END				

@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Larbat2016.3 - Modeling the diversion of primary carbon flux into secondary metabolism under variable nitrate and light or dark conditions (Light Dark Cycles with Minimum Starch Adaption)  (BIOMD0000000859, curated BioModels; source file Larbat2016.3	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Sucrose_Formation_TrioseP	
+5	0	0	trioseP+EtrioseP==>sucr+EtrioseP	
+#			Sucrose_Consumption_Ephe	
+1	0	0	sucr+Ephe+S[USER;cN:(0.02/(cN+0.02))]==>Ephe	
+#			Sucrose_Consumption_PCF term 1/3	
+1	0	0	N+sucr+S[USER;cN:(0.85/(cN+1))]==>2sucr+N	
+#			Sucrose_Consumption_PCF term 2/3	
+1	0	0	sucr+M1+N+S[USER;cN:(1/(cN+1))]==>M1+N	
+#			Sucrose_Consumption_PCF term 3/3	
+1	0	0	sucr+M2+N+S[USER;cN:(1/(cN+1))]==>M2+N	
+#			Sucrose_Consumption_PCF_Lignin	
+0.4	0	0	sucr==>sink	
+#			Sucrose_Formation_Starch	
+0.1	0	0	starch+Estarch==>sucr+Estarch	
+#			EtrioseP_Formation_Constant	
+1	0	0	source==>EtrioseP	
+#			EtrioseP_Consumption_Sucrose	
+1	0	0	EtrioseP+sucr+S[USER;cEtrioseP:(1/(1*cEtrioseP+1e-5))]==>sucr	
+#			Ephe_Formation_Sucrose	
+1	0	0	sucr+S[USER;cN:(10000/(cN+1000))]==>Ephe+sucr	
+#			Ephe_Consumption	
+1	0	0	Ephe+S[USER;cEphe:(9.8/(1*cEphe+1e-6))]==>sink	
+#			N_Formation	
+4	0	0	Enitrate==>N+Enitrate	
+#			N_Consumption	
+15	0	0	N==>sink	
+#			Starch_Formation	
+1	0	0	trioseP+S[USER;cETP,ctrioseP:(1/(1*cETP*(ctrioseP+1e-30)+0.001*cETP+0.1*ctrioseP+0.0001))]==>starch	
+#			Enitrate_Formation	
+0.5	0	0	source==>Enitrate	
+#			Enitrate_Consumption	
+1	0	0	Enitrate+N+S[USER;cEnitrate:(0.1/(1*cEnitrate+1e-6))]==>N	
+#			TrioseP_Formation	
+1	0	0	ECO2+N+S[USER;cN,cSW1,TIME:(10.1*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)+1e-300)))/(cN+1e-11))]==>trioseP+ECO2+N	
+#			ECO2_Formation	
+0.1	0	0	source==>ECO2	
+#			ECO2_Consumption	
+1	0	0	ECO2+trioseP+S[USER;cECO2:(2/(1*cECO2+1e-6))]==>trioseP	
+#			Estarch_Formation	
+9.8	0	0	source==>Estarch	
+#			Estarch_Consumption	
+1	0	0	Estarch+sucr+S[USER;cEstarch:(10/(1*cEstarch+0.0001))]==>sucr	
+#			ETP_Formation	
+0.00025	0	0	starch==>ETP+starch	
+#			ETP_Consumption	
+1	0	0	ETP+S[USER;cETP:(0.00625/(1*cETP+0.0001))]==>sink	
+#			M1_Formation	
+1	0	0	source+S[USER;cSW1,TIME:(0.57368*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)+1e-300))))]==>M1	
+#			M1_Consumption	
+1	0	0	M1+S[USER;cSW1,TIME:(0.1/(10.1*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)+1e-300)))+0.0001))]==>M2	
+#			M2_Consumption	
+1	0	0	M2+S[USER;cM2,cSW1,TIME:(0.57368*(0.5+(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)/(2*(abs(24*cSW1*(-1*floor(-1*0.041666666666666664*TIME))-24*cSW1*floor(0.041666666666666664*TIME)-TIME+24*floor(0.041666666666666664*TIME)+8)+1e-300)))/(1*cM2+1e-6))]==>sink	
+END				

@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Ontah2019 - Dynamic analysis of a tumor treatment model using oncolytic virus and chemotherapy with saturated infection rate  (BIOMD0000000877, curated BioModels; source file Ontah2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth term 1/2	
+1	0	0	U+S[USER;cU:(0.1-4.675081813931744e-5*cU)]==>2U	
+#			Tumor_Growth term 2/2	
+4.675081813931744e-5	0	0	U+I==>I	
+#			Tumor_Cell_Infection	
+1	0	0	U+V+S[USER;cI,cU:(0.01/(1*cI+1*cU+0.5))]==>I	
+#			Uninfected_Tumor_Lysis_Drug	
+1	0	0	U+C+S[USER;cC:(50/(cC+10000))]==>C	
+#			Infected_Tumor_Lysis_Drug	
+1	0	0	I+C+S[USER;cC:(60/(cC+10000))]==>C	
+#			Infected_Tumor_Death	
+0.5	0	0	I==>sink	
+#			Virus_Production	
+0.25	0	0	I==>V+I	
+#			Virus_Decay	
+0.1	0	0	V==>sink	
+#			Drug_Injection	
+150	0	0	source==>C	
+#			Drug_Decay	
+4.17	0	0	C==>sink	
+END				

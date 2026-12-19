@@ -1,0 +1,41 @@
+#			Model Description SpreadSheet	
+#			Jarrett2015 - Modelling the interaction between immune response, bacterial dynamics and inflammatory damage  (BIOMD0000000920, curated BioModels; source file Jarrett2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_for_A term 1/4	
+0.11	0	0	pro_inflammatory__P==>anti_inflammatory__A+pro_inflammatory__P	
+#			reaction_for_A term 2/4	
+0.25	0	0	anti_inflammatory__A==>sink	
+#			reaction_for_A term 3/4	
+0.25	0	0	anti_inflammatory__A+bacterial_infection__B==>2anti_inflammatory__A+bacterial_infection__B	
+#			reaction_for_A term 4/4	
+0.135	0	0	anti_inflammatory__A+inflammation__I==>inflammation__I	
+#			reaction_For_I term 1/4	
+1.05	0	0	pro_inflammatory__P==>inflammation__I+pro_inflammatory__P	
+#			reaction_For_I term 2/4	
+0.45	0	0	bacterial_infection__B==>inflammation__I+bacterial_infection__B	
+#			reaction_For_I term 3/4	
+0.0174	0	0	inflammation__I==>sink	
+#			reaction_For_I term 4/4	
+2	0	0	inflammation__I+anti_inflammatory__A==>anti_inflammatory__A	
+#			reaction_for_B term 1/4	
+1	0	0	source+S[USER;TIME:(1*exp((-1*0.01*TIME)))]==>bacterial_infection__B	
+#			reaction_for_B term 2/4	
+1	0	0	bacterial_infection__B+S[USER;cbacterial_infection__B:(0.9-0.9*cbacterial_infection__B)]==>2bacterial_infection__B	
+#			reaction_for_B term 3/4	
+1.5	0	0	bacterial_infection__B+inflammation__I==>2bacterial_infection__B+inflammation__I	
+#			reaction_for_B term 4/4	
+5	0	0	bacterial_infection__B+pro_inflammatory__P==>pro_inflammatory__P	
+#			reaction_For_P term 1/6	
+0.27	0	0	inflammation__I==>pro_inflammatory__P+inflammation__I	
+#			reaction_For_P term 2/6	
+0.2	0	0	bacterial_infection__B==>pro_inflammatory__P+bacterial_infection__B	
+#			reaction_For_P term 3/6	
+0.12	0	0	pro_inflammatory__P==>sink	
+#			reaction_For_P term 4/6	
+0.27	0	0	pro_inflammatory__P+inflammation__I==>inflammation__I	
+#			reaction_For_P term 5/6	
+0.08000000000000002	0	0	pro_inflammatory__P+bacterial_infection__B==>bacterial_infection__B	
+#			reaction_For_P term 6/6	
+0.01	0	0	pro_inflammatory__P+anti_inflammatory__A==>anti_inflammatory__A	
+END				

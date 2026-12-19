@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Sturrock2015 - glioma growth  (BIOMD0000000801, curated BioModels; source file Sturrock2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_growth	
+1	0	0	B+T1+S[USER;cT1:(1.575-0.7875*cT1)]==>2T1+B	
+#			tumor_death	
+0.0001	0	0	T1==>sink	
+#			tumor_immune	
+0.072	0	0	T1+I==>I	
+#			glucose_b_s	
+20	0	0	B==>S1	
+#			glioma_consumption	
+1	0	0	B+T1==>T1	
+#			glucose_consumption_b term 1/2	
+0.49999999999999994	0	0	B==>sink	
+#			glucose_consumption_b term 2/2	
+0.7	0	0	B+I==>I	
+#			immune_growth term 1/2	
+0.48999999999999994	0	0	B==>I+B	
+#			immune_growth term 2/2	
+0.7	0	0	B+I==>2I+B	
+#			immune_recruitment	
+0.0003	0	0	I+T1==>2I+T1	
+#			immune_cell_death	
+0.01	0	0	I==>sink	
+#			glioma_response	
+0.72	0	0	I+T1==>T1	
+#			glucose_intake term 1/2	
+1	0	0	source+S[USER;TIME:(0.0008*((0.0008-0.0016*sin(6*3.141592653589793*TIME))/(2*(abs(0.0016*sin(6*3.141592653589793*TIME)-0.0008)+1e-300))+0.5))]==>S1	
+#			glucose_intake term 2/2	
+1	0	0	source+S[USER;TIME:(0.0016*sin(6*3.141592653589793*TIME)*((0.0016*sin(6*3.141592653589793*TIME)-0.0008)/(2*(abs(0.0016*sin(6*3.141592653589793*TIME)-0.0008)+1e-300))+0.5))]==>S1	
+#			glucose_consumption_s	
+0.01	0	0	S1==>sink	
+#			glucose_s_b	
+20	0	0	S1==>B	
+END				

@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Jenner2019 - Oncolytic virotherapy for tumours following a Gompertz growth law  (BIOMD0000000850, curated BioModels; source file Jenner2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	U+S[USER;cU:(0.1*log(100/cU))]==>2U	
+#			Conversion_Uninfected_to_Infected	
+1	0	0	U+V+S[USER;cI,cU:(1/(1*cI+1*cU+1e-30))]==>I+V	
+#			Tumor_Cell_Death	
+0.01	0	0	I==>V	
+#			Viral_Decay	
+0.1	0	0	V==>sink	
+END				

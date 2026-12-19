@@ -1,0 +1,59 @@
+#			Model Description SpreadSheet	
+#			DeCaluwe2016 - Circadian Clock  (BIOMD0000000631, curated BioModels; source file BIOMD0000000631_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			CL_transcription	
+1	0	0	source+S[USER;cP51_p,cP97_p:(4.58/(0.7181844297615628*cP51_p^2+39.0625*cP97_p^2+1))]==>CL_m	
+#			CL_light_transcription	
+1	0	0	P1+S[USER;cP51_p,cP97_p:(3/(0.7181844297615628*cP51_p^2+39.0625*cP97_p^2+1))]==>CL_m+P1	
+#			CLm_light_degradation	
+0.53	0	0	CL_m==>sink	
+#			CL_translation	
+0.76	0	0	CL_m==>CL_p+CL_m	
+#			CL_light_translation	
+0.42	0	0	CL_m==>CL_p+CL_m	
+#			CLp_degradation	
+0.68	0	0	CL_p==>sink	
+#			P97_light_transcription	
+1	0	0	P1+S[USER;cEL_p,cP51_p:(5/(11.111111111111112*cEL_p^2+18.90359168241966*cP51_p^2+1))]==>P97_m+P1	
+#			P97_transcription	
+1	0	0	source+S[USER;cEL_p,cP51_p:(1.27/(11.111111111111112*cEL_p^2+18.90359168241966*cP51_p^2+1))]==>P97_m	
+#			P97_CL_transcription	
+1	0	0	CL_p+CL_p+S[USER;cCL_p,cEL_p,cP51_p:(1.48/(11.111111111111112*cCL_p^2*cEL_p^2+18.90359168241966*cCL_p^2*cP51_p^2+cCL_p^2+0.64*cEL_p^2+1.0888468809073721*cP51_p^2+0.0576))]==>P97_m+2CL_p	
+#			P97m_degradation	
+0.35	0	0	P97_m==>sink	
+#			P97_translation	
+1.01	0	0	P97_m==>P97_p+P97_m	
+#			P97_light_degradation	
+0.29	0	0	P97_p==>sink	
+#			P51_transcription	
+1	0	0	source+S[USER;cCL_p,cP51_p:(1/(4.725897920604915*cCL_p^2+0.25*cP51_p^2+1))]==>P51_m	
+#			P51m_degradation	
+0.56	0	0	P51_m==>sink	
+#			P51_translation	
+0.64	0	0	P51_m==>P51_p+P51_m	
+#			P51_light_degradation	
+0.78	0	0	P51_p==>sink	
+#			EL_light_transcription	
+1	0	0	source+S[USER;cCL_p,cEL_p,cP51_p:(1.47/(7.71604938271605*cCL_p^2+0.2770083102493075*cEL_p^2+0.2770083102493075*cP51_p^2+1))]==>EL_m	
+#			ELm_degradation	
+0.57	0	0	EL_m==>sink	
+#			EL_translation	
+1.01	0	0	EL_m==>EL_p+EL_m	
+#			EL_light_degradation	
+0.38	0	0	EL_p==>sink	
+#			P_light_degradation	
+1	0	0	P1==>sink	
+#			PIF_transcription	
+1	0	0	source+S[USER;cEL_p:(0.1/(22.67573696145125*cEL_p^2+1))]==>PIF_m	
+#			PIFm_degradation	
+0.14	0	0	PIF_m==>sink	
+#			PIF_translation	
+0.62	0	0	PIF_m==>PIF_p+PIF_m	
+#			PIF_light_degradation	
+4	0	0	PIF_p==>sink	
+#			basal_growth	
+0.01	0	0	source==>hypocotyl	
+#			PIF_induced_growth	
+1	0	0	PIF_p+PIF_p+S[USER;cPIF_p:(0.12/(cPIF_p^2+0.31360000000000005))]==>hypocotyl+2PIF_p	
+END				

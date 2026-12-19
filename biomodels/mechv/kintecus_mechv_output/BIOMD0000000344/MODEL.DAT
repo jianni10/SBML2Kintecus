@@ -1,0 +1,173 @@
+#			Model Description SpreadSheet	
+#			Proctor2011_ProteinHomeostasis_NormalCondition  (BIOMD0000000344, curated BioModels; source file BIOMD0000000344_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			ProteinSynthesis	
+0.042	0	0	source==>NatP	
+#			Misfolding	
+2e-6	0	0	NatP+ROS==>MisP+ROS	
+#			Hsp90MisPBinding	
+8e-6	0	0	Hsp90+MisP==>Hsp90_MisP	
+#			Hsp90unsuccessulRefolding	
+8e-5	0	0	Hsp90_MisP==>Hsp90+MisP	
+#			Hsp90refolding	
+0.00036666666666666667	0	0	Hsp90_MisP==>Hsp90+NatP	
+#			Hsp70MisPBinding	
+8e-6	0	0	Hsp70+MisP==>Hsp70_MisP	
+#			Hsp70unsuccessulRefolding	
+8e-5	0	0	Hsp70_MisP==>Hsp70+MisP	
+#			Hsp70refolding	
+0.00036666666666666667	0	0	Hsp70_MisP==>Hsp70+NatP	
+#			Hsp70ClientBinding	
+0.0002	0	0	Hsp70+Hsp70Client==>Hsp70_Hsp70Client	
+#			Hsp70ClientRelease	
+5	0	0	Hsp70_Hsp70Client==>Hsp70+Hsp70Client	
+#			Hsp90ClientBinding	
+0.0002	0	0	Hsp90+Hsp90Client==>Hsp90_Hsp90Client	
+#			Hsp90ClientRelease	
+5	0	0	Hsp90_Hsp90Client==>Hsp90+Hsp90Client	
+#			Hsp90HSF1Binding	
+0.02	0	0	Hsf1+Hsp90==>Hsf1_Hsp90	
+#			Hsp90HSF1Release	
+0.5	0	0	Hsf1_Hsp90==>Hsf1+Hsp90	
+#			dimerisation	
+1	0	0	source+S[USER;cHsf1:(0.5*cHsf1*(8e-5*cHsf1-8e-5))]==>Hsf1_Hsf1	
+#			dimerisation (consumes Hsf1)	
+1	0	0	Hsf1+S[USER;cHsf1:(8e-5*cHsf1-8e-5)]==>sink	
+#			trimerisation	
+0.01	0	0	Hsf1+Hsf1_Hsf1==>Hsf1_Hsf1_Hsf1	
+#			deTrimerisation	
+0.5	0	0	Hsf1_Hsf1_Hsf1==>Hsf1+Hsf1_Hsf1	
+#			deDimerisation	
+0.5	0	0	Hsf1_Hsf1==>2Hsf1	
+#			HSE70TriHBinding	
+0.05	0	0	HSEHsp70+Hsf1_Hsf1_Hsf1==>HSEHsp70_Hsf1_Hsf1_Hsf1	
+#			HSE70TriHRelease	
+0.08	0	0	HSEHsp70_Hsf1_Hsf1_Hsf1==>HSEHsp70+Hsf1_Hsf1_Hsf1	
+#			HSE90TriHBinding	
+0.05	0	0	HSEHsp90+Hsf1_Hsf1_Hsf1==>HSEHsp90_Hsf1_Hsf1_Hsf1	
+#			HSE90TriHRelease	
+0.08	0	0	HSEHsp90_Hsf1_Hsf1_Hsf1==>HSEHsp90+Hsf1_Hsf1_Hsf1	
+#			Hsf1_Hsf1_Hsf1Phosphorylation	
+3	0	0	Hsf1_Hsf1_Hsf1==>Hsf1_Hsf1_Hsf1_P	
+#			Hsf1_Hsf1_Hsf1DePhosphorylation	
+0.01	0	0	Hsf1_Hsf1_Hsf1_P+Hsp70_Ppx==>Hsf1_Hsf1_Hsf1+Hsp70_Ppx	
+#			HSE70PhosTriHBinding	
+0.1	0	0	HSEHsp70+Hsf1_Hsf1_Hsf1_P==>HSEHsp70_Hsf1_Hsf1_Hsf1_P	
+#			HSE70PhosTriHRelease	
+0.08	0	0	HSEHsp70_Hsf1_Hsf1_Hsf1_P==>HSEHsp70+Hsf1_Hsf1_Hsf1_P	
+#			HSE90PhosTriHBinding	
+0.1	0	0	HSEHsp90+Hsf1_Hsf1_Hsf1_P==>HSEHsp90_Hsf1_Hsf1_Hsf1_P	
+#			HSE90PhosTriHRelease	
+0.08	0	0	HSEHsp90_Hsf1_Hsf1_Hsf1_P==>HSEHsp90+Hsf1_Hsf1_Hsf1_P	
+#			Hsp90BasalSynthesis	
+0.008	0	0	source==>Hsp90	
+#			Hsp90Upregulation	
+0.2	0	0	HSEHsp90_Hsf1_Hsf1_Hsf1_P==>HSEHsp90_Hsf1_Hsf1_Hsf1_P+Hsp90	
+#			Hsp90ProteasomeBinding	
+1e-8	0	0	Hsp90+Proteasome==>Hsp90_Proteasome	
+#			Hsp90Degradation	
+0.006666666666666667	0	0	Hsp90_Proteasome==>Proteasome	
+#			Hsp70BasalSynthesis	
+0.008	0	0	source==>Hsp70	
+#			Hsp70Upregulation	
+0.2	0	0	HSEHsp70_Hsf1_Hsf1_Hsf1_P==>HSEHsp70_Hsf1_Hsf1_Hsf1_P+Hsp70	
+#			Hsp70ProteasomeBinding	
+1.2e-8	0	0	Hsp70+Proteasome==>Hsp70_Proteasome	
+#			Hsp70Degradation	
+0.006666666666666667	0	0	Hsp70_Proteasome==>Proteasome	
+#			MisPProteasomeBinding1	
+1e-7	0	0	Hsp70_MisP+Proteasome==>Hsp70+MisP_Proteasome	
+#			MisPProteasomeBinding2	
+1e-7	0	0	Hsp90_MisP+Proteasome==>Hsp90+MisP_Proteasome	
+#			MisPDegradation	
+0.006666666666666667	0	0	MisP_Proteasome==>Proteasome	
+#			radicalFormation	
+0.01	0	0	source==>ROS	
+#			radicalScavenging	
+0.001	0	0	ROS==>sink	
+#			Hsp70_PpxBinding	
+0.2	0	0	Hsp70+Ppx==>Hsp70_Ppx	
+#			Hsp70_PPXRelease	
+5	0	0	Hsp70_Ppx==>Hsp70+Ppx	
+#			JnkPhosphorylation	
+0.02	0	0	Jnk+ROS==>Jnk_P+ROS	
+#			JNKDephosphorylatioByMkp1	
+0.05	0	0	Jnk_P+Mkp1_P==>Jnk+Mkp1_P	
+#			p38Phosphorylation	
+0.02	0	0	ROS+p38==>ROS+p38_P	
+#			p38DePhosphorylationByMkp1	
+0.05	0	0	Mkp1_P+p38_P==>Mkp1_P+p38	
+#			Aggregation1	
+1	0	0	source+S[USER;cMisP:(5e-9*cMisP*(1*cMisP-1))]==>AggP	
+#			Aggregation1 (consumes MisP)	
+1	0	0	MisP+S[USER;cMisP:(1e-8*cMisP-1e-8)]==>sink	
+#			SequesteringOfAggregate	
+1e-8	0	0	AggP+MisP==>SeqAggP	
+#			InclusionGrowth	
+7e-7	0	0	MisP+SeqAggP==>2SeqAggP	
+#			ProteasomeInhibtion	
+1e-5	0	0	AggP+Proteasome==>AggP_Proteasome	
+#			ROSgenerationSmallAggP	
+1e-6	0	0	AggP==>AggP+ROS	
+#			ROSgenerationAggPProteasome	
+1e-6	0	0	AggP_Proteasome==>AggP_Proteasome+ROS	
+#			AktSynthesis	
+0.0015	0	0	source==>Akt	
+#			Hsp90AktBinding	
+0.00037	0	0	Akt+Hsp90==>Akt_Hsp90	
+#			Hsp90AktRelease	
+7	0	0	Akt_Hsp90==>Akt+Hsp90	
+#			CHIPbinding	
+2e-7	0	0	Akt_Hsp90+CHIP==>Akt_CHIP_Hsp90	
+#			CHIPrelease	
+1e-8	0	0	Akt_CHIP_Hsp90==>Akt_Hsp90+CHIP	
+#			AktProteasomeBinding	
+6e-8	0	0	Akt_CHIP_Hsp90+Proteasome==>Akt_Proteasome+CHIP+Hsp90	
+#			AktProteasomeRelease	
+1e-8	0	0	Akt_Proteasome==>Akt+Proteasome	
+#			AktDegradation	
+0.006666666666666667	0	0	Akt_Proteasome==>Proteasome	
+#			Mkp1Synthesis	
+1e-5	0	0	source==>Mkp1	
+#			Mkp1ProteasomeBinding	
+9.6e-9	0	0	Mkp1+Proteasome==>Mkp1_Proteasome	
+#			Mkp1Degradation	
+0.006666666666666667	0	0	Mkp1_Proteasome==>Proteasome	
+#			Mkp1Phosphorylation	
+0.02	0	0	Hsp70+Mkp1==>Hsp70+Mkp1_P	
+#			Mkp1Dephosphorylation	
+0.001	0	0	Mkp1_P+ROS==>Mkp1+ROS	
+#			p38ROSproduction	
+0.0001	0	0	p38_P==>ROS+p38_P	
+#			Hsp70Damage	
+1e-8	0	0	Hsp70+ROS==>Hsp70_dam+ROS	
+#			Hsp90Damage	
+1e-8	0	0	Hsp90+ROS==>Hsp90_dam+ROS	
+#			Hsp70DamProteasomeBinding	
+1.2e-8	0	0	Hsp70_dam+Proteasome==>Hsp70_Proteasome	
+#			Hsp90DamProteasomeBinding	
+1e-8	0	0	Hsp90_dam+Proteasome==>Hsp90_Proteasome	
+#			Hsp70DamAggregation1	
+1	0	0	source+S[USER;cHsp70_dam:(5e-9*cHsp70_dam*(1*cHsp70_dam-1))]==>AggP	
+#			Hsp70DamAggregation1 (consumes Hsp70_dam)	
+1	0	0	Hsp70_dam+S[USER;cHsp70_dam:(1e-8*cHsp70_dam-1e-8)]==>sink	
+#			Hsp70DamInclusionFormation	
+1e-8	0	0	AggP+Hsp70_dam==>SeqAggP	
+#			Hsp90DamAggregation	
+1	0	0	source+S[USER;cHsp90_dam:(5e-9*cHsp90_dam*(1*cHsp90_dam-1))]==>AggP	
+#			Hsp90DamAggregation (consumes Hsp90_dam)	
+1	0	0	Hsp90_dam+S[USER;cHsp90_dam:(1e-8*cHsp90_dam-1e-8)]==>sink	
+#			Hsp90DamInclusionFormation	
+1e-8	0	0	AggP+Hsp90_dam==>SeqAggP	
+#			Hsp70DamSequestering	
+7e-7	0	0	Hsp70_dam+SeqAggP==>2SeqAggP	
+#			Hsp90DamSequestering	
+7e-7	0	0	Hsp90_dam+SeqAggP==>2SeqAggP	
+#			p38CellDeath	
+1.5e-7	0	0	p38_P==>CellDeath+p38Death+p38_P	
+#			JnkCellDeath	
+1.5e-7	0	0	Jnk_P==>CellDeath+JNKDeath+Jnk_P	
+#			PICellDeath	
+2e-8	0	0	AggP_Proteasome==>AggP_Proteasome+CellDeath+PIDeath	
+END				

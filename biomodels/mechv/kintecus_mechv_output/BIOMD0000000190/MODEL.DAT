@@ -1,0 +1,47 @@
+#			Model Description SpreadSheet	
+#			Rodriguez-Caso2006_Polyamine_Metabolism  (BIOMD0000000190, curated BioModels; source file BIOMD0000000190_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			ODC	
+1	0	0	source+S[USER;cP1,cp_Vmaxodc:(300*cp_Vmaxodc/(0.046153846153846156*cP1+360))]==>P1	
+#			SAMdc	
+1	0	0	SAM+P1+S[USER;cA,cP1,cS1,cSAM,cp_Vmaxsamdc:(1*cp_Vmaxsamdc/(0.04*cA*cP1*cS1+20*cA*cP1+0.002*cP1*cS1*(cSAM+1e-30)+0.1*cP1*cS1+1*cP1*(cSAM+1e-30)+50*cP1+0.05*cS1+25))]==>A+P1	
+#			SSAT_for_S	
+1	0	0	S1+S[USER;cD,cS1,cp_Vmaxssat:(8.896396396396396*cp_Vmaxssat/(12.653846153846153*cD+47*cS1+1645))]==>aS	
+#			SSAT_for_D	
+1	0	0	D+S[USER;cD,cS1,cp_Vmaxssat:(39.5*cp_Vmaxssat/(47*cD+174.57142857142858*cS1+6110))]==>aD	
+#			PAO_for_aD	
+1	0	0	aD+S[USER;cD,cS1,caD,caS:(10.35/(0.28*cD+0.9333333333333333*cS1+1*caD+23.333333333333336*caS+14))]==>P1	
+#			PAO_for_aS	
+1	0	0	aS+S[USER;cD,cS1,caD,caS:(10.35/(0.012*cD+0.04*cS1+0.04285714285714286*caD+1*caS+0.6))]==>D	
+#			SpdS	
+1	0	0	P1+A+S[USER;cA,cD,cP1:(10.95/(40*cA+0.003*cD*(cP1+1e-30)+0.32*cD+0.3*cP1+1*(cA+1e-30)*(cP1+1e-30)+32))]==>D	
+#			SpmS	
+1	0	0	D+A+S[USER;cA,cD,cS1:(3.23/(60*cA+0.1*cD+0.004*cS1*(cD+1e-30)+0.144*cS1+1*(cA+1e-30)*(cD+1e-30)+3.5999999999999996))]==>S1	
+#			MAT	
+1	0	0	source+S[USER;cSAM:(0.45/(0.0164*cSAM+1.82))]==>SAM	
+#			P_efflux	
+0.01	0	0	P1==>sink	
+#			aD_efflux	
+0.01	0	0	aD==>sink	
+#			rate rule dVmaxodc/dt term 1	
+1	0	0	source+S[USER;cD,cS1:(5/(1*cD+1*cS1+1))]==>p_Vmaxodc	
+#			rate rule dVmaxodc/dt term 2	
+1	0	0	p_Vmaxodc+S[USER;cp_Antz:(0.05*cp_Antz)]==>sink	
+#			rate rule dVmaxssat/dt term 1	
+0.001	0	0	source==>p_Vmaxssat	
+#			rate rule dVmaxssat/dt term 2 (consumes p_Vmaxssat)	
+1	0	0	source+S[USER;cD,cS1:((-1*0.001/(1*cD+1*cS1+1)))]==>p_Vmaxssat	
+#			rate rule dVmaxssat/dt term 3	
+1	0	0	p_Vmaxssat+S[USER;cD,cS1:(0.2/(1*cD+1*cS1+1))]==>sink	
+#			rate rule dVmaxsamdc/dt term 1	
+1	0	0	source+S[USER;cD,cS1:(1/(1*cD+1*cS1+1))]==>p_Vmaxsamdc	
+#			rate rule dVmaxsamdc/dt term 2	
+0.02	0	0	p_Vmaxsamdc==>sink	
+#			rate rule dAntz/dt term 1	
+0.02	0	0	source==>p_Antz	
+#			rate rule dAntz/dt term 2	
+0.02	0	0	p_Antz==>sink	
+#			rate rule dAntz/dt term 3 (consumes p_Antz)	
+1	0	0	source+S[USER;cD,cS1:((-1*0.02/(0.01*cD+0.01*cS1+1)))]==>p_Antz	
+END				

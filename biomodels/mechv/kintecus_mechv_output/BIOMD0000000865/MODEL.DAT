@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Nikolaev2019 - Immunobiochemical reconstruction of influenza lung infection-melanoma skin cancer interactions  (BIOMD0000000865, curated BioModels; source file Nikolaev2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Bcl6_Production	
+1	0	0	source+S[USER;cB,cC,cI:(68.21376315901519/(cB^2+cC^2+cI^2+100))]==>C	
+#			Bcl6_Degradation	
+0.1	0	0	C==>sink	
+#			PD1_Production	
+1	0	0	source+S[USER;cB:(1074.6381078861853/(cB^4+10000))]==>P1	
+#			PD1_Degradation	
+0.1	0	0	P1==>sink	
+#			IRF4_Production term 1/3	
+0.3349157223405375	0	0	source==>I	
+#			IRF4_Production term 2/3	
+1	0	0	source+S[USER;cB:(7.5*cB^2/(cB^2+1))]==>I	
+#			IRF4_Production term 3/3	
+1	0	0	source+S[USER;cI:(7.5*cI^2/(cI^2+1))]==>I	
+#			IRF4_Degradation	
+1	0	0	I==>sink	
+#			Blimp1_Degradation	
+1	0	0	B==>sink	
+#			Blimp1_Production term 1/2	
+1	0	0	source+S[USER;cC:(0.046575762642480194/(cC^2+100))]==>B	
+#			Blimp1_Production term 2/2	
+1	0	0	source+S[USER;cC,cI:(2500*cI^2/(cC^2*cI^2+1*cC^2+100*cI^2+100))]==>B	
+END				

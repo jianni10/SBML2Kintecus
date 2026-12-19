@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Meyer1991_CalciumSpike_ICC  (BIOMD0000000224, curated BioModels; source file BIOMD0000000224_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			JChannel term 1/4	
+0.01	0	0	CaS==>CaI	
+#			JChannel term 2/4	
+1	0	0	source+S[USER;cCaS,cg_o:(0.01*cCaS*(cg_o-0.2))]==>CaS	
+#			JChannel term 2/4 (consumes CaI)	
+1	0	0	source+S[USER;cCaS,cg_o:((-1*0.01*cCaS*(cg_o-0.2)))]==>CaI	
+#			JChannel term 3/4	
+1	0	0	CaS+S[USER;cIP3:(1.25*cIP3^4/(0.5*cIP3+0.5)^4)]==>CaI	
+#			JChannel term 4/4	
+1	0	0	source+S[USER;cCaS,cIP3,cg_o:(1.25*cCaS*cIP3^4*(cg_o-0.2)/(0.5*cIP3+0.5)^4)]==>CaS	
+#			JChannel term 4/4 (consumes CaI)	
+1	0	0	source+S[USER;cCaS,cIP3,cg_o:((-1*1.25*cCaS*cIP3^4*(cg_o-0.2)/(0.5*cIP3+0.5)^4))]==>CaI	
+#			JPump	
+1	0	0	CaI+S[USER;cCaI:(0.004*cCaI/(0.0001*(cCaI+1e-30)^2+0.0225))]==>CaS	
+#			kPLC term 1/2	
+1.1	0	0	source==>IP3	
+#			kPLC term 2/2 (consumes IP3)	
+1	0	0	source+S[USER;cCaI:((-1*1.0091743119266057/(0.01*cCaI+1)))]==>IP3	
+#			kPhosphatase	
+1	0	0	IP3==>sink	
+#			inhibition_parameter1 term 1/2 (shifted g_o)	
+1	0	0	source+S[USER;cCaI:(1e-8*cCaI^4)]==>g_o	
+#			inhibition_parameter1 term 2/2 (shifted g_o)	
+1	0	0	source+S[USER;cCaI,cg_o:((-1*1e-8*cCaI^4*(cg_o-0.2)))]==>g_o	
+#			inhibition_parameter2 (shifted g_o)	
+-0.02	0	0	source==>g_o	
+END				

@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			DeBoeck2021 - Modular approach to modeling the cell cycle, 5 ODE model with 3 bistable switches  (BIOMD0000001080, curated BioModels; source file DeBoeck2021_cellcycle_threeswitches.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			_J0	
+0.15	0	0	source==>CycD	
+#			_J1 term 1/2	
+0.00045	0	0	CycD==>sink	
+#			_J1 term 2/2	
+1	0	0	CycD+S[USER;cp_APC:(0.009*cp_APC)]==>sink	
+#			_J2	
+1	0	0	source+S[USER;cp_E2F:(0.03*cp_E2F)]==>CycB	
+#			_J3 term 1/2	
+0.00015000000000000001	0	0	CycB==>sink	
+#			_J3 term 2/2	
+1	0	0	CycB+S[USER;cp_APC:(0.003*cp_APC)]==>sink	
+#			rate rule dAPC/dt term 1	
+100	0	0	p_APC==>sink	
+#			rate rule dAPC/dt term 2	
+1	0	0	source+S[USER;cp_APC,cp_Cdk:(100*cp_Cdk^15/(cp_Cdk^15+(100*cp_APC^3-150*cp_APC^2+50*cp_APC+20)^15))]==>p_APC	
+#			rate rule dE2F/dt term 1	
+100	0	0	p_E2F==>sink	
+#			rate rule dE2F/dt term 2	
+1	0	0	source+S[USER;cCycD,cp_E2F:(100*cCycD^15/(cCycD^15+(600*cp_E2F^3-900*cp_E2F^2+300*cp_E2F+120)^15))]==>p_E2F	
+#			rate rule dCdk/dt term 1	
+100	0	0	p_Cdk==>sink	
+#			rate rule dCdk/dt term 2	
+1	0	0	source+S[USER;cCycB,cp_Cdk:(100*cCycB^16/(cCycB^15+(40+100*cp_Cdk/cCycB-300*cp_Cdk^2/cCycB^2+200*cp_Cdk^3/cCycB^3)^15))]==>p_Cdk	
+END				

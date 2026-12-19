@@ -1,0 +1,71 @@
+#			Model Description SpreadSheet	
+#			Proctor2005 - Actions of chaperones and their role in ageing  (BIOMD0000000091, curated BioModels; source file BIOMD0000000091_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			proteinSynthesis	
+10	0	0	source==>NatP	
+#			misfolding	
+2e-5	0	0	NatP+ROS==>MisP+ROS	
+#			Hsp90MisPBinding	
+50	0	0	Hsp90+MisP==>MCom	
+#			unsuccessulRefolding	
+1e-5	0	0	MCom==>Hsp90+MisP	
+#			refolding	
+4e-6	0	0	ATP+MCom==>ADP+Hsp90+NatP	
+#			proteinDegradation	
+6e-7	0	0	ATP+MisP==>ADP	
+#			proteinAggregation1	
+1	0	0	source+S[USER;cMisP:(0.5*cMisP*(1e-7*cMisP-1e-7))]==>AggP	
+#			proteinAggregation1 (consumes MisP)	
+1	0	0	MisP+S[USER;cMisP:(1e-7*cMisP-1e-7)]==>sink	
+#			proteinAggregation2	
+1e-7	0	0	AggP+MisP==>2AggP	
+#			Hsp90HSF1Binding	
+500	0	0	HSF1+Hsp90==>HCom	
+#			Hsp90HSF1Release	
+1	0	0	HCom==>HSF1+Hsp90	
+#			dimerisation	
+1	0	0	source+S[USER;cHSF1:(0.5*cHSF1*(0.01*cHSF1-0.01))]==>DiH	
+#			dimerisation (consumes HSF1)	
+1	0	0	HSF1+S[USER;cHSF1:(0.01*cHSF1-0.01)]==>sink	
+#			trimerisation (shifted TriH_o)	
+1	0	0	source+S[USER;cDiH,cHSF1:(100*cDiH*cHSF1)]==>TriH_o	
+#			trimerisation	
+100	0	0	DiH+HSF1==>sink	
+#			deTrimerisation (shifted TriH_o)	
+1	0	0	source+S[USER;cTriH_o:((-1*0.5*(cTriH_o-0.05)))]==>TriH_o	
+#			deTrimerisation	
+1	0	0	source+S[USER;cTriH_o:(0.5*(cTriH_o-0.05))]==>DiH+HSF1	
+#			deDimerisation	
+0.5	0	0	DiH==>2HSF1	
+#			HSETriHBinding (shifted TriH_o)	
+1	0	0	source+S[USER;cHSE,cTriH_o:((-1*0.05*cHSE*(cTriH_o-0.05)))]==>TriH_o	
+#			HSETriHBinding (shifted HSETriH_o)	
+1	0	0	source+S[USER;cHSE,cTriH_o:(0.05*cHSE*(cTriH_o-0.05))]==>HSETriH_o	
+#			HSETriHBinding	
+1	0	0	HSE+S[USER;cTriH_o:(0.05*(cTriH_o-0.05))]==>sink	
+#			HSETriHRelease (shifted HSETriH_o)	
+1	0	0	source+S[USER;cHSETriH_o:((-1*0.08*(cHSETriH_o-0.02)))]==>HSETriH_o	
+#			HSETriHRelease (shifted TriH_o)	
+1	0	0	source+S[USER;cHSETriH_o:(0.08*(cHSETriH_o-0.02))]==>TriH_o	
+#			HSETriHRelease	
+1	0	0	source+S[USER;cHSETriH_o:(0.08*(cHSETriH_o-0.02))]==>HSE	
+#			Hsp90Transcription (shifted HSETriH_o)	
+1	0	0	source+S[USER;cHSETriH_o:((-1*1000*(cHSETriH_o-0.02)))]==>HSETriH_o	
+#			Hsp90Transcription (shifted HSETriH_o)	
+1	0	0	source+S[USER;cHSETriH_o:(1000*(cHSETriH_o-0.02))]==>HSETriH_o	
+#			Hsp90Transcription	
+1	0	0	source+S[USER;cHSETriH_o:(1000*(cHSETriH_o-0.02))]==>Hsp90	
+#			Hsp90Degradation	
+8.02e-9	0	0	ATP+Hsp90==>ADP	
+#			countTime	
+1	0	0	source==>X	
+#			ATPformation	
+12	0	0	ADP==>ATP	
+#			ATPconsumption	
+0.02	0	0	ATP==>ADP	
+#			radicalFormation	
+0.1	0	0	source==>ROS	
+#			radicalScavenging	
+0.001	0	0	ROS==>sink	
+END				

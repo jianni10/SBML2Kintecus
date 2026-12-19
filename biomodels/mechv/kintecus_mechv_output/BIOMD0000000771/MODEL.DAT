@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Bajzer2008 - Modeling of cancer virotherapy with recombinant measles viruses  (BIOMD0000000771, curated BioModels; source file Bazjer2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth term 1/2	
+0.2062134	0	0	y_Tumor_Cell==>2y_Tumor_Cell	
+#			Tumor_Growth term 2/2	
+1	0	0	y_Tumor_Cell+S[USER;cx_Infected_Cell,cy_Tumor_Cell:(6.659918183057654e-7*(cx_Infected_Cell+cy_Tumor_Cell)^1.648773)]==>sink	
+#			Tumor_Cell_Infection	
+0.000448	0	0	v_Virus+y_Tumor_Cell==>x_Infected_Cell	
+#			Tumor_Cell_Fusion	
+0.608	0	0	y_Tumor_Cell+x_Infected_Cell==>x_Infected_Cell	
+#			Infected_Cell_Death	
+0.309	0	0	x_Infected_Cell==>sink	
+#			Virus_Production_Infected_Cell	
+0.001	0	0	x_Infected_Cell==>v_Virus+x_Infected_Cell	
+#			Virus_Elimination	
+0.3	0	0	v_Virus==>sink	
+END				

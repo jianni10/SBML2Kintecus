@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Graham2013 - Role of osteocytes in targeted bone remodeling  (BIOMD0000000721, curated BioModels; source file Model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Differentiation_of_Osteoblast_to_Osteocytes term 1/2	
+0.5	0	0	Osteoblasts__B==>Osteocytes__S	
+#			Differentiation_of_Osteoblast_to_Osteocytes term 2/2	
+1	0	0	Osteocytes__S+S[USER;cOsteoblasts__B:(0.0025*cOsteoblasts__B)]==>Osteoblasts__B	
+#			Differentiation_of_MSC_cells_to_Pre_Osteoblast_cells	
+1	0	0	source+S[USER;cOsteocytes__S:(0.1*cOsteocytes__S^2*(1-0.005*cOsteocytes__S))]==>Pre_Osteoblasts__P	
+#			Proliferation_of_pre_osteoblasts term 1/2	
+1	0	0	source+S[USER;cPre_Osteoblasts__P:(0.1*cPre_Osteoblasts__P)]==>Pre_Osteoblasts__P	
+#			Proliferation_of_pre_osteoblasts term 2/2	
+0.0005	0	0	Pre_Osteoblasts__P+Osteocytes__S==>Osteocytes__S	
+#			Differentiation_of_Pre_Osteoblast_to_mature_osteoblast	
+1	0	0	Pre_Osteoblasts__P+S[USER;cOsteoclasts__C:(0.1*cOsteoclasts__C)]==>Osteoblasts__B	
+#			Apoptosis_of_pre_osteoblast	
+0.1	0	0	Pre_Osteoblasts__P==>sink	
+#			Apoptosis_of_osteoblasts	
+0.1	0	0	Osteoblasts__B==>sink	
+#			Differentiation_of_pre_osteoclast_to_osteoclasts	
+1	0	0	source+S[USER;cOsteoblasts__B,cOsteocytes__S,cPre_Osteoblasts__P:(0.1*cOsteocytes__S*cPre_Osteoblasts__P*(1-0.005*cOsteocytes__S)/(cOsteoblasts__B+1))]==>Osteoclasts__C	
+#			Apoptosis_of_osteoclasts	
+0.1	0	0	Osteoclasts__C==>sink	
+#			Resorption_of_bone (consumes Bone_volume__z)	
+1	0	0	source+S[USER;cOsteoclasts__C:((-1*0.7*cOsteoclasts__C))]==>Bone_volume__z	
+#			Formation_of_bone	
+0.015445	0	0	Osteoblasts__B==>Bone_volume__z+Osteoblasts__B	
+END				

@@ -1,0 +1,47 @@
+#			Model Description SpreadSheet	
+#			Kronik2008 - Improving alloreactive CTL immunotherapy for malignant gliomas using a simulation model of their interactive dynamics  (BIOMD0000000808, curated BioModels; source file Kronik2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	T1+S[USER;cT1:(0.00035-3.5e-15*cT1)]==>2T1	
+#			Tumor_Elimination_CTL term 1/2	
+1	0	0	T1+C+M1+S[USER;cM1,cT1:(0.08279999999999998/(1*cM1*(cT1+1e-30)+500000000*cM1+50*cT1+25000000000))]==>C+M1	
+#			Tumor_Elimination_CTL term 2/2	
+1	0	0	T1+C+M1+S[USER;cF_beta,cM1,cT1:(372.00000000000006/(1*cF_beta*cM1*(cT1+1e-30)+500000000*cF_beta*cM1+50*cF_beta*(cT1+1e-30)+25000000000*cF_beta+10000*cM1*(cT1+1e-30)+5000000000000*cM1+500000*cT1+250000000000000))]==>C+M1	
+#			CTL_Recruitment term 1/2	
+1	0	0	M2+T1+S[USER;cF_beta,cM2,cT1:(9.599999999999999e-8/(cF_beta*cM2*cT1+100000000000000*cF_beta+10000*cM2*cT1+1e18))]==>C+M2+T1	
+#			CTL_Recruitment term 2/2	
+1	0	0	M2+T1+S[USER;cM2,cT1:(3.8400000000000004e-11/(cM2*cT1+100000000000000))]==>C+M2+T1	
+#			CTL_Death	
+0.007	0	0	C==>sink	
+#			CTL_Infusion term 1/5	
+1	0	0	source+S[USER;cSW1,cSW2,TIME:(30000000*cSW2*((cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))/(2*(abs(cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))+1e-300))+0.5)*(0.5+(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)/(2*(abs(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)+1e-300))))]==>C	
+#			CTL_Infusion term 2/5	
+1	0	0	source+S[USER;cSW1,cSW10,cSW9,TIME:(30000000*cSW10*cSW9*((cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))/(2*(abs(cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))+1e-300))+0.5)*(0.5+(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)/(2*(abs(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)+1e-300))))]==>C	
+#			CTL_Infusion term 3/5	
+1	0	0	source+S[USER;cSW1,cSW3,cSW4,TIME:(30000000*cSW3*cSW4*((cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))/(2*(abs(cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))+1e-300))+0.5)*(0.5+(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)/(2*(abs(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)+1e-300))))]==>C	
+#			CTL_Infusion term 4/5	
+1	0	0	source+S[USER;cSW1,cSW5,cSW6,TIME:(30000000*cSW5*cSW6*((cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))/(2*(abs(cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))+1e-300))+0.5)*(0.5+(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)/(2*(abs(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)+1e-300))))]==>C	
+#			CTL_Infusion term 5/5	
+1	0	0	source+S[USER;cSW1,cSW7,cSW8,TIME:(30000000*cSW7*cSW8*((cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))/(2*(abs(cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))+(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME)))+1e-300))+0.5)*(0.5+(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)/(2*(abs(-cSW1*(TIME-120*(-1*floor(-1*0.008333333333333333*TIME)))-(1-cSW1)*(TIME-120*floor(0.008333333333333333*TIME))+10)+1e-300))))]==>C	
+#			F_beta_Basal_Production	
+63945	0	0	source==>F_beta	
+#			F_beta_Tumor_Production	
+0.69	0	0	T1==>F_beta+T1	
+#			F_beta_Degradation	
+7	0	0	F_beta==>sink	
+#			F_gamma_CTL_Production	
+0.000102	0	0	C==>F_gamma+C	
+#			F_gamma_Degradation	
+0.102	0	0	F_gamma==>sink	
+#			M1_Receptor_Expression_Basal	
+1.44	0	0	source==>M1	
+#			M1_Expression_Stimulated	
+0.1	0	0	source==>M1	
+#			M1_Degradation	
+0.0144	0	0	M1==>sink	
+#			M2_Production	
+0.1	0	0	source==>M2	
+#			M2_Degradation	
+0.0144	0	0	M2==>sink	
+END				

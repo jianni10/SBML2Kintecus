@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Perez-Garcia19 - Computational design of improved standardized chemotherapy protocols for grade 2 oligodendrogliomas  (BIOMD0000000814, curated BioModels; source file Perez-Garcia19 Computational design of improved standardized chemotherapy protocols	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Cell_P_logistic_growth term 1/2	
+1	0	0	Tumor_Cell_Population_P+S[USER;cTumor_Cell_Population_P:(0.002931927433-1.1199154439092586e-5*cTumor_Cell_Population_P)]==>2Tumor_Cell_Population_P	
+#			Tumor_Cell_P_logistic_growth term 2/2	
+1.1199154439092586e-5	0	0	Tumor_Cell_Population_P+Damaged_Tumor_Cells_D==>Damaged_Tumor_Cells_D	
+#			Tumor_Cell_P_early_death	
+0.1027971308	0	0	Tumor_Cell_Population_P+Drug_Concentration_C==>Damaged_Tumor_Cells_D+Drug_Concentration_C	
+#			Tumor_Cell_P_delayed_death	
+0.1396877593	0	0	Tumor_Cell_Population_P+Drug_Concentration_C==>Drug_Concentration_C	
+#			Damaged_Tumor_Cell_D_death term 1/2	
+1	0	0	Damaged_Tumor_Cells_D+S[USER;cDamaged_Tumor_Cells_D:(0.002931927433-1.1199154439092586e-5*cDamaged_Tumor_Cells_D)]==>sink	
+#			Damaged_Tumor_Cell_D_death term 2/2	
+1.1199154439092586e-5	0	0	Damaged_Tumor_Cells_D+Tumor_Cell_Population_P==>2Damaged_Tumor_Cells_D+Tumor_Cell_Population_P	
+#			Elimination_of_Chemotherapy	
+8.3184	0	0	Drug_Concentration_C==>sink	
+END				

@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Yang2012 - cancer growth with angiogenesis  (BIOMD0000000796, curated BioModels; source file Yang2012.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			normal_cell_growth	
+1	0	0	C+S[USER;cC:(0.1-0.01*cC)]==>2C	
+#			normal_cell_death	
+0.01	0	0	C==>sink	
+#			normal_cell_depletion	
+0.01	0	0	C+T1==>T1	
+#			endothelial_growth	
+1	0	0	E1+S[USER;cE1:(0.1-0.005*cE1)]==>2E1	
+#			endothelial_death	
+0.05	0	0	E1==>sink	
+#			pre_angiogenesis	
+0.01	0	0	E1+T1==>P1+T1	
+#			tumor_growth	
+1	0	0	A+T1+S[USER;cT1:(0.2-0.04*cT1)]==>2T1+A	
+#			tumor_death	
+0.05	0	0	T1==>sink	
+#			tumor_depletion	
+0.01	0	0	T1+C==>C	
+#			pa_death	
+0.01	0	0	P1==>sink	
+#			pa_conversion	
+0.1	0	0	P1==>A	
+#			angiogenesis	
+1	0	0	A+T1+S[USER;cA:(0.01-0.01*cA)]==>2A+T1	
+#			angiogenesis_cell_death	
+0.01	0	0	A==>sink	
+END				

@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Intosalmi2015 - Th17 core network model  (BIOMD0000001004, curated BioModels; source file Intosalmi2015.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			IL6_conversion	
+0.0627	0	0	IL6ext==>IL6int	
+#			STAT3_basal_expression	
+1.0222	0	0	source==>STAT3mRNA	
+#			STAT3_autoactivation	
+14.8148	0	0	STAT3prot_star==>STAT3mRNA+STAT3prot_star	
+#			STAT3_mRNA_degradation	
+2.2047	0	0	STAT3mRNA==>sink	
+#			STAT3_translation	
+0.0846	0	0	STAT3mRNA==>STAT3mRNA+STAT3prot	
+#			STAT3_activation	
+16.3647	0	0	IL6int+STAT3prot==>IL6int+STAT3prot_star	
+#			STAT3_protein_degradation	
+0.0221	0	0	STAT3prot==>sink	
+#			STAT3_phosphoprotein_degradation	
+2.7893	0	0	STAT3prot_star==>sink	
+#			TGFb_conversion	
+19.3743	0	0	TGFbext==>TGFbint	
+#			RORgt_inhibition_by_FOXP3	
+773.782	0	0	RORgtmRNA+FOXP3prot_star==>FOXP3prot_star	
+#			RORgt_degradation	
+0.0479	0	0	RORgtmRNA==>sink	
+#			FOXP3_activation_by_TGFb	
+0.0734	0	0	TGFbint==>TGFbint+FOXP3mRNA	
+#			FOXP3_inhibition_by_STAT3	
+7.4237	0	0	FOXP3mRNA+STAT3prot_star==>STAT3prot_star	
+#			FOXP3_mRNA_degradation	
+0.8092	0	0	FOXP3mRNA==>sink	
+#			FOXP3_translation_activation	
+0.0053	0	0	FOXP3mRNA==>FOXP3mRNA+FOXP3prot_star	
+#			FOXP3_protein_degradation	
+1.3205	0	0	FOXP3prot_star==>sink	
+#			RORgt_activation_by_TGFb_and_STAT3	
+4.967	0	0	TGFbint+STAT3prot_star==>RORgtmRNA+TGFbint+STAT3prot_star	
+END				

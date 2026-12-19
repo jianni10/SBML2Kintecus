@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Alvarez2019 - A nonlinear mathematical model of cell-mediated immune response for tumor phenotypic heterogeneity  (BIOMD0000000790, curated BioModels; source file Alvarez2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth_1	
+1	0	0	T_1+S[USER;cT_1:(0.514-1.0280000000000002e-9*cT_1)]==>2T_1	
+#			Tumor_Growth_2	
+1	0	0	T_2+S[USER;cT_2:(0.1799-3.598e-10*cT_2)]==>2T_2	
+#			Tumor_Killing_T1_E1	
+1.101e-7	0	0	T_1+E_1_Innate==>E_1_Innate	
+#			Tumor_Killing_T1_E2	
+1.101e-10	0	0	T_1+E_2_Adaptive==>E_2_Adaptive	
+#			Tumor_Competition_1	
+1.101e-9	0	0	T_1+T_2==>T_2	
+#			Tumor_Competition_2	
+1.6515e-9	0	0	T_2+T_1==>T_1	
+#			Tumor_Killing_T2_E1	
+1.101e-7	0	0	T_2+E_1_Innate==>E_1_Innate	
+#			E1_Production_Constant	
+13000	0	0	source==>E_1_Innate	
+#			E1_Death	
+0.0412	0	0	E_1_Innate==>sink	
+#			E1_Depletion term 1/2	
+3.422e-10	0	0	E_1_Innate+T_1==>T_1	
+#			E1_Depletion term 2/2	
+3.422e-10	0	0	E_1_Innate+T_2==>T_2	
+#			E1_Recruitment term 1/2	
+1	0	0	E_1_Innate+T_1+S[USER;cT_1,cT_2:(0.1245/(cT_1+cT_2+20193000))]==>2E_1_Innate+T_1	
+#			E1_Recruitment term 2/2	
+1	0	0	E_1_Innate+T_2+S[USER;cT_1,cT_2:(0.1245/(cT_1+cT_2+20193000))]==>2E_1_Innate+T_2	
+#			E2_Recruitment	
+1.1e-7	0	0	E_1_Innate+T_1==>E_2_Adaptive+E_1_Innate+T_1	
+#			E2_Depletion	
+3.42e-10	0	0	E_2_Adaptive+T_1==>T_1	
+#			E2_Death	
+0.02	0	0	E_2_Adaptive==>sink	
+END				

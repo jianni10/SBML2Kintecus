@@ -1,0 +1,71 @@
+#			Model Description SpreadSheet	
+#			Barrack2014 - Calcium/cell cycle coupling - Rs dependent ATP release  (BIOMD0000000509, curated BioModels; source file BIOMD0000000509_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dd/dt term 1	
+0.098212927756654	0	0	source==>d	
+#			rate rule dd/dt term 2	
+1	0	0	source+S[USER;cip3:(0.12336190494296577*cip3^24.1946/(cip3^24.1946+729.2696670610974))]==>d	
+#			rate rule dd/dt term 3	
+1	0	0	source+S[USER;cip3:(0.07957522813688213*cip3^9.79183/(cip3^9.79183+0.0968887628206958))]==>d	
+#			rate rule dd/dt term 4	
+0.4	0	0	d+e1==>e1	
+#			rate rule de/dt term 1	
+0.376	0	0	source==>e1	
+#			rate rule de/dt term 2 (consumes e1)	
+1	0	0	source+S[USER;crs:((-1*0.14400000000000002*crs))]==>e1	
+#			rate rule de/dt term 3	
+0.2	0	0	e1+x==>x	
+#			rate rule dr/dt term 1	
+0.8999999999999999	0	0	r1==>sink	
+#			rate rule dr/dt term 2	
+0.6	0	0	r1+rs==>2r1+rs	
+#			rate rule dr/dt term 3	
+1	0	0	x+S[USER;cr1,crs,cx:((-0.48*cr1-0.48*crs+1.2)/(-cr1-crs+cx+3.3))]==>r1+x	
+#			rate rule drs/dt term 1	
+0.8999999999999999	0	0	r1==>rs+r1	
+#			rate rule drs/dt term 2	
+0.6	0	0	rs+r1==>r1	
+#			rate rule drs/dt term 3	
+1	0	0	rs+d+S[USER;cd,crs:(0.48/(1*cd+1*crs+0.6))]==>d	
+#			rate rule drs/dt term 4	
+1	0	0	rs+e1+S[USER;ce1,crs:(0.096/(1*ce1+1*crs+0.6))]==>e1	
+#			rate rule dx/dt term 1	
+0.30000000000000004	0	0	source==>x	
+#			rate rule dx/dt term 2	
+0.08	0	0	e1==>x+e1	
+#			rate rule dx/dt term 3	
+1.04	0	0	x==>sink	
+#			rate rule dx/dt term 4 (consumes x)	
+1	0	0	source+S[USER;crs:((-1*0.2*crs))]==>x	
+#			rate rule dx/dt term 5	
+0.528	0	0	e1+x+x==>3x+e1	
+#			rate rule dip3/dt term 1	
+1	0	0	source+S[USER;catp:(25.843820369495454/(catp/(catp+25)+8.835494143417248))]==>ip3	
+#			rate rule dip3/dt term 2	
+225	0	0	ip3==>sink	
+#			rate rule dip3/dt term 3	
+1	0	0	atp+S[USER;catp:(2160/(catp^2/(catp+25)+8.835494143417248*catp+25*catp/(catp+25)+220.88735358543124))]==>ip3+atp	
+#			rate rule datp/dt term 1	
+1	0	0	atp+S[USER;cip3:((-45000*cip3*tanh(100*cip3-1.2)-45000*cip3+540*tanh(100*cip3-1.2)+540)/(cip3+10))]==>2atp	
+#			rate rule datp/dt term 2	
+1	0	0	atp+S[USER;catp:(7200/(1*catp+50))]==>sink	
+#			rate rule datp/dt term 3	
+1	0	0	y+S[USER;cip3:((45000*cip3*tanh(100*cip3-1.2)+45000*cip3-540*tanh(100*cip3-1.2)-540)/(cip3+10))]==>atp+y	
+#			rate rule datp/dt term 4	
+1	0	0	y+S[USER;cip3,crs:((-45000*cip3*tanh(100*cip3-1.2)-45000*cip3+540*tanh(100*cip3-1.2)+540)*tanh(100*(crs-1))/(cip3+10))]==>atp+y	
+#			rate rule datp/dt term 5	
+1	0	0	atp+S[USER;cip3,crs:((45000*cip3*tanh(100*cip3-1.2)+45000*cip3-540*tanh(100*cip3-1.2)-540)*tanh(100*(crs-1))/(cip3+10))]==>2atp	
+#			rate rule dy/dt term 1	
+149400	0	0	source==>y	
+#			rate rule dy/dt term 2	
+298.8	0	0	y==>sink	
+#			rate rule dy/dt term 3	
+1	0	0	y+S[USER;cip3:((-45000*cip3*tanh(100*cip3-1.2)-45000*cip3+540*tanh(100*cip3-1.2)+540)/(cip3+10))]==>2y	
+#			rate rule dy/dt term 4	
+1	0	0	atp+S[USER;cip3:((45000*cip3*tanh(100*cip3-1.2)+45000*cip3-540*tanh(100*cip3-1.2)-540)/(cip3+10))]==>y+atp	
+#			rate rule dy/dt term 5	
+1	0	0	atp+S[USER;cip3,crs:((-45000*cip3*tanh(100*cip3-1.2)-45000*cip3+540*tanh(100*cip3-1.2)+540)*tanh(100*(crs-1))/(cip3+10))]==>y+atp	
+#			rate rule dy/dt term 6	
+1	0	0	y+S[USER;cip3,crs:((45000*cip3*tanh(100*cip3-1.2)+45000*cip3-540*tanh(100*cip3-1.2)-540)*tanh(100*(crs-1))/(cip3+10))]==>2y	
+END				

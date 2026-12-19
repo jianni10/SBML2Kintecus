@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Simon2019 - NIK-dependent p100 processing into p52 and IkBd degradation, mass action, SBML 2v4  (BIOMD0000000870, curated BioModels; source file Simon2019_model4.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			p100_mRNA_Expressions	
+0.5	0	0	source==>p100	
+#			p100_processing	
+0.05	0	0	p100_NIK==>p52+NIK	
+#			p52_degradation	
+0.00038	0	0	p52==>sink	
+#			p100_degradation	
+0.00038	0	0	p100==>sink	
+#			p100_dimerization term 1/2	
+1.6e-5	0	0	p100+p100==>IkBd	
+#			p100_dimerization term 2/2	
+0.00024	0	0	IkBd==>2p100	
+#			IkBd_degradation	
+0.00038	0	0	IkBd==>sink	
+#			IkBd_degradation_by_NIK	
+0.05	0	0	IkBd_NIK==>NIK	
+#			p100_NIK_binding term 1/2	
+0.00024	0	0	p100_NIK==>p100+NIK	
+#			p100_NIK_binding term 2/2	
+0.005	0	0	p100+NIK==>p100_NIK	
+#			IkBd_NIK_binding term 1/2	
+0.00024	0	0	IkBd_NIK==>IkBd+NIK	
+#			IkBd_NIK_binding term 2/2	
+0.005	0	0	IkBd+NIK==>IkBd_NIK	
+END				

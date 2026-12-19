@@ -14,3 +14,14 @@ floor 0 when -y0 is given.
 
 BioModels: BIOMD0000000611 has 9 species that stay exactly 0 in the SBML and feed each other autocatalytically; in
 Kintecus they took off from 1E-55 (1.3e7% off). Pinning them at 0 (converter variant +zeropin) gives PASS 0.0005%.
+
+STATUS 2026-12-14 (builds 2026-12-13d and 2026-12-14c): PARTLY FIXED. New switch -cfloor:VALUE:MODE (default 1e-55, mode 2):
+  mode 0 old behavior (|c| < VALUE -> VALUE); 1 set to 0; 2 raise to VALUE but keep an exact 0 at 0.
+  This deck, max E over 0..10 s (exact: 0):
+    -INT:1 (default)                      2.0E-43   does not take off
+    -INT:1 -cfloor:1e-40:1                0         (mode 1 with VALUE >= ~1e-70 clears the integrator noise)
+    -INT:5 (default)                      1.0       still takes off
+    -INT:5 -cfloor:1e-100:1               4.8E-42
+  The remaining E comes from integrator noise of about 2e-80 that scales with -y, not with VALUE; mode 2 lifts it to
+  VALUE. Mode 1 as the default stalls 0424, 0565, 0578, 0994 (-INT:1), so the default stays mode 2 and BIOMD0000000611
+  keeps its +zeropin workaround. All 1050 packs give the same results as before on build 2026-12-13d.

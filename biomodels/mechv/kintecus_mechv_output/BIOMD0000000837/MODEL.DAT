@@ -1,0 +1,43 @@
+#			Model Description SpreadSheet	
+#			Hanson2016 - Toxicity Management in CAR T cell therapy for B-ALL  (BIOMD0000000837, curated BioModels; source file Hanson2016.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	B+S[USER;cB:(0.003-6.25e-7*cB)]==>2B	
+#			Tumor_Killing_C_e	
+0.0002	0	0	B+C_e==>C_e	
+#			Inflammation_Stimulation_C_e term 1/2	
+0.002	0	0	B+C_e==>Inflam+B+C_e	
+#			Inflammation_Stimulation_C_e term 2/2	
+0.002	0	0	B+H_e==>Inflam+B+H_e	
+#			Inflammation_Decay	
+1.5	0	0	Inflam==>sink	
+#			Cytotoxic_T_Cells_Effector_Formation term 1/2	
+1	0	0	B+C_m+S[USER;cInflam:(2.56e-5*cInflam^2/(cInflam^2+640000))]==>C_e+B+C_m	
+#			Cytotoxic_T_Cells_Effector_Formation term 2/2	
+1	0	0	B+C_m+H_e+S[USER;cInflam:(5.12e-5*cInflam^2/(cInflam^2+640000))]==>C_e+B+C_m+H_e	
+#			Cytotoxic_T_Cells_Effector_Decay	
+0.004	0	0	C_e==>sink	
+#			Cytotoxic_T_Cells_Memory_Formation	
+1	0	0	C_m+S[USER;cB,cC_e,cC_m,cH_e,cH_m,cL:(0.1*(-0.0003125*cB-0.0003125*cC_e-0.0003125*cC_m-0.0003125*cH_e-0.0003125*cH_m-0.0003125*cL+abs(0.000625*cB+0.000625*cC_e+0.000625*cC_m+0.000625*cH_e+0.000625*cH_m+0.000625*cL-1)/2+0.5))]==>2C_m	
+#			Cytotoxic_T_Cells_Memory_Decay term 1/2	
+1	0	0	C_m+B+S[USER;cInflam:(4e-7*cInflam^2/(cInflam^2+640000))]==>B	
+#			Cytotoxic_T_Cells_Memory_Decay term 2/2	
+1	0	0	C_m+B+H_e+S[USER;cInflam:(8e-7*cInflam^2/(cInflam^2+640000))]==>B+H_e	
+#			Helper_T_Cells_Effector_Formation	
+1	0	0	B+H_m+S[USER;cInflam:(0.00512*cInflam^2/(cInflam^2+640000))]==>H_e+B+H_m	
+#			Helper_T_Cells_Effector_Decay	
+0.004	0	0	H_e==>sink	
+#			Helper_T_Cells_Memory_Formation	
+1	0	0	H_m+S[USER;cB,cC_e,cC_m,cH_e,cH_m,cL:(0.1*(-0.0003125*cB-0.0003125*cC_e-0.0003125*cC_m-0.0003125*cH_e-0.0003125*cH_m-0.0003125*cL+abs(0.000625*cB+0.000625*cC_e+0.000625*cC_m+0.000625*cH_e+0.000625*cH_m+0.000625*cL-1)/2+0.5))]==>2H_m	
+#			Helper_T_Cells_Memory_Decay	
+1	0	0	H_m+B+S[USER;cInflam:(8e-5*cInflam^2/(cInflam^2+640000))]==>B	
+#			Lympocyte_Formation_Constant	
+0.4	0	0	source==>L	
+#			Lympocyte_Formation	
+1	0	0	L+S[USER;cB,cC_e,cC_m,cH_e,cH_m,cL:(0.1*(-0.0003125*cB-0.0003125*cC_e-0.0003125*cC_m-0.0003125*cH_e-0.0003125*cH_m-0.0003125*cL+abs(0.000625*cB+0.000625*cC_e+0.000625*cC_m+0.000625*cH_e+0.000625*cH_m+0.000625*cL-1)/2+0.5))]==>2L	
+#			Lympocyte_Decay	
+0.0002	0	0	L==>sink	
+#			Inflammation_Input	
+200	0	0	source==>Inflam	
+END				

@@ -1,0 +1,1296 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:27:20 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     25
+
+ Total Species in this model:     25
+
+ Total Reactions in this model:     89
+
+ Total Reactions in this model:     89
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           6 ,     28 [     30 ]
+
+          17 ,     84 [     86 ]
+
+          19 ,    100 [    102 ]
+
+          20 ,    104 [    106 ]
+
+          21 ,    110 [    180 ]
+
+          22 ,    114 [    182 ]
+
+          24 ,    124 [    126 ]
+
+          30 ,    176 [    178 ]
+
+ FORWARD Rxn ==>  [LRGd==>Gd+LR]
+
+   ^^--Reverse Rxn ==> [Gd+LR==>LRGd]
+
+ FORWARD Rxn ==>  [LRrgsGt==>LRrgs+Gt]
+
+   ^^--Reverse Rxn ==> [LRrgs+Gt==>LRrgsGt]
+
+ FORWARD Rxn ==>  [RrgsGd==>Rrgs+Gd]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gd==>RrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGt==>Rrgs+Gt]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gt==>RrgsGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRrgsGt]
+
+   ^^--Reverse Rxn ==> [LRrgsGt==>LRrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ FORWARD Rxn ==>  [LRrgs==>LR]
+
+   ^^--Reverse Rxn ==> [LR+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgs]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRGd]
+
+   ^^--Reverse Rxn ==> [LRGd+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           7 ,     38 [     62 ]
+
+          19 ,    100 [    102 ]
+
+          20 ,    104 [    106 ]
+
+          22 ,    114 [    182 ]
+
+ FORWARD Rxn ==>  [Gt==>Gd]
+
+   ^^--Reverse Rxn ==> [Gd==>Gt]
+
+ FORWARD Rxn ==>  [RrgsGd==>Rrgs+Gd]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gd==>RrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGt==>Rrgs+Gt]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gt==>RrgsGt]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           9 ,     48 [     64 ]
+
+          22 ,    114 [    182 ]
+
+          27 ,    148 [    150 ]
+
+          29 ,    164 [    166 ]
+
+ FORWARD Rxn ==>  [RGt==>RGd]
+
+   ^^--Reverse Rxn ==> [RGd==>RGt]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGt==>RGt]
+
+   ^^--Reverse Rxn ==> [RGt+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsGt]
+
+ FORWARD Rxn ==>  [RrgsGd==>RGd]
+
+   ^^--Reverse Rxn ==> [RGd+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          10 ,     50 [     66 ]
+
+          21 ,    110 [    180 ]
+
+          28 ,    160 [    162 ]
+
+          30 ,    176 [    178 ]
+
+ FORWARD Rxn ==>  [LRGt==>LRGd]
+
+   ^^--Reverse Rxn ==> [LRGd==>LRGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRrgsGt]
+
+   ^^--Reverse Rxn ==> [LRrgsGt==>LRrgsGd]
+
+ FORWARD Rxn ==>  [LRrgsGt==>LRGt]
+
+   ^^--Reverse Rxn ==> [LRGt+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRGd]
+
+   ^^--Reverse Rxn ==> [LRGd+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          12 ,     56 [     58 ]
+
+          14 ,     72 [     74 ]
+
+          15 ,     76 [     78 ]
+
+          17 ,     84 [     86 ]
+
+          18 ,     96 [     98 ]
+
+          20 ,    104 [    106 ]
+
+          21 ,    110 [    180 ]
+
+          22 ,    114 [    182 ]
+
+          26 ,    140 [    142 ]
+
+          30 ,    176 [    178 ]
+
+ FORWARD Rxn ==>  [LRG==>Gbg+LRGd]
+
+   ^^--Reverse Rxn ==> [Gbg+LRGd==>LRG]
+
+ FORWARD Rxn ==>  [RrgsG==>RrgsGd+Gbg]
+
+   ^^--Reverse Rxn ==> [RrgsGd+Gbg==>RrgsG]
+
+ FORWARD Rxn ==>  [LRrgsG==>G+LRrgs]
+
+   ^^--Reverse Rxn ==> [G+LRrgs==>LRrgsG]
+
+ FORWARD Rxn ==>  [LRrgsGt==>LRrgs+Gt]
+
+   ^^--Reverse Rxn ==> [LRrgs+Gt==>LRrgsGt]
+
+ FORWARD Rxn ==>  [RrgsG==>Rrgs+G]
+
+   ^^--Reverse Rxn ==> [Rrgs+G==>RrgsG]
+
+ FORWARD Rxn ==>  [RrgsGt==>Rrgs+Gt]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gt==>RrgsGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRrgsGt]
+
+   ^^--Reverse Rxn ==> [LRrgsGt==>LRrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ FORWARD Rxn ==>  [LRrgsG==>LRG]
+
+   ^^--Reverse Rxn ==> [LRG+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsG]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRGd]
+
+   ^^--Reverse Rxn ==> [LRGd+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          13 ,     68 [     70 ]
+
+          14 ,     72 [     74 ]
+
+          15 ,     76 [     78 ]
+
+          17 ,     84 [     86 ]
+
+          18 ,     96 [     98 ]
+
+          20 ,    104 [    106 ]
+
+          21 ,    110 [    180 ]
+
+          22 ,    114 [    182 ]
+
+ FORWARD Rxn ==>  [LRrgsG==>Gbg+LRrgsGd]
+
+   ^^--Reverse Rxn ==> [Gbg+LRrgsGd==>LRrgsG]
+
+ FORWARD Rxn ==>  [RrgsG==>RrgsGd+Gbg]
+
+   ^^--Reverse Rxn ==> [RrgsGd+Gbg==>RrgsG]
+
+ FORWARD Rxn ==>  [LRrgsG==>G+LRrgs]
+
+   ^^--Reverse Rxn ==> [G+LRrgs==>LRrgsG]
+
+ FORWARD Rxn ==>  [LRrgsGt==>LRrgs+Gt]
+
+   ^^--Reverse Rxn ==> [LRrgs+Gt==>LRrgsGt]
+
+ FORWARD Rxn ==>  [RrgsG==>Rrgs+G]
+
+   ^^--Reverse Rxn ==> [Rrgs+G==>RrgsG]
+
+ FORWARD Rxn ==>  [RrgsGt==>Rrgs+Gt]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gt==>RrgsGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRrgsGt]
+
+   ^^--Reverse Rxn ==> [LRrgsGt==>LRrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          16 ,     80 [     82 ]
+
+          17 ,     84 [     86 ]
+
+          19 ,    100 [    102 ]
+
+          20 ,    104 [    106 ]
+
+          21 ,    110 [    180 ]
+
+          22 ,    114 [    182 ]
+
+ FORWARD Rxn ==>  [LRrgsGd==>Gd+LRrgs]
+
+   ^^--Reverse Rxn ==> [Gd+LRrgs==>LRrgsGd]
+
+ FORWARD Rxn ==>  [LRrgsGt==>LRrgs+Gt]
+
+   ^^--Reverse Rxn ==> [LRrgs+Gt==>LRrgsGt]
+
+ FORWARD Rxn ==>  [RrgsGd==>Rrgs+Gd]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gd==>RrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGt==>Rrgs+Gt]
+
+   ^^--Reverse Rxn ==> [Rrgs+Gt==>RrgsGt]
+
+ FORWARD Rxn ==>  [LRrgsGd==>LRrgsGt]
+
+   ^^--Reverse Rxn ==> [LRrgsGt==>LRrgsGd]
+
+ FORWARD Rxn ==>  [RrgsGd==>RrgsGt]
+
+   ^^--Reverse Rxn ==> [RrgsGt==>RrgsGd]
+
+ ===================================================================
+
+
+
+*************************************************************************
+
+*ALERT!* Your model has one or more Rate Constant Inconsistencies!
+
+Listed reactions involved are shown above!
+
+ You can correct these microscopic reversibility inconsistencies by
+
+ reevaluating the equilibrium constants that define this illegal loop.
+
+ If you are fitting rate constants and one (or more) rate constants are
+
+ part of this illegal loop, you can equations to constrain the rate
+
+constant against the equilibriums constants of the other reactions.
+
+Please see the section:
+
+ "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+in the Kintecus manual for further details.
+
+*************************************************************************
+
+
+
+ Adding in an additional           29  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM All reactions have valid loops!
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R10-(1)R21+(1)R29-(1)R31-(1)R35
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   10 [   36 ]
+
+-   21 [   72 ] [   74 ]
+
++   29 [   96 ] [   98 ]
+
+-   31 [  104 ] [  106 ]
+
+-   35 [  114 ] [  182 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [G==>Gbg+Gt]
+
+  [RrgsG==>RrgsGd+Gbg]
+
+ -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  [RrgsG==>Rrgs+G]
+
+ -=> Reverse [Rrgs+G==>RrgsG]
+
+  [RrgsGt==>Rrgs+Gt]
+
+ -=> Reverse [Rrgs+Gt==>RrgsGt]
+
+  [RrgsGd==>RrgsGt]
+
+ -=> Reverse [RrgsGt==>RrgsGd]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R13-(1)R21-(1)R35+(1)R42-(1)R48
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   13 [   44 ]
+
+-   21 [   72 ] [   74 ]
+
+-   35 [  114 ] [  182 ]
+
++   42 [  132 ] [  134 ]
+
+-   48 [  148 ] [  150 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [RG==>Gbg+RGt]
+
+  [RrgsG==>RrgsGd+Gbg]
+
+ -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  [RrgsGd==>RrgsGt]
+
+ -=> Reverse [RrgsGt==>RrgsGd]
+
+  [RrgsG==>RG]
+
+ -=> Reverse [RG+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsG]
+
+  [RrgsGt==>RGt]
+
+ -=> Reverse [RGt+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsGt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R14-(1)R21-(1)R22+(1)R24+(1)R29-(1)R31-(1)R35+(1)R45-(1)R53
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   14 [   46 ]
+
+-   21 [   72 ] [   74 ]
+
+-   22 [   76 ] [   78 ]
+
++   24 [   84 ] [   86 ]
+
++   29 [   96 ] [   98 ]
+
+-   31 [  104 ] [  106 ]
+
+-   35 [  114 ] [  182 ]
+
++   45 [  140 ] [  142 ]
+
+-   53 [  160 ] [  162 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [LRG==>Gbg+LRGt]
+
+  [RrgsG==>RrgsGd+Gbg]
+
+ -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  [LRrgsG==>G+LRrgs]
+
+ -=> Reverse [G+LRrgs==>LRrgsG]
+
+  [LRrgsGt==>LRrgs+Gt]
+
+ -=> Reverse [LRrgs+Gt==>LRrgsGt]
+
+  [RrgsG==>Rrgs+G]
+
+ -=> Reverse [Rrgs+G==>RrgsG]
+
+  [RrgsGt==>Rrgs+Gt]
+
+ -=> Reverse [Rrgs+Gt==>RrgsGt]
+
+  [RrgsGd==>RrgsGt]
+
+ -=> Reverse [RrgsGt==>RrgsGd]
+
+  [LRrgsG==>LRG]
+
+ -=> Reverse [LRG+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsG]
+
+  [LRrgsGt==>LRGt]
+
+ -=> Reverse [LRGt+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGt]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R21-(1)R22+(1)R24+(1)R29-(1)R31+(1)R32-(1)R35
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   21 [   72 ] [   74 ]
+
+-   22 [   76 ] [   78 ]
+
++   24 [   84 ] [   86 ]
+
++   29 [   96 ] [   98 ]
+
+-   31 [  104 ] [  106 ]
+
++   32 [  108 ]
+
+-   35 [  114 ] [  182 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [RrgsG==>RrgsGd+Gbg]
+
+ -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  [LRrgsG==>G+LRrgs]
+
+ -=> Reverse [G+LRrgs==>LRrgsG]
+
+  [LRrgsGt==>LRrgs+Gt]
+
+ -=> Reverse [LRrgs+Gt==>LRrgsGt]
+
+  [RrgsG==>Rrgs+G]
+
+ -=> Reverse [Rrgs+G==>RrgsG]
+
+  [RrgsGt==>Rrgs+Gt]
+
+ -=> Reverse [Rrgs+Gt==>RrgsGt]
+
+  [LRrgsG==>Gbg+LRrgsGt]
+
+  [RrgsGd==>RrgsGt]
+
+ -=> Reverse [RrgsGt==>RrgsGd]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
+-(1)R21+(1)R34-(1)R35
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+-   21 [   72 ] [   74 ]
+
++   34 [  112 ]
+
+-   35 [  114 ] [  182 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [RrgsG==>RrgsGd+Gbg]
+
+ -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  [RrgsG==>Gbg+RrgsGt]
+
+  [RrgsGd==>RrgsGt]
+
+ -=> Reverse [RrgsGt==>RrgsGd]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+   0.00    0.00    0.00   24.00   24.00   24.00    0.00    0.00    0.00    0.00
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+  24.00   24.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+
+
+     21      22      23      24      25      26
+
+   0.00    0.00    0.00    0.00    0.00    0.00
+
+******************************************************************************
+
+ IERR=           1
+
+  ===============================================================
+
+  First LP algorithm has detected more than one solution..
+
+  Will try and find those extra solutions for this test:
+
+===============================================================
+
+WARNING: Although a solution has been found for the
+
+linear programming part, it may be incomplete
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  0.0  0.0 24.0 24.0 24.0  0.0  0.0  0.0  0.0 24.0 24.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           1
+
+ ----------------------------------------------------------------------
+
+ LP has found another solution and will now test that LP solution::
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0120.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > One or more microscopic reversibility inconsistencies were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:27:22 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  2 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

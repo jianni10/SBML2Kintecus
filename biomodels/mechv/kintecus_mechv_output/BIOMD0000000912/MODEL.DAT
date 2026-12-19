@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Caravagna2010 - Tumour suppression by immune system  (BIOMD0000000912, curated BioModels; source file Caravagna2010.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Induction_of_tumor	
+1	0	0	T1+S[USER;cT1:(0.18-5.625e-11*cT1)]==>2T1	
+#			Removal_of_tumor_from_the_system_by_the_action_of_immune_response	
+1	0	0	T1+E1+S[USER;cT1:(1/(1*cT1+320000))]==>E1	
+#			Activation_and_transfer_of_effector_cells_to_the_action_site term 1/2	
+0.02	0	0	T1==>E1+T1	
+#			Activation_and_transfer_of_effector_cells_to_the_action_site term 2/2	
+6.225e-9	0	0	E1==>2E1	
+#			Deactivation_and_removal_of_effector_cells_from_the_site_of_tumor	
+0.03	0	0	E1==>sink	
+#			Activation_of_interleukin_2	
+1	0	0	E1+T1+S[USER;cT1:(1.5625/(cT1+3200))]==>I+E1+T1	
+#			Deactivation_of_interleukin2	
+10	0	0	I==>sink	
+END				

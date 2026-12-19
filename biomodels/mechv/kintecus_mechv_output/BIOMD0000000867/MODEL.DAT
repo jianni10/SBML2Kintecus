@@ -1,0 +1,69 @@
+#			Model Description SpreadSheet	
+#			Coulibaly2019 - Interleukin-15 Signaling in HIF-1a Regulation in Natural Killer Cells  (BIOMD0000000867, curated BioModels; source file Coulibaly2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			IL_15_Basal_Decay	
+0.062	0	0	y1_IL_15==>sink	
+#			AKT_Basal_Activation	
+0.848	0	0	source==>y2_Akt	
+#			AKT_Activation_IL_15	
+2e-5	0	0	y1_IL_15==>y2_Akt+y1_IL_15	
+#			AKT_Activation_STAT3	
+1	0	0	source+S[USER;cy8_STAT3:(0.0009*cy8_STAT3^2/(cy8_STAT3^2+1477.6336))]==>y2_Akt	
+#			AKT_Decay	
+0.848	0	0	y2_Akt==>sink	
+#			mTOR_Activation term 1/2	
+1	0	0	source+S[USER;cy6_HIF_1_Complex:(0.11147927461139896/cy6_HIF_1_Complex)]==>y3_mTOR	
+#			mTOR_Activation term 2/2	
+1	0	0	y2_Akt+S[USER;cy6_HIF_1_Complex:(0.9249766839378238/cy6_HIF_1_Complex)]==>y3_mTOR+y2_Akt	
+#			mTOR_Decay	
+0.919	0	0	y3_mTOR==>sink	
+#			STAT3_Decay	
+0.577	0	0	y8_STAT3==>sink	
+#			NF_KB_Decay	
+0.914	0	0	y7_NF_KB==>sink	
+#			NF_KB_Activation_IL_15	
+2.903	0	0	y1_IL_15==>y7_NF_KB+y1_IL_15	
+#			NF_KB_Activation_mTOR	
+0.088	0	0	y3_mTOR==>y7_NF_KB+y3_mTOR	
+#			NF_KB_Activation_HIF_1_Complex	
+16.528	0	0	y6_HIF_1_Complex==>y7_NF_KB+y6_HIF_1_Complex	
+#			HIF_1a_mRNA_Degradation	
+0.934	0	0	y9_HIF_1a_mRNA==>sink	
+#			HIF_1a_mRNA_Regulation_NF_KB	
+0.753	0	0	y7_NF_KB==>y9_HIF_1a_mRNA+y7_NF_KB	
+#			HIF_1a_mRNA_Regulation_STAT3	
+0.181	0	0	y8_STAT3==>y9_HIF_1a_mRNA+y8_STAT3	
+#			HIF_1a_Translation	
+1.034	0	0	y9_HIF_1a_mRNA==>y4_HIF_1a+y9_HIF_1a_mRNA	
+#			HIF_1a_Decay	
+0.623	0	0	y4_HIF_1a==>sink	
+#			HIF_1a_Association_HIF_1b	
+76.196	0	0	y4_HIF_1a+y5_HIF_1b==>y6_HIF_1_Complex	
+#			HIF_1_Complex_Dissociation	
+75.895	0	0	y6_HIF_1_Complex==>y4_HIF_1a+y5_HIF_1b	
+#			HIF_1a_Hydroxylation_PHD term 1/2	
+1	0	0	y4_HIF_1a+S[USER;cy4_HIF_1a:(0.4864688640000004/(1*cy4_HIF_1a+128.022))]==>sink	
+#			HIF_1a_Hydroxylation_PHD term 2/2	
+1	0	0	y4_HIF_1a+y6_HIF_1_Complex+S[USER;cy4_HIF_1a:(23.331840000000017/(1*cy4_HIF_1a+128.022))]==>y6_HIF_1_Complex	
+#			HIF_1a_Hydroxylation_FIH	
+1	0	0	y4_HIF_1a+S[USER;cy4_HIF_1a:(3.353295715200003/(1*cy4_HIF_1a+15.018))]==>y10_HIF_1a_aOH	
+#			HIF_1a_aOH_Dehydroxylation	
+0.211	0	0	y10_HIF_1a_aOH==>y4_HIF_1a	
+#			HIF_1a_aOH_Hydroxylation_PHD term 1/2	
+1	0	0	y10_HIF_1a_aOH+S[USER;cy10_HIF_1a_aOH:(0.24419519999999997/(1*cy10_HIF_1a_aOH+8.127))]==>sink	
+#			HIF_1a_aOH_Hydroxylation_PHD term 2/2	
+1	0	0	y10_HIF_1a_aOH+y6_HIF_1_Complex+S[USER;cy10_HIF_1a_aOH:(11.712/(1*cy10_HIF_1a_aOH+8.127))]==>y6_HIF_1_Complex	
+#			HIF_1a_aOH_Decay	
+0.935	0	0	y10_HIF_1a_aOH==>sink	
+#			HIF_1b_Expression_Constitutive	
+0.211	0	0	source==>y5_HIF_1b	
+#			HIF_1b_Decay	
+0.196	0	0	y5_HIF_1b==>sink	
+#			HIF_1_Complex_Decay	
+0.301	0	0	y6_HIF_1_Complex==>sink	
+#			STAT3_Activation term 1/2	
+0.577	0	0	y3_mTOR==>y8_STAT3+y3_mTOR	
+#			STAT3_Activation term 2/2	
+3.4251370000000003	0	0	y1_IL_15==>y8_STAT3+y1_IL_15	
+END				

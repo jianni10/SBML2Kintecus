@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Siddhartha2002 - Kinetic modelling of cancer therapies  (BIOMD0000001048, curated BioModels; source file cancer_therapy.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			migration_to_bloodstream term 1/2	
+0.013400000000000002	0	0	Ttum==>Tplas	
+#			migration_to_bloodstream term 2/2	
+0.00067	0	0	Tplas==>Ttum	
+#			clearance	
+0.67	0	0	Tplas==>sink	
+#			cell_attachment_to_new_tumor term 1/2	
+0.00067	0	0	Tplas==>Tnew+Tplas	
+#			cell_attachment_to_new_tumor term 2/2	
+0.013400000000000002	0	0	Tnew==>sink	
+#			new_tumor_auto_amplification	
+1	0	0	Tnew+S[USER;cTnew:(0.013800000000000002-4.600000000000001e-9*cTnew)]==>2Tnew	
+#			old_tumor_auto_amplification	
+1	0	0	Ttum+S[USER;cTtum:(0.013800000000000002-4.600000000000001e-9*cTtum)]==>2Ttum	
+#			cell_detachment term 1/2	
+0.0067	0	0	Tplas==>sink	
+#			cell_detachment term 2/2	
+0.134	0	0	Tnew==>Tplas+Tnew	
+END				

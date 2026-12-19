@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Gex-Fabry1984 - model of receptor-mediated endocytosis of EGF in BALB/c 3T3 cells  (BIOMD0000000985, curated BioModels; source file Gex-Fabry1984.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Receptor_Ligand_binding	
+81500000	0	0	Ligand_EGF+Surface_Receptor_External==>Receptor_Ligand_Complex	
+#			Receptor_Ligand_dissociation	
+0.58	0	0	Receptor_Ligand_Complex==>Surface_Receptor_External	
+#			Receptor_Ligand_Pit_protein_binding	
+0.048	0	0	Free_pit_proteins+Receptor_Ligand_Complex==>ReceptorLigandPitProteinc1	
+#			Receptor_internalisation	
+1	0	0	Surface_Receptor_External+S[USER;TIME:(0.13999999999999999-0.1232*exp((-1*0.15384615384615385*TIME))^3)]==>Internalised_receptors	
+#			Receptor_Ligand_internal_dissociation	
+1	0	0	Receptor_Ligand_Complex+S[USER;TIME:(0.13999999999999999-0.1232*exp((-1*0.15384615384615385*TIME))^3)]==>Internalised_Ligand+Internalised_receptors	
+#			Receptor_Ligand_internal_Pit_protein_dissociation	
+1	0	0	ReceptorLigandPitProteinc1+S[USER;TIME:(0.7-0.616*exp((-1*0.15384615384615385*TIME))^3)]==>Internalised_Ligand+Internalised_receptors	
+#			Ligand_utilisation	
+0.02	0	0	Internalised_Ligand==>sink	
+#			Receptor_externalisation	
+0.049	0	0	Internalised_receptors==>Surface_Receptor_External	
+END				

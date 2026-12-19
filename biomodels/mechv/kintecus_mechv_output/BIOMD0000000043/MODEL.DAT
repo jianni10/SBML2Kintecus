@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Borghans1997 - Calcium Oscillation - Model 1  (BIOMD0000000043, curated BioModels; source file BIOMD0000000043_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			vin (shifted EC_o)	
+-2	0	0	source==>EC_o	
+#			vin	
+2	0	0	source==>Z	
+#			v2	
+1	0	0	Z+Z+S[USER;cZ:(6.5/(1*(cZ+1e-30)^2+0.010000000000000002))]==>Y+Z	
+#			v3	
+1	0	0	Y+Y+Rho+S[USER;cY,cZ:(20000*cZ^4/(400*cZ^4*(cY+1e-30)^2+16*cZ^4+1*(cY+1e-30)^2+0.04000000000000001))]==>Z+Rho+Y	
+#			v4	
+1	0	0	Y==>Z	
+#			v5 (shifted EC_o)	
+1	0	0	source+S[USER;cZ:(10*cZ)]==>EC_o	
+#			v5	
+10	0	0	Z==>sink	
+#			v6 (shifted Fraction_Inactive_Channe_o)	
+1	0	0	source+S[USER;cRho,cZ:(5000*cRho*cZ^4)]==>Fraction_Inactive_Channe_o	
+#			v6	
+1	0	0	Rho+S[USER;cZ:(5000*cZ^4)]==>sink	
+#			v7 term 1/2 (shifted Fraction_Inactive_Channe_o)	
+-5	0	0	source==>Fraction_Inactive_Channe_o	
+#			v7 term 1/2	
+5	0	0	source==>Rho	
+#			v7 term 2/2 (shifted Fraction_Inactive_Channe_o)	
+1	0	0	source+S[USER;cRho:(5*cRho)]==>Fraction_Inactive_Channe_o	
+#			v7 term 2/2	
+5	0	0	Rho==>sink	
+END				

@@ -1,0 +1,179 @@
+#			Model Description SpreadSheet	
+#			Reed2008_Glutathione_Metabolism  (BIOMD0000000268, curated BioModels; source file BIOMD0000000268_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			b_gsh_decomp	
+90	0	0	b_gsh==>b_cys+b_glu+b_gly	
+#			b_gsg_decomp	
+67.5	0	0	b_gsg==>2b_cys+2b_glu+2b_gly	
+#			b_cys_cystine_conv	
+0.25	0	0	b_cys==>sink	
+#			b_cys_loss	
+0.1	0	0	b_cys==>sink	
+#			b_glu_loss	
+0.1	0	0	b_glu==>sink	
+#			b_gly_loss	
+0.1	0	0	b_gly==>sink	
+#			b_gsh_loss	
+0.7	0	0	b_gsh==>sink	
+#			b_gsg_loss	
+7.5	0	0	b_gsg==>sink	
+#			b_cys_import	
+1	0	0	source+S[USER;cSW1,cSW2,cSW3,cSW4,cSW5,cSW6:(122.5*cSW5*cSW6+70*(1.75*cSW3*cSW4+(3*cSW1*cSW2+0.25)*(-cSW3*cSW4+1))*(-cSW5*cSW6+1))]==>b_cys	
+#			b_gly_import	
+1	0	0	source+S[USER;cSW1,cSW2,cSW3,cSW4,cSW5,cSW6:(1102.5*cSW5*cSW6+630*(1.75*cSW3*cSW4+(3*cSW1*cSW2+0.25)*(-cSW3*cSW4+1))*(-cSW5*cSW6+1))]==>b_gly	
+#			b_glu_import	
+1	0	0	source+S[USER;cSW1,cSW2,cSW3,cSW4,cSW5,cSW6:(477.75*cSW5*cSW6+273*(1.75*cSW3*cSW4+(3*cSW1*cSW2+0.25)*(-cSW3*cSW4+1))*(-cSW5*cSW6+1))]==>b_glu	
+#			V_c_gshHb	
+1	0	0	c_gsh+S[USER;cc_gsh:(150/(1*cc_gsh+150))]==>b_gsh	
+#			V_c_gshLb	
+1	0	0	c_gsh+S[USER;cc_gsh:(1100*cc_gsh^2/(1*(cc_gsh+1e-30)^3+27000000000))]==>b_gsh	
+#			V_c_gsgHb	
+1	0	0	c_gsg+S[USER;cc_gsg:(40/(1*cc_gsg+1250))]==>b_gsg	
+#			V_c_gsgLb	
+1	0	0	c_gsg+S[USER;cc_gsg:(4025/(1*cc_gsg+7100))]==>b_gsg	
+#			V_b_CYS_c	
+1	0	0	b_cys+S[USER;cb_cys:(14950/(1*cb_cys+2100))]==>c_cys	
+#			V_b_GLU_c term 1/2	
+1	0	0	c_glu==>b_glu	
+#			V_b_GLU_c term 2/2	
+1	0	0	b_glu+S[USER;cb_glu:(28000/(1*cb_glu+300))]==>c_glu	
+#			V_b_GLY_c term 1/2	
+1	0	0	c_gly==>b_gly	
+#			V_b_GLY_c term 2/2	
+1	0	0	b_gly+S[USER;cb_gly:(4600/(1*cb_gly+150))]==>c_gly	
+#			V_b_SER_c term 1/2	
+1	0	0	source+S[USER;cSW1,cSW2,cSW3,cSW4,cSW5,cSW6:(1*(1215000*cSW1*cSW2*cSW3*cSW4*cSW5*cSW6-1215000*cSW1*cSW2*cSW3*cSW4-1215000*cSW1*cSW2*cSW5*cSW6+1215000*cSW1*cSW2-607500*cSW3*cSW4*cSW5*cSW6+607500*cSW3*cSW4+607500*cSW5*cSW6+101250)/(450*cSW1*cSW2*cSW3*cSW4*cSW5*cSW6-450*cSW1*cSW2*cSW3*cSW4-450*cSW1*cSW2*cSW5*cSW6+450*cSW1*cSW2-225*cSW3*cSW4*cSW5*cSW6+225*cSW3*cSW4+225*cSW5*cSW6+187.5))]==>c_ser	
+#			V_b_SER_c term 2/2	
+1	0	0	c_ser==>sink	
+#			V_b_MET_c term 1/2	
+1	0	0	source+S[USER;cSW1,cSW2,cSW3,cSW4,cSW5,cSW6:(1*(82206*cSW1*cSW2*cSW3*cSW4*cSW5*cSW6-82206*cSW1*cSW2*cSW3*cSW4-82206*cSW1*cSW2*cSW5*cSW6+82206*cSW1*cSW2-41103*cSW3*cSW4*cSW5*cSW6+41103*cSW3*cSW4+41103*cSW5*cSW6+6850.5)/(90*cSW1*cSW2*cSW3*cSW4*cSW5*cSW6-90*cSW1*cSW2*cSW3*cSW4-90*cSW1*cSW2*cSW5*cSW6+90*cSW1*cSW2-45*cSW3*cSW4*cSW5*cSW6+45*cSW3*cSW4+45*cSW5*cSW6+157.5))]==>met	
+#			V_b_MET_c term 2/2	
+1	0	0	met==>sink	
+#			VmFTD	
+1	0	0	m_10f+S[USER;cm_10f:(1050/(1*cm_10f+20))]==>m_thf	
+#			VmSHMT term 1/2	
+1	0	0	m_ser+m_thf+S[USER;cm_ser,cm_thf:(11440/(50*cm_ser+600*cm_thf+1*(cm_ser+1e-30)*(cm_thf+1e-30)+30000))]==>m_2cf+m_gly	
+#			VmSHMT term 2/2	
+1	0	0	m_2cf+m_gly+S[USER;cm_2cf,cm_gly:(30000000/(10000*cm_2cf+3200*cm_gly+1*(cm_2cf+1e-30)*(cm_gly+1e-30)+32000000))]==>m_ser+m_thf	
+#			VmFTS term 1/2	
+1	0	0	m_10f+S[USER;cm_10f:(6300/(1*cm_10f+22))]==>m_coo+m_thf	
+#			VmFTS term 2/2	
+1	0	0	m_coo+m_thf+S[USER;cm_coo,cm_thf:(2000/(3*cm_coo+43*cm_thf+1*(cm_coo+1e-30)*(cm_thf+1e-30)+129))]==>m_10f	
+#			VmNE term 1/2	
+15	0	0	m_thf==>m_2cf	
+#			VmNE term 2/2	
+20	0	0	m_2cf==>m_thf	
+#			V_GDC	
+1	0	0	m_gly+m_thf+S[USER;cm_gly,cm_thf:(15000/(50*cm_gly+3400*cm_thf+1*(cm_gly+1e-30)*(cm_thf+1e-30)+170000))]==>m_2cf	
+#			V_SDH	
+1	0	0	m_thf+src+S[USER;cm_thf,csrc:(15000/(320*cm_thf+50*csrc+1*(cm_thf+1e-30)*(csrc+1e-30)+16000))]==>m_2cf+m_gly	
+#			V_DMGD	
+1	0	0	dmg+m_thf+S[USER;cdmg,cm_thf:(15000/(50*cdmg+50*cm_thf+1*(cdmg+1e-30)*(cm_thf+1e-30)+2500))]==>m_2cf+src	
+#			VmMTD term 1/2	
+1	0	0	m_2cf+S[USER;cm_2cf:(180000/(1*cm_2cf+2))]==>m_1cf	
+#			VmMTD term 2/2	
+1	0	0	m_1cf+S[USER;cm_1cf:(594000/(1*cm_1cf+10))]==>m_2cf	
+#			VmMTCH term 1/2	
+1	0	0	m_1cf+S[USER;cm_1cf:(790000/(1*cm_1cf+250))]==>m_10f	
+#			VmMTCH term 2/2	
+1	0	0	m_10f+S[USER;cm_10f:(20000/(1*cm_10f+100))]==>m_1cf	
+#			VmSERc term 1/2	
+1	0	0	source+S[USER;cm_ser:(3333.3333333333335*cm_ser/(cm_ser+5700))]==>c_ser	
+#			VmSERc term 1/2 (consumes m_ser)	
+1	0	0	m_ser+S[USER;cm_ser:(10000/(1*cm_ser+5700))]==>sink	
+#			VmSERc term 2/2	
+1	0	0	c_ser+S[USER;cc_ser:(10000/(1*cc_ser+5700))]==>3m_ser	
+#			VmHCOOHc term 1/2	
+1	0	0	source+S[USER;cm_coo:(33.333333333333336*cm_coo)]==>c_coo	
+#			VmHCOOHc term 1/2 (consumes m_coo)	
+100	0	0	m_coo==>sink	
+#			VmHCOOHc term 2/2	
+100	0	0	c_coo==>3m_coo	
+#			VmGLYc term 1/2	
+1	0	0	source+S[USER;cm_gly:(3333.3333333333335*cm_gly/(cm_gly+5700))]==>c_gly	
+#			VmGLYc term 1/2 (consumes m_gly)	
+1	0	0	m_gly+S[USER;cm_gly:(10000/(1*cm_gly+5700))]==>sink	
+#			VmGLYc term 2/2	
+1	0	0	c_gly+S[USER;cc_gly:(10000/(1*cc_gly+5700))]==>3m_gly	
+#			V_MS	
+1	0	0	c_5mf+hcy+S[USER;cc_5mf,chcy:(500/(1*cc_5mf+25*chcy+1*(cc_5mf+1e-30)*(chcy+1e-30)+25))]==>c_thf+met	
+#			V_DHFR	
+1	0	0	c_dhf+S[USER;cc_dhf:(100000/(54*cc_dhf+27))]==>c_thf	
+#			VcFTD	
+1	0	0	c_10f+S[USER;cc_10f:(500/(1*cc_10f+20))]==>c_thf	
+#			V_PGT	
+1	0	0	c_10f+S[USER;cc_10f:(243000/(530*cc_10f+2597))]==>aic+c_thf	
+#			VcFTS	
+1	0	0	c_coo+c_thf+S[USER;cc_coo,cc_thf:(3900/(3*cc_coo+43*cc_thf+1*(cc_coo+1e-30)*(cc_thf+1e-30)+129))]==>c_10f	
+#			VcSHMT term 1/2	
+1	0	0	c_ser+c_thf+S[USER;cc_ser,cc_thf:(5200/(50*cc_ser+600*cc_thf+1*(cc_ser+1e-30)*(cc_thf+1e-30)+30000))]==>c_2cf+c_gly	
+#			VcSHMT term 2/2	
+1	0	0	c_2cf+c_gly+S[USER;cc_2cf,cc_gly:(15000000/(10000*cc_2cf+3200*cc_gly+1*(cc_2cf+1e-30)*(cc_gly+1e-30)+32000000))]==>c_ser+c_thf	
+#			VcNE term 1/2	
+15	0	0	c_thf==>c_2cf	
+#			VcNE term 2/2	
+22	0	0	c_2cf==>c_thf	
+#			V_TS	
+1	0	0	c_2cf+S[USER;cc_2cf:(100000/(26.3*cc_2cf+368.2))]==>c_dhf	
+#			V_MTHFR	
+1	0	0	c_2cf+S[USER;cc_2cf,csah,csam:((-1*19080000/(-660*cc_2cf+66*csah*(cc_2cf+1e-30)+3300*csah-66*csam*(cc_2cf+1e-30)-3300*csam-33000)))]==>c_5mf	
+#			VcMTD term 1/2	
+1	0	0	c_2cf+S[USER;cc_2cf:(80000/(1*cc_2cf+2))]==>c_1cf	
+#			VcMTD term 2/2	
+1	0	0	c_1cf+S[USER;cc_1cf:(600000/(1*cc_1cf+10))]==>c_2cf	
+#			VcMTCH term 1/2	
+1	0	0	c_1cf+S[USER;cc_1cf:(500000/(1*cc_1cf+250))]==>c_10f	
+#			VcMTCH term 2/2	
+1	0	0	c_10f+S[USER;cc_10f:(20000/(1*cc_10f+100))]==>c_1cf	
+#			V_ART	
+1	0	0	aic+c_10f+S[USER;caic,cc_10f:(55000/(5.9*caic+100*cc_10f+1*(caic+1e-30)*(cc_10f+1e-30)+590))]==>c_thf	
+#			V_BHMT	
+1	0	0	hcy+S[USER;chcy,csah,csam:(133966.6953807065*exp(-0.0021*csah-0.0021*csam)/(150*chcy+1800))]==>dmg+met	
+#			V_MATI term 1/2	
+1	0	0	met+S[USER;cc_gsg,cmet:(131961.258/(1*cc_gsg*(cmet+1e-30)+41*cc_gsg+2140*cmet+87740))]==>sam	
+#			V_MATI term 2/2	
+1	0	0	met+S[USER;cc_gsg,cmet,csam:(458995.68000000005*exp((-1*0.0026*csam))/(1*cc_gsg*(cmet+1e-30)+41*cc_gsg+2140*cmet+87740))]==>sam	
+#			V_MATIII term 1/2	
+1	0	0	met+S[USER;cc_gsg,cmet:(901276.2*cmet^0.20999999999999996/(1*cc_gsg*(cmet+1e-30)^1.21+300*cc_gsg+4030*(cmet+1e-30)^1.21+1209000))]==>sam	
+#			V_MATIII term 2/2	
+1	0	0	met+sam+sam+S[USER;cc_gsg,cmet,csam:(6489188.640000001*cmet^0.20999999999999996/(1*cc_gsg*csam^2*(cmet+1e-30)^1.21+300*cc_gsg*csam^2+129600*cc_gsg*(cmet+1e-30)^1.21+38880000*cc_gsg+4030*csam^2*(cmet+1e-30)^1.21+1209000*csam^2+522288000*(cmet+1e-30)^1.21+156686400000))]==>3sam	
+#			V_GNMT	
+1	0	0	c_gly+sam+S[USER;cc_5mf,cc_gly,csah,csam:(1248/(0.05555555555555555*cc_5mf*csah*(cc_gly+1e-30)*(csam+1e-30)+3.5*cc_5mf*csah*(cc_gly+1e-30)+7.222222222222222*cc_5mf*csah*(csam+1e-30)+455*cc_5mf*csah+1*cc_5mf*(cc_gly+1e-30)*(csam+1e-30)+63*cc_5mf*(cc_gly+1e-30)+130*cc_5mf*(csam+1e-30)+8190*cc_5mf+22.049999999999997*cc_gly+0.019444444444444445*csah*(cc_gly+1e-30)*(csam+1e-30)+1.2249999999999999*csah*(cc_gly+1e-30)+2.5277777777777777*csah*(csam+1e-30)+159.25*csah+45.5*csam+0.35*(cc_gly+1e-30)*(csam+1e-30)+2866.5))]==>sah+src	
+#			V_DNMT	
+1	0	0	sam+S[USER;csah,csam:(180/(1*csah+1*csam+1.4))]==>sah	
+#			V_SAHH term 1/2	
+1	0	0	sah+S[USER;csah:(320/(1*csah+6.5))]==>hcy	
+#			V_SAHH term 2/2	
+1	0	0	hcy+S[USER;chcy:(4530/(1*chcy+150))]==>sah	
+#			gluconeogenesis_ser	
+1.2	0	0	c_ser==>sink	
+#			V_CBS	
+1	0	0	c_ser+hcy+S[USER;cc_ser,chcy,csah,csam:((455915.4853900414*csah^2+911830.9707800827*csah*csam+455915.4853900414*csam^2)/(900000*cc_ser+1800000*chcy+1*csah^2*(cc_ser+1e-30)*(chcy+1e-30)+1000*csah^2*(cc_ser+1e-30)+2000*csah^2*(chcy+1e-30)+2000000*csah^2+2*csah*csam*(cc_ser+1e-30)*(chcy+1e-30)+2000*csah*csam*(cc_ser+1e-30)+4000*csah*csam*(chcy+1e-30)+4000000*csah*csam+1*csam^2*(cc_ser+1e-30)*(chcy+1e-30)+1000*csam^2*(cc_ser+1e-30)+2000*csam^2*(chcy+1e-30)+2000000*csam^2+900*(cc_ser+1e-30)*(chcy+1e-30)+1800000000))]==>cyt	
+#			V_CTGL	
+1	0	0	cyt+S[USER;ccyt:(1500/(1*ccyt+500))]==>c_cys	
+#			V_GCS	
+1	0	0	source+S[USER;cc_cys,cc_glu,cc_gsh,cglc:(1*(3600*cc_cys*cc_glu-0.6432017152045739*cglc)/(cc_cys*(cc_glu+0.23170731707317074*cc_gsh+1900)+100*cc_glu+0.00012195121951219512*cc_gsh+0.0033333333333333335*cglc+190000))]==>glc	
+#			V_GCS (consumes c_cys)	
+1	0	0	source+S[USER;cc_cys,cc_glu,cc_gsh,cglc:((-1*1*(3600*cc_cys*cc_glu-0.6432017152045739*cglc)/(cc_cys*(cc_glu+0.23170731707317074*cc_gsh+1900)+100*cc_glu+0.00012195121951219512*cc_gsh+0.0033333333333333335*cglc+190000)))]==>c_cys	
+#			V_GCS (consumes c_glu)	
+1	0	0	source+S[USER;cc_cys,cc_glu,cc_gsh,cglc:((-1*1*(3600*cc_cys*cc_glu-0.6432017152045739*cglc)/(cc_cys*(cc_glu+0.23170731707317074*cc_gsh+1900)+100*cc_glu+0.00012195121951219512*cc_gsh+0.0033333333333333335*cglc+190000)))]==>c_glu	
+#			cys_usage	
+0.0017499999999999998	0	0	c_cys+c_cys==>c_cys	
+#			c_glu_usage	
+0.07	0	0	c_glu==>sink	
+#			V_GS	
+1	0	0	source+S[USER;cc_gly,cc_gsh,cglc:(1*(5400*cc_gly*cglc-0.9642857142857143*cc_gsh)/(cc_gly*(cglc+22)+0.03333333333333333*cc_gsh+300*cglc+6600))]==>c_gsh	
+#			V_GS (consumes c_gly)	
+1	0	0	source+S[USER;cc_gly,cc_gsh,cglc:((-1*1*(5400*cc_gly*cglc-0.9642857142857143*cc_gsh)/(cc_gly*(cglc+22)+0.03333333333333333*cc_gsh+300*cglc+6600)))]==>c_gly	
+#			V_GS (consumes glc)	
+1	0	0	source+S[USER;cc_gly,cc_gsh,cglc:((-1*1*(5400*cc_gly*cglc-0.9642857142857143*cc_gsh)/(cc_gly*(cglc+22)+0.03333333333333333*cc_gsh+300*cglc+6600)))]==>glc	
+#			V_GPX	
+1	0	0	c_gsh+c_gsh+S[USER;cc_gsh:(450/(2660*cc_gsh+1*(cc_gsh+1e-30)^2+1768900))]==>c_gsg	
+#			V_GR	
+1	0	0	c_gsg+S[USER;cc_gsg:(44625/(60.4*cc_gsg+6462.8))]==>2c_gsh	
+#			c_gsh_degr	
+0.002	0	0	c_gsh==>sink	
+#			c_gsg_degr	
+0.1	0	0	c_gsg==>sink	
+END				

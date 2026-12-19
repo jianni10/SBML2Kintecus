@@ -1,0 +1,47 @@
+#			Model Description SpreadSheet	
+#			Jarrett2018 - trastuzumab-induced immune response in murine HER2+ breast cancer model  (BIOMD0000000745, curated BioModels; source file Jarrett2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			tumor_death	
+0.187	0	0	T1+I==>I	
+#			tumor_growth term 1/2	
+0.044	0	0	T1==>2T1	
+#			tumor_growth term 2/2	
+0.06701199999999999	0	0	H+T1==>2T1+H	
+#			immune_stimulation term 1/2	
+0.199	0	0	V==>I+V	
+#			immune_stimulation term 2/2	
+0.2	0	0	N==>I+N	
+#			immune_inhibition term 1/3	
+0.722	0	0	I+T1==>T1	
+#			immune_inhibition term 2/3	
+0.199	0	0	I+V==>V	
+#			immune_inhibition term 3/3	
+0.2	0	0	I+N==>N	
+#			vasc_increase term 1/2	
+0.045	0	0	I==>V+I	
+#			vasc_increase term 2/2	
+0.101	0	0	T1==>V+T1	
+#			vasc_decrease term 1/2	
+0.045	0	0	V+I==>I	
+#			vasc_decrease term 2/2	
+1.824	0	0	V+T1==>T1	
+#			necrotise term 1/2	
+0.027	0	0	source==>N	
+#			necrotise term 2/2	
+0.027	0	0	N+V==>2N+V	
+#			de_necrotise term 1/3	
+0.027	0	0	N==>sink	
+#			de_necrotise term 2/3 (consumes N)	
+1	0	0	source+S[USER;cV:((-1*0.027*cV))]==>N	
+#			de_necrotise term 3/3	
+0.911	0	0	N+I==>I	
+#			hypoxia term 1/2	
+0.21101199999999998	0	0	H==>2H	
+#			hypoxia term 2/2	
+0.743	0	0	V+H+H==>3H+V	
+#			normoxia term 1/2	
+0.21101199999999998	0	0	H+H==>H	
+#			normoxia term 2/2	
+0.743	0	0	H+V==>V	
+END				

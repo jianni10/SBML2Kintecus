@@ -1,0 +1,51 @@
+#			Model Description SpreadSheet	
+#			Smolen2018 - Paradoxical LTP maintenance with inhibition of protein synthesis and the proteasome  (BIOMD0000000853, curated BioModels; source file Smolen2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			PP_Synthesis term 1/2	
+0.0035	0	0	source==>PP	
+#			PP_Synthesis term 2/2	
+1	0	0	source+S[USER;cSW1:(1*cSW1)]==>PP	
+#			PP_Degradation	
+0.005	0	0	PP==>sink	
+#			NP_Synthesis term 1/2	
+0.0014	0	0	source==>NP	
+#			NP_Synthesis term 2/2	
+1	0	0	source+S[USER;cSW1:(2*cSW1)]==>NP	
+#			NP_Degradation_UPS	
+0.01	0	0	NP+UPS==>UPS	
+#			NP_Degradation	
+0.002	0	0	NP==>sink	
+#			STAB_Synthesis_STIM	
+1	0	0	source+S[USER;cSW1:(1*cSW1)]==>STAB	
+#			STAB_Synthesis_Basal	
+0.008	0	0	source==>STAB	
+#			STAB_Degradation	
+0.02	0	0	STAB==>sink	
+#			EP1_Synthesis_STIM_BAS	
+1	0	0	BAS+S[USER;cSW1:(0.1*cSW1)]==>EP1	
+#			EP1_Synthesis_STIM_BAS_bas	
+1	0	0	BAS+S[USER;cSW1:(1*(0.001-0.001*cSW1)*(1-1*cSW1))]==>EP1	
+#			ED_Synthesis_EP1_UPS	
+0.02	0	0	EP1+UPS==>ED+UPS	
+#			BAS_Synthesis_EP1	
+0.005	0	0	EP1==>BAS	
+#			EP2_Synthesis_EP1	
+0.01	0	0	EP1+STAB==>EP2+STAB	
+#			ED_Synthesis_EP2	
+0.02	0	0	EP2+UPS==>ED+UPS	
+#			BAS_Synthesis_EP2	
+0.0007	0	0	EP2+NP==>BAS+NP	
+#			BAS_Synthesis_ED	
+0.02	0	0	ED==>BAS	
+#			LP_Synthesis_ED	
+1	0	0	ED+S[USER;cPP:(0.0005*cPP^2)]==>LP	
+#			BAS_Synthesis_LP	
+0.001	0	0	LP==>BAS	
+#			UPS_Activation	
+1	0	0	source+S[USER;cSW1:(0.2*cSW1)]==>UPS	
+#			UPS_Activation_Basal	
+0.00214	0	0	source==>UPS	
+#			UPS_Deactivation	
+0.0143	0	0	UPS==>sink	
+END				

@@ -1,0 +1,137 @@
+#			Model Description SpreadSheet	
+#			Vasalou2010_Pacemaker_Neuron_SCN  (source file BIOMD0000000246_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			vo	
+1	0	0	source+S[USER;cB_C:(90*cB_C^4.5/(cB_C^4.5+4.5))]==>0.001Q1	
+#			v_ca_out	
+1	0	0	0.001Q1+S[USER;cC_C,cQ1:(3300*cC_C^0.1*cQ1^1.999/(cC_C^0.1+0.02))]==>sink	
+#			v1	
+0.15	0	0	source==>0.001Q1	
+#			v2	
+1	0	0	0.001Q1+S[USER;cQ1:(149500*cQ1^2.1990000000000003/(1*(cQ1+1e-30)^2.2+34.493241536530384))]==>0.001Ca_store	
+#			v3	
+1	0	0	0.001Ca_store+S[USER;cCa_store,cQ1:(400000*cCa_store^5.999*cQ1^4.2/(1*cQ1^4.2*(cCa_store+1e-30)^6+729*cQ1^4.2+0.1860005255550903*(cCa_store+1e-30)^6+135.59438312966083))]==>0.001Q1	
+#			v_Ca_leak	
+1	0	0	0.001Ca_store+S[USER;cCa_store:(1*cCa_store^0.999)]==>0.001Q1	
+#			MP_transcription term 1/2	
+1	0	0	source+S[USER;cB_N:(1*cB_N^4/(cB_N^4+0.1296))]==>M_P	
+#			MP_transcription term 2/2	
+1	0	0	CB+S[USER;cB_N,cCB:(1.6*cB_N^4/(cB_N^4*cCB+0.15*cB_N^4+0.1296*cCB+0.019439999999999995))]==>M_P+CB	
+#			MP_decay term 1/2	
+0.01	0	0	M_P==>sink	
+#			MP_decay term 2/2	
+1	0	0	M_P+S[USER;cM_P:(1.1/(1*cM_P+0.31))]==>sink	
+#			MC_transcription	
+1	0	0	source+S[USER;cB_N:(1.1*cB_N^4/(cB_N^4+0.1296))]==>M_C	
+#			MC_decay term 1/2	
+0.01	0	0	M_C==>sink	
+#			MC_decay term 2/2	
+1	0	0	M_C+S[USER;cM_C:(1/(1*cM_C+0.4))]==>sink	
+#			MB_transcription	
+1	0	0	source+S[USER;cB_N:(4.840000000000001/(cB_N^2+4.840000000000001))]==>M_B	
+#			MB_decay term 1/2	
+0.01	0	0	M_B==>sink	
+#			MB_decay term 2/2	
+1	0	0	M_B+S[USER;cM_B:(0.8/(1*cM_B+0.4))]==>sink	
+#			PC_translation	
+0.6	0	0	M_P==>P_C+M_P	
+#			PC_degradation	
+0.01	0	0	P_C==>sink	
+#			PC_phosphorylation term 1/2	
+1	0	0	P_C+S[USER;cP_C:(0.4/(1*cP_C+0.1))]==>P_CP	
+#			PC_phosphorylation term 2/2	
+1	0	0	P_CP+S[USER;cP_CP:(0.3/(1*cP_CP+0.1))]==>P_C	
+#			PCC_formation term 1/2	
+0.2	0	0	PC_C==>C_C+P_C	
+#			PCC_formation term 2/2	
+0.4	0	0	C_C+P_C==>PC_C	
+#			CC_translation	
+1.6	0	0	M_C==>C_C+M_C	
+#			CC_degradation	
+0.12	0	0	C_C==>sink	
+#			CC_phosphorylation term 1/2	
+1	0	0	C_C+S[USER;cC_C:(0.6/(1*cC_C+0.1))]==>C_CP	
+#			CC_phosphorylation term 2/2	
+1	0	0	C_CP+S[USER;cC_CP:(0.1/(1*cC_CP+0.1))]==>C_C	
+#			PCP_degradation term 1/2	
+0.01	0	0	P_CP==>sink	
+#			PCP_degradation term 2/2	
+1	0	0	P_CP+S[USER;cP_CP:(0.7/(1*cP_CP+0.3))]==>sink	
+#			CCP_degradation term 1/2	
+0.01	0	0	C_CP==>sink	
+#			CCP_degradation term 2/2	
+1	0	0	C_CP+S[USER;cC_CP:(0.7/(1*cC_CP+0.3))]==>sink	
+#			PCC_shuttling term 1/2	
+0.45	0	0	PC_C==>PC_N	
+#			PCC_shuttling term 2/2	
+0.2	0	0	PC_N==>PC_C	
+#			PCC_phosphorylation term 1/2	
+1	0	0	PC_C+S[USER;cPC_C:(0.4/(1*cPC_C+0.1))]==>PC_CP	
+#			PCC_phosphorylation term 2/2	
+1	0	0	PC_CP+S[USER;cPC_CP:(0.1/(1*cPC_CP+0.1))]==>PC_C	
+#			PCC_degradation	
+0.01	0	0	PC_C==>sink	
+#			PCCP_degradation term 1/2	
+0.01	0	0	PC_CP==>sink	
+#			PCCP_degradation term 2/2	
+1	0	0	PC_CP+S[USER;cPC_CP:(0.7/(1*cPC_CP+0.3))]==>sink	
+#			PCN_phosphorylation term 1/2	
+1	0	0	PC_N+S[USER;cPC_N:(0.4/(1*cPC_N+0.1))]==>PC_NP	
+#			PCN_phosphorylation term 2/2	
+1	0	0	PC_NP+S[USER;cPC_NP:(0.1/(1*cPC_NP+0.1))]==>PC_N	
+#			PCN_degradation	
+0.01	0	0	PC_N==>sink	
+#			PCNP_degradation term 1/2	
+0.01	0	0	PC_NP==>sink	
+#			PCNP_degradation term 2/2	
+1	0	0	PC_NP+S[USER;cPC_NP:(0.7/(1*cPC_NP+0.3))]==>sink	
+#			IN_formation term 1/2	
+0.1	0	0	I_N==>B_N+PC_N	
+#			IN_formation term 2/2	
+0.5	0	0	B_N+PC_N==>I_N	
+#			IN_degradation term 1/2	
+0.01	0	0	I_N==>sink	
+#			IN_degradation term 2/2	
+1	0	0	I_N+S[USER;cI_N:(0.8/(1*cI_N+0.3))]==>sink	
+#			BC_translation	
+0.12	0	0	M_B==>B_C+M_B	
+#			BC_phosphorylation term 1/2	
+1	0	0	B_C+S[USER;cB_C:(0.5/(1*cB_C+0.1))]==>B_CP	
+#			BC_phosphorylation term 2/2	
+1	0	0	B_CP+S[USER;cB_CP:(0.1/(1*cB_CP+0.1))]==>B_C	
+#			BC_shuttling term 1/2	
+0.4	0	0	B_C==>B_N	
+#			BC_shuttling term 2/2	
+0.2	0	0	B_N==>B_C	
+#			BC_degradation	
+0.01	0	0	B_C==>sink	
+#			BCP_degradation term 1/2	
+0.01	0	0	B_CP==>sink	
+#			BCP_degradation term 2/2	
+1	0	0	B_CP+S[USER;cB_CP:(0.5/(1*cB_CP+0.3))]==>sink	
+#			BN_phosphorylation term 1/2	
+1	0	0	B_N+S[USER;cB_N:(0.5/(1*cB_N+0.1))]==>B_NP	
+#			BN_phosphorylation term 2/2	
+1	0	0	B_NP+S[USER;cB_NP:(0.2/(1*cB_NP+0.1))]==>B_N	
+#			BN_degradation	
+0.01	0	0	B_N==>sink	
+#			BNP_degradation term 1/2	
+0.01	0	0	B_NP==>sink	
+#			BNP_degradation term 2/2	
+1	0	0	B_NP+S[USER;cB_NP:(0.6/(1*cB_NP+0.3))]==>sink	
+#			CB_activation term 1/5	
+1	0	0	VIP+S[USER;cCB,cVIP:(2/(-cCB*cVIP^2/(cVIP+0.08)-2*cCB*cVIP-0.08*cCB*cVIP/(cVIP+0.08)-0.16*cCB+1.01*cVIP^2/(cVIP+0.08)+2.02*cVIP+0.0808*cVIP/(cVIP+0.08)+0.1616))]==>CB+VIP	
+#			CB_activation term 2/5	
+1	0	0	Q1+S[USER;cCB,cQ1:(5/(-cCB*cQ1-2.9*cCB+1.01*cQ1+2.929))]==>CB+Q1	
+#			CB_activation term 3/5	
+1	0	0	CB+S[USER;cCB:(1/(1*cCB+0.01))]==>sink	
+#			CB_activation term 4/5	
+1	0	0	CB+S[USER;cCB,cVIP:((-2*cVIP^2-0.16*cVIP)/(0.0128*cCB+3*cVIP^2*(cCB+1e-30)-3.03*cVIP^2+0.4*cVIP*(cCB+1e-30)-0.404*cVIP-0.012928))]==>sink	
+#			CB_activation term 5/5	
+1	0	0	CB+Q1+S[USER;cCB,cQ1:((-1*5/(2.9*cCB+1*cQ1*(cCB+1e-30)-1.01*cQ1-2.929)))]==>Q1	
+#			VIP_accumulation (rate constant from the Lua script, S[LUA;1])	
+1	0	0	source+S[LUA;1]==>VIP	
+#			VIP_depletion (consumes VIP)	
+1	0	0	source+S[USER;cVIP:((-1*0.5*cVIP^0.2))]==>VIP	
+END				

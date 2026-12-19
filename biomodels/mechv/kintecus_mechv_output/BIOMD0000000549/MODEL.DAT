@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Baker2013 - Cytokine Mediated Inflammation in Rheumatoid Arthritis - Age Dependent  (BIOMD0000000549, curated BioModels; source file BIOMD0000000549_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dspecies_1/dt term 1	
+1	0	0	species_1==>sink	
+#			rate rule dspecies_1/dt term 2	
+1	0	0	source+S[USER;cspecies_2:(7*cspecies_2^2/(cspecies_2^2+0.25))]==>species_1	
+#			rate rule dspecies_2/dt term 1	
+1	0	0	source+S[USER;cspecies_1:(0.025/(cspecies_1^2+1))]==>species_2	
+#			rate rule dspecies_2/dt term 2	
+1.25	0	0	species_2==>sink	
+#			rate rule dspecies_2/dt term 3	
+1	0	0	source+S[USER;cspecies_1,cspecies_2:(1*cspecies_2^2/(cspecies_1^2*cspecies_2^2+1*cspecies_1^2+1*cspecies_2^2+1))]==>species_2	
+#			rate rule dspecies_2/dt term 4	
+1	0	0	source+S[USER;TIME,cspecies_1,cspecies_2:(49*TIME^2*cspecies_2^2/(TIME^2*cspecies_1^2*cspecies_2^2+1*TIME^2*cspecies_1^2+1*TIME^2*cspecies_2^2+1*TIME^2+225*cspecies_1^2*cspecies_2^2+225*cspecies_1^2+225*cspecies_2^2+225))]==>species_2	
+END				

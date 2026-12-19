@@ -1,0 +1,4748 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:31:14 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:B_0_0 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:B_0_1 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:B_0_2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:B_0_3 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:    140
+
+ Total Species in this model:    140
+
+ Total Reactions in this model:    504
+
+ Total Reactions in this model:    504
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+
+
+===============================================================================
+
+Performing Microscopic Reversibility/Rate Constant Consistency TEST ------vv
+
+ ( Wegscheider's Condition Test )
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           1 ,    102 [    114 ]
+
+           6 ,    112 [    124 ]
+
+          11 ,    154 [    156 ]
+
+          33 ,    362 [    364 ]
+
+          97 ,    874 [    892 ]
+
+         100 ,    898 [    916 ]
+
+         101 ,    904 [    922 ]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG1_0_0]
+
+   ^^--Reverse Rxn ==> [EWG1_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [EWG4_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>EWG4_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG1_0_0==>EWG4_0_0]
+
+   ^^--Reverse Rxn ==> [EWG4_0_0==>EWG1_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           2 ,    104 [    116 ]
+
+           6 ,    112 [    124 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          98 ,    880 [   1006 ]
+
+         101 ,    904 [    922 ]
+
+         103 ,    934 [    952 ]
+
+         106 ,    970 [    988 ]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG2_0_0]
+
+   ^^--Reverse Rxn ==> [EWG2_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG2_0_0==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG2_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           3 ,    106 [    118 ]
+
+           6 ,    112 [    124 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+          99 ,    886 [   1012 ]
+
+         101 ,    904 [    922 ]
+
+         103 ,    934 [    952 ]
+
+         106 ,    970 [    988 ]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG3_0_0]
+
+   ^^--Reverse Rxn ==> [EWG3_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_0==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG3_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           4 ,    108 [    120 ]
+
+           6 ,    112 [    124 ]
+
+          11 ,    154 [    156 ]
+
+          33 ,    362 [    364 ]
+
+         100 ,    898 [    916 ]
+
+         101 ,    904 [    922 ]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG4_0_0]
+
+   ^^--Reverse Rxn ==> [EWG4_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [EWG4_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>EWG4_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           5 ,    110 [    122 ]
+
+           6 ,    112 [    124 ]
+
+          33 ,    362 [    364 ]
+
+         100 ,    898 [    916 ]
+
+         101 ,    904 [    922 ]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [IWG_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>IWG_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           7 ,    138 [    140 ]
+
+          11 ,    154 [    156 ]
+
+          33 ,    362 [    364 ]
+
+          97 ,    874 [    892 ]
+
+         100 ,    898 [    916 ]
+
+         101 ,    904 [    922 ]
+
+ FORWARD Rxn ==>  [EWG1_0_0==>EWG6_0_0]
+
+   ^^--Reverse Rxn ==> [EWG6_0_0==>EWG1_0_0]
+
+ FORWARD Rxn ==>  [EWG4_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>EWG4_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG1_0_0==>EWG4_0_0]
+
+   ^^--Reverse Rxn ==> [EWG4_0_0==>EWG1_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG6_0_0==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG6_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+           8 ,    142 [    144 ]
+
+          11 ,    154 [    156 ]
+
+          33 ,    362 [    364 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          97 ,    874 [    892 ]
+
+          98 ,    880 [   1006 ]
+
+         100 ,    898 [    916 ]
+
+         103 ,    934 [    952 ]
+
+         106 ,    970 [    988 ]
+
+ FORWARD Rxn ==>  [EWG1_0_0==>EWG2_0_0]
+
+   ^^--Reverse Rxn ==> [EWG2_0_0==>EWG1_0_0]
+
+ FORWARD Rxn ==>  [EWG4_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>EWG4_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_0==>EWG4_0_0]
+
+   ^^--Reverse Rxn ==> [EWG4_0_0==>EWG1_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_0==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG2_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          10 ,    150 [    152 ]
+
+          11 ,    154 [    156 ]
+
+          33 ,    362 [    364 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+          99 ,    886 [   1012 ]
+
+         100 ,    898 [    916 ]
+
+         103 ,    934 [    952 ]
+
+         106 ,    970 [    988 ]
+
+ FORWARD Rxn ==>  [EWG3_0_0==>EWG4_0_0]
+
+   ^^--Reverse Rxn ==> [EWG4_0_0==>EWG3_0_0]
+
+ FORWARD Rxn ==>  [EWG4_0_0==>EWG5_0_0]
+
+   ^^--Reverse Rxn ==> [EWG5_0_0==>EWG4_0_0]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_0==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG3_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_0==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG5_0_0]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          13 ,    162 [    164 ]
+
+          14 ,    166 [    168 ]
+
+          15 ,    170 [    172 ]
+
+          16 ,    174 [    176 ]
+
+          17 ,    178 [    180 ]
+
+          18 ,    182 [    184 ]
+
+ FORWARD Rxn ==>  [PTC1_0_0==>PTC6_0_0]
+
+   ^^--Reverse Rxn ==> [PTC6_0_0==>PTC1_0_0]
+
+ FORWARD Rxn ==>  [PTC1_0_0==>PTC2_0_0]
+
+   ^^--Reverse Rxn ==> [PTC2_0_0==>PTC1_0_0]
+
+ FORWARD Rxn ==>  [PTC2_0_0==>PTC3_0_0]
+
+   ^^--Reverse Rxn ==> [PTC3_0_0==>PTC2_0_0]
+
+ FORWARD Rxn ==>  [PTC3_0_0==>PTC4_0_0]
+
+   ^^--Reverse Rxn ==> [PTC4_0_0==>PTC3_0_0]
+
+ FORWARD Rxn ==>  [PTC4_0_0==>PTC5_0_0]
+
+   ^^--Reverse Rxn ==> [PTC5_0_0==>PTC4_0_0]
+
+ FORWARD Rxn ==>  [PTC5_0_0==>PTC6_0_0]
+
+   ^^--Reverse Rxn ==> [PTC6_0_0==>PTC5_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          19 ,    186 [    188 ]
+
+          20 ,    190 [    192 ]
+
+          21 ,    194 [    196 ]
+
+          22 ,    198 [    200 ]
+
+          23 ,    202 [    204 ]
+
+          24 ,    206 [    208 ]
+
+ FORWARD Rxn ==>  [HH1_0_0==>HH6_0_0]
+
+   ^^--Reverse Rxn ==> [HH6_0_0==>HH1_0_0]
+
+ FORWARD Rxn ==>  [HH1_0_0==>HH2_0_0]
+
+   ^^--Reverse Rxn ==> [HH2_0_0==>HH1_0_0]
+
+ FORWARD Rxn ==>  [HH2_0_0==>HH3_0_0]
+
+   ^^--Reverse Rxn ==> [HH3_0_0==>HH2_0_0]
+
+ FORWARD Rxn ==>  [HH3_0_0==>HH4_0_0]
+
+   ^^--Reverse Rxn ==> [HH4_0_0==>HH3_0_0]
+
+ FORWARD Rxn ==>  [HH4_0_0==>HH5_0_0]
+
+   ^^--Reverse Rxn ==> [HH5_0_0==>HH4_0_0]
+
+ FORWARD Rxn ==>  [HH5_0_0==>HH6_0_0]
+
+   ^^--Reverse Rxn ==> [HH6_0_0==>HH5_0_0]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          25 ,    318 [    330 ]
+
+          30 ,    328 [    340 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+         102 ,    910 [    928 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG1_0_1]
+
+   ^^--Reverse Rxn ==> [EWG1_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG1_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG1_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          26 ,    320 [    332 ]
+
+          30 ,    328 [    340 ]
+
+          33 ,    362 [    364 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          27 ,    322 [    334 ]
+
+          30 ,    328 [    340 ]
+
+          34 ,    366 [    368 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          28 ,    324 [    336 ]
+
+          30 ,    328 [    340 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          29 ,    326 [    338 ]
+
+          30 ,    328 [    340 ]
+
+          57 ,    578 [    580 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [IWG_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>IWG_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          31 ,    354 [    356 ]
+
+          35 ,    370 [    372 ]
+
+          57 ,    578 [    580 ]
+
+         102 ,    910 [    928 ]
+
+         103 ,    934 [    952 ]
+
+         104 ,    940 [    958 ]
+
+ FORWARD Rxn ==>  [EWG1_0_1==>EWG6_0_1]
+
+   ^^--Reverse Rxn ==> [EWG6_0_1==>EWG1_0_1]
+
+ FORWARD Rxn ==>  [EWG4_0_1==>EWG5_0_1]
+
+   ^^--Reverse Rxn ==> [EWG5_0_1==>EWG4_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG1_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG1_0_1]
+
+ FORWARD Rxn ==>  [EWG5_0_1==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG5_0_1]
+
+ FORWARD Rxn ==>  [EWG6_0_1==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG6_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          32 ,    358 [    360 ]
+
+          33 ,    362 [    364 ]
+
+          34 ,    366 [    368 ]
+
+         102 ,    910 [    928 ]
+
+ FORWARD Rxn ==>  [EWG1_0_1==>EWG2_0_1]
+
+   ^^--Reverse Rxn ==> [EWG2_0_1==>EWG1_0_1]
+
+ FORWARD Rxn ==>  [EWG2_0_1==>EWG3_0_1]
+
+   ^^--Reverse Rxn ==> [EWG3_0_1==>EWG2_0_1]
+
+ FORWARD Rxn ==>  [EWG3_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG3_0_1]
+
+ FORWARD Rxn ==>  [EWG1_0_1==>EWG4_0_1]
+
+   ^^--Reverse Rxn ==> [EWG4_0_1==>EWG1_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          37 ,    378 [    380 ]
+
+          38 ,    382 [    384 ]
+
+          39 ,    386 [    388 ]
+
+          40 ,    390 [    392 ]
+
+          41 ,    394 [    396 ]
+
+          42 ,    398 [    400 ]
+
+ FORWARD Rxn ==>  [PTC1_0_1==>PTC6_0_1]
+
+   ^^--Reverse Rxn ==> [PTC6_0_1==>PTC1_0_1]
+
+ FORWARD Rxn ==>  [PTC1_0_1==>PTC2_0_1]
+
+   ^^--Reverse Rxn ==> [PTC2_0_1==>PTC1_0_1]
+
+ FORWARD Rxn ==>  [PTC2_0_1==>PTC3_0_1]
+
+   ^^--Reverse Rxn ==> [PTC3_0_1==>PTC2_0_1]
+
+ FORWARD Rxn ==>  [PTC3_0_1==>PTC4_0_1]
+
+   ^^--Reverse Rxn ==> [PTC4_0_1==>PTC3_0_1]
+
+ FORWARD Rxn ==>  [PTC4_0_1==>PTC5_0_1]
+
+   ^^--Reverse Rxn ==> [PTC5_0_1==>PTC4_0_1]
+
+ FORWARD Rxn ==>  [PTC5_0_1==>PTC6_0_1]
+
+   ^^--Reverse Rxn ==> [PTC6_0_1==>PTC5_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          43 ,    402 [    404 ]
+
+          44 ,    406 [    408 ]
+
+          45 ,    410 [    412 ]
+
+          46 ,    414 [    416 ]
+
+          47 ,    418 [    420 ]
+
+          48 ,    422 [    424 ]
+
+ FORWARD Rxn ==>  [HH1_0_1==>HH6_0_1]
+
+   ^^--Reverse Rxn ==> [HH6_0_1==>HH1_0_1]
+
+ FORWARD Rxn ==>  [HH1_0_1==>HH2_0_1]
+
+   ^^--Reverse Rxn ==> [HH2_0_1==>HH1_0_1]
+
+ FORWARD Rxn ==>  [HH2_0_1==>HH3_0_1]
+
+   ^^--Reverse Rxn ==> [HH3_0_1==>HH2_0_1]
+
+ FORWARD Rxn ==>  [HH3_0_1==>HH4_0_1]
+
+   ^^--Reverse Rxn ==> [HH4_0_1==>HH3_0_1]
+
+ FORWARD Rxn ==>  [HH4_0_1==>HH5_0_1]
+
+   ^^--Reverse Rxn ==> [HH5_0_1==>HH4_0_1]
+
+ FORWARD Rxn ==>  [HH5_0_1==>HH6_0_1]
+
+   ^^--Reverse Rxn ==> [HH6_0_1==>HH5_0_1]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          49 ,    534 [    546 ]
+
+          54 ,    544 [    556 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+         105 ,    946 [    964 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG1_0_2]
+
+   ^^--Reverse Rxn ==> [EWG1_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG1_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          50 ,    536 [    548 ]
+
+          54 ,    544 [    556 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          51 ,    538 [    550 ]
+
+          54 ,    544 [    556 ]
+
+          58 ,    582 [    584 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          52 ,    540 [    552 ]
+
+          54 ,    544 [    556 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          53 ,    542 [    554 ]
+
+          54 ,    544 [    556 ]
+
+          81 ,    794 [    796 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [IWG_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>IWG_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          55 ,    570 [    572 ]
+
+          59 ,    586 [    588 ]
+
+          81 ,    794 [    796 ]
+
+         105 ,    946 [    964 ]
+
+         106 ,    970 [    988 ]
+
+         107 ,    976 [    994 ]
+
+ FORWARD Rxn ==>  [EWG1_0_2==>EWG6_0_2]
+
+   ^^--Reverse Rxn ==> [EWG6_0_2==>EWG1_0_2]
+
+ FORWARD Rxn ==>  [EWG4_0_2==>EWG5_0_2]
+
+   ^^--Reverse Rxn ==> [EWG5_0_2==>EWG4_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG1_0_2]
+
+ FORWARD Rxn ==>  [EWG5_0_2==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG5_0_2]
+
+ FORWARD Rxn ==>  [EWG6_0_2==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG6_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          56 ,    574 [    576 ]
+
+          57 ,    578 [    580 ]
+
+          58 ,    582 [    584 ]
+
+         105 ,    946 [    964 ]
+
+ FORWARD Rxn ==>  [EWG1_0_2==>EWG2_0_2]
+
+   ^^--Reverse Rxn ==> [EWG2_0_2==>EWG1_0_2]
+
+ FORWARD Rxn ==>  [EWG2_0_2==>EWG3_0_2]
+
+   ^^--Reverse Rxn ==> [EWG3_0_2==>EWG2_0_2]
+
+ FORWARD Rxn ==>  [EWG3_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG3_0_2]
+
+ FORWARD Rxn ==>  [EWG1_0_2==>EWG4_0_2]
+
+   ^^--Reverse Rxn ==> [EWG4_0_2==>EWG1_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          61 ,    594 [    596 ]
+
+          62 ,    598 [    600 ]
+
+          63 ,    602 [    604 ]
+
+          64 ,    606 [    608 ]
+
+          65 ,    610 [    612 ]
+
+          66 ,    614 [    616 ]
+
+ FORWARD Rxn ==>  [PTC1_0_2==>PTC6_0_2]
+
+   ^^--Reverse Rxn ==> [PTC6_0_2==>PTC1_0_2]
+
+ FORWARD Rxn ==>  [PTC1_0_2==>PTC2_0_2]
+
+   ^^--Reverse Rxn ==> [PTC2_0_2==>PTC1_0_2]
+
+ FORWARD Rxn ==>  [PTC2_0_2==>PTC3_0_2]
+
+   ^^--Reverse Rxn ==> [PTC3_0_2==>PTC2_0_2]
+
+ FORWARD Rxn ==>  [PTC3_0_2==>PTC4_0_2]
+
+   ^^--Reverse Rxn ==> [PTC4_0_2==>PTC3_0_2]
+
+ FORWARD Rxn ==>  [PTC4_0_2==>PTC5_0_2]
+
+   ^^--Reverse Rxn ==> [PTC5_0_2==>PTC4_0_2]
+
+ FORWARD Rxn ==>  [PTC5_0_2==>PTC6_0_2]
+
+   ^^--Reverse Rxn ==> [PTC6_0_2==>PTC5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          67 ,    618 [    620 ]
+
+          68 ,    622 [    624 ]
+
+          69 ,    626 [    628 ]
+
+          70 ,    630 [    632 ]
+
+          71 ,    634 [    636 ]
+
+          72 ,    638 [    640 ]
+
+ FORWARD Rxn ==>  [HH1_0_2==>HH6_0_2]
+
+   ^^--Reverse Rxn ==> [HH6_0_2==>HH1_0_2]
+
+ FORWARD Rxn ==>  [HH1_0_2==>HH2_0_2]
+
+   ^^--Reverse Rxn ==> [HH2_0_2==>HH1_0_2]
+
+ FORWARD Rxn ==>  [HH2_0_2==>HH3_0_2]
+
+   ^^--Reverse Rxn ==> [HH3_0_2==>HH2_0_2]
+
+ FORWARD Rxn ==>  [HH3_0_2==>HH4_0_2]
+
+   ^^--Reverse Rxn ==> [HH4_0_2==>HH3_0_2]
+
+ FORWARD Rxn ==>  [HH4_0_2==>HH5_0_2]
+
+   ^^--Reverse Rxn ==> [HH5_0_2==>HH4_0_2]
+
+ FORWARD Rxn ==>  [HH5_0_2==>HH6_0_2]
+
+   ^^--Reverse Rxn ==> [HH6_0_2==>HH5_0_2]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          73 ,    750 [    762 ]
+
+          78 ,    760 [    772 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+         108 ,    982 [   1000 ]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG1_0_3]
+
+   ^^--Reverse Rxn ==> [EWG1_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG1_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          74 ,    752 [    764 ]
+
+          78 ,    760 [    772 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          75 ,    754 [    766 ]
+
+          78 ,    760 [    772 ]
+
+          82 ,    798 [    800 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          76 ,    756 [    768 ]
+
+          78 ,    760 [    772 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          77 ,    758 [    770 ]
+
+          78 ,    760 [    772 ]
+
+          84 ,    806 [    808 ]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [IWG_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>IWG_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          79 ,    786 [    788 ]
+
+          83 ,    802 [    804 ]
+
+          84 ,    806 [    808 ]
+
+         108 ,    982 [   1000 ]
+
+ FORWARD Rxn ==>  [EWG1_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG1_0_3]
+
+ FORWARD Rxn ==>  [EWG4_0_3==>EWG5_0_3]
+
+   ^^--Reverse Rxn ==> [EWG5_0_3==>EWG4_0_3]
+
+ FORWARD Rxn ==>  [EWG5_0_3==>EWG6_0_3]
+
+   ^^--Reverse Rxn ==> [EWG6_0_3==>EWG5_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG1_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          80 ,    790 [    792 ]
+
+          81 ,    794 [    796 ]
+
+          82 ,    798 [    800 ]
+
+         108 ,    982 [   1000 ]
+
+ FORWARD Rxn ==>  [EWG1_0_3==>EWG2_0_3]
+
+   ^^--Reverse Rxn ==> [EWG2_0_3==>EWG1_0_3]
+
+ FORWARD Rxn ==>  [EWG2_0_3==>EWG3_0_3]
+
+   ^^--Reverse Rxn ==> [EWG3_0_3==>EWG2_0_3]
+
+ FORWARD Rxn ==>  [EWG3_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG3_0_3]
+
+ FORWARD Rxn ==>  [EWG1_0_3==>EWG4_0_3]
+
+   ^^--Reverse Rxn ==> [EWG4_0_3==>EWG1_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          85 ,    810 [    812 ]
+
+          86 ,    814 [    816 ]
+
+          87 ,    818 [    820 ]
+
+          88 ,    822 [    824 ]
+
+          89 ,    826 [    828 ]
+
+          90 ,    830 [    832 ]
+
+ FORWARD Rxn ==>  [PTC1_0_3==>PTC6_0_3]
+
+   ^^--Reverse Rxn ==> [PTC6_0_3==>PTC1_0_3]
+
+ FORWARD Rxn ==>  [PTC1_0_3==>PTC2_0_3]
+
+   ^^--Reverse Rxn ==> [PTC2_0_3==>PTC1_0_3]
+
+ FORWARD Rxn ==>  [PTC2_0_3==>PTC3_0_3]
+
+   ^^--Reverse Rxn ==> [PTC3_0_3==>PTC2_0_3]
+
+ FORWARD Rxn ==>  [PTC3_0_3==>PTC4_0_3]
+
+   ^^--Reverse Rxn ==> [PTC4_0_3==>PTC3_0_3]
+
+ FORWARD Rxn ==>  [PTC4_0_3==>PTC5_0_3]
+
+   ^^--Reverse Rxn ==> [PTC5_0_3==>PTC4_0_3]
+
+ FORWARD Rxn ==>  [PTC5_0_3==>PTC6_0_3]
+
+   ^^--Reverse Rxn ==> [PTC6_0_3==>PTC5_0_3]
+
+ ===================================================================
+
+===================================================================
+
+Microscopic Reversibility/Rate Constant Consistency Test FAILURE !
+
+----------------------------------------------------------------
+
+Condition #1 violation: Values of rate constants not consistent
+
+ (Wegscheider's Condition Test)
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, Line number  [+linked reversible reaction] in your MODEL spreadsheet
+
+          91 ,    834 [    836 ]
+
+          92 ,    838 [    840 ]
+
+          93 ,    842 [    844 ]
+
+          94 ,    846 [    848 ]
+
+          95 ,    850 [    852 ]
+
+          96 ,    854 [    856 ]
+
+ FORWARD Rxn ==>  [HH1_0_3==>HH6_0_3]
+
+   ^^--Reverse Rxn ==> [HH6_0_3==>HH1_0_3]
+
+ FORWARD Rxn ==>  [HH1_0_3==>HH2_0_3]
+
+   ^^--Reverse Rxn ==> [HH2_0_3==>HH1_0_3]
+
+ FORWARD Rxn ==>  [HH2_0_3==>HH3_0_3]
+
+   ^^--Reverse Rxn ==> [HH3_0_3==>HH2_0_3]
+
+ FORWARD Rxn ==>  [HH3_0_3==>HH4_0_3]
+
+   ^^--Reverse Rxn ==> [HH4_0_3==>HH3_0_3]
+
+ FORWARD Rxn ==>  [HH4_0_3==>HH5_0_3]
+
+   ^^--Reverse Rxn ==> [HH5_0_3==>HH4_0_3]
+
+ FORWARD Rxn ==>  [HH5_0_3==>HH6_0_3]
+
+   ^^--Reverse Rxn ==> [HH6_0_3==>HH5_0_3]
+
+ ===================================================================
+
+
+
+*************************************************************************
+
+*ALERT!* Your model has one or more Rate Constant Inconsistencies!
+
+Listed reactions involved are shown above!
+
+ You can correct these microscopic reversibility inconsistencies by
+
+ reevaluating the equilibrium constants that define this illegal loop.
+
+ If you are fitting rate constants and one (or more) rate constants are
+
+ part of this illegal loop, you can equations to constrain the rate
+
+constant against the equilibriums constants of the other reactions.
+
+Please see the section:
+
+ "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+in the Kintecus manual for further details.
+
+*************************************************************************
+
+
+
+ Adding in an additional          288  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   18 [   40 ]
+
+  347 [  890 ]
+
+  [hh_0_0==>HH1_0_0+hh_0_0]
+
+  [HH1_0_0+PTC4_0_0==>PTC4_0_0]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   19 [   42 ]
+
+  394 [ 1004 ]
+
+  [hh_0_0==>HH2_0_0+hh_0_0]
+
+  [HH2_0_0+PTC5_0_3==>PTC5_0_3]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   20 [   44 ]
+
+  396 [ 1010 ]
+
+  [hh_0_0==>HH3_0_0+hh_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   21 [   46 ]
+
+  338 [  872 ]
+
+  [hh_0_0==>HH4_0_0+hh_0_0]
+
+  [HH4_0_0+PTC1_0_0==>PTC1_0_0]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   22 [   48 ]
+
+  358 [  914 ]
+
+  [hh_0_0==>HH5_0_0+hh_0_0]
+
+  [HH5_0_0+PTC2_0_1==>PTC2_0_1]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   23 [   50 ]
+
+  360 [  920 ]
+
+  [hh_0_0==>HH6_0_0+hh_0_0]
+
+  [HH6_0_0+PTC3_0_1==>PTC3_0_1]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  102 [  256 ]
+
+  362 [  926 ]
+
+  [hh_0_1==>HH1_0_1+hh_0_1]
+
+  [HH1_0_1+PTC4_0_1==>PTC4_0_1]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  103 [  258 ]
+
+  349 [  896 ]
+
+  [hh_0_1==>HH2_0_1+hh_0_1]
+
+  [HH2_0_1+PTC5_0_0==>PTC5_0_0]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  104 [  260 ]
+
+  352 [  902 ]
+
+  [hh_0_1==>HH3_0_1+hh_0_1]
+
+  [HH3_0_1+PTC6_0_0==>PTC6_0_0]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  105 [  262 ]
+
+  355 [  908 ]
+
+  [hh_0_1==>HH4_0_1+hh_0_1]
+
+  [HH4_0_1+PTC1_0_1==>PTC1_0_1]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  106 [  264 ]
+
+  373 [  950 ]
+
+  [hh_0_1==>HH5_0_1+hh_0_1]
+
+  [HH5_0_1+PTC2_0_2==>PTC2_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  107 [  266 ]
+
+  375 [  956 ]
+
+  [hh_0_1==>HH6_0_1+hh_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  186 [  472 ]
+
+  377 [  962 ]
+
+  [hh_0_2==>HH1_0_2+hh_0_2]
+
+  [HH1_0_2+PTC4_0_2==>PTC4_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  187 [  474 ]
+
+  364 [  932 ]
+
+  [hh_0_2==>HH2_0_2+hh_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  188 [  476 ]
+
+  367 [  938 ]
+
+  [hh_0_2==>HH3_0_2+hh_0_2]
+
+  [HH3_0_2+PTC6_0_1==>PTC6_0_1]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  189 [  478 ]
+
+  370 [  944 ]
+
+  [hh_0_2==>HH4_0_2+hh_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  190 [  480 ]
+
+  388 [  986 ]
+
+  [hh_0_2==>HH5_0_2+hh_0_2]
+
+  [HH5_0_2+PTC2_0_3==>PTC2_0_3]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  191 [  482 ]
+
+  390 [  992 ]
+
+  [hh_0_2==>HH6_0_2+hh_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  270 [  688 ]
+
+  392 [  998 ]
+
+  [hh_0_3==>HH1_0_3+hh_0_3]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  271 [  690 ]
+
+  379 [  968 ]
+
+  [hh_0_3==>HH2_0_3+hh_0_3]
+
+  [HH2_0_3+PTC5_0_2==>PTC5_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  272 [  692 ]
+
+  382 [  974 ]
+
+  [hh_0_3==>HH3_0_3+hh_0_3]
+
+  [HH3_0_3+PTC6_0_2==>PTC6_0_2]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  273 [  694 ]
+
+  385 [  980 ]
+
+  [hh_0_3==>HH4_0_3+hh_0_3]
+
+  [HH4_0_3+PTC1_0_3==>PTC1_0_3]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  274 [  696 ]
+
+  341 [  878 ]
+
+  [hh_0_3==>HH5_0_3+hh_0_3]
+
+  [HH5_0_3+PTC2_0_0==>PTC2_0_0]
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+  275 [  698 ]
+
+  344 [  884 ]
+
+  [hh_0_3==>HH6_0_3+hh_0_3]
+
+  [HH6_0_3+PTC3_0_0==>PTC3_0_0]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R18+(1)R74+(1)R75+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   18 [   40 ]
+
++   74 [  190 ] [  192 ]
+
++   75 [  194 ] [  196 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH1_0_0+hh_0_0]
+
+  [HH1_0_0==>HH2_0_0]
+
+ -=> Reverse [HH2_0_0==>HH1_0_0]
+
+  [HH2_0_0==>HH3_0_0]
+
+ -=> Reverse [HH3_0_0==>HH2_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R19+(1)R75+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   19 [   42 ]
+
++   75 [  194 ] [  196 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH2_0_0+hh_0_0]
+
+  [HH2_0_0==>HH3_0_0]
+
+ -=> Reverse [HH3_0_0==>HH2_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R20+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   20 [   44 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH3_0_0+hh_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R21-(1)R76+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   21 [   46 ]
+
+-   76 [  198 ] [  200 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH4_0_0+hh_0_0]
+
+  [HH3_0_0==>HH4_0_0]
+
+ -=> Reverse [HH4_0_0==>HH3_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R22-(1)R76-(1)R77+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   22 [   48 ]
+
+-   76 [  198 ] [  200 ]
+
+-   77 [  202 ] [  204 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH5_0_0+hh_0_0]
+
+  [HH3_0_0==>HH4_0_0]
+
+ -=> Reverse [HH4_0_0==>HH3_0_0]
+
+  [HH4_0_0==>HH5_0_0]
+
+ -=> Reverse [HH5_0_0==>HH4_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R23-(1)R76-(1)R77-(1)R78+(1)R396
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++   23 [   50 ]
+
+-   76 [  198 ] [  200 ]
+
+-   77 [  202 ] [  204 ]
+
+-   78 [  206 ] [  208 ]
+
++  396 [ 1010 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_0==>HH6_0_0+hh_0_0]
+
+  [HH3_0_0==>HH4_0_0]
+
+ -=> Reverse [HH4_0_0==>HH3_0_0]
+
+  [HH4_0_0==>HH5_0_0]
+
+ -=> Reverse [HH5_0_0==>HH4_0_0]
+
+  [HH5_0_0==>HH6_0_0]
+
+ -=> Reverse [HH6_0_0==>HH5_0_0]
+
+  [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R102+(1)R158+(1)R159+(1)R160+(1)R161+(1)R162+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  102 [  256 ]
+
++  158 [  406 ] [  408 ]
+
++  159 [  410 ] [  412 ]
+
++  160 [  414 ] [  416 ]
+
++  161 [  418 ] [  420 ]
+
++  162 [  422 ] [  424 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH1_0_1+hh_0_1]
+
+  [HH1_0_1==>HH2_0_1]
+
+ -=> Reverse [HH2_0_1==>HH1_0_1]
+
+  [HH2_0_1==>HH3_0_1]
+
+ -=> Reverse [HH3_0_1==>HH2_0_1]
+
+  [HH3_0_1==>HH4_0_1]
+
+ -=> Reverse [HH4_0_1==>HH3_0_1]
+
+  [HH4_0_1==>HH5_0_1]
+
+ -=> Reverse [HH5_0_1==>HH4_0_1]
+
+  [HH5_0_1==>HH6_0_1]
+
+ -=> Reverse [HH6_0_1==>HH5_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R103+(1)R159+(1)R160+(1)R161+(1)R162+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  103 [  258 ]
+
++  159 [  410 ] [  412 ]
+
++  160 [  414 ] [  416 ]
+
++  161 [  418 ] [  420 ]
+
++  162 [  422 ] [  424 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH2_0_1+hh_0_1]
+
+  [HH2_0_1==>HH3_0_1]
+
+ -=> Reverse [HH3_0_1==>HH2_0_1]
+
+  [HH3_0_1==>HH4_0_1]
+
+ -=> Reverse [HH4_0_1==>HH3_0_1]
+
+  [HH4_0_1==>HH5_0_1]
+
+ -=> Reverse [HH5_0_1==>HH4_0_1]
+
+  [HH5_0_1==>HH6_0_1]
+
+ -=> Reverse [HH6_0_1==>HH5_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R104+(1)R160+(1)R161+(1)R162+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  104 [  260 ]
+
++  160 [  414 ] [  416 ]
+
++  161 [  418 ] [  420 ]
+
++  162 [  422 ] [  424 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH3_0_1+hh_0_1]
+
+  [HH3_0_1==>HH4_0_1]
+
+ -=> Reverse [HH4_0_1==>HH3_0_1]
+
+  [HH4_0_1==>HH5_0_1]
+
+ -=> Reverse [HH5_0_1==>HH4_0_1]
+
+  [HH5_0_1==>HH6_0_1]
+
+ -=> Reverse [HH6_0_1==>HH5_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R105+(1)R161+(1)R162+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  105 [  262 ]
+
++  161 [  418 ] [  420 ]
+
++  162 [  422 ] [  424 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH4_0_1+hh_0_1]
+
+  [HH4_0_1==>HH5_0_1]
+
+ -=> Reverse [HH5_0_1==>HH4_0_1]
+
+  [HH5_0_1==>HH6_0_1]
+
+ -=> Reverse [HH6_0_1==>HH5_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R106+(1)R162+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  106 [  264 ]
+
++  162 [  422 ] [  424 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH5_0_1+hh_0_1]
+
+  [HH5_0_1==>HH6_0_1]
+
+ -=> Reverse [HH6_0_1==>HH5_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R107+(1)R375
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  107 [  266 ]
+
++  375 [  956 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_1==>HH6_0_1+hh_0_1]
+
+  [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R186+(1)R242+(1)R243+(1)R244+(1)R245+(1)R246+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  186 [  472 ]
+
++  242 [  622 ] [  624 ]
+
++  243 [  626 ] [  628 ]
+
++  244 [  630 ] [  632 ]
+
++  245 [  634 ] [  636 ]
+
++  246 [  638 ] [  640 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH1_0_2+hh_0_2]
+
+  [HH1_0_2==>HH2_0_2]
+
+ -=> Reverse [HH2_0_2==>HH1_0_2]
+
+  [HH2_0_2==>HH3_0_2]
+
+ -=> Reverse [HH3_0_2==>HH2_0_2]
+
+  [HH3_0_2==>HH4_0_2]
+
+ -=> Reverse [HH4_0_2==>HH3_0_2]
+
+  [HH4_0_2==>HH5_0_2]
+
+ -=> Reverse [HH5_0_2==>HH4_0_2]
+
+  [HH5_0_2==>HH6_0_2]
+
+ -=> Reverse [HH6_0_2==>HH5_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R187+(1)R243+(1)R244+(1)R245+(1)R246+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  187 [  474 ]
+
++  243 [  626 ] [  628 ]
+
++  244 [  630 ] [  632 ]
+
++  245 [  634 ] [  636 ]
+
++  246 [  638 ] [  640 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH2_0_2+hh_0_2]
+
+  [HH2_0_2==>HH3_0_2]
+
+ -=> Reverse [HH3_0_2==>HH2_0_2]
+
+  [HH3_0_2==>HH4_0_2]
+
+ -=> Reverse [HH4_0_2==>HH3_0_2]
+
+  [HH4_0_2==>HH5_0_2]
+
+ -=> Reverse [HH5_0_2==>HH4_0_2]
+
+  [HH5_0_2==>HH6_0_2]
+
+ -=> Reverse [HH6_0_2==>HH5_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R188+(1)R244+(1)R245+(1)R246+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  188 [  476 ]
+
++  244 [  630 ] [  632 ]
+
++  245 [  634 ] [  636 ]
+
++  246 [  638 ] [  640 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH3_0_2+hh_0_2]
+
+  [HH3_0_2==>HH4_0_2]
+
+ -=> Reverse [HH4_0_2==>HH3_0_2]
+
+  [HH4_0_2==>HH5_0_2]
+
+ -=> Reverse [HH5_0_2==>HH4_0_2]
+
+  [HH5_0_2==>HH6_0_2]
+
+ -=> Reverse [HH6_0_2==>HH5_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R189+(1)R245+(1)R246+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  189 [  478 ]
+
++  245 [  634 ] [  636 ]
+
++  246 [  638 ] [  640 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH4_0_2+hh_0_2]
+
+  [HH4_0_2==>HH5_0_2]
+
+ -=> Reverse [HH5_0_2==>HH4_0_2]
+
+  [HH5_0_2==>HH6_0_2]
+
+ -=> Reverse [HH6_0_2==>HH5_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R190+(1)R246+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  190 [  480 ]
+
++  246 [  638 ] [  640 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH5_0_2+hh_0_2]
+
+  [HH5_0_2==>HH6_0_2]
+
+ -=> Reverse [HH6_0_2==>HH5_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R191+(1)R390
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  191 [  482 ]
+
++  390 [  992 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_2==>HH6_0_2+hh_0_2]
+
+  [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R270+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  270 [  688 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH1_0_3+hh_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R271-(1)R326+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  271 [  690 ]
+
+-  326 [  838 ] [  840 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH2_0_3+hh_0_3]
+
+  [HH1_0_3==>HH2_0_3]
+
+ -=> Reverse [HH2_0_3==>HH1_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R272-(1)R326-(1)R327+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  272 [  692 ]
+
+-  326 [  838 ] [  840 ]
+
+-  327 [  842 ] [  844 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH3_0_3+hh_0_3]
+
+  [HH1_0_3==>HH2_0_3]
+
+ -=> Reverse [HH2_0_3==>HH1_0_3]
+
+  [HH2_0_3==>HH3_0_3]
+
+ -=> Reverse [HH3_0_3==>HH2_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R273-(1)R326-(1)R327-(1)R328+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  273 [  694 ]
+
+-  326 [  838 ] [  840 ]
+
+-  327 [  842 ] [  844 ]
+
+-  328 [  846 ] [  848 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH4_0_3+hh_0_3]
+
+  [HH1_0_3==>HH2_0_3]
+
+ -=> Reverse [HH2_0_3==>HH1_0_3]
+
+  [HH2_0_3==>HH3_0_3]
+
+ -=> Reverse [HH3_0_3==>HH2_0_3]
+
+  [HH3_0_3==>HH4_0_3]
+
+ -=> Reverse [HH4_0_3==>HH3_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R274-(1)R326-(1)R327-(1)R328-(1)R329+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  274 [  696 ]
+
+-  326 [  838 ] [  840 ]
+
+-  327 [  842 ] [  844 ]
+
+-  328 [  846 ] [  848 ]
+
+-  329 [  850 ] [  852 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH5_0_3+hh_0_3]
+
+  [HH1_0_3==>HH2_0_3]
+
+ -=> Reverse [HH2_0_3==>HH1_0_3]
+
+  [HH2_0_3==>HH3_0_3]
+
+ -=> Reverse [HH3_0_3==>HH2_0_3]
+
+  [HH3_0_3==>HH4_0_3]
+
+ -=> Reverse [HH4_0_3==>HH3_0_3]
+
+  [HH4_0_3==>HH5_0_3]
+
+ -=> Reverse [HH5_0_3==>HH4_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R275-(1)R326-(1)R327-(1)R328-(1)R329-(1)R330+(1)R392
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++  275 [  698 ]
+
+-  326 [  838 ] [  840 ]
+
+-  327 [  842 ] [  844 ]
+
+-  328 [  846 ] [  848 ]
+
+-  329 [  850 ] [  852 ]
+
+-  330 [  854 ] [  856 ]
+
++  392 [  998 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [hh_0_3==>HH6_0_3+hh_0_3]
+
+  [HH1_0_3==>HH2_0_3]
+
+ -=> Reverse [HH2_0_3==>HH1_0_3]
+
+  [HH2_0_3==>HH3_0_3]
+
+ -=> Reverse [HH3_0_3==>HH2_0_3]
+
+  [HH3_0_3==>HH4_0_3]
+
+ -=> Reverse [HH4_0_3==>HH3_0_3]
+
+  [HH4_0_3==>HH5_0_3]
+
+ -=> Reverse [HH5_0_3==>HH4_0_3]
+
+  [HH5_0_3==>HH6_0_3]
+
+ -=> Reverse [HH6_0_3==>HH5_0_3]
+
+  [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+ Objective-120.0000
+
+
+
+                                    Solution
+
+      1       2       3       4       5       6       7       8       9      10
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     11      12      13      14      15      16      17      18      19      20
+
+  0.000   2.727   2.727   2.727   2.727   2.727   2.727   0.000   0.000   0.000
+
+
+
+     21      22      23      24      25      26      27      28      29      30
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     31      32      33      34      35      36      37      38      39      40
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     41      42      43      44      45      46      47      48      49      50
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     51      52      53      54      55      56      57      58      59      60
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     61      62      63      64      65      66      67      68      69      70
+
+  0.000   0.000   2.727   2.727   2.727   2.727   2.727   2.727   0.000   0.000
+
+
+
+     71      72      73      74      75      76      77      78      79      80
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     81      82      83      84      85      86      87      88      89      90
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+     91      92      93      94      95      96      97      98      99     100
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    101     102     103     104     105     106     107     108     109     110
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    111     112     113     114     115     116     117     118     119     120
+
+  0.000   0.000   0.000   2.727   2.727   2.727   2.727   2.727   2.727   0.000
+
+
+
+    121     122     123     124     125     126     127     128     129     130
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    131     132     133     134     135     136     137     138     139     140
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    141     142     143     144     145     146     147     148     149     150
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    151     152     153     154     155     156     157     158     159     160
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    161     162     163     164     165     166     167     168     169     170
+
+  0.000   0.000   0.000   0.000   2.727   2.727   2.727   2.727   2.727   2.727
+
+
+
+    171     172     173     174     175     176     177     178     179     180
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    181     182     183     184     185     186     187     188     189     190
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    191     192     193     194     195     196     197     198     199     200
+
+  0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000
+
+
+
+    201     202     203     204     205     206     207     208     209     210
+
+  0.000   2.727   2.727   2.727   2.727   2.727   2.727   2.727   2.727   2.727
+
+
+
+    211     212     213     214     215     216     217     218     219     220
+
+  2.727   2.727   2.727   2.727   2.727   2.727   2.727   2.727   2.727   2.727
+
+
+
+    221
+
+  2.727
+
+******************************************************************************
+
+ IERR=           1
+
+  ===============================================================
+
+  First LP algorithm has detected more than one solution..
+
+  Will try and find those extra solutions for this test:
+
+===============================================================
+
+WARNING: Although a solution has been found for the
+
+linear programming part, it may be incomplete
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  2.7  2.7  2.7  2.7  2.
+
+7  2.7  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  2.7  2.
+
+7  2.7  2.7  2.7  2.7  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  2.7  2.7  2.7  2.7  2.7  2.7  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  2.7  2.7  2.7  2.7  2.7  2.7  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  2.7  2.7  2.7  2.7  2.7  2.7  2.
+
+7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7  2.7
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R18+(1)R19+(1)R20+(1)R21+(1)R22+(1)R23+(1)R102+(1)R103+(1)R104+(1)R105+(1)R1
+
+06+(1)R107+(1)R186+(1)R187+(1)R188+(1)R189+(1)R190+(1)R191+(1)R270+(1)R271+(1)R2
+
+72+(1)R273+(1)R274+(1)R275+(1)R338+(1)R341+(1)R344+(1)R347+(1)R349+(1)R352+(1)R3
+
+55+(1)R358+(1)R360+(1)R362+(1)R364+(1)R367+(1)R370+(1)R373+(1)R375+(1)R377+(1)R3
+
+79+(1)R382+(1)R385+(1)R388+(1)R390+(1)R392+(1)R394+(1)R396
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++   18 [   40 ]
+
++   19 [   42 ]
+
++   20 [   44 ]
+
++   21 [   46 ]
+
++   22 [   48 ]
+
++   23 [   50 ]
+
++  102 [  256 ]
+
++  103 [  258 ]
+
++  104 [  260 ]
+
++  105 [  262 ]
+
++  106 [  264 ]
+
++  107 [  266 ]
+
++  186 [  472 ]
+
++  187 [  474 ]
+
++  188 [  476 ]
+
++  189 [  478 ]
+
++  190 [  480 ]
+
++  191 [  482 ]
+
++  270 [  688 ]
+
++  271 [  690 ]
+
++  272 [  692 ]
+
++  273 [  694 ]
+
++  274 [  696 ]
+
++  275 [  698 ]
+
++  338 [  872 ]
+
++  341 [  878 ]
+
++  344 [  884 ]
+
++  347 [  890 ]
+
++  349 [  896 ]
+
++  352 [  902 ]
+
++  355 [  908 ]
+
++  358 [  914 ]
+
++  360 [  920 ]
+
++  362 [  926 ]
+
++  364 [  932 ]
+
++  367 [  938 ]
+
++  370 [  944 ]
+
++  373 [  950 ]
+
++  375 [  956 ]
+
++  377 [  962 ]
+
++  379 [  968 ]
+
++  382 [  974 ]
+
++  385 [  980 ]
+
++  388 [  986 ]
+
++  390 [  992 ]
+
++  392 [  998 ]
+
++  394 [ 1004 ]
+
++  396 [ 1010 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [hh_0_0==>HH1_0_0+hh_0_0]
+
+  + [hh_0_0==>HH2_0_0+hh_0_0]
+
+  + [hh_0_0==>HH3_0_0+hh_0_0]
+
+  + [hh_0_0==>HH4_0_0+hh_0_0]
+
+  + [hh_0_0==>HH5_0_0+hh_0_0]
+
+  + [hh_0_0==>HH6_0_0+hh_0_0]
+
+  + [hh_0_1==>HH1_0_1+hh_0_1]
+
+  + [hh_0_1==>HH2_0_1+hh_0_1]
+
+  + [hh_0_1==>HH3_0_1+hh_0_1]
+
+  + [hh_0_1==>HH4_0_1+hh_0_1]
+
+  + [hh_0_1==>HH5_0_1+hh_0_1]
+
+  + [hh_0_1==>HH6_0_1+hh_0_1]
+
+  + [hh_0_2==>HH1_0_2+hh_0_2]
+
+  + [hh_0_2==>HH2_0_2+hh_0_2]
+
+  + [hh_0_2==>HH3_0_2+hh_0_2]
+
+  + [hh_0_2==>HH4_0_2+hh_0_2]
+
+  + [hh_0_2==>HH5_0_2+hh_0_2]
+
+  + [hh_0_2==>HH6_0_2+hh_0_2]
+
+  + [hh_0_3==>HH1_0_3+hh_0_3]
+
+  + [hh_0_3==>HH2_0_3+hh_0_3]
+
+  + [hh_0_3==>HH3_0_3+hh_0_3]
+
+  + [hh_0_3==>HH4_0_3+hh_0_3]
+
+  + [hh_0_3==>HH5_0_3+hh_0_3]
+
+  + [hh_0_3==>HH6_0_3+hh_0_3]
+
+  + [HH4_0_0+PTC1_0_0==>PTC1_0_0]
+
+  + [HH5_0_3+PTC2_0_0==>PTC2_0_0]
+
+  + [HH6_0_3+PTC3_0_0==>PTC3_0_0]
+
+  + [HH1_0_0+PTC4_0_0==>PTC4_0_0]
+
+  + [HH2_0_1+PTC5_0_0==>PTC5_0_0]
+
+  + [HH3_0_1+PTC6_0_0==>PTC6_0_0]
+
+  + [HH4_0_1+PTC1_0_1==>PTC1_0_1]
+
+  + [HH5_0_0+PTC2_0_1==>PTC2_0_1]
+
+  + [HH6_0_0+PTC3_0_1==>PTC3_0_1]
+
+  + [HH1_0_1+PTC4_0_1==>PTC4_0_1]
+
+  + [HH2_0_2+PTC5_0_1==>PTC5_0_1]
+
+  + [HH3_0_2+PTC6_0_1==>PTC6_0_1]
+
+  + [HH4_0_2+PTC1_0_2==>PTC1_0_2]
+
+  + [HH5_0_1+PTC2_0_2==>PTC2_0_2]
+
+  + [HH6_0_1+PTC3_0_2==>PTC3_0_2]
+
+  + [HH1_0_2+PTC4_0_2==>PTC4_0_2]
+
+  + [HH2_0_3+PTC5_0_2==>PTC5_0_2]
+
+  + [HH3_0_3+PTC6_0_2==>PTC6_0_2]
+
+  + [HH4_0_3+PTC1_0_3==>PTC1_0_3]
+
+  + [HH5_0_2+PTC2_0_3==>PTC2_0_3]
+
+  + [HH6_0_2+PTC3_0_3==>PTC3_0_3]
+
+  + [HH1_0_3+PTC4_0_3==>PTC4_0_3]
+
+  + [HH2_0_0+PTC5_0_3==>PTC5_0_3]
+
+  + [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0120.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
+
+0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R18+(1)R74+(1)R75+(1)R396
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++   18 [   40 ]
+
++   74 [  190 ] [  192 ]
+
++   75 [  194 ] [  196 ]
+
++  396 [ 1010 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [hh_0_0==>HH1_0_0+hh_0_0]
+
+  + [HH1_0_0==>HH2_0_0]
+
+  -=> Reverse [HH2_0_0==>HH1_0_0]
+
+  + [HH2_0_0==>HH3_0_0]
+
+  -=> Reverse [HH3_0_0==>HH2_0_0]
+
+  + [HH3_0_0+PTC6_0_3==>PTC6_0_3]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > One or more microscopic reversibility inconsistencies were found!
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:32:17 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  1 Minutes  3 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

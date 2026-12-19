@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Oxhamre2005_Ca_oscillation  (BIOMD0000000047, curated BioModels; source file BIOMD0000000047_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Jch (shifted CaER_o)	
+1	0	0	source+S[USER;cCa_Cyt,TIME,cp_p3:((-1*1*cCa_Cyt*cp_p3*(8*(4-3.2*exp((-1*0.5*TIME)))/(10-4*exp((-1*0.5*TIME)))+1.6)/(cCa_Cyt+0.7)))]==>CaER_o	
+#			Jch	
+1	0	0	source+S[USER;cCa_Cyt,TIME,cp_p3:(1*cCa_Cyt*cp_p3*(8*(4-3.2*exp((-1*0.5*TIME)))/(10-4*exp((-1*0.5*TIME)))+1.6)/(cCa_Cyt+0.7))]==>Ca_Cyt	
+#			Jleak (shifted CaER_o)	
+-0.5	0	0	source==>CaER_o	
+#			Jleak	
+0.5	0	0	source==>Ca_Cyt	
+#			Jpump (shifted CaER_o)	
+1	0	0	source+S[USER;cCa_Cyt:(2*cCa_Cyt/(cCa_Cyt+0.1))]==>CaER_o	
+#			Jpump	
+1	0	0	Ca_Cyt+S[USER;cCa_Cyt:(2/(1*cCa_Cyt+0.1))]==>sink	
+#			rate rule dp3/dt term 1	
+0.35	0	0	source==>p_p3	
+#			rate rule dp3/dt term 2	
+0.35	0	0	p_p3==>sink	
+#			rate rule dp3/dt term 3	
+0.5	0	0	p_p3+Ca_Cyt==>Ca_Cyt	
+END				

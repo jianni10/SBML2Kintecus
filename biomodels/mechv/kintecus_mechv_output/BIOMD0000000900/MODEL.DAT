@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Bianca2013 - Persistence analysis in a Kolmogorov-type model for cancer-immune system competition  (BIOMD0000000900, curated BioModels; source file Bianca2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Formation_of_cancer_cell	
+1	0	0	C+S[USER;cC:(0.05-0.005*cC)]==>2C	
+#			Removal_of_cancer_cell_by_the_action_of_B_cell_and_T_cell term 1/2	
+1	0	0	C+B+S[USER;cC:(0.5/(0.5*cC+1))]==>B	
+#			Removal_of_cancer_cell_by_the_action_of_B_cell_and_T_cell term 2/2	
+1	0	0	C+T1+S[USER;cC:(0.65/(0.65*cC+1))]==>T1	
+#			activation_of_B_cell_induced_by_cancer_cell	
+1	0	0	B+C+S[USER;cB,cC:(0.155*(1-0.3333333333333333*cB)/(0.5*cC+1))]==>2B+C	
+#			Removal_of_B_cell	
+0.0990210257942779	0	0	B==>sink	
+#			Activation_of_T_cell_induced_by_cancer_cell	
+1	0	0	C+T1+S[USER;cC,cT1:(0.325*(1-0.3333333333333333*cT1)/(0.65*cC+1))]==>2T1+C	
+#			Removal_of_T_cell	
+0.17328679513998632	0	0	T1==>sink	
+END				

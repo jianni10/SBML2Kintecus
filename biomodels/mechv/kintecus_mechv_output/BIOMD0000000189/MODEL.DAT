@@ -1,0 +1,33 @@
+#			Model Description SpreadSheet	
+#			Proctor2008 - p53/Mdm2 circuit - p53 stablisation by p14ARF  (BIOMD0000000189, curated BioModels; source file BIOMD0000000189_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Mdm2Synthesis	
+0.000495	0	0	Mdm2_mRNA==>Mdm2+Mdm2_mRNA+mdm2syn	
+#			Mdm2mRNASynthesis	
+0.0001	0	0	p53==>Mdm2_mRNA+Mdm2mRNAsyn+p53	
+#			Mdm2mRNADegradation	
+0.0001	0	0	Mdm2_mRNA==>Mdm2mRNAdeg	
+#			Mdm2Degradation	
+0.000433	0	0	Mdm2==>mdm2deg	
+#			p53Synthesis	
+0.078	0	0	source==>p53+p53syn	
+#			p53Degradation	
+0.000825	0	0	Mdm2_p53==>Mdm2+p53deg	
+#			P53_Mdm2Binding	
+0.001155	0	0	Mdm2+p53==>Mdm2_p53	
+#			P53_Mdm2Release	
+1.155e-5	0	0	Mdm2_p53==>Mdm2+p53	
+#			DNAdamage	
+1	0	0	source+S[USER;cp_IR:(0.08*cp_IR)]==>damDNA+totdamDNA	
+#			DNArepair	
+2e-5	0	0	damDNA==>sink	
+#			ARFactivation	
+3.3e-5	0	0	damDNA==>ARF+damDNA	
+#			ARF_Mdm2Binding	
+0.01	0	0	ARF+Mdm2==>ARF_Mdm2	
+#			ARF_Mdm2Degradation	
+0.001	0	0	ARF_Mdm2==>ARF+mdm2deg	
+#			ARFDegradation	
+0.0001	0	0	ARF==>sink	
+END				

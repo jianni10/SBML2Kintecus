@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Gevertz2018 - cancer treatment with oncolytic viruses and dendritic cell injections minimal model  (BIOMD0000000817, curated BioModels; source file model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_cell_U_exponential_growth	
+0.3198	0	0	Uninfected_Tumor_Cell_U==>2Uninfected_Tumor_Cell_U	
+#			Tumour_cell_U_elimination term 1/2	
+1	0	0	Uninfected_Tumor_Cell_U+Tumor_targeting_T_cells_T+S[USER;cInfected_Cancer_Cell_I,cTumor_targeting_T_cells_T,cUninfected_Tumor_Cell_U:(2/(1*cInfected_Cancer_Cell_I+1*cTumor_targeting_T_cells_T+1*cUninfected_Tumor_Cell_U+1e-30))]==>Tumor_targeting_T_cells_T	
+#			Tumour_cell_U_elimination term 2/2	
+1	0	0	Uninfected_Tumor_Cell_U+Infected_Cancer_Cell_I+Tumor_targeting_T_cells_T+S[USER;cInfected_Cancer_Cell_I,cTumor_targeting_T_cells_T,cUninfected_Tumor_Cell_U:(0.623397/(1*cInfected_Cancer_Cell_I+1*cTumor_targeting_T_cells_T+1*cUninfected_Tumor_Cell_U+1e-30))]==>Infected_Cancer_Cell_I+Tumor_targeting_T_cells_T	
+#			Tumor_Cell_U_infection	
+1	0	0	Uninfected_Tumor_Cell_U+Oncolytic_Adenovirus_V+S[USER;cInfected_Cancer_Cell_I,cTumor_targeting_T_cells_T,cUninfected_Tumor_Cell_U:(1.008538/(1*cInfected_Cancer_Cell_I+1*cTumor_targeting_T_cells_T+1*cUninfected_Tumor_Cell_U+1e-30))]==>Infected_Cancer_Cell_I+Oncolytic_Adenovirus_V	
+#			Infected_Tumor_Cell_I_death	
+1	0	0	Infected_Cancer_Cell_I==>sink	
+#			Infected_Tumor_Cell_I_elimination term 1/2	
+1	0	0	Infected_Cancer_Cell_I+Tumor_targeting_T_cells_T+S[USER;cInfected_Cancer_Cell_I,cTumor_targeting_T_cells_T,cUninfected_Tumor_Cell_U:(2/(1*cInfected_Cancer_Cell_I+1*cTumor_targeting_T_cells_T+1*cUninfected_Tumor_Cell_U+1e-30))]==>Tumor_targeting_T_cells_T	
+#			Infected_Tumor_Cell_I_elimination term 2/2	
+1	0	0	Infected_Cancer_Cell_I+Infected_Cancer_Cell_I+Tumor_targeting_T_cells_T+S[USER;cInfected_Cancer_Cell_I,cTumor_targeting_T_cells_T,cUninfected_Tumor_Cell_U:(0.623397/(1*cInfected_Cancer_Cell_I+1*cTumor_targeting_T_cells_T+1*cUninfected_Tumor_Cell_U+1e-30))]==>Infected_Cancer_Cell_I+Tumor_targeting_T_cells_T	
+#			Natural_decay_of_virus	
+2.3	0	0	Oncolytic_Adenovirus_V==>sink	
+#			Release_of_virus	
+3	0	0	Infected_Cancer_Cell_I==>Oncolytic_Adenovirus_V+Infected_Cancer_Cell_I	
+#			Activation_of_T_cells_4_1BBL	
+1.428064	0	0	Infected_Cancer_Cell_I==>Tumor_targeting_T_cells_T+Infected_Cancer_Cell_I	
+#			Production_of_T_cells	
+4.901894	0	0	Dendritic_Cells_D==>Tumor_targeting_T_cells_T+Dendritic_Cells_D	
+#			natural_death_of_T_cells	
+0.35	0	0	Tumor_targeting_T_cells_T==>sink	
+#			natural_decay_of_Dendritic_Cells_D	
+0.35	0	0	Dendritic_Cells_D==>sink	
+END				

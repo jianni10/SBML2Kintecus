@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Proctor2017- Role of microRNAs in osteoarthritis (Positive Feedback By Micro RNA)  (BIOMD0000000862, curated BioModels; source file Proctor2017_model0.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			miR_gene_TF1_binding	
+0.002	0	0	TF1+miR_gene==>miR_gene_TF1	
+#			miR_gene_TF1_release	
+0.001	0	0	miR_gene_TF1==>TF1+miR_gene	
+#			miR_gene_TF2_binding	
+0.0001	0	0	TF2+miR_gene==>miR_gene_TF2	
+#			miR_gene_TF2_release	
+0.001	0	0	miR_gene_TF2==>TF2+miR_gene	
+#			miR_synthesis	
+0.2	0	0	miR_gene_TF2==>miR+miR_gene_TF2	
+#			miR_degradation	
+0.0004	0	0	miR==>sink	
+#			TF1_transcription	
+0.01	0	0	Signal==>Signal+TF1_mRNA	
+#			TF1_mRNA_degradation	
+0.0001	0	0	TF1_mRNA==>sink	
+#			TF1_mRNA_degradation_via_miR	
+1e-6	0	0	TF1_mRNA+miR==>miR	
+#			TF1_translation	
+0.0003	0	0	TF1_mRNA==>TF1+TF1_mRNA	
+#			TF1_degradation	
+1e-5	0	0	TF1==>sink	
+END				

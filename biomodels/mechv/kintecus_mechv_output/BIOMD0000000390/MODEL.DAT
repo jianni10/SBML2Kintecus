@@ -1,0 +1,27 @@
+#			Model Description SpreadSheet	
+#			Arnold2011_Giersch1990_CalvinCycle  (BIOMD0000000390, curated BioModels; source file BIOMD0000000390_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			RuBisCO	
+1	0	0	source+S[USER;cATP,cPGA,cPi,cRu5P,cTP:(-0.126*cATP-0.126*cPGA-0.126*cPi-0.126*cRu5P-0.126*cTP-0.252*sqrt(7.12*cATP+7.12*cPGA+7.12*cPi+7.12*cRu5P+7.12*cTP+(-0.5*cATP-0.5*cPGA-0.5*cPi-0.5*cRu5P-0.5*cTP+11.6)^2-113.92)+2.9232)]==>2PGA	
+#			RuBisCO (consumes RuBP)	
+1	0	0	source+S[USER;cATP,cPGA,cPi,cRu5P,cTP:(0.126*cATP+0.126*cPGA+0.126*cPi+0.126*cRu5P+0.126*cTP+0.252*sqrt(7.12*cATP+7.12*cPGA+7.12*cPi+7.12*cRu5P+7.12*cTP+(-0.5*cATP-0.5*cPGA-0.5*cPi-0.5*cRu5P-0.5*cTP+11.6)^2-113.92)-2.9232)]==>RuBP	
+#			PGA_red	
+1	0	0	source+S[USER;cADP,cATP,cPGA,cPi,cTP:(1*(-0.2492857142857143*cADP*cPi*cTP+3.49*cATP*cPGA)/(0.07142857142857142*cADP*cPi*cTP+1*cATP*cPGA+1))]==>ADP+Pi+TP	
+#			PGA_red (consumes ATP)	
+1	0	0	source+S[USER;cADP,cATP,cPGA,cPi,cTP:((-1*1*(-0.2492857142857143*cADP*cPi*cTP+3.49*cATP*cPGA)/(0.07142857142857142*cADP*cPi*cTP+1*cATP*cPGA+1)))]==>ATP	
+#			PGA_red (consumes PGA)	
+1	0	0	source+S[USER;cADP,cATP,cPGA,cPi,cTP:((-1*1*(-0.2492857142857143*cADP*cPi*cTP+3.49*cATP*cPGA)/(0.07142857142857142*cADP*cPi*cTP+1*cATP*cPGA+1)))]==>PGA	
+#			TP_red	
+1	0	0	source+S[USER;cTP:(1.06*cTP/(cTP+0.4))]==>2Pi+3Ru5P	
+#			TP_red (consumes TP)	
+1	0	0	TP+S[USER;cTP:(5.300000000000001/(1*cTP+0.4))]==>sink	
+#			RuBP_reg	
+1	0	0	ATP+Ru5P+S[USER;cATP,cPi,cRu5P:(4.81/(0.5*cATP+0.05*cPi+1*(cATP+1e-30)*(cRu5P+1e-30)+0.025))]==>ADP+RuBP	
+#			TPT	
+1	0	0	source+S[USER;cPi,cTP:(1*(-0.66*cPi+4.619999999999999*cTP)/(0.728*cPi+2.275*cTP+0.162))]==>Pi	
+#			TPT (consumes TP)	
+1	0	0	source+S[USER;cPi,cTP:((-1*1*(-0.66*cPi+4.619999999999999*cTP)/(0.728*cPi+2.275*cTP+0.162)))]==>TP	
+#			ATP_S	
+1	0	0	ADP+Pi+S[USER;cADP,cPi:(5.8801285588795/(0.5*cADP+0.08*cPi+1*(cADP+1e-30)*(cPi+1e-30)+0.04))]==>ATP	
+END				

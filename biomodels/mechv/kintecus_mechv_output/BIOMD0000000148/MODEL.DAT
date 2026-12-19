@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Komarova2003_BoneRemodeling  (source file BIOMD0000000148_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			R1	
+1	0	0	source+S[USER;cx1,cx2:(3*cx1^0.5/cx2^0.5)]==>x1	
+#			R2	
+0.2	0	0	x1==>sink	
+#			R3	
+1	0	0	source+S[USER;cx1:(4*cx1)]==>x2	
+#			R4	
+0.02	0	0	x2==>sink	
+#			R5 term 1/2	
+1	0	0	source+S[USER;cp_flag_resorption:(0.2545584412271571*cp_flag_resorption)]==>z	
+#			R5 term 2/2 (consumes z)	
+1	0	0	source+S[USER;cp_flag_resorption,cx1:((-1*0.24*cp_flag_resorption*cx1))]==>z	
+#			R6 term 1/2 (consumes z)	
+1	0	0	source+S[USER;cp_flag_formation:((-1*0.3606244584051392*cp_flag_formation))]==>z	
+#			R6 term 2/2	
+1	0	0	x2+S[USER;cp_flag_formation:(0.0017*cp_flag_formation)]==>z+x2	
+END				

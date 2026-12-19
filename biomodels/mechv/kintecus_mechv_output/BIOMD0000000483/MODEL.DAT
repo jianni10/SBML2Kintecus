@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Cao2008 - Network of a toggle switch  (BIOMD0000000483, curated BioModels; source file BIOMD0000000483_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			re2	
+1	0	0	source+S[USER;cDa:(100*cDa)]==>Pa	
+#			re2 (consumes ESA)	
+1	0	0	source+S[USER;cDa:((-1*100*cDa))]==>ESA	
+#			re1	
+1	0	0	source+S[USER;cDb:(100*cDb)]==>Pb	
+#			re1 (consumes ESB)	
+1	0	0	source+S[USER;cDb:((-1*100*cDb))]==>ESB	
+#			re12	
+1	0	0	Pa==>ESA	
+#			re11	
+1	0	0	Pb==>ESB	
+#			re13	
+1	0	0	Db+S[USER;cPa:(5e-6*cPa^2-5e-6*cPa)]==>BDb	
+#			re13 (consumes Pa)	
+1	0	0	Pa+S[USER;cDb,cPa:(1e-5*cDb*cPa-1e-5*cDb)]==>sink	
+#			re5	
+1	0	0	Da+S[USER;cPb:(5e-6*cPb^2-5e-6*cPb)]==>BDa	
+#			re5 (consumes Pb)	
+1	0	0	Pb+S[USER;cDa,cPb:(1e-5*cDa*cPb-1e-5*cDa)]==>sink	
+#			re7	
+0.1	0	0	BDa==>Da+2Pb	
+#			re14	
+0.1	0	0	BDb==>Db+2Pa	
+END				

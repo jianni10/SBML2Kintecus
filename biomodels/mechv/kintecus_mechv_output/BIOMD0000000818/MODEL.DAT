@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Lee2008 - ERK and PI3K signal integration by Myc  (BIOMD0000000818, curated BioModels; source file Lee2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Myc_synthesis	
+1	0	0	source==>Myc	
+#			AKT_phosphorylation	
+1	0	0	AKT+S[USER;cAKT,cPI3K:(360*cPI3K/(1*cAKT+0.01))]==>AKTp	
+#			AKTp_dephosphorylation	
+1	0	0	AKTp+S[USER;cAKTp:(72/(1*cAKTp+0.01))]==>AKT	
+#			GSK3B_phosphorylation	
+1	0	0	GSK3B+AKTp+S[USER;cGSK3B:(360/(1*cGSK3B+0.01))]==>GSK3Bp+AKTp	
+#			GSK3Bp_dephosphorylation	
+1	0	0	GSK3Bp+S[USER;cGSK3Bp:(72/(1*cGSK3Bp+0.01))]==>GSK3B	
+#			Myc_ser62_phosphorylation	
+1	0	0	Myc+S[USER;cERK,cMyc:(2.3*cERK/(1*cMyc+0.01))]==>Myc_ser62	
+#			Myc_thr58_phosphorylation	
+1	0	0	Myc_ser62+GSK3B+S[USER;cMyc_ser62:(0.4/(1*cMyc_ser62+0.01))]==>Myc_thr58+GSK3B	
+#			Myc_degradation	
+2.08	0	0	Myc==>sink	
+#			Myc_ser62_degradation	
+0.35	0	0	Myc_ser62==>sink	
+#			Myc_thr58_degradation	
+2.08	0	0	Myc_thr58==>sink	
+END				

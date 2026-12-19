@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Frascoli2014 - A dynamical model of tumour immunotherapy  (BIOMD0000000787, curated BioModels; source file Frascoli2014.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	source+S[USER;cV_Tumor_Volume:(0.33019272488946266*3.141592653589793^0.3333333333333333*cV_Tumor_Volume^0.6666666666666666)]==>V_Tumor_Volume	
+#			Tumor_Killing_CTL (consumes V_Tumor_Volume)	
+1	0	0	source+S[USER;cCCytotoxicTLymphocytesCov1,cV_Tumor_Volume:((-1*0.6603854497789253*3.141592653589793^0.3333333333333333*cV_Tumor_Volume^0.6666666666666666*(cCCytotoxicTLymphocytesCov1*((1-cCCytotoxicTLymphocytesCov1)/(2*(abs(cCCytotoxicTLymphocytesCov1-1)+1e-300))+0.5)+1*((cCCytotoxicTLymphocytesCov1-1)/(2*(abs(cCCytotoxicTLymphocytesCov1-1)+1e-300))+0.5))))]==>V_Tumor_Volume	
+#			CTL_Recruitment	
+1	0	0	CCytotoxicTLymphocytesCov1+S[USER;cV_Tumor_Volume:(0.0033019272488946268*3.141592653589793^0.3333333333333333*cV_Tumor_Volume^0.6666666666666666)]==>2CCytotoxicTLymphocytesCov1	
+#			CTL_Death	
+0.2	0	0	CCytotoxicTLymphocytesCov1==>sink	
+END				

@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Alharbi2019 - Tumor-normal-vitamins model (TNVM) of the effects of vitamins on delaying the growth of tumor cells  (BIOMD0000001038, curated BioModels; source file Alharbi2019 TNVM.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Normal_cell_growth term 1/2	
+1	0	0	Normal_cells+S[USER;cNormal_cells:(0.4312-1.2892880000000002e-6*cNormal_cells)]==>2Normal_cells	
+#			Normal_cell_growth term 2/2	
+0.2215	0	0	Normal_cells+Vitamins==>2Normal_cells+Vitamins	
+#			Normal_cell_death_inhibition	
+0.9817	0	0	Normal_cells+Tumor_cells==>Tumor_cells	
+#			Tumor_cell_growth term 1/2	
+1	0	0	Tumor_cells+S[USER;cTumor_cells:(0.4426-0.17704*cTumor_cells)]==>2Tumor_cells	
+#			Tumor_cell_growth term 2/2	
+0.2291	0	0	Normal_cells+Tumor_cells==>2Tumor_cells+Normal_cells	
+#			Tumor_cell_inhibition	
+0.4975	0	0	Tumor_cells+Vitamins==>Vitamins	
+#			Vitamin_intake	
+0.8976	0	0	source==>Vitamins	
+#			Vitamin_decay	
+0.9611	0	0	Vitamins==>sink	
+END				

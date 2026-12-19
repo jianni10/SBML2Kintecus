@@ -312,9 +312,11 @@ class MathConv:
             return out
         if t == T.AST_LOGICAL_NOT:
             return 1 - self.conv(n.getChild(0))
-        if t == T.AST_LOGICAL_XOR:
-            a, b = self.conv(n.getChild(0)), self.conv(n.getChild(1))
-            return a + b - 2 * a * b
+        if t == T.AST_LOGICAL_XOR:              # n-ary: true when an odd number of arguments is true (2026-12-14;
+            out = sp.Integer(0)                  # before: only the first two arguments - SBML Test Suite 00201)
+            for i in range(n.getNumChildren()):
+                c = self.conv(n.getChild(i)); out = out + c - 2 * out * c
+            return out
         if t == T.AST_CONSTANT_TRUE:
             return sp.Integer(1)
         if t == T.AST_CONSTANT_FALSE:

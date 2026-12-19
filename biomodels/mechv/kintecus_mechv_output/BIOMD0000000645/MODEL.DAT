@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Musante2017 - Switching behaviour of PP2A inhibition by ARPP-16 - mutual inhibitions and PKA inhibits MAST3 and dominant negative effect  (BIOMD0000000645, curated BioModels; source file BIOMD0000000645_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dA46/dt term 1 (consumes A46)	
+-0.05040378787878788	0	0	source==>A46	
+#			rate rule dA46/dt term 2	
+1	0	0	source+S[USER;cA46,cA88:(0.025*sqrt(-8*cA46+(cA46+0.16151515151515153*cA88+2.016151515151515)^2))]==>A46	
+#			rate rule dA46/dt term 3	
+0.025	0	0	A46==>sink	
+#			rate rule dA46/dt term 4 (consumes A46)	
+1	0	0	source+S[USER;cA88:((-1*0.004037878787878788*cA88))]==>A46	
+#			rate rule dA46/dt term 5	
+1	0	0	M1+S[USER;cA46,cA88,cM1:((0.988-0.0988*cA46)/(-cA46+0.037526*cA88-0.4444444444444444*cM1+11.29))]==>A46+M1	
+#			rate rule dA88/dt term 1	
+1	0	0	PKA+S[USER;cA46,cA88:((9.350000000000001-0.935*cA88)/(0.236*cA46-cA88+11.6))]==>A88+PKA	
+#			rate rule dA88/dt term 2	
+1	0	0	A88+S[USER;cA88:(2.5/(1*cA88+1))]==>sink	
+#			rate rule dM/dt term 1	
+0.135	0	0	source==>M1	
+#			rate rule dM/dt term 2	
+0.05	0	0	M1==>sink	
+#			rate rule dM/dt term 3	
+0.01865	0	0	M1+A88==>A88	
+#			rate rule dM/dt term 4	
+0.097	0	0	M1+PKA==>PKA	
+#			rate rule dPKA/dt term 1	
+0.02335	0	0	PKA+A46==>A46	
+END				

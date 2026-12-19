@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Bunimovich-Mendrazitsky2007 - Mathematical model of BCG immunotherapy  (BIOMD0000001034, curated BioModels; source file Bunimovich-Mendrazitsky2007.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			BCG_production	
+1.9	0	0	source==>BCG	
+#			Effector_cell_activation_recruitment term 1/2	
+0.52	0	0	Tumor_infected_cells==>Effector_cells+Tumor_infected_cells	
+#			Effector_cell_activation_recruitment term 2/2	
+0.085	0	0	BCG+Effector_cells==>2Effector_cells+BCG	
+#			Effector_cell_inactivation_death term 1/2	
+0.41	0	0	Effector_cells==>sink	
+#			Effector_cell_inactivation_death term 2/2	
+0.003	0	0	Effector_cells+Tumor_infected_cells==>Tumor_infected_cells	
+#			Tumor_growth	
+1	0	0	Tumor_uninfected_cells+S[USER;cTumor_uninfected_cells:(0.12-0.0018599999999999999*cTumor_uninfected_cells)]==>2Tumor_uninfected_cells	
+#			Tumor_infection	
+0.285	0	0	BCG+Tumor_uninfected_cells==>Tumor_infected_cells	
+#			Infected_tumor_cell_death	
+1.1	0	0	Tumor_infected_cells+Effector_cells==>Effector_cells	
+#			BCG_killing term 1/2	
+1	0	0	BCG==>sink	
+#			BCG_killing term 2/2	
+1.25	0	0	BCG+Effector_cells==>Effector_cells	
+END				

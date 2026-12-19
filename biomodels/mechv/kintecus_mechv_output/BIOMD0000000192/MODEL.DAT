@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Görlich2003_RanGTP_gradient  (BIOMD0000000192, curated BioModels; source file BIOMD0000000192_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			RCC1_binding term 1/2	
+55	0	0	RCC1_RanGDP==>RanGDP_nuc+RCC1	
+#			RCC1_binding term 2/2	
+74	0	0	RanGDP_nuc+RCC1==>RCC1_RanGDP	
+#			GDP_dissociation term 1/2	
+21	0	0	RCC1_RanGDP==>RCC1_Ran	
+#			GDP_dissociation term 2/2	
+17.6	0	0	RCC1_Ran==>RCC1_RanGDP	
+#			GTP_binding term 1/2	
+300	0	0	RCC1_Ran==>RCC1_RanGTP	
+#			GTP_binding term 2/2	
+19	0	0	RCC1_RanGTP==>RCC1_Ran	
+#			RanGTP_release term 1/2	
+55	0	0	RCC1_RanGTP==>RanGTP_nuc+RCC1	
+#			RanGTP_release term 2/2	
+100	0	0	RanGTP_nuc+RCC1==>RCC1_RanGTP	
+#			Cytoplasmic_transfer term 1/2 (volume 1.2e-11)	
+0.03	0	0	RanGTP_nuc==>sink	
+#			Cytoplasmic_transfer term 2/2 (volume 1.2e-11)	
+1	0	0	source+S[USER;cRanGTP_cy:(0.03*cRanGTP_cy)]==>RanGTP_nuc	
+#			Cytoplasmic_transfer term 1/2 (volume 1.8e-11)	
+1	0	0	source+S[USER;cRanGTP_nuc:(0.02*cRanGTP_nuc)]==>RanGTP_cy	
+#			Cytoplasmic_transfer term 2/2 (volume 1.8e-11)	
+0.02	0	0	RanGTP_cy==>sink	
+#			Nucleoplasmic_transfer term 1/2 (volume 1.2e-11)	
+0.12	0	0	RanGDP_nuc==>sink	
+#			Nucleoplasmic_transfer term 2/2 (volume 1.2e-11)	
+1	0	0	source+S[USER;cRanGDP_cy:(0.12*cRanGDP_cy)]==>RanGDP_nuc	
+#			Nucleoplasmic_transfer term 1/2 (volume 1.8e-11)	
+1	0	0	source+S[USER;cRanGDP_nuc:(0.08*cRanGDP_nuc)]==>RanGDP_cy	
+#			Nucleoplasmic_transfer term 2/2 (volume 1.8e-11)	
+0.08	0	0	RanGDP_cy==>sink	
+#			RanGTP_binding term 1/2	
+0.0004	0	0	RanGTP_RanBP1==>RanGTP_cy+RanBP1	
+#			RanGTP_binding term 2/2	
+0.3	0	0	RanGTP_cy+RanBP1==>RanGTP_RanBP1	
+#			RanBP1_RanGDP	
+1	0	0	RanGTP_RanBP1+S[USER;cRanGTP_RanBP1:(7.56/(1*cRanGTP_RanBP1+0.1))]==>RanGDP_cy+RanBP1	
+#			RanGAP_RanGDP	
+1	0	0	RanGTP_cy+S[USER;cRanGTP_cy:(7.419999999999999/(1*cRanGTP_cy+0.7))]==>RanGDP_cy	
+END				

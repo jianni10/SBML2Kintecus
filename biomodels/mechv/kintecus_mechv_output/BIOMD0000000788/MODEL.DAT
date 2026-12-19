@@ -1,0 +1,49 @@
+#			Model Description SpreadSheet	
+#			Schropp2019 - Target-Mediated Drug Disposition Model for Bispecific Antibodies  (BIOMD0000000788, curated BioModels; source file Schropp2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Binding_C_R_A	
+10	0	0	R_A+C_free==>RC_A	
+#			Binding_C_R_B	
+1	0	0	C_free+R_B==>RC_B	
+#			Binding_RC_A_R_B	
+1	0	0	RC_A+R_B==>RC_AB	
+#			Binding_RC_B_R_A	
+10	0	0	R_A+RC_B==>RC_AB	
+#			Disassociation_RC_A	
+0.01	0	0	RC_A==>R_A+C_free+RC_A	
+#			Disassociation_RC_B	
+0.01	0	0	RC_B==>C_free+R_B+RC_B	
+#			Disassociation_RC_AB_3	
+0.01	0	0	RC_AB==>R_B+RC_B+RC_AB	
+#			Disassociation_RC_AB_4	
+0.01	0	0	RC_AB==>R_A+RC_A+RC_AB	
+#			Elimination_C	
+0.1	0	0	C_free==>sink	
+#			Distribution_C_Central	
+0.1	0	0	C_free==>sink	
+#			Distribution_C_Peripheral	
+0.01	0	0	AP==>C_free+AP	
+#			Distribution_AP_Central	
+0.30000000000000004	0	0	C_free==>AP+C_free	
+#			Distribution_AP_Peripheral	
+0.03	0	0	AP==>sink	
+#			Association_AD	
+0.2	0	0	AD==>sink	
+#			Association_AD_C	
+0.6000000000000001	0	0	AD==>C_free+AD	
+#			Synthesis_R_A	
+1	0	0	source==>R_A	
+#			Synthesis_R_B	
+10	0	0	source==>R_B	
+#			Degradation_R_A	
+0.1	0	0	R_A==>sink	
+#			Degradation_R_B	
+0.1	0	0	R_B==>sink	
+#			Internalisation_RC_A	
+0.060000000000000005	0	0	RC_A==>sink	
+#			Internalisation_RC_B	
+0.060000000000000005	0	0	RC_B==>sink	
+#			Internalisation_RC_AB	
+0.12000000000000001	0	0	RC_AB==>sink	
+END				

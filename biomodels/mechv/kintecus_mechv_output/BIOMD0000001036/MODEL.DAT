@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Cappuccio2007 - Tumor-immune system interactions and determination of the optimal therapeutic protocol in immunotherapy  (BIOMD0000001036, curated BioModels; source file Cappuccio2007.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Effector_cell_stimulation term 1/2	
+1.009	0	0	Tumor_cells==>Effector_cells+Tumor_cells	
+#			Effector_cell_stimulation term 2/2	
+1	0	0	Effector_cells+IL_2+S[USER;cIL_2:(0.044/(cIL_2+0.02))]==>2Effector_cells+IL_2	
+#			Effector_cell_decay	
+0.0378	0	0	Effector_cells==>sink	
+#			Tumor_growth	
+1	0	0	Tumor_cells+S[USER;cTumor_cells:(0.123-0.123*cTumor_cells)]==>2Tumor_cells	
+#			Tumor_killing	
+1	0	0	Tumor_cells+Effector_cells+S[USER;cTumor_cells:(0.018/(1*cTumor_cells+0.0001))]==>Effector_cells	
+#			IL_2_production	
+1	0	0	Effector_cells+Tumor_cells+S[USER;cTumor_cells:(0.9/(cTumor_cells+1e-5))]==>IL_2+Effector_cells+Tumor_cells	
+#			IL_2_decay	
+1.8	0	0	IL_2==>sink	
+END				

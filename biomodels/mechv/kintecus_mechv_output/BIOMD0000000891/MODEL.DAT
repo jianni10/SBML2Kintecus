@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Khajanchi2019 - Stability Analysis of a Mathematical Model forGlioma-Immune Interaction under OptimalTherapy  (BIOMD0000000891, curated BioModels; source file Khajanchi2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Increase_in_density_of_glioma_cells	
+1	0	0	u+S[USER;cu:(0.4822-0.4822*cu)]==>2u	
+#			Decrease_in_density_of_glioma_cell term 1/2	
+1	0	0	u+v+S[USER;cu:(0.069943/(1*cu+0.90305))]==>v	
+#			Decrease_in_density_of_glioma_cell term 2/2	
+1	0	0	u+w+S[USER;cu:(2.74492/(1*cu+0.90305))]==>w	
+#			Increase_in_density_of_macrophage_population	
+1	0	0	v+S[USER;cv:(0.3307-0.3307*cv)]==>2v	
+#			Decrease_in_the_density_of_macrophage_population	
+1	0	0	v+u+S[USER;cu:(0.0194/(cu+0.030584))]==>u	
+#			Increase_in_density_of_glioma_specific_CD8__T_cell	
+1	0	0	u+w+S[USER;cu:(0.1245/(cu+2.8743))]==>2w+u	
+#			decrease_in_density_of_glioma_specific_CD8__T_cell term 1/2	
+0.0074	0	0	w==>sink	
+#			decrease_in_density_of_glioma_specific_CD8__T_cell term 2/2	
+1	0	0	w+u+S[USER;cu:(0.01694/(cu+0.378918))]==>u	
+END				

@@ -1,0 +1,21 @@
+#			Model Description SpreadSheet	
+#			Dong2014 - Mathematical modeling on helper t cells in a tumor immune system  (BIOMD0000000783, curated BioModels; source file Dong2014.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_Growth	
+1	0	0	x_Tumor_Cells+S[USER;cx_Tumor_Cells:(1.636-0.0032719999999999997*cx_Tumor_Cells)]==>2x_Tumor_Cells	
+#			Tumor_Killing_ECs	
+1	0	0	x_Tumor_Cells+y_Effector_Cells==>y_Effector_Cells	
+#			EC_Stimulation_Tumor_Debris	
+0.04	0	0	x_Tumor_Cells+y_Effector_Cells==>2y_Effector_Cells+x_Tumor_Cells	
+#			EC_Natural_Death	
+0.3743	0	0	y_Effector_Cells==>sink	
+#			EC_Activation_HTC	
+0.01	0	0	y_Effector_Cells+z_Helper_T_Cells==>2y_Effector_Cells+z_Helper_T_Cells	
+#			HTC_Production	
+0.38	0	0	source==>z_Helper_T_Cells	
+#			HTC_Stimulation_Tumor_Antigens	
+0.002	0	0	x_Tumor_Cells+z_Helper_T_Cells==>2z_Helper_T_Cells+x_Tumor_Cells	
+#			HTC_Natural_Death	
+0.055	0	0	z_Helper_T_Cells==>sink	
+END				

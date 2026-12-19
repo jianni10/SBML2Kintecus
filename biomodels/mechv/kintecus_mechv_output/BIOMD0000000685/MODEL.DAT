@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			Wodarz2003 - Cytotoxic T lymphocyte cross-priming  (BIOMD0000000685, curated BioModels; source file BIOMD0000000685_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dT/dt term 1	
+1	0	0	source+S[USER;cp_T:(cp_T*(0.9-0.1*cp_T))]==>p_T	
+#			rate rule dT/dt term 2	
+1	0	0	p_T+S[USER;cp_C:(1*cp_C)]==>sink	
+#			rate rule dA/dt term 1	
+1	0	0	source==>p_A	
+#			rate rule dA/dt term 2	
+0.1	0	0	p_A==>sink	
+#			rate rule dA/dt term 3	
+1	0	0	p_A+S[USER;cp_T:(0.5*cp_T)]==>sink	
+#			rate rule dA_star/dt term 1	
+1.5	0	0	p_A_star==>sink	
+#			rate rule dA_star/dt term 2	
+1	0	0	source+S[USER;cp_A,cp_T:(0.5*cp_A*cp_T)]==>p_A_star	
+#			rate rule dC/dt term 1	
+0.1	0	0	p_C==>sink	
+#			rate rule dC/dt term 2	
+1	0	0	p_C+S[USER;cp_T:(0.5*cp_T)]==>sink	
+#			rate rule dC/dt term 3	
+1	0	0	source+S[USER;cp_A_star,cp_C:(2*cp_A_star*cp_C/(1*cp_C+1))]==>p_C	
+END				

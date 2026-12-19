@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Voliotis2019-GnRH Pulse Generation  (BIOMD0000000931, curated BioModels; source file Voliotis2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Dyn_Secretion term 1/2	
+0.175	0	0	source==>D	
+#			Dyn_Secretion term 2/2	
+1	0	0	source+S[USER;cv:(4.5*cv^2/(cv^2+1440000))]==>D	
+#			NKB_Secretion	
+1	0	0	source+S[USER;cD,cv:(28.799999999999997*cv^2/(cD^2*cv^2+1440000*cD^2+0.09*cv^2+129599.99999999999))]==>N	
+#			Firing_Rate	
+1	0	0	source+S[USER;cN,cv:(30000*(1-exp(-1*cN^2*cv/(cN^2+1024)-0.2))/(exp(-1*cN^2*cv/(cN^2+1024)-0.2)+1))]==>v	
+#			Dyn_Decay	
+0.25	0	0	D==>sink	
+#			NKB_Decay	
+1	0	0	N==>sink	
+#			FR_Decay	
+10	0	0	v==>sink	
+END				

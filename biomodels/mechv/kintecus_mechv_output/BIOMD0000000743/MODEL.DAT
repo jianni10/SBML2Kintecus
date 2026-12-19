@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Gallaher2018 - Tumor?Immune dynamics in multiple myeloma  (BIOMD0000000743, curated BioModels; source file Gallaher2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			M_breakup term 1/6	
+1	0	0	M1+S[USER;cM1,cN:((0.005*cM1*cN^2+0.75*cM1*cN+0.03*cN^2+4.5*cN)/(22500*cM1+1*cN^2*(cM1+1e-30)+3*cN^2+300*cN*(cM1+1e-30)+900*cN+67500))]==>sink	
+#			M_breakup term 2/6	
+1	0	0	M1+S[USER;cM1,cTc:((0.005*cM1*cTc^2+1.875*cM1*cTc+0.03*cTc^2+11.25*cTc)/(140625*cM1+1*cTc^2*(cM1+1e-30)+3*cTc^2+750*cTc*(cM1+1e-30)+2250*cTc+421875))]==>sink	
+#			M_breakup term 3/6	
+1	0	0	M1+S[USER;cM1,cN,cTc:((0.008*cM1*cN^2*cTc^2+3*cM1*cN^2*cTc+1.2*cM1*cN*cTc^2+450*cM1*cN*cTc+0.048*cN^2*cTc^2+18*cN^2*cTc+7.2*cN*cTc^2+2700*cN*cTc)/(3164062500*cM1+1*cN^2*cTc^2*(cM1+1e-30)+3*cN^2*cTc^2+750*cN^2*cTc*(cM1+1e-30)+2250*cN^2*cTc+140625*cN^2*(cM1+1e-30)+421875*cN^2+300*cN*cTc^2*(cM1+1e-30)+900*cN*cTc^2+225000*cN*cTc*(cM1+1e-30)+675000*cN*cTc+42187500*cN*(cM1+1e-30)+126562500*cN+22500*cTc^2*(cM1+1e-30)+67500*cTc^2+16875000*cTc*(cM1+1e-30)+50625000*cTc+9492187500))]==>sink	
+#			M_breakup term 4/6	
+1	0	0	M1+N+Tr+S[USER;cN,cTr:(0.005/(cN*cTr+25*cN+150*cTr+3750))]==>2M1+N+Tr	
+#			M_breakup term 5/6	
+1	0	0	M1+Tc+Tr+S[USER;cTc,cTr:(0.005/(cTc*cTr+25*cTc+375*cTr+9375))]==>2M1+Tc+Tr	
+#			M_breakup term 6/6	
+1	0	0	M1+N+Tc+S[USER;cN,cTc,cTr:(0.008*cTr/(cN*cTc*cTr+25*cN*cTc+375*cN*cTr+9375*cN+150*cTc*cTr+3750*cTc+56250*cTr+1406250))]==>2M1+N+Tc	
+#			M_decay	
+0.002	0	0	M1==>sink	
+#			M_source	
+0.001	0	0	source==>M1	
+#			M_growth	
+1	0	0	M1+S[USER;cM1:(0.0175-0.0017500000000000003*cM1)]==>2M1	
+#			Tc_growth	
+1	0	0	Tc+S[USER;cTc:(0.013-1.625e-5*cTc)]==>2Tc	
+#			Tc_death	
+0.02	0	0	Tc==>sink	
+#			Tc_stimulation term 1/2	
+1	0	0	M1+Tc+S[USER;cM1,cTc:(1*(0.013-1.625e-5*cTc)/(cM1+150))]==>2Tc+M1	
+#			Tc_stimulation term 2/2	
+1	0	0	N+Tc+S[USER;cN,cTc:(1*(0.065-8.125e-5*cTc)/(cN+3))]==>2Tc+N	
+#			N_source	
+0.03	0	0	source==>N	
+#			N_growth	
+1	0	0	N+S[USER;cN:(0.04-8.888888888888889e-5*cN)]==>2N	
+#			N_stimulation	
+1	0	0	N+Tc+S[USER;cN,cTc:(1*(0.04-8.888888888888889e-5*cN)/(cTc+375))]==>2N+Tc	
+#			N_death	
+0.025	0	0	N==>sink	
+#			Tr_death	
+0.0757	0	0	Tr==>sink	
+#			Tr_growth	
+1	0	0	Tr+S[USER;cTr:(0.0831-0.00103875*cTr)]==>2Tr	
+#			Tr_stimulation	
+1	0	0	M1+Tr+S[USER;cM1,cTr:(1*(0.1662-0.0020775*cTr)/(cM1+3))]==>2Tr+M1	
+END				

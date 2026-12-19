@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Al-Tuwairqi2020 - Dynamics of cancer virotherapy with immune response  (BIOMD0000001035, curated BioModels; source file Al-Tuwairqi2020 - Virotherapy.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			uninfected_cancer_cell_growth term 1/2	
+1	0	0	uninfected_cancer_cells+S[USER;cuninfected_cancer_cells:(0.36-0.36*cuninfected_cancer_cells)]==>2uninfected_cancer_cells	
+#			uninfected_cancer_cell_growth term 2/2	
+0.36	0	0	uninfected_cancer_cells+infected_cancer_cells==>infected_cancer_cells	
+#			cancer_cell_infection	
+0.5	0	0	free_virus+uninfected_cancer_cells==>infected_cancer_cells	
+#			uninfected_cancer_cell_killing_death term 1/2	
+0.1278	0	0	uninfected_cancer_cells==>sink	
+#			uninfected_cancer_cell_killing_death term 2/2	
+0.36	0	0	uninfected_cancer_cells+immune_cells==>immune_cells	
+#			infected_cancer_cell_killing_death term 1/2	
+1	0	0	infected_cancer_cells==>sink	
+#			infected_cancer_cell_killing_death term 2/2	
+0.48	0	0	infected_cancer_cells+immune_cells==>immune_cells	
+#			virus_lytic_release	
+2	0	0	infected_cancer_cells==>free_virus+infected_cancer_cells	
+#			virus_killing_clearence term 1/2	
+0.2	0	0	free_virus==>sink	
+#			virus_killing_clearence term 2/2	
+0.16	0	0	free_virus+immune_cells==>immune_cells	
+#			immune_cell_proliferation term 1/2	
+0.29	0	0	immune_cells+uninfected_cancer_cells==>2immune_cells+uninfected_cancer_cells	
+#			immune_cell_proliferation term 2/2	
+0.6	0	0	immune_cells+infected_cancer_cells==>2immune_cells+infected_cancer_cells	
+#			immune_cell_clearence	
+0.16	0	0	immune_cells==>sink	
+END				

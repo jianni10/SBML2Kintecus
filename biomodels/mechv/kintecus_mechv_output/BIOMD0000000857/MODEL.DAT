@@ -1,0 +1,41 @@
+#			Model Description SpreadSheet	
+#			Larbat2016.1 - Modeling the diversion of primary carbon flux into secondary metabolism under variable nitrate and light or dark conditions (Base Model)  (BIOMD0000000857, curated BioModels; source file Larbat2016.1.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Sucrose_Formation_TrioseP	
+1	0	0	trioseP+EtrioseP==>sucr+EtrioseP	
+#			Sucrose_Consumption_Ephe	
+1	0	0	sucr+Ephe+S[USER;cN:(0.2/(cN+0.2))]==>Ephe	
+#			Sucrose_Consumption_PCF	
+1	0	0	sucr+N+S[USER;cN:(8/(cN+1))]==>N	
+#			Sucrose_Consumption_PCF_Lignin	
+0.4	0	0	sucr==>sink	
+#			Sucrose_Formation_Starch	
+0.1	0	0	starch+Estarch==>sucr+Estarch	
+#			EtrioseP_Formation_Constant	
+1	0	0	source==>EtrioseP	
+#			EtrioseP_Consumption_Sucrose	
+1	0	0	EtrioseP+sucr+S[USER;cEtrioseP:(1/(1*cEtrioseP+1e-5))]==>sucr	
+#			Ephe_Formation_Sucrose	
+1	0	0	sucr+S[USER;cN:(10000/(cN+1000))]==>Ephe+sucr	
+#			Ephe_Consumption	
+1	0	0	Ephe+S[USER;cEphe:(9.8/(1*cEphe+1e-6))]==>sink	
+#			N_Formation	
+0.2	0	0	Enitrate+Next==>N+Enitrate+Next	
+#			N_Consumption	
+1.5	0	0	N==>sink	
+#			Next_Consumption	
+0.2	0	0	Next+Enitrate==>Enitrate	
+#			Starch_Formation	
+10	0	0	trioseP==>starch	
+#			Enitrate_Formation	
+0.5	0	0	source==>Enitrate	
+#			Enitrate_Consumption	
+1	0	0	Enitrate+N+S[USER;cEnitrate:(0.1/(1*cEnitrate+1e-6))]==>N	
+#			TrioseP_Formation	
+1	0	0	N+S[USER;cN:(10.1/(cN+1e-11))]==>trioseP+N	
+#			Estarch_Formation	
+9.8	0	0	source==>Estarch	
+#			Estarch_Consumption	
+1	0	0	Estarch+sucr+S[USER;cEstarch:(10/(1*cEstarch+0.0001))]==>sucr	
+END				

@@ -1,0 +1,29 @@
+#			Model Description SpreadSheet	
+#			Bakshi2020 - Truncated minimal model of alternative pathway of complement system  (BIOMD0000001016, curated BioModels; source file Bakshi2020 truncated minimal model.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			C3_hydrolysis term 1/2	
+0.0001	0	0	C3==>C3b	
+#			C3_hydrolysis term 2/2	
+1	0	0	C3+C3bBb+S[USER;cC3:(107/(1*cC3+5.86))]==>C3b+C3bBb	
+#			C3bB_formation term 1/2	
+6.9	0	0	C3bB_closed==>C3b+Factor_B	
+#			C3bB_formation term 2/2	
+0.816	0	0	C3b+Factor_B==>C3bB_closed	
+#			C3bB_conformational_change term 1/2	
+0.33	0	0	C3bB_closed==>C3bB_open	
+#			C3bB_conformational_change term 2/2	
+0.1068	0	0	C3bB_open==>C3bB_closed	
+#			C3_convertase_formation	
+1	0	0	C3bB_open+S[USER;cC3bB_open:(10.4/(1*cC3bB_open+0.72))]==>C3bBb	
+#			C3_convertase_decay	
+0.46	0	0	C3bBb==>Bb+C3b	
+#			C3_synthesis	
+0.00316	0	0	source==>C3	
+#			C3_degradation	
+0.000392	0	0	C3==>sink	
+#			Factor_B_synthesis	
+0.000789	0	0	source==>Factor_B	
+#			Factor_B_degradation	
+0.000333	0	0	Factor_B==>sink	
+END				

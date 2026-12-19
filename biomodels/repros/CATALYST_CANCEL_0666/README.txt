@@ -19,3 +19,6 @@ from that line (net stoichiometry), and/or add each line's net change once.
 
 BioModels: BIOMD0000000666 (Dabrafenib, 1.25e-10 M, catalyst of a fast bRaf line) went from 99.2% off to PASS
 0.0005% with the workaround of C applied to its one Dabrafenib line (catfold.py).
+
+STATUS 2026-12-14 (builds 2026-12-13d and 2026-12-14c): unchanged (the slow decay is still lost unless the decay line
+comes last or the catalyst is folded into the rate). BIOMD0000000666 keeps its +catfold workaround and passes.

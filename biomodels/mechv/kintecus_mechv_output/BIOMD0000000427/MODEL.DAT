@@ -1,0 +1,49 @@
+#			Model Description SpreadSheet	
+#			Bianconi2012 - EGFR and IGF1R pathway in lung cancer  (BIOMD0000000427, curated BioModels; source file BIOMD0000000427_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			SOS_conformational_activation	
+1	0	0	D_SOS+EGFR_active+S[USER;cD_SOS:(694.731/(1*(cD_SOS+1e-30)+6086070))]==>A_SOS+EGFR_active	
+#			kRas_Activation	
+1	0	0	Ras+A_SOS+S[USER;cRas:(32.344/(1*(cRas+1e-30)+35954.3))]==>Ras_active+A_SOS	
+#			EGFR_degradation	
+0.02	0	0	EGFR_active==>sink	
+#			ERK_activationBy_Mek	
+1	0	0	Mek_active+ERK+S[USER;cERK:(9.85367/(1*cERK+1007340))]==>ERK_active+Mek_active	
+#			SOS_deactivationBy_P90	
+1	0	0	P90Rsk_Active+A_SOS+S[USER;cA_SOS:(161197/(1*(cA_SOS+1e-30)+896896))]==>D_SOS+P90Rsk_Active	
+#			SOS_activationBy_IGF	
+1	0	0	D_SOS+IGFR_active+S[USER;cD_SOS:(500/(1*(cD_SOS+1e-30)+100000))]==>A_SOS+IGFR_active	
+#			PI3KCA_activationBy_IGF1R	
+1	0	0	PI3KCA+IGFR_active+S[USER;cPI3KCA:(10.6737/(1*(cPI3KCA+1e-30)+184912))]==>IGFR_active+PI3KCA_active	
+#			PI3KCA_activationBy_EGF	
+1	0	0	PI3KCA+EGFR_active+EGFR_active+S[USER;cPI3KCA:(10.6737/(1*(cPI3KCA+1e-30)+184912))]==>2EGFR_active+PI3KCA_active	
+#			Akt_activationBy_PI3KCA	
+1	0	0	AKT+PI3KCA_active+S[USER;cAKT:(0.0566279/(1*(cAKT+1e-30)+653951))]==>AKT_active+PI3KCA_active	
+#			Akt_deactivation	
+0.005	0	0	AKT_active==>AKT	
+#			ERK_deactivationBy_PP2A	
+1	0	0	ERK_active+S[USER;cERK_active:(1066944/(1*cERK_active+3496490))]==>ERK	
+#			PI3KCA_activationBy_kRas	
+1	0	0	PI3KCA+Ras_active+S[USER;cPI3KCA:(0.0771067/(1*(cPI3KCA+1e-30)+272056))]==>Ras_active+PI3KCA_active	
+#			Raf_activationBy_kRas	
+1	0	0	Ras_active+Raf+S[USER;cRaf:(0.884096/(1*(cRaf+1e-30)+62464.6))]==>Raf_active+Ras_active	
+#			Mek_activationBy_Raf	
+1	0	0	Raf_active+Mek+S[USER;cMek:(185.759/(1*(cMek+1e-30)+4768350))]==>Raf_active+Mek_active	
+#			Raf_deactivationBy_Akt	
+1	0	0	Raf_active+AKT_active+S[USER;cRaf_active:(15.1212/(1*(cRaf_active+1e-30)+119355))]==>Raf+AKT_active	
+#			Ras_deactivation	
+1	0	0	Ras_active+S[USER;cRas_active:(181123200/(1*cRas_active+1432410))]==>Ras	
+#			Mek_deactivation	
+1	0	0	Mek_active+S[USER;cMek_active:(339891.6/(1*cMek_active+518753))]==>Mek	
+#			IGFR_active_degradation	
+0.02	0	0	IGFR_active==>sink	
+#			PI3KCA_deactivation	
+0.005	0	0	PI3KCA_active==>PI3KCA	
+#			Raf_deactivation	
+1	0	0	Raf_active+S[USER;cRaf_active:(15159.48/(1*cRaf_active+1061.71))]==>Raf	
+#			P90_activationBy_ERK	
+1	0	0	ERK_active+P90RskInactive+S[USER;cP90RskInactive:(0.0213697/(1*cP90RskInactive+763523))]==>ERK_active+P90Rsk_Active	
+#			P90_deactivation	
+0.005	0	0	P90Rsk_Active==>P90RskInactive	
+END				

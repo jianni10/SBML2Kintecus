@@ -1,0 +1,325 @@
+#			Model Description SpreadSheet	
+#			Nyman2011_M3Hierarachical_InsulinGlucosedynamics  (BIOMD0000000356, curated BioModels; source file BIOMD0000000356_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1 term 1/2 (shifted r1_o)	
+1	0	0	source+S[USER;cr0:(0.0044825146271204*cr0)]==>r1_o	
+#			R1 term 1/2	
+0.0044825146271204	0	0	r0==>sink	
+#			R1 term 2/2 (shifted r1_o)	
+1	0	0	source+S[USER;cp_INS_o,cr0:(0.00089650292542408*cr0*(cp_INS_o-20))]==>r1_o	
+#			R1 term 2/2	
+1	0	0	r0+S[USER;cp_INS_o:(0.00089650292542408*(cp_INS_o-20))]==>sink	
+#			R2 term 1/2 (shifted r2_o)	
+1	0	0	source+S[USER;cr0:(4.3218919032703094e-5*cr0)]==>r2_o	
+#			R2 term 1/2	
+4.3218919032703094e-5	0	0	r0==>sink	
+#			R2 term 2/2 (shifted r2_o)	
+1	0	0	source+S[USER;cp_INS_o,cr0:(8.643783806540619e-6*cr0*(cp_INS_o-20))]==>r2_o	
+#			R2 term 2/2	
+1	0	0	r0+S[USER;cp_INS_o:(8.643783806540619e-6*(cp_INS_o-20))]==>sink	
+#			R3	
+1	0	0	source+S[USER;cp_INS_o,cr1_o:(1*(0.00044825146271204*(cp_INS_o-20)+0.0022412573135602)*(cr1_o-0.1))]==>r11	
+#			R3 (consumes r1_o)	
+1	0	0	source+S[USER;cp_INS_o,cr1_o:((-1*1*(0.00044825146271204*(cp_INS_o-20)+0.0022412573135602)*(cr1_o-0.1)))]==>r1_o	
+#			R4	
+1	0	0	source+S[USER;cp_INS_o,cr2_o:(1*(0.00044825146271204*(cp_INS_o-20)+0.0022412573135602)*(cr2_o-0.005))]==>r12_o	
+#			R4 (consumes r2_o)	
+1	0	0	source+S[USER;cp_INS_o,cr2_o:((-1*1*(0.00044825146271204*(cp_INS_o-20)+0.0022412573135602)*(cr2_o-0.005)))]==>r2_o	
+#			R5 (shifted r1_o)	
+1	0	0	source+S[USER;cr1_o:((-1*0.7722612342*(cr1_o-0.1)))]==>r1_o	
+#			R5	
+1	0	0	source+S[USER;cr1_o:(0.7722612342*(cr1_o-0.1))]==>r0	
+#			R6	
+1	0	0	source+S[USER;cp_INS_o,cr1_o:(1*(4.321891903270309e-6*(cp_INS_o-20)+2.1609459516351547e-5)*(cr1_o-0.1))]==>r12_o	
+#			R6 (consumes r1_o)	
+1	0	0	source+S[USER;cp_INS_o,cr1_o:((-1*1*(4.321891903270309e-6*(cp_INS_o-20)+2.1609459516351547e-5)*(cr1_o-0.1)))]==>r1_o	
+#			R7	
+1	0	0	source+S[USER;cp_INS_o,cr2_o:(1*(4.321891903270309e-6*(cp_INS_o-20)+2.1609459516351547e-5)*(cr2_o-0.005))]==>r22	
+#			R7 (consumes r2_o)	
+1	0	0	source+S[USER;cp_INS_o,cr2_o:((-1*1*(4.321891903270309e-6*(cp_INS_o-20)+2.1609459516351547e-5)*(cr2_o-0.005)))]==>r2_o	
+#			R8 (shifted r2_o)	
+1	0	0	source+S[USER;cr2_o:((-1*0.0122057759*(cr2_o-0.005)))]==>r2_o	
+#			R8	
+1	0	0	source+S[USER;cr2_o:(0.0122057759*(cr2_o-0.005))]==>r0	
+#			R9 (shifted r1_o)	
+1	0	0	source+S[USER;cr1_o:((-1*0.0013640432*(cr1_o-0.1)))]==>r1_o	
+#			R9	
+1	0	0	source+S[USER;cr1_o:(0.0013640432*(cr1_o-0.1))]==>r1x2	
+#			R10 (shifted r2_o)	
+1	0	0	source+S[USER;cr2_o:((-1*0.0013640432*(cr2_o-0.005)))]==>r2_o	
+#			R10	
+1	0	0	source+S[USER;cr2_o:(0.0013640432*(cr2_o-0.005))]==>r1x2	
+#			R11 term 1/2	
+0.0022412573135602	0	0	r1x2==>r11x2	
+#			R11 term 2/2	
+1	0	0	r1x2+S[USER;cp_INS_o:(0.00044825146271204*(cp_INS_o-20))]==>r11x2	
+#			R12 (shifted r1_o)	
+1	0	0	source+S[USER;cr11:(1.5445224684*cr11)]==>r1_o	
+#			R12	
+1.5445224684	0	0	r11==>sink	
+#			R13 (shifted r12_o)	
+1	0	0	source+S[USER;cr12_o:((-1*0.7722612342*(cr12_o-0.0002)))]==>r12_o	
+#			R13 (shifted r2_o)	
+1	0	0	source+S[USER;cr12_o:(0.7722612342*(cr12_o-0.0002))]==>r2_o	
+#			R14 term 1/2	
+2.1609459516351547e-5	0	0	r1x2==>r1x22	
+#			R14 term 2/2	
+1	0	0	r1x2+S[USER;cp_INS_o:(4.321891903270309e-6*(cp_INS_o-20))]==>r1x22	
+#			R15 (shifted r12_o)	
+1	0	0	source+S[USER;cr12_o:((-1*0.0122057759*(cr12_o-0.0002)))]==>r12_o	
+#			R15 (shifted r1_o)	
+1	0	0	source+S[USER;cr12_o:(0.0122057759*(cr12_o-0.0002))]==>r1_o	
+#			R16 (shifted r2_o)	
+1	0	0	source+S[USER;cr22:(0.0244115518*cr22)]==>r2_o	
+#			R16	
+0.0244115518	0	0	r22==>sink	
+#			R17	
+0.0027280864	0	0	r11==>r11x2	
+#			R18 (shifted r12_o)	
+1	0	0	source+S[USER;cr12_o:((-1*0.0013640432*(cr12_o-0.0002)))]==>r12_o	
+#			R18	
+1	0	0	source+S[USER;cr12_o:(0.0013640432*(cr12_o-0.0002))]==>r1x22	
+#			R19 (shifted r1_o)	
+1	0	0	source+S[USER;cr1x2:(0.0122057759*cr1x2)]==>r1_o	
+#			R19	
+0.0122057759	0	0	r1x2==>sink	
+#			R20 (shifted r12_o)	
+1	0	0	source+S[USER;cr12_o:((-1*0.0013640432*(cr12_o-0.0002)))]==>r12_o	
+#			R20	
+1	0	0	source+S[USER;cr12_o:(0.0013640432*(cr12_o-0.0002))]==>r11x2	
+#			R21	
+0.0027280864	0	0	r22==>r1x22	
+#			R22 (shifted r2_o)	
+1	0	0	source+S[USER;cr1x2:(0.7722612342*cr1x2)]==>r2_o	
+#			R22	
+0.7722612342	0	0	r1x2==>sink	
+#			R24	
+0.7722612342	0	0	r11x2==>r1x2	
+#			R25	
+0.0122057759	0	0	r1x22==>r1x2	
+#			R26	
+0.0122057759	0	0	r11x2==>r11	
+#			R27 (shifted r12_o)	
+1	0	0	source+S[USER;cr1x22:(0.0122057759*cr1x22)]==>r12_o	
+#			R27	
+0.0122057759	0	0	r1x22==>sink	
+#			R28 (shifted r12_o)	
+1	0	0	source+S[USER;cr11x2:(0.7722612342*cr11x2)]==>r12_o	
+#			R28	
+0.7722612342	0	0	r11x2==>sink	
+#			R29	
+0.7722612342	0	0	r1x22==>r22	
+#			R30 term 1/2	
+0.0022412573135602	0	0	r1x22==>r11x22	
+#			R30 term 2/2	
+1	0	0	r1x22+S[USER;cp_INS_o:(0.00044825146271204*(cp_INS_o-20))]==>r11x22	
+#			R31 term 1/2	
+2.1609459516351547e-5	0	0	r11x2==>r11x22	
+#			R31 term 2/2	
+1	0	0	r11x2+S[USER;cp_INS_o:(4.321891903270309e-6*(cp_INS_o-20))]==>r11x22	
+#			R32 term 1/2	
+7e-9	0	0	r1x22==>r1x22d	
+#			R32 term 2/2	
+1	0	0	r1x22+S[USER;cp_INS_o:(1.4e-9*(cp_INS_o-20))]==>r1x22d	
+#			R33	
+0.01	0	0	r1x22d==>r1x22	
+#			R34	
+0.0122057759	0	0	r1x22d==>r1x2	
+#			R35	
+0.7722612342	0	0	r11x22==>r1x22	
+#			R36	
+0.0122057759	0	0	r11x22==>r11x2	
+#			R37	
+37.0818924842	0	0	rend==>r0	
+#			R38	
+37.0818924842	0	0	iend==>sink	
+#			R39	
+30.6825110077	0	0	r1x2==>iendIR+rendP	
+#			R40	
+30.6825110077	0	0	r11x2==>2iendIR+rendP	
+#			R41	
+30.6825110077	0	0	r1x22==>2iendIR+rendP	
+#			R42	
+30.6825110077	0	0	r1x22d==>3iendIR+rendP	
+#			R43	
+30.6825110077	0	0	r11x22==>3iendIR+rendP	
+#			R44 term 1/2	
+0.0009500831	0	0	rendP==>rend	
+#			R44 term 2/2	
+1	0	0	rendP+X_P+S[USER;cX_P:(237.5189220434/(cX_P+3.0181933402))]==>rend+X_P	
+#			R45 term 1/2	
+0.0009500831	0	0	iendIR==>iend	
+#			R45 term 2/2	
+1	0	0	iendIR+X_P+S[USER;cX_P:(237.5189220434/(cX_P+3.0181933402))]==>iend+X_P	
+#			R46	
+0.49752158	0	0	r0==>rPbasal	
+#			R47	
+128042.884096176	0	0	rPbasal==>r0	
+#			R48	
+30.6825110077	0	0	rPbasal==>rendP	
+#			v2f term 1/21	
+0.009645863	0	0	IRS+r11x2==>IRSiP+r11x2	
+#			v2f term 2/21	
+0.009645863	0	0	IRS+r11x22==>IRSiP+r11x22	
+#			v2f term 3/21	
+0.009645863	0	0	IRS+r1x2==>IRSiP+r1x2	
+#			v2f term 4/21	
+0.009645863	0	0	IRS+r1x22==>IRSiP+r1x22	
+#			v2f term 5/21	
+0.009645863	0	0	IRS+r1x22d==>IRSiP+r1x22d	
+#			v2f term 6/21	
+0.009645863	0	0	IRS+rPbasal==>IRSiP+rPbasal	
+#			v2f term 7/21	
+22.908705931964576	0	0	IRS+rendP==>IRSiP+rendP	
+#			v2f term 8/21	
+0.0011565690331028669	0	0	IRS+PKC_P+r11x2==>IRSiP+PKC_P+r11x2	
+#			v2f term 9/21	
+0.0011565690331028669	0	0	IRS+PKC_P+r11x22==>IRSiP+PKC_P+r11x22	
+#			v2f term 10/21	
+0.0011565690331028669	0	0	IRS+PKC_P+r1x2==>IRSiP+PKC_P+r1x2	
+#			v2f term 11/21	
+0.0011565690331028669	0	0	IRS+PKC_P+r1x22==>IRSiP+PKC_P+r1x22	
+#			v2f term 12/21	
+0.0011565690331028669	0	0	IRS+PKC_P+r1x22d==>IRSiP+PKC_P+r1x22d	
+#			v2f term 13/21	
+0.0011565690331028669	0	0	IRS+PKC_P+rPbasal==>IRSiP+PKC_P+rPbasal	
+#			v2f term 14/21	
+21.60488206927896	0	0	IRS+mTOR+rendP==>IRSiP+mTOR+rendP	
+#			v2f term 15/21	
+0.009096879290795883	0	0	IRS+mTOR+r11x2==>IRSiP+mTOR+r11x2	
+#			v2f term 16/21	
+0.009096879290795883	0	0	IRS+mTOR+r11x22==>IRSiP+mTOR+r11x22	
+#			v2f term 17/21	
+0.009096879290795883	0	0	IRS+mTOR+r1x2==>IRSiP+mTOR+r1x2	
+#			v2f term 18/21	
+0.009096879290795883	0	0	IRS+mTOR+r1x22==>IRSiP+mTOR+r1x22	
+#			v2f term 19/21	
+0.009096879290795883	0	0	IRS+mTOR+r1x22d==>IRSiP+mTOR+r1x22d	
+#			v2f term 20/21	
+0.009096879290795883	0	0	IRS+mTOR+rPbasal==>IRSiP+mTOR+rPbasal	
+#			v2f term 21/21	
+2.7468252316428483	0	0	IRS+PKC_P+rendP==>IRSiP+PKC_P+rendP	
+#			v2b	
+608.5839585406	0	0	IRSiP==>IRS	
+#			v3f	
+8.1119350488	0	0	X+IRSiP==>X_P+IRSiP	
+#			v3b	
+0.1895302156	0	0	X_P==>X	
+#			v4f	
+384885.688277883	0	0	PI3K+IRSiP==>PI3K_+IRSiP	
+#			v4b	
+28137.0701606029	0	0	PI3K_==>PI3K	
+#			v5f	
+64300.0712750856	0	0	PDK1+PI3K_==>PDK1_+PI3K_	
+#			v5b	
+10052.5084521206	0	0	PDK1_==>PDK1	
+#			v6f	
+16094201.7926563	0	0	PKC+PDK1_==>PKC_P+PDK1_	
+#			v6b	
+77.7712105485	0	0	PKC_P==>PKC	
+#			v7f	
+4174.6300598327	0	0	PKB+PDK1_==>PKB_P+PDK1_	
+#			v7b	
+565342.162392942	0	0	PKB_P==>PKB	
+#			v8f	
+1515762.41887571	0	0	mTOR+PKB_P==>mTOR_+PKB_P	
+#			v8b	
+300.7511656484	0	0	mTOR_==>mTOR	
+#			v9f term 1/3	
+2.34e-8	0	0	GLUT4_C==>GLUT4_M	
+#			v9f term 2/3	
+0.0280831426	0	0	GLUT4_C+PKB_P==>GLUT4_M+PKB_P	
+#			v9f term 3/3	
+8.14e-8	0	0	GLUT4_C+PKC_P==>GLUT4_M+PKC_P	
+#			v9b	
+4.0297596909	0	0	GLUT4_M==>GLUT4_C	
+#			rate rule dG_p/dt term 1	
+1.7000000000000002	0	0	source==>p_G_p	
+#			rate rule dG_p/dt term 2	
+1	0	0	source+S[USER;cp_G_t:(0.079*cp_G_t)]==>p_G_p	
+#			rate rule dG_p/dt term 3	
+1	0	0	source+S[USER;cp_Q_gut:(0.0006576923076923077*cp_Q_gut)]==>p_G_p	
+#			rate rule dG_p/dt term 4 (consumes p_G_p)	
+1	0	0	source+S[USER;cp_I_d:((-1*0.009*cp_I_d))]==>p_G_p	
+#			rate rule dG_p/dt term 5 (consumes p_G_p)	
+1	0	0	source+S[USER;cp_I_po:((-1*0.0618*cp_I_po))]==>p_G_p	
+#			rate rule dG_p/dt term 6	
+0.0671	0	0	p_G_p==>sink	
+#			rate rule dG_t/dt term 1 (consumes p_G_t)	
+-0.015596946835	0	0	source==>p_G_t	
+#			rate rule dG_t/dt term 2	
+1	0	0	source+S[USER;cp_G_p:(0.065*cp_G_p)]==>p_G_t	
+#			rate rule dG_t/dt term 3 (consumes p_G_t)	
+1	0	0	source+S[USER;cp_INS_o:((-1*0.003119389367*(cp_INS_o-20)))]==>p_G_t	
+#			rate rule dG_t/dt term 4	
+0.079	0	0	p_G_t==>sink	
+#			rate rule dG_t/dt term 5	
+1	0	0	p_G_t+S[USER;cp_G_t:(0.2966651081/(1*cp_G_t+132.7704719106))]==>sink	
+#			rate rule dG_t/dt term 6	
+1	0	0	p_G_t+S[USER;cp_G_t:(2/(1*cp_G_t+225.59))]==>sink	
+#			rate rule dG_t/dt term 7	
+1	0	0	p_G_t+GLUT4_M+S[USER;cp_G_t:(31.4211308621/(1*cp_G_t+70.4032025464))]==>GLUT4_M	
+#			rate rule dG_t/dt term 8	
+1	0	0	p_G_t+S[USER;cp_G_t,cp_INS_o:(0.0376*(cp_INS_o-20)/(1*cp_G_t+225.59))]==>sink	
+#			rate rule dI_l/dt term 1	
+1	0	0	source+S[USER;cp_I_po:(0.5*cp_I_po)]==>p_I_l	
+#			rate rule dI_l/dt term 2	
+1	0	0	source+S[USER;cp_I_p:(0.484*cp_I_p)]==>p_I_l	
+#			rate rule dI_l/dt term 3	
+0.19	0	0	p_I_l==>sink	
+#			rate rule dI_l/dt term 4	
+1	0	0	source+S[USER;cp_I_l,cp_I_po:(cp_I_l*(0.002888*cp_I_po-0.122949)/(0.0152*cp_I_po+0.3529))]==>p_I_l	
+#			rate rule dI_p/dt term 1	
+1	0	0	source+S[USER;cp_I_l:(0.19*cp_I_l)]==>p_I_p	
+#			rate rule dI_p/dt term 2	
+0.6779999999999999	0	0	p_I_p==>sink	
+#			rate rule dQ_sto1/dt term 1	
+0.0558	0	0	p_Q_sto1==>sink	
+#			rate rule dQ_sto2/dt term 1	
+1	0	0	source+S[USER;cp_Q_sto1:(0.0558*cp_Q_sto1)]==>p_Q_sto2	
+#			rate rule dQ_sto2/dt term 2	
+0.0558	0	0	p_Q_sto2==>sink	
+#			rate rule dQ_sto2/dt term 3	
+1	0	0	source+S[USER;cp_Q_sto1,cp_Q_sto2:(0.0239*cp_Q_sto2*(-tanh(0.00017806267806267802*cp_Q_sto1+0.00017806267806267802*cp_Q_sto2-11.388888888888886)+tanh(0.003205128205128205*cp_Q_sto1+0.003205128205128205*cp_Q_sto2-2.5)))]==>p_Q_sto2	
+#			rate rule dQ_gut/dt term 1	
+1	0	0	source+S[USER;cp_Q_sto2:(0.0558*cp_Q_sto2)]==>p_Q_gut	
+#			rate rule dQ_gut/dt term 2	
+0.057	0	0	p_Q_gut==>sink	
+#			rate rule dQ_gut/dt term 3	
+1	0	0	source+S[USER;cp_Q_sto1,cp_Q_sto2:(0.0239*cp_Q_sto2*(tanh(0.00017806267806267802*cp_Q_sto1+0.00017806267806267802*cp_Q_sto2-11.388888888888886)-tanh(0.003205128205128205*cp_Q_sto1+0.003205128205128205*cp_Q_sto2-2.5)))]==>p_Q_gut	
+#			rate rule dI_1/dt term 1	
+1	0	0	source+S[USER;cp_I_p:(0.158*cp_I_p)]==>p_I_1	
+#			rate rule dI_1/dt term 2	
+0.0079	0	0	p_I_1==>sink	
+#			rate rule dI_d/dt term 1	
+1	0	0	source+S[USER;cp_I_1:(0.0079*cp_I_1)]==>p_I_d	
+#			rate rule dI_d/dt term 2	
+0.0079	0	0	p_I_d==>sink	
+#			rate rule dINS/dt term 1 (shifted p_INS_o)	
+-0.8274999999999999	0	0	source==>p_INS_o	
+#			rate rule dINS/dt term 2 (shifted p_INS_o)	
+1	0	0	source+S[USER;cp_I_p:(0.6619999999999999*cp_I_p)]==>p_INS_o	
+#			rate rule dINS/dt term 3 (shifted p_INS_o)	
+1	0	0	source+S[USER;cp_INS_o:((-1*0.0331*(cp_INS_o-20)))]==>p_INS_o	
+#			rate rule dI_po/dt term 1	
+3.879787234042553	0	0	source==>p_I_po	
+#			rate rule dI_po/dt term 2	
+1	0	0	source+S[USER;cp_Q_gut:(0.0008046235679214403*cp_Q_gut)]==>p_I_po	
+#			rate rule dI_po/dt term 3	
+1	0	0	source+S[USER;cp_G_t:(0.09664893617021277*cp_G_t)]==>p_I_po	
+#			rate rule dI_po/dt term 4 (consumes p_I_po)	
+1	0	0	source+S[USER;cp_I_d:((-1*0.01101063829787234*cp_I_d))]==>p_I_po	
+#			rate rule dI_po/dt term 5	
+0.5756063829787234	0	0	p_I_po==>sink	
+#			rate rule dI_po/dt term 6 (consumes p_I_po)	
+1	0	0	source+S[USER;cp_G_p:((-1*0.0820904255319149*cp_G_p))]==>p_I_po	
+#			rate rule dI_po/dt term 7	
+1	0	0	source+S[USER;cp_Y_o:((cp_Y_o-2))]==>p_I_po	
+#			rate rule dY/dt term 1 (shifted p_Y_o)	
+-0.5225000000000001	0	0	source==>p_Y_o	
+#			rate rule dY/dt term 2 (shifted p_Y_o)	
+1	0	0	source+S[USER;cp_G_p:(0.0029255319148936173*cp_G_p)]==>p_Y_o	
+#			rate rule dY/dt term 3 (shifted p_Y_o)	
+1	0	0	source+S[USER;cp_Y_o:((-1*0.05*(cp_Y_o-2)))]==>p_Y_o	
+END				

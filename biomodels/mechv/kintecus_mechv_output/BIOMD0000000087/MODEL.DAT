@@ -1,0 +1,91 @@
+#			Model Description SpreadSheet	
+#			Proctor2006_telomere  (source file BIOMD0000000087_url.xml)	
+#			Converted from SBML by sbml2kintpack.py	
+#	T^m	Ea	Reaction	Comments
+#			Capping	
+1	0	0	Cdc13+Utelo+S[USER;cp_kalive:(0.0005*cp_kalive)]==>Ctelo	
+#			Uncapping	
+1	0	0	Ctelo+S[USER;cp_kalive:(0.000385*cp_kalive)]==>Cdc13+Utelo	
+#			Rad17binding	
+1	0	0	ATP+Rad17+Utelo+S[USER;cATP,cp_kalive:(1.05e-6*cp_kalive/(1*cATP+5000))]==>ADP+Rad17Utelo	
+#			ExoXactivation	
+1	0	0	ExoXI+Rad17Utelo+S[USER;cp_kalive:(0.01*cp_kalive)]==>ExoXA+Rad17Utelo	
+#			ExoXactivity	
+1	0	0	ExoXA+Rad17Utelo+S[USER;cp_kalive:(0.0003*cp_kalive)]==>ExoXA+Rad17Utelo+ssDNA	
+#			Exo1activation	
+1	0	0	Exo1I+S[USER;cp_kalive:(5e-5*cp_kalive)]==>Exo1A	
+#			Exo1Rad24dependentActivation	
+1	0	0	Exo1I+S[USER;cp_kalive:(0.035*cp_kalive)]==>Exo1A	
+#			Exo1Rad17independentActivity	
+1	0	0	Exo1A+Utelo+S[USER;cp_kalive:(3e-5*cp_kalive)]==>Exo1A+Utelo+ssDNA	
+#			Exo1Rad17dependentActivity	
+1	0	0	Exo1A+Rad17Utelo+S[USER;cp_kalive:(3e-5*cp_kalive)]==>Exo1A+Rad17Utelo+ssDNA	
+#			RPAbinding1	
+1	0	0	RPA+ssDNA+S[USER;cp_kalive:(0.001*cp_kalive)]==>RPAssDNA1	
+#			RPAbinding2	
+1	0	0	RPAssDNA1+ssDNA+S[USER;cp_kalive:(100*cp_kalive)]==>RPAssDNA2	
+#			RPAbinding	
+1	0	0	RPAssDNA2+ssDNA+S[USER;cp_kalive:(100*cp_kalive)]==>RPAssDNA	
+#			Mec1binding	
+1	0	0	Mec1+RPAssDNA+S[USER;cp_kalive:(0.004*cp_kalive)]==>Mec1RPAssDNA	
+#			Rad9activation	
+1	0	0	Rad9I+Rad9Kin+S[USER;cp_kalive:(100*cp_kalive)]==>Rad9A+Rad9Kin	
+#			ExoXinhibition	
+1	0	0	ExoXA+Rad9A+S[USER;cp_kalive:(0.05*cp_kalive)]==>ExoXI+Rad9A	
+#			ExoXinhibition2	
+1	0	0	ExoXA+Rad9I+S[USER;cp_kalive:(0.05*cp_kalive)]==>ExoXI+Rad9I	
+#			Rad53activation	
+1	0	0	Rad53I+Rad9A+S[USER;cp_kalive:(1e-5*cp_kalive)]==>Rad53A+Rad9A	
+#			Chk1Activation	
+1	0	0	Chk1I+Rad9A+S[USER;cp_kalive:(0.00017*cp_kalive)]==>Chk1A+Rad9A	
+#			Exo1inhibition	
+1	0	0	Exo1A+Rad53A+S[USER;cp_kalive:(1*cp_kalive)]==>Exo1I+Rad53A	
+#			Dun1activation	
+1	0	0	Dun1I+Rad53A+S[USER;cp_kalive:(3.3e-6*cp_kalive)]==>Dun1A+Rad53A	
+#			Chk1cellArrest	
+1	0	0	Chk1A+G2Mon+S[USER;cp_kalive:(0.2*cp_kalive)]==>Chk1A+G2Moff	
+#			Dun1cellArrest	
+1	0	0	Dun1A+G2Mon+S[USER;cp_kalive:(0.1*cp_kalive)]==>Dun1A+G2Moff	
+#			SDNArepair1	
+1	0	0	Mec1RPAssDNA+S1+S[USER;cp_kalive:(0.05*cp_kalive)]==>Mec1+RPA+S1+3ssDNA	
+#			G2DNArepair1	
+1	0	0	G2+G2Moff+Mec1RPAssDNA+S[USER;cp_kalive:(0.05*cp_kalive)]==>G2+G2Moff+Mec1+RPA+3ssDNA	
+#			SDNArepair2	
+1	0	0	S1+ssDNA+S[USER;cp_kalive:(0.001*cp_kalive)]==>S1	
+#			G2DNArepair2	
+1	0	0	G2+G2Moff+ssDNA+S[USER;cp_kalive:(1e-5*cp_kalive)]==>G2+G2Moff	
+#			Recovery	
+1	0	0	Cdc13+Rad17Utelo+recovery+S[USER;cp_kalive:(0.001*cp_kalive)]==>Ctelo+Rad17+recovery	
+#			G1cyclinSynthesis	
+1	0	0	G1+S[USER;cp_kalive:(0.16*cp_kalive)]==>G1+G1cyclin	
+#			ScyclinSynthesis	
+1	0	0	S1+S[USER;cp_kalive:(0.16*cp_kalive)]==>S1+Scyclin	
+#			G2cyclinSynthesis	
+1	0	0	G2+S[USER;cp_kalive:(0.16*cp_kalive)]==>G2+G2cyclin	
+#			McyclinSynthesis	
+1	0	0	M1+S[USER;cp_kalive:(0.16*cp_kalive)]==>M1+Mcyclin	
+#			G1toSGenesOn	
+1	0	0	G1+G1CdkA+G1Soff+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1+G1CdkA+G1Son	
+#			StoG2GenesOn	
+1	0	0	S1+SCdkA+SG2off+S[USER;cp_kalive:(0.01*cp_kalive)]==>S1+SCdkA+SG2on	
+#			G2toMGenesOn	
+1	0	0	G2+G2CdkA+G2Moff+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2+G2CdkA+G2Mon	
+#			MtoG1GenesOn	
+1	0	0	M1+MCdkA+MG1off+S[USER;cp_kalive:(0.01*cp_kalive)]==>M1+MCdkA+MG1on	
+#			G1cyclinDegradation	
+1	0	0	G1cyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink	
+#			ScyclinDegradation	
+1	0	0	Scyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink	
+#			G2cyclinDegradation	
+1	0	0	G2cyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink	
+#			McyclinDegradation	
+1	0	0	Mcyclin+S[USER;cp_kalive:(0.0012*cp_kalive)]==>sink	
+#			G1toSProgession	
+1	0	0	G1+G1CdkA+G1Son+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1CdkI+G1Soff+S1	
+#			StoG2Progession	
+1	0	0	S1+SCdkA+SG2on+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2+SCdkI+SG2off	
+#			G2toMProgession	
+1	0	0	G2+G2CdkA+G2Mon+S[USER;cp_kalive:(0.01*cp_kalive)]==>G2CdkI+G2Moff+M1	
+#			MtoG1Progession	
+1	0	0	M1+MCdkA+MG1on+S[USER;cp_kalive:(0.01*cp_kalive)]==>G1+MCdkI+MG1off+budscar	
+END				

@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Sumana2018 - Mathematical modeling of cancer-immune system, considering the role of antibodies.  (BIOMD0000000885, curated BioModels; source file Sumana2018.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			B_cell_formation	
+1	0	0	B+S[USER;cB:(0.010000000000000002-1.0000000000000002e-8*cB)]==>2B	
+#			Removal_of_B_cell	
+0.009	0	0	B==>sink	
+#			Production_of_plasma_cell	
+0.009	0	0	B==>P1+B	
+#			Removal_of_plasma_cell_from_system	
+0.01	0	0	P1==>sink	
+#			Production_of_antibody_against_tumor term 1/2	
+100	0	0	B==>A+B	
+#			Production_of_antibody_against_tumor term 2/2	
+1000	0	0	P1==>A+P1	
+#			Removal_of_antibody_from_the_system	
+6.884	0	0	A==>sink	
+#			Formation_of_tumor_cell	
+1	0	0	T1+S[USER;cT1:(0.431-4.3979591836734693e-10*cT1)]==>2T1	
+#			Removal_of_tumor_cell_by_immune_cell	
+30218000	0	0	T1+A==>A	
+END				

@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Lewkiewics2019 - effects of aging on naive T cell populations and diversity  (BIOMD0000000824, curated BioModels; source file Lewkiewics2019 - effects of aging on naive T cell populations and diversity.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			export_of_mature_naive_T_cells	
+1	0	0	source+S[USER;TIME:(18000000000*exp((-1*0.044*TIME)))]==>N	
+#			peripheral_prolieferation	
+0.17	0	0	N==>2N	
+#			cell_removal_due_to_death_or_phenotypic_changes term 1/2	
+0.18	0	0	N==>sink	
+#			cell_removal_due_to_death_or_phenotypic_changes term 2/2	
+1	0	0	N+S[USER;cN:(0.04*cN^2/(1*(cN+1e-30)^2+1e20))]==>sink	
+END				

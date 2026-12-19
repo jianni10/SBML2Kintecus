@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Zhu2015 - Combined gemcitabine and birinapant in pancreatic cancer cells - basic PD model  (BIOMD0000000668, curated BioModels; source file BIOMD0000000668_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			g_death_stimulus_delay_2	
+0.086	0	0	Sti_g1==>Sti_g2	
+#			g_death_stimulus_delay_3	
+0.086	0	0	Sti_g2==>Sti_g3	
+#			g_death_stimulus_delay_4	
+0.086	0	0	Sti_g3==>Sti_g4	
+#			g_death_stimulus_delay_4_degradation	
+0.086	0	0	Sti_g4==>sink	
+#			b_death_stimulus_delay_2	
+0.611	0	0	Sti_b1==>Sti_b2	
+#			b_death_stimulus_delay_3	
+0.611	0	0	Sti_b2==>Sti_b3	
+#			b_death_stimulus_delay_4	
+0.611	0	0	Sti_b3==>Sti_b4	
+#			b_death_stimulus_delay_4_degradation	
+0.611	0	0	Sti_b4==>sink	
+#			rate rule dRa/dt term 1	
+1	0	0	Ra+S[USER;cRa:(0.020515-3.806921675774134e-9*cRa)]==>2Ra	
+#			rate rule dRa/dt term 2	
+0.000385	0	0	Ra+Sti_b4==>Sti_b4	
+#			rate rule dRa/dt term 3	
+0.000385	0	0	Ra+Sti_g4==>Sti_g4	
+#			rate rule dRa/dt term 4	
+0.000385	0	0	Ra+Sti_b4+Sti_g4==>Sti_b4+Sti_g4	
+#			rate rule dRd/dt term 1	
+0.000385	0	0	Ra==>Rd+Ra	
+#			rate rule dRd/dt term 2	
+0.000385	0	0	Rd==>sink	
+#			rate rule dRd/dt term 3	
+0.000385	0	0	Ra+Sti_b4==>Rd+Ra+Sti_b4	
+#			rate rule dRd/dt term 4	
+0.000385	0	0	Ra+Sti_g4==>Rd+Ra+Sti_g4	
+#			rate rule dRd/dt term 5	
+0.000385	0	0	Ra+Sti_b4+Sti_g4==>Rd+Ra+Sti_b4+Sti_g4	
+END				

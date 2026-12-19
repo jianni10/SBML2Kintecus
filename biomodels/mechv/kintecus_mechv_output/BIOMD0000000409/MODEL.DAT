@@ -1,0 +1,109 @@
+#			Model Description SpreadSheet	
+#			Queralt2006_MitoticExit_Cdc55DownregulationBySeparase  (BIOMD0000000409, curated BioModels; source file BIOMD0000000409_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			v1	
+0.03	0	0	source==>Clb2	
+#			v2 term 1/3	
+0.03	0	0	Clb2==>sink	
+#			v2 term 2/3	
+2	0	0	Clb2+Cdh1==>Cdh1	
+#			v2 term 3/3	
+0.2	0	0	Clb2+Cdc20==>Cdc20	
+#			v3	
+0.015	0	0	source==>Cdc20	
+#			v4 term 1/2	
+0.05	0	0	Cdc20==>sink	
+#			v4 term 2/2	
+2	0	0	Cdc20+Cdh1==>Cdh1	
+#			v5 term 1/2	
+1	0	0	source+S[USER;cCdh1:(0.51*(1-cCdh1)/(1.0015-cCdh1))]==>Cdh1	
+#			v5 term 2/2	
+1	0	0	Net1Cdc14+S[USER;cCdh1:(1*(cCdh1-1)/(1.0015-cCdh1))]==>Cdh1+Net1Cdc14	
+#			v6	
+1	0	0	Cdh1+Clb2+S[USER;cCdh1:(1/(1*cCdh1+0.0015))]==>Clb2	
+#			v7	
+0.03	0	0	source==>securinT	
+#			v8 term 1/2	
+0.05	0	0	securinT==>sink	
+#			v8 term 2/2	
+2	0	0	securinT+Cdc20==>Cdc20	
+#			v9	
+0.001	0	0	source==>separaseT	
+#			v10	
+0.004	0	0	separaseT==>sink	
+#			v11 term 1/4	
+1	0	0	securinseparase+S[USER;csecurinseparase:(500*csecurinseparase-1)]==>2securinseparase	
+#			v11 term 2/4	
+500	0	0	securinT+separaseT==>securinseparase+securinT+separaseT	
+#			v11 term 3/4	
+500	0	0	securinseparase+securinT==>securinT	
+#			v11 term 4/4	
+500	0	0	securinseparase+separaseT==>separaseT	
+#			securinseparase_securindegradation term 1/2	
+0.05	0	0	securinseparase==>sink	
+#			securinseparase_securindegradation term 2/2	
+2	0	0	securinseparase+Cdc20==>Cdc20	
+#			securinseparase_separase_degradation	
+0.004	0	0	securinseparase==>sink	
+#			v13 term 1/2	
+1	0	0	source+S[USER;cNet1,cNet1Cdc14:(1*(0.1*cNet1*cNet1Cdc14-0.05*cNet1+0.1*cNet1Cdc14^2-0.15000000000000002*cNet1Cdc14+0.05)/(-cNet1-cNet1Cdc14+1.2))]==>Net1	
+#			v13 term 2/2	
+1	0	0	source+S[USER;cNet1,cNet1Cdc14,csecurinseparase,cseparaseT:(1*(0.9*cNet1*csecurinseparase-0.9*cNet1*cseparaseT-0.45*cNet1+0.9*cNet1Cdc14*csecurinseparase-0.9*cNet1Cdc14*cseparaseT-0.45*cNet1Cdc14-0.9*csecurinseparase+0.9*cseparaseT+0.45)/(20*cNet1*csecurinseparase-20*cNet1*cseparaseT-cNet1+20*cNet1Cdc14*csecurinseparase-20*cNet1Cdc14*cseparaseT-cNet1Cdc14-24*csecurinseparase+24*cseparaseT+1.2))]==>Net1	
+#			v14 term 1/2	
+1	0	0	Net1+MEN+S[USER;cNet1,cNet1Cdc14:(2/(1*cNet1+1*cNet1Cdc14+0.2))]==>MEN	
+#			v14 term 2/2	
+1	0	0	Net1+Clb2+S[USER;cNet1,cNet1Cdc14:(0.4/(1*cNet1+1*cNet1Cdc14+0.2))]==>Clb2	
+#			v15 term 1/2	
+250	0	0	Net1==>Net1Cdc14	
+#			v15 term 2/2	
+500	0	0	Net1Cdc14+Net1==>2Net1	
+#			v16	
+1	0	0	Net1Cdc14==>Net1	
+#			v17 term 1/2	
+1	0	0	Net1Cdc14+MEN+S[USER;cNet1,cNet1Cdc14:(2/(1*cNet1+1*cNet1Cdc14+0.2))]==>MEN	
+#			v17 term 2/2	
+1	0	0	Net1Cdc14+Clb2+S[USER;cNet1,cNet1Cdc14:(0.4/(1*cNet1+1*cNet1Cdc14+0.2))]==>Clb2	
+#			v18	
+0.01	0	0	source==>PoloT	
+#			v19 term 1/2	
+0.01	0	0	PoloT==>sink	
+#			v19 term 2/2	
+0.25	0	0	PoloT+Cdh1==>Cdh1	
+#			v20	
+1	0	0	Clb2+S[USER;cPolo,cPoloT:(0.5*(-cPolo+cPoloT)/(-cPolo+cPoloT+0.25))]==>Polo+Clb2	
+#			v21	
+1	0	0	Polo+S[USER;cPolo:(0.1/(1*cPolo+0.25))]==>sink	
+#			v22 term 1/2	
+0.01	0	0	Polo==>sink	
+#			v22 term 2/2	
+0.25	0	0	Polo+Cdh1==>Cdh1	
+#			v23	
+1	0	0	Polo+S[USER;cTem1:(0.5*(1-cTem1)/(1.005-cTem1))]==>Tem1+Polo	
+#			v24 term 1/2	
+1	0	0	Tem1+S[USER;cTem1,csecurinseparase,cseparaseT:((2*csecurinseparase-2*cseparaseT-1)/(-1*cTem1+20*csecurinseparase*(cTem1+1e-30)+0.1*csecurinseparase-20*cseparaseT*(cTem1+1e-30)-0.1*cseparaseT-0.005))]==>sink	
+#			v24 term 2/2	
+1	0	0	Tem1+S[USER;cTem1:(0.1/(1*cTem1+0.005))]==>sink	
+#			v25 term 1/2	
+1	0	0	source+S[USER;cCdc15:(0.27*(1-cCdc15)/(1.2-cCdc15))]==>Cdc15	
+#			v25 term 2/2	
+1	0	0	Net1Cdc14+S[USER;cCdc15:(0.5*(cCdc15-1)/(1.2-cCdc15))]==>Cdc15+Net1Cdc14	
+#			v26	
+1	0	0	Cdc15+Clb2+S[USER;cCdc15:(0.2/(1*cCdc15+0.2))]==>Clb2	
+#			v27 term 1/4	
+10	0	0	MEN+MEN==>3MEN	
+#			v27 term 2/4	
+10	0	0	Cdc15+Tem1==>MEN+Cdc15+Tem1	
+#			v27 term 3/4	
+10	0	0	MEN+Cdc15==>Cdc15	
+#			v27 term 4/4	
+10	0	0	MEN+Tem1==>Tem1	
+#			v28	
+0.1	0	0	MEN==>sink	
+#			v29 term 1/2	
+1	0	0	MEN+S[USER;cTem1,csecurinseparase,cseparaseT:(1*(-2*csecurinseparase+2*cseparaseT+1)/(-20*cTem1*csecurinseparase+20*cTem1*cseparaseT+cTem1-0.1*csecurinseparase+0.1*cseparaseT+0.005))]==>sink	
+#			v29 term 2/2	
+1	0	0	MEN+S[USER;cTem1:(0.1/(cTem1+0.005))]==>sink	
+#			v30	
+1	0	0	MEN+Clb2+S[USER;cCdc15:(0.2/(cCdc15+0.2))]==>Clb2	
+END				

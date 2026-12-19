@@ -1,0 +1,57 @@
+#			Model Description SpreadSheet	
+#			Wodarz2007 - Cytomegalovirus infection model with cytotoxic T lymphocyte response  (BIOMD0000000687, curated BioModels; source file BIOMD0000000687_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Host_cell_proliferation	
+10	0	0	source==>x_0	
+#			Host_cell_death	
+0.1	0	0	x_0==>sink	
+#			Infection_1	
+0.1	0	0	x_0+v_0==>y_0+v_0	
+#			Infection_2	
+0.5	0	0	x_0+v_0==>L_0+v_0	
+#			Infected_cell_death_1	
+0.1	0	0	y_0==>sink	
+#			Infected_cell_infection_progression_1	
+0.01	0	0	y_0==>y_1	
+#			Infected_cell_infection_progression_2	
+0.1	0	0	L_0==>y_0	
+#			CTL_induced_infected_cell_death_1	
+1e-6	0	0	y_0+z_a==>z_a	
+#			Infected_cell_death_2	
+0.2	0	0	y_1==>sink	
+#			CTL_induced_infected_cell_death_2	
+1e-6	0	0	y_1+z_a==>z_a	
+#			Infected_cell_death_3	
+0.1	0	0	L_0==>sink	
+#			Virus_particle_production	
+1	0	0	y_1==>v_0+y_1	
+#			Viral_particle_degradation	
+1	0	0	v_0==>sink	
+#			Precursor_T_cell_differentiation_2	
+0.2	0	0	m_8_0==>z_a+m_8_0	
+#			Infection_induced_CTL_proliferation_stimulation term 1/2	
+15.5	0	0	y_0+z_a==>2z_a+y_0	
+#			Infection_induced_CTL_proliferation_stimulation term 2/2	
+15.5	0	0	y_1+z_a==>2z_a+y_1	
+#			CTL_cell_death	
+0.1	0	0	z_a==>sink	
+#			Naive_CTL_division_1	
+1	0	0	m_0_0==>2m_1_0	
+#			Naive_CTL_division_2	
+1	0	0	m_1_0==>2m_2_0	
+#			Naive_CTL_division_3	
+1	0	0	m_2_0==>2m_3_0	
+#			Naive_CTL_division_4	
+1	0	0	m_3_0==>2m_4_0	
+#			Naive_CTL_division_5	
+1	0	0	m_4_0==>2m_5_0	
+#			Naive_CTL_division_6	
+1	0	0	m_5_0==>2m_6_0	
+#			Naive_CTL_division_7	
+1	0	0	m_6_0==>2m_7_0	
+#			Naive_CTL_division_8	
+1	0	0	m_7_0==>2m_8_0	
+#			Precursor_T_cell_differentiation_1	
+1	0	0	m_8_0==>sink	
+END				

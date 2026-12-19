@@ -1,0 +1,17 @@
+#			Model Description SpreadSheet	
+#			Creemers2021 - Tumor-immune dynamics and implications on immunotherapy responses  (BIOMD0000001022, curated BioModels; source file Creemers2021.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Tumor_growth	
+1	0	0	source+S[USER;cT1:(6*cT1^0.8)]==>T1	
+#			T_cell_mediated_tumor_cell_killing	
+1	0	0	T1+I+S[USER;cI,cT1:(0.035/(0.0017513134851138354*cI+0.0017513134851138354*cT1+1))]==>I	
+#			Lymph_node_resident_T_cell_migration	
+1	0	0	S1==>I	
+#			Intratumoral_T_cell_death	
+0.019	0	0	I==>sink	
+#			Lymph_node_resident_T_cell_conversion	
+1	0	0	N+T1+S[USER;cT1:(0.0025/(cT1+10000000))]==>S1+T1	
+#			Effector_T_cell_proliferation	
+1	0	0	S1==>2S1	
+END				

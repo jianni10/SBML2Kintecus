@@ -1,0 +1,25 @@
+#			Model Description SpreadSheet	
+#			DeVries2000_PancreaticBetaCells_InsulinSecretion  (BIOMD0000000371, curated BioModels; source file BIOMD0000000371_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dV_membrane/dt term 1 (shifted V_membrane_o)	
+-2.25	0	0	source==>V_membrane_o	
+#			rate rule dV_membrane/dt term 2 (shifted V_membrane_o)	
+1	0	0	source+S[USER;cV_membrane_o:(-0.03*(cV_membrane_o-200)-0.18*(cV_membrane_o-200)/(exp((-1*(0.08333333333333333*(cV_membrane_o-200)+1.6666666666666667)))+1)+4.5/(exp((-1*(0.08333333333333333*(cV_membrane_o-200)+1.6666666666666667)))+1))]==>V_membrane_o	
+#			rate rule dV_membrane/dt term 3 (shifted V_membrane_o)	
+1	0	0	source+S[USER;cs1:((-1*15*cs1))]==>V_membrane_o	
+#			rate rule dV_membrane/dt term 4 (shifted V_membrane_o)	
+1	0	0	source+S[USER;cn:((-1*37.5*cn))]==>V_membrane_o	
+#			rate rule dV_membrane/dt term 5 (shifted V_membrane_o)	
+1	0	0	source+S[USER;cV_membrane_o,cn:((-1*0.5*cn*(cV_membrane_o-200)))]==>V_membrane_o	
+#			rate rule dV_membrane/dt term 6 (shifted V_membrane_o)	
+1	0	0	source+S[USER;cV_membrane_o,cs1:((-1*0.2*cs1*(cV_membrane_o-200)))]==>V_membrane_o	
+#			rate rule dn/dt term 1	
+1	0	0	source+S[USER;cV_membrane_o:(0.04/(exp(-0.17857142857142858*(cV_membrane_o-200)-3.035714285714286)+1))]==>n	
+#			rate rule dn/dt term 2	
+0.04	0	0	n==>sink	
+#			rate rule ds/dt term 1	
+1	0	0	source+S[USER;cV_membrane_o:(5e-5/(exp(-0.125*(cV_membrane_o-200)-2.75)+1))]==>s1	
+#			rate rule ds/dt term 2	
+5e-5	0	0	s1==>sink	
+END				

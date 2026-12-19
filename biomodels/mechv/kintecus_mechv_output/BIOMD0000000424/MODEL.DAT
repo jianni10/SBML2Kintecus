@@ -1,0 +1,159 @@
+#			Model Description SpreadSheet	
+#			Faratian2009 - Role of PTEN in Trastuzumab resistance  (BIOMD0000000424, curated BioModels; source file BIOMD0000000424_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			R1 term 1/2	
+3	0	0	E3H==>E3+HRG	
+#			R1 term 2/2	
+0.005	0	0	E3+HRG==>E3H	
+#			R2 term 1/2	
+100	0	0	E23H==>E2+E3H	
+#			R2 term 2/2	
+10	0	0	E2+E3H==>E23H	
+#			R3 term 1/2	
+1	0	0	E23H==>E23HP	
+#			R3 term 2/2	
+0.1	0	0	E23HP==>E23H	
+#			R4	
+1	0	0	E23HP+S[USER;cE23HP:(10/(1*cE23HP+50))]==>E23H	
+#			R5 term 1/2	
+0.06	0	0	E23HP_Shc==>E23HP+Shc	
+#			R5 term 2/2	
+0.06	0	0	E23HP+Shc==>E23HP_Shc	
+#			R6 term 1/2	
+12	0	0	E23HP_Shc==>E23HP_ShcP	
+#			R6 term 2/2	
+3	0	0	E23HP_ShcP==>E23HP_Shc	
+#			R7 term 1/2	
+324	0	0	E23HP_ShGS==>E23HP_ShcP+GS	
+#			R7 term 2/2	
+36	0	0	E23HP_ShcP+GS==>E23HP_ShGS	
+#			R8 term 1/2	
+12	0	0	E23HP_ShGS==>E23HP+ShGS	
+#			R8 term 2/2	
+1.2000000000000002	0	0	E23HP+ShGS==>E23HP_ShGS	
+#			R9	
+35	0	0	ShGS==>GS+ShcP	
+#			R10	
+1	0	0	ShcP+S[USER;cShcP:(0.0154/(1*cShcP+340))]==>Shc	
+#			R11	
+1	0	0	RasGDP+ShGS+S[USER;cRasGDP:(6/(1*cRasGDP+0.18))]==>RasGTP+ShGS	
+#			R12	
+1	0	0	RasGTP+S[USER;cRasGTP:(3/(1*cRasGTP+0.1))]==>RasGDP	
+#			R13	
+1	0	0	Raf+RasGTP+S[USER;cRaf:(1/(1*cRaf+11.7))]==>Rafa+RasGTP	
+#			R14 term 1/2	
+1	0	0	Rafa+S[USER;cRafa:(4.2/(1*cRafa+50))]==>Raf	
+#			R14 term 2/2	
+1	0	0	Rafa+Akt_PI_PP+S[USER;cRafa:(0.6/(1*cRafa+50))]==>Raf+Akt_PI_PP	
+#			R15	
+1	0	0	MEK+Rafa+S[USER;cMEK:(2.1/(1*cMEK+1))]==>MEKP+Rafa	
+#			R16_1	
+0.06	0	0	MEKP+PP2A==>MEKP_PP2A	
+#			R16_2	
+0.6	0	0	MEKP_PP2A==>MEK_PP2A	
+#			R16_3	
+0.6	0	0	MEK_PP2A==>MEK+PP2A	
+#			R17_1	
+1	0	0	MEKP+Rafa+S[USER;cMEKP:(2.1/(1*cMEKP+1))]==>MEKPP+Rafa	
+#			R18_1 term 1/2	
+0.06	0	0	MEKPP_PP2A==>MEKPP+PP2A	
+#			R18_1 term 2/2	
+0.06	0	0	MEKPP+PP2A==>MEKPP_PP2A	
+#			R18_2	
+0.6	0	0	MEKPP_PP2A==>MEKP_PP2A	
+#			R18_3	
+0.06	0	0	MEKP_PP2A==>MEKP+PP2A	
+#			R19	
+1	0	0	ERK+MEKPP+S[USER;cERK:(1.2/(1*cERK+10))]==>ERKP+MEKPP	
+#			R20	
+1	0	0	ERKP+S[USER;cERKP:(1.8/(1*cERKP+10))]==>ERK	
+#			R21	
+1	0	0	ERKP+MEKPP+S[USER;cERKP:(1.2/(1*cERKP+10))]==>ERKPP+MEKPP	
+#			R22	
+1	0	0	ERKPP+S[USER;cERKPP:(1.8/(1*cERKPP+10))]==>ERKP	
+#			R23 term 1/2	
+3	0	0	E23HP_PI3K==>E23HP+PI3K	
+#			R23 term 2/2	
+3	0	0	E23HP+PI3K==>E23HP_PI3K	
+#			R24	
+300	0	0	E23HP_PI3K==>E23HP_PI3Ka	
+#			R25	
+13520	0	0	E23HP_PI3Ka==>E23HP+PI3Ka	
+#			R26	
+900	0	0	PI3Ka==>PI3K	
+#			R27_1 term 1/2	
+3	0	0	PI3Ka_PI==>PI2+PI3Ka	
+#			R27_1 term 2/2	
+0.03	0	0	PI2+PI3Ka==>PI3Ka_PI	
+#			R28_1 term 1/2	
+80	0	0	PTEN_PIP3==>PIP3+PTEN	
+#			R28_1 term 2/2	
+8000	0	0	PIP3+PTEN==>PTEN_PIP3	
+#			R28_2	
+15	0	0	PTEN_PIP3==>PTEN_PI	
+#			R28_3	
+3.6	0	0	PTEN_PI==>PI2+PTEN	
+#			R28_4	
+1	0	0	PTEN+S[USER;cPTEN:(150/(1*cPTEN+2))]==>PTENP	
+#			R28_5 term 1/2	
+2.2	0	0	PTENP_PTEN==>PTEN+PTENP	
+#			R28_5 term 2/2	
+1	0	0	PTEN+PTENP==>PTENP_PTEN	
+#			R28_6	
+150	0	0	PTENP_PTEN==>PTEN_PTEN	
+#			R28_7	
+150	0	0	PTEN_PTEN==>2PTEN	
+#			R29 term 1/2	
+300000	0	0	Akt_PIP3==>Akt+PIP3	
+#			R29 term 2/2	
+15000	0	0	Akt+PIP3==>Akt_PIP3	
+#			R30	
+1	0	0	Akt_PIP3+S[USER;cAkt_PIP3:(15000/(1*cAkt_PIP3+0.1))]==>Akt_PI_P	
+#			R31_1	
+3	0	0	Akt_PI_P+PP2A==>Akt_PI_P_PP2A	
+#			R31_2	
+45	0	0	Akt_PI_P_PP2A==>Akt_PIP3_PP2A	
+#			R31_3	
+30	0	0	Akt_PIP3_PP2A==>Akt_PIP3+PP2A	
+#			R32	
+1	0	0	Akt_PI_P+S[USER;cAkt_PI_P:(15000/(1*cAkt_PI_P+0.1))]==>Akt_PI_PP	
+#			R33_1 term 1/2	
+0.30000000000000004	0	0	Akt_PI_PP_PP2A==>Akt_PI_PP+PP2A	
+#			R33_1 term 2/2	
+3	0	0	Akt_PI_PP+PP2A==>Akt_PI_PP_PP2A	
+#			R33_2	
+45	0	0	Akt_PI_PP_PP2A==>Akt_PI_P_PP2A	
+#			R33_3	
+0.3	0	0	Akt_PI_P_PP2A==>Akt_PI_P+PP2A	
+#			R34	
+0.001	0	0	E23HP==>sink	
+#			R35 term 1/2	
+60	0	0	E2_Per==>E2+Per	
+#			R35 term 2/2	
+0.003	0	0	E2+Per==>E2_Per	
+#			R36 term 1/2	
+0.6	0	0	E2_Per==>E2Per	
+#			R36 term 2/2	
+0.012	0	0	E2Per==>E2_Per	
+#			R37	
+0.01	0	0	E3H==>E3H_C	
+#			R38 term 1/2	
+100	0	0	E23H==>E2+E3H_C	
+#			R38 term 2/2	
+10	0	0	E2+E3H_C==>E23H	
+#			R39	
+0.01	0	0	E23H==>E23H_C	
+#			R40 term 1/2	
+1	0	0	E23H_C==>E23HP	
+#			R40 term 2/2	
+0.1	0	0	E23HP==>E23H_C	
+#			R41	
+30	0	0	PI3Ka_PI==>PI3Ka_PIP3	
+#			R42	
+30	0	0	PI3Ka_PIP3==>PI3Ka+PIP3	
+#			R43	
+1000	0	0	PTEN_bpV==>PTEN	
+#			R44	
+8000	0	0	PI3K_LY==>PI3K	
+END				

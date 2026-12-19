@@ -1,15 +1,20 @@
-CONTENTS - biomodels_kintpacks_final.zip   (2026-12-11)
+CONTENTS - biomodels_kintpacks_final.zip   (2026-12-14)
 ================================================================================================
 Start with README.txt, then FINAL_RESULTS_TABLE.csv.
 
 PACKS (1058 .kintpack files, sorted by result)
-  1_success_under_4pct/                          1050 packs    21.3 MB
+  1_success_under_4pct/                          1054 packs    21.3 MB
       Kintecus output matches the original SBML to under 4% (most within 0.1%; see within_0.1pct).
   2_deck_verified_kintecus_too_slow_or_differs/     0 packs     0.1 MB
       The deck reproduces the SBML when run on its own, but Kintecus is too slow, stops, or gives different numbers.
-  3_off_partial_or_unverified/                     8 packs     1.0 MB
+  3_off_partial_or_unverified/                     4 packs     1.0 MB
       Off by 4% or more, has parts that couldn't be converted, or has no SBML result to check against.
-  The other 14 of the 1072 models produced no pack; FINAL_RESULTS_TABLE says why.
+  4_linear_programs/                                 5 models     3.8 MB
+      The flux-balance (constraint-based) models: linear programs in MPS files, solved by Kintecus -linprog
+      (build 2026-12-14c or later); all 5 match their reference optimum (PASS[4]). README_LINPROG.txt,
+      RUN_LINPROG_CHECKS.bat (reruns and checks them on your PC), the reference optima, the Kintecus results,
+      and tools/ (fbc2mps.py: SBML fbc -> MPS; check_lp_solution.py; kkt_check.py; lp_reference.py).
+  The other 9 of the 1072 models produced no pack; FINAL_RESULTS_TABLE says why.
 
 RESULTS AND DOCUMENTATION
   README.txt                What's in the zip, how to load a pack, how the match is scored, how to run the
@@ -42,6 +47,14 @@ SELF-CHECK ON YOUR PC
   references/               1029 CSV files of reference output from the original SBML (190 MB, the bulk of
                             the zip). The other 16 packs have no reference (their SBML can't be simulated by
                             libRoadRunner, or nothing in it changes); the checker reports those as NO_REFERENCE.
+
+CONVERTER CHECK (2026-12-14)
+  converter/CONVERTER_CHECK_20261214.txt   How the converter was re-checked: every released pack rebuilt from its
+                                           original SBML and compared (1042 identical, 16 rerun in Kintecus), and the
+                                           1823 SBML Test Suite cases (780 match libRoadRunner; gaps listed).
+  converter/CONVERTER_CHECK_20261214.csv   One row per pack: identical / differs, and the Kintecus rerun result.
+  converter/SBML_TEST_SUITE_20261214.csv   One row per test-suite case: result, error, SBML components and tags.
+  converter/sts_run.py                     The test-suite driver (paths are those of the build machine).
 
 CONVERT YOUR OWN SBML FILES
   sbml2kintpack/sbml2kintpack.py   One SBML file in -> <name>.kintpack + <name>_deck\ (MODEL.DAT, SPECIES.DAT,

@@ -1,0 +1,13 @@
+#			Model Description SpreadSheet	
+#			Wilkie2013b - immune-induced cancer dormancy and immune evasion-basic  (BIOMD0000000751, curated BioModels; source file Wilkie2013b.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			immune_growth term 1/2	
+0.2	0	0	I==>2I	
+#			immune_growth term 2/2	
+1	0	0	I+I+S[USER;cC,cI:(0.2/(0.001*cC*(cI+1e-30)+100))]==>I	
+#			cancer_logistic_growth	
+1	0	0	C+S[USER;cC:(0.2-2.0000000000000002e-11*cC)]==>2C	
+#			cancer_killing	
+1	0	0	C+I+S[USER;TIME:(0.000105*exp((-1*0.005948839976204641*TIME)))]==>I	
+END				

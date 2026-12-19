@@ -1,0 +1,37 @@
+#			Model Description SpreadSheet	
+#			Bai2003_G1phaseRegulation  (BIOMD0000000242, curated BioModels; source file BIOMD0000000242_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			_1	
+0.09581749049429658	0	0	source==>D_1	
+#			cyclinD_1	
+0.4	0	0	D_1+E_1==>E_1	
+#			cyclinEsynthesis_1 term 1/2	
+0.15997460720520554	0	0	source==>E_1	
+#			cyclinEsynthesis_1 term 2/2	
+0.14400000000000002	0	0	theta_1==>E_1+theta_1	
+#			cyclinEdegradation_1	
+0.2	0	0	E_1+X_1==>X_1	
+#			pRBsynthesis_1	
+1	0	0	X_1+S[USER;cRS_1,cR_1,cX_1:(1*(-0.48*cRS_1-0.48*cR_1+1.2)/(-cRS_1-cR_1+cX_1+3.3))]==>R_1+X_1	
+#			pRBdeplation_1	
+0.6	0	0	R_1+theta_1==>RS_1	
+#			_2	
+1	0	0	RS_1+D_1+S[USER;cD_1,cRS_1:(0.48/(1*cD_1+1*cRS_1+0.6))]==>theta_1+D_1	
+#			null2_1	
+1	0	0	RS_1+E_1+S[USER;cE_1,cRS_1:(0.096/(1*cE_1+1*cRS_1+0.6))]==>theta_1+E_1	
+#			null3_1 term 1/2	
+0.045215311004784695	0	0	source==>theta_1	
+#			null3_1 term 2/2	
+0.00015000000000000001	0	0	theta_1==>2theta_1	
+#			E2Fdegradationviacellcycleprogression_1	
+1	0	0	theta_1+X_1+S[USER;cX_1:(0.12/(cX_1+0.3))]==>X_1	
+#			cellcycleprogression_1 term 1/3	
+0.35	0	0	theta_1==>X_1+theta_1	
+#			cellcycleprogression_1 term 2/3	
+0.08	0	0	E_1==>X_1+E_1	
+#			cellcycleprogression_1 term 3/3	
+1	0	0	E_1+S[USER;cX_1:(0.528*cX_1^2)]==>X_1+E_1	
+#			cellcycleprogressionslow_1	
+1.04	0	0	X_1==>sink	
+END				

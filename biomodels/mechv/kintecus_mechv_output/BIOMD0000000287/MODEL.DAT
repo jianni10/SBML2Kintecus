@@ -1,0 +1,79 @@
+#			Model Description SpreadSheet	
+#			Passos2010_DNAdamage_CellularSenescence  (BIOMD0000000287, curated BioModels; source file BIOMD0000000287_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			p53mRNASynthesis	
+0.001	0	0	source==>p53_mRNA	
+#			p53mRNADegradation	
+0.0001	0	0	p53_mRNA==>sink	
+#			Mdm2Synthesis	
+0.000495	0	0	Mdm2_mRNA==>Mdm2_mRNA+Mdm2	
+#			Mdm2mRNASynthesis1	
+0.0001	0	0	p53==>p53+Mdm2_mRNA	
+#			Mdm2mRNASynthesis2	
+0.0001	0	0	p53_P==>p53_P+Mdm2_mRNA	
+#			Mdm2mRNADegradation	
+0.0001	0	0	Mdm2_mRNA==>sink	
+#			Mdm2Degradation	
+0.000433	0	0	Mdm2==>sink	
+#			p53Synthesis	
+0.006	0	0	p53_mRNA==>p53+p53_mRNA	
+#			p53Degradation	
+0.000825	0	0	Mdm2_p53==>Mdm2	
+#			p53Mdm2IndepDegradation1	
+8.25e-7	0	0	p53_P==>sink	
+#			p53Mdm2IndepDegradation2	
+8.25e-7	0	0	p53==>sink	
+#			P53_Mdm2Binding	
+0.001155	0	0	p53+Mdm2==>Mdm2_p53	
+#			P53_Mdm2Release	
+1.155e-6	0	0	Mdm2_p53==>p53+Mdm2	
+#			DNAdamage	
+0.007	0	0	IR==>IR+damDNA	
+#			DNArepair	
+6e-5	0	0	damDNA==>sink	
+#			ATMactivation	
+2e-5	0	0	ATMI+damDNA==>ATMA+damDNA	
+#			p53phoshorylation	
+0.006	0	0	p53+ATMA==>p53_P+ATMA	
+#			p53dephosorylation	
+0.5	0	0	p53_P==>p53	
+#			Mdm2phoshorylation	
+2	0	0	ATMA+Mdm2==>ATMA+Mdm2_P	
+#			Mdm2dephosorylation	
+0.5	0	0	Mdm2_P==>Mdm2	
+#			Mdm2Pdegradation	
+0.0004	0	0	Mdm2_P==>sink	
+#			ATMInactivation	
+0.0005	0	0	ATMA==>ATMI	
+#			p21mRNASynthesis1	
+6e-8	0	0	p53==>p53+p21_mRNA	
+#			p21mRNASynthesis2	
+6e-6	0	0	p53_P==>p53_P+p21_mRNA	
+#			p21mRNADegradation	
+2.4e-5	0	0	p21_mRNA==>sink	
+#			p21Synthesis1	
+0.0004	0	0	p21_mRNA==>p21_mRNA+p21step1	
+#			p21Synthesis2	
+4e-5	0	0	p21step1==>p21step2	
+#			p21Synthesis3	
+4e-5	0	0	p21step2==>p21	
+#			p21degradation	
+0.00019	0	0	p21==>sink	
+#			GADD45activation2	
+4e-6	0	0	p21==>GADD45+p21	
+#			GADD45degradation	
+1e-5	0	0	GADD45==>sink	
+#			p38activation	
+0.008	0	0	p38+GADD45==>p38_P+GADD45	
+#			p38inactivation	
+0.1	0	0	p38_P==>p38	
+#			ROSgenerationP38	
+1	0	0	p38_P+S[USER;cp_kp38ROS:(0.00045*cp_kp38ROS)]==>ROS+p38_P	
+#			ROSremoval	
+0.000383	0	0	ROS==>sink	
+#			ROSDNAdamage	
+1e-5	0	0	ROS==>ROS+damDNA	
+#			basalROSDNAdamage	
+1e-8	0	0	source==>damDNA	
+END				

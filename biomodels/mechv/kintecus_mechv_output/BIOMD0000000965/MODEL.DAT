@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			LeBeau1999 - IP3-dependent intracellular calcium oscillations due to agonist stimulation from Cholecytokinin  (BIOMD0000000965, curated BioModels; source file LeBeau1999_Phosphorylation_CCK.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Shut_to_Open term 1/9	
+0.88	0	0	O==>sink	
+#			Shut_to_Open term 2/9	
+1	0	0	source+S[USER;cc:(24*cc^3/(cc^3+0.5120000000000001))]==>O	
+#			Shut_to_Open term 3/9 (consumes O)	
+1	0	0	source+S[USER;cI1,cc:((-1*24*cI1*cc^3/(cc^3+0.5120000000000001)))]==>O	
+#			Shut_to_Open term 4/9 (consumes O)	
+1	0	0	source+S[USER;cI2,cc:((-1*24*cI2*cc^3/(cc^3+0.5120000000000001)))]==>O	
+#			Shut_to_Open term 5/9	
+1	0	0	O+S[USER;cc:(24*cc^3/(cc^3+0.5120000000000001))]==>sink	
+#			Shut_to_Open term 6/9 (consumes O)	
+1	0	0	source+S[USER;cc,cp_T:((-1*24*cc^3*exp((-1*0.01*cp_T))/(cc^3+0.5120000000000001)))]==>O	
+#			Shut_to_Open term 7/9	
+1	0	0	I1+S[USER;cc,cp_T:(24*cc^3*exp((-1*0.01*cp_T))/(cc^3+0.5120000000000001))]==>O+I1	
+#			Shut_to_Open term 8/9	
+1	0	0	I2+S[USER;cc,cp_T:(24*cc^3*exp((-1*0.01*cp_T))/(cc^3+0.5120000000000001))]==>O+I2	
+#			Shut_to_Open term 9/9	
+1	0	0	O+S[USER;cc,cp_T:(24*cc^3*exp((-1*0.01*cp_T))/(cc^3+0.5120000000000001))]==>2O	
+#			Open_to_Inactivated1	
+0.5	0	0	O==>I1	
+#			Inactivated1_to_Shut	
+0.5	0	0	I1==>sink	
+#			Inactivated1_to_Inactivated2	
+1	0	0	I1+S[USER;cp_T:(1*(0.036-0.036*exp((-1*0.01*cp_T)))/(0.61-0.6*exp((-1*0.01*cp_T))))]==>I2	
+#			Inactivated2_to_Shut	
+0.02	0	0	I2==>sink	
+#			Jrel	
+1	0	0	source+S[USER;cO:(22*cO^4)]==>c	
+#			Jpump	
+1	0	0	c+S[USER;cc:(0.2*cc/(1*(cc+1e-30)^2+0.2916))]==>sink	
+#			Jinflux	
+0.025	0	0	source==>c	
+#			rate rule dT/dt term 1	
+1	0	0	source==>p_T	
+END				

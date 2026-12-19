@@ -1,0 +1,23 @@
+#			Model Description SpreadSheet	
+#			Aavani2019 - The role of CD4 T cells in immune system activation and viral reproduction in a simple model for HIV infection  (BIOMD0000000876, curated BioModels; source file Aavani2019.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			CD4_Uninfected_Growth	
+10	0	0	source==>C_Uninfected_CD4	
+#			CD4_Uninfected_Death	
+0.01	0	0	C_Uninfected_CD4==>sink	
+#			CD4_Infected_Death	
+1	0	0	I_Infected_CD4==>sink	
+#			CTL_Death	
+0.1	0	0	F_CTL==>sink	
+#			Virus_Degradation	
+23	0	0	V_Virus==>sink	
+#			CD4_Uninfected_Infection	
+5.75e-5	0	0	C_Uninfected_CD4+V_Virus==>I_Infected_CD4+V_Virus	
+#			CD4_Infected_Clearance_CTL	
+1	0	0	I_Infected_CD4+F_CTL==>F_CTL	
+#			CTL_Stimulation	
+1	0	0	C_Uninfected_CD4+F_CTL+V_Virus+S[USER;cF_CTL:(0.001/(cF_CTL+1000))]==>2F_CTL+C_Uninfected_CD4+V_Virus	
+#			Virus_Production	
+2000	0	0	I_Infected_CD4==>V_Virus+I_Infected_CD4	
+END				

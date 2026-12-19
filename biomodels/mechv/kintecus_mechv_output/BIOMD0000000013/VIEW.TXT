@@ -1,0 +1,868 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:17: 1 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:x_CO2 is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_NADPH_ch is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_Pi_cyt is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_GAP_cyt is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_NADP_ch is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_PGA_cyt is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_DHAP_cyt is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_Proton_ch is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:x_Starch_ch is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     29
+
+ Total Species in this model:     29
+
+ Total Reactions in this model:     32
+
+ Total Reactions in this model:     32
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on Just Reversible Reactions:
+
+
+
+INFO: i=m, no reactions with loops.
+
+
+
+=========================================================================
+
+Microscopic reversibility test SKIPPED because of INVALID LOOPS.
+
+=========================================================================
+
+
+
+
+
+ Adding in an additional           10  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+An illegal loop with a set of reactions has been identified!
+
+------------------------------------------------------------
+
+Condition #1 violation: All coefficients of loop are of the same sign.
+
+This illegal loop is composed of these reactions:
+
+
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
+   16 [   58 ]
+
+   17 [   60 ]
+
+   18 [   62 ]
+
+  [
+
+ ADP_ch+Pi_ch+S[USER;cADP_ch,cPi_ch:(3500/(0.3*cADP_ch+0.014*cPi_ch+1*(cADP_ch+1
+
+ e-30)*(cPi_ch+1e-30)+0.0042))]==>ATP_ch]
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+==================================--=======================================
+
+PART II: FOR FULL MECHANISM All reactions have VALID LOOPS!
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+
+
+ *** WARNING  ERROR 1 from D_DENSE_LP.  Some constraints were discarded
+
+ ***          because they were too linearly dependent on other active
+
+ ***          constraints.
+
+ Objective-120.0000
+
+
+
+                Solution
+
+      1       2       3       4       5
+
+  24.00   24.00   72.00    0.00    0.00
+
+******************************************************************************
+
+ IERR=           3
+
+WARNING: There were problems finding a solution to the LP
+
+linear programming part, it may be incomplete.
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+  24.0 24.0 72.0  0.0  0.0
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R1+(1)R2+(1)R3+(1)R4-(1)R5+(1)R6+(0)R7-()R8+(0)R9+(0)R10+(0)R11+(0)R12+(1)R1
+
+3+(0)R14+(0)R15+(3)R16-()R18-()R19-()R21
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    2 [    8 ] [   10 ]
+
++    3 [   12 ] [   14 ]
+
++    4 [   16 ] [   18 ]
+
+-    5 [   20 ] [   22 ]
+
++    6 [   24 ]
+
++    7 [   26 ] [   28 ]
+
+-    8 [   30 ] [   32 ]
+
++    9 [   34 ]
+
++   10 [   36 ] [   38 ]
+
++   11 [   40 ] [   42 ]
+
++   12 [   44 ] [   46 ]
+
++   13 [   48 ]
+
++   14 [   50 ] [   52 ]
+
++   15 [   54 ] [   56 ]
+
++   16 [   58 ]
+
+-   18 [   62 ]
+
+-   19 [   64 ]
+
+-   21 [   68 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [
+
+ RuBP_ch+S[USER;cFBP_ch,cPGA_ch,cPi_ch,cRuBP_ch,cSBP_ch:(340/(0.5*cFBP_ch+0.0238
+
+ 0952380952381*cPGA_ch+0.022222222222222223*cPi_ch+1*cRuBP_ch+0.2666666666666666
+
+ 6*cSBP_ch+0.07999999999999999))]==>2PGA_ch]
+
+  + [ATP_ch+PGA_ch==>BPGA_ch+ADP_ch]
+
+  -=> Reverse [BPGA_ch+ADP_ch==>ATP_ch+PGA_ch]
+
+  + [BPGA_ch==>GAP_ch+Pi_ch]
+
+  -=> Reverse [GAP_ch+Pi_ch==>BPGA_ch]
+
+  + [GAP_ch==>DHAP_ch]
+
+  -=> Reverse [DHAP_ch==>GAP_ch]
+
+  - [FBP_ch==>GAP_ch+DHAP_ch]
+
+  -=> Reverse [GAP_ch+DHAP_ch==>FBP_ch]
+
+  + [
+
+ FBP_ch+S[USER;cF6P_ch,cFBP_ch,cPi_ch:(200/(0.04285714285714286*cF6P_ch+1*cFBP_c
+
+ h+0.0025*cPi_ch+0.03))]==>F6P_ch+Pi_ch]
+
+  + [F6P_ch+GAP_ch==>X5P_ch+E4P_ch]
+
+  -=> Reverse [X5P_ch+E4P_ch==>F6P_ch+GAP_ch]
+
+  - [SBP_ch==>E4P_ch+DHAP_ch]
+
+  -=> Reverse [E4P_ch+DHAP_ch==>SBP_ch]
+
+  + [
+
+ SBP_ch+S[USER;cPi_ch,cSBP_ch:(40/(0.0010833333333333333*cPi_ch+1*cSBP_ch+0.013)
+
+ )]==>Pi_ch+S7P_ch]
+
+  + [S7P_ch+GAP_ch==>X5P_ch+R5P_ch]
+
+  -=> Reverse [X5P_ch+R5P_ch==>S7P_ch+GAP_ch]
+
+  + [R5P_ch==>Ru5P_ch]
+
+  -=> Reverse [Ru5P_ch==>R5P_ch]
+
+  + [X5P_ch==>Ru5P_ch]
+
+  -=> Reverse [Ru5P_ch==>X5P_ch]
+
+  + [
+
+ ATP_ch+Ru5P_ch+S[USER;cADP_ch,cATP_ch,cPGA_ch,cPi_ch,cRu5P_ch,cRuBP_ch:(10000/(
+
+ 0.01*cADP_ch*cPGA_ch*(cATP_ch+1e-30)+0.003125*cADP_ch*cPGA_ch+0.005*cADP_ch*cPi
+
+ _ch*(cATP_ch+1e-30)+0.0015625*cADP_ch*cPi_ch+0.028571428571428574*cADP_ch*cRuBP
+
+ _ch*(cATP_ch+1e-30)+0.00892857142857143*cADP_ch*cRuBP_ch+0.4*cADP_ch*(cATP_ch+1
+
+ e-30)*(cRu5P_ch+1e-30)+0.02*cADP_ch*(cATP_ch+1e-30)+0.125*cADP_ch*(cRu5P_ch+1e-
+
+ 30)+0.00625*cADP_ch+0.05*cATP_ch+0.025*cPGA_ch*(cATP_ch+1e-30)+0.00125000000000
+
+ 00002*cPGA_ch+0.0125*cPi_ch*(cATP_ch+1e-30)+0.0006250000000000001*cPi_ch+0.05*c
+
+ Ru5P_ch+0.07142857142857144*cRuBP_ch*(cATP_ch+1e-30)+0.003571428571428572*cRuBP
+
+ _ch+(cATP_ch+1e-30)*(cRu5P_ch+1e-30)+0.0025000000000000005))]==>ADP_ch+RuBP_ch]
+
+  + [F6P_ch==>G6P_ch]
+
+  -=> Reverse [G6P_ch==>F6P_ch]
+
+  + [G6P_ch==>G1P_ch]
+
+  -=> Reverse [G1P_ch==>G6P_ch]
+
+  + [
+
+ ADP_ch+Pi_ch+S[USER;cADP_ch,cPi_ch:(3500/(0.3*cADP_ch+0.014*cPi_ch+1*(cADP_ch+1
+
+ e-30)*(cPi_ch+1e-30)+0.0042))]==>ATP_ch]
+
+  - [Pi_ch+S[USER;cG1P_ch,cPi_ch:(40/(2*cG1P_ch+1*cPi_ch+0.1))]==>G1P_ch]
+
+  - [
+
+ DHAP_ch+S[USER;cDHAP_ch,cGAP_ch,cPGA_ch,cPi_ch:(250/(2.48*cDHAP_ch+2.5461333333
+
+ 333336*cGAP_ch+0.76384*cPGA_ch+0.3031111111111111*cPi_ch+0.077))]==>Pi_ch]
+
+  - [
+
+ GAP_ch+S[USER;cDHAP_ch,cGAP_ch,cPGA_ch,cPi_ch:(250/(2.4155844155844157*cDHAP_ch
+
+ +2.48*cGAP_ch+0.744*cPGA_ch+0.29523809523809524*cPi_ch+0.075))]==>Pi_ch]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In first rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:17: 1 PM
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

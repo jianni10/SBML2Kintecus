@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Proctor2008 - p53/Mdm2 circuit - p53 stabilisation by ATM  (BIOMD0000000188, curated BioModels; source file BIOMD0000000188_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			p53mRNASynthesis	
+0.001	0	0	source==>p53_mRNA	
+#			p53mRNADegradation	
+0.0001	0	0	p53_mRNA==>sink	
+#			Mdm2Synthesis	
+0.000495	0	0	Mdm2_mRNA==>Mdm2+Mdm2_mRNA+mdm2syn	
+#			Mdm2mRNASynthesis1	
+0.0001	0	0	p53==>Mdm2_mRNA+Mdm2mRNAsyn+p53	
+#			Mdm2mRNASynthesis2	
+0.0001	0	0	p53_P==>Mdm2_mRNA+Mdm2mRNAsyn+p53_P	
+#			Mdm2mRNADegradation	
+0.0001	0	0	Mdm2_mRNA==>Mdm2mRNAdeg	
+#			Mdm2Degradation	
+0.000433	0	0	Mdm2==>mdm2deg	
+#			p53Synthesis	
+0.006	0	0	p53_mRNA==>p53+p53_mRNA+p53syn	
+#			p53Degradation	
+0.000825	0	0	Mdm2_p53==>Mdm2+p53deg	
+#			P53_Mdm2Binding	
+0.001155	0	0	Mdm2+p53==>Mdm2_p53	
+#			P53_Mdm2Release	
+1.155e-5	0	0	Mdm2_p53==>Mdm2+p53	
+#			DNAdamage	
+1	0	0	source+S[USER;cp_IR:(0.08*cp_IR)]==>damDNA	
+#			DNArepair	
+2e-5	0	0	damDNA==>sink	
+#			ATMactivation	
+0.0001	0	0	ATMI+damDNA==>ATMA+damDNA	
+#			p53phoshorylation	
+0.0005	0	0	ATMA+p53==>ATMA+p53_P	
+#			p53dephosorylation	
+0.5	0	0	p53_P==>p53	
+#			Mdm2phoshorylation	
+2	0	0	ATMA+Mdm2==>ATMA+Mdm2_P	
+#			Mdm2dephosorylation	
+0.5	0	0	Mdm2_P==>Mdm2	
+#			Mdm2Pdegradation	
+0.0004	0	0	Mdm2_P==>mdm2deg	
+#			ATMInactivation	
+0.0005	0	0	ATMA==>ATMI	
+END				

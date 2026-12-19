@@ -1,0 +1,31 @@
+#			Model Description SpreadSheet	
+#			Cursons2015 - Regulation of ERK-MAPK signaling in human epidermis  (BIOMD0000000659, curated BioModels; source file BIOMD0000000659_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			rate rule dpRaf_cyto/dt term 1	
+1	0	0	pRaf_cyto==>sink	
+#			rate rule dpMEK_cyto/dt term 1	
+0.21212121212121213	0	0	pMEK_nuc==>pMEK_cyto+pMEK_nuc	
+#			rate rule dpMEK_cyto/dt term 2	
+1.05	0	0	pMEK_cyto==>sink	
+#			rate rule dpMEK_cyto/dt term 3	
+1	0	0	source+S[USER;cpRaf_cyto:(2.56*cpRaf_cyto^1.4/(cpRaf_cyto^1.4+1.5538489334159153))]==>pMEK_cyto	
+#			rate rule dpERK_cyto/dt term 1	
+0.004242424242424243	0	0	pERK_nuc==>pERK_cyto+pERK_nuc	
+#			rate rule dpERK_cyto/dt term 2	
+1.01	0	0	pERK_cyto==>sink	
+#			rate rule dpERK_cyto/dt term 3	
+1	0	0	source+S[USER;cpMEK_cyto:(2.56*cpMEK_cyto^1.4/(cpMEK_cyto^1.4+1.5538489334159153))]==>pERK_cyto	
+#			rate rule dpMEK_nuc/dt term 1	
+0.11785714285714287	0	0	pMEK_cyto==>pMEK_nuc+pMEK_cyto	
+#			rate rule dpMEK_nuc/dt term 2	
+1.5	0	0	pMEK_nuc==>sink	
+#			rate rule dpERK_nuc/dt term 1	
+0.023571428571428573	0	0	pERK_cyto==>pERK_nuc+pERK_cyto	
+#			rate rule dpERK_nuc/dt term 2	
+1.01	0	0	pERK_nuc==>sink	
+#			rate rule dpERK_nuc/dt term 3	
+1	0	0	source+S[USER;cpMEK_nuc:(2.56*cpMEK_nuc^1.4/(cpMEK_nuc^1.4+1.5538489334159153))]==>pERK_nuc	
+#			rate rule dpERK_nuc/dt term 4	
+1	0	0	pERK_nuc+S[USER;cpERK_nuc:(2.56*cpERK_nuc^0.3999999999999999/(1*(cpERK_nuc+1e-30)^1.4+1.5538489334159153))]==>sink	
+END				

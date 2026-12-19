@@ -1,0 +1,41 @@
+#			Model Description SpreadSheet	
+#			Weimann2004_CircadianOscillator  (BIOMD0000000170, curated BioModels; source file BIOMD0000000170_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			per2_cry_transcription term 1/2	
+1	0	0	source+S[USER;cy3,cy7:(0.09/(103.39410636271847*cy3^8+cy7+1.01))]==>y1	
+#			per2_cry_transcription term 2/2	
+1	0	0	y7+S[USER;cy3,cy7:(9/(103.39410636271847*cy3^8+cy7+1.01))]==>y1+y7	
+#			per2_cry_mRNA_degradation	
+0.12	0	0	y1==>sink	
+#			per2_cry_complex_formation	
+1	0	0	source+S[USER;cy1:(0.3*cy1^2)]==>y2	
+#			cytoplasmic_per2_cry_complex_degradation	
+0.05	0	0	y2==>sink	
+#			per2_cry_nuclear_import	
+0.24	0	0	y2==>y3	
+#			per2_cry_nuclear_export	
+0.02	0	0	y3==>y2	
+#			nuclear_per2_cry_complex_degradation	
+0.12	0	0	y3==>sink	
+#			Bmal1_transcription	
+1	0	0	source+S[USER;cy3:(3.6*cy3^3/(cy3^3+10.077696000000001))]==>y4	
+#			Bmal1_mRNA_degradation	
+0.75	0	0	y4==>sink	
+#			BMAL1_translation	
+0.24	0	0	y4==>y5+y4	
+#			cytoplasmic_BMAL1_degradation	
+0.06	0	0	y5==>sink	
+#			BMAL1_nuclear_import	
+0.45	0	0	y5==>y6	
+#			BMAL1_nuclear_export	
+0.06	0	0	y6==>y5	
+#			nuclear_BMAL1_degradation	
+0.12	0	0	y6==>sink	
+#			BMAL1_activation	
+0.09	0	0	y6==>y7	
+#			BMAL1_deactivation	
+0.003	0	0	y7==>y6	
+#			Active_BMAL1_degradation	
+0.09	0	0	y7==>sink	
+END				

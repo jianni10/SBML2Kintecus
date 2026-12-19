@@ -1,0 +1,19 @@
+#			Model Description SpreadSheet	
+#			Goldbeter2013-Oscillatory activity of cyclin-dependent kinases in the cell cycle  (BIOMD0000000944, curated BioModels; source file Goldbeter2013.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			reaction_for_C_production	
+0.06	0	0	source==>Cyclin	
+#			reaction_for_C_decay term 1/2	
+0.046	0	0	Cyclin==>sink	
+#			reaction_for_C_decay term 2/2	
+1	0	0	Cyclin+Active_APC+S[USER;cCyclin:(0.25/(1*cCyclin+0.001))]==>Active_APC	
+#			reaction_for_M_production	
+1	0	0	Cyclin+S[USER;cActive_Cdc2_kinase,cCyclin:(4*(1-cActive_Cdc2_kinase)/((1.002-cActive_Cdc2_kinase)*(cCyclin+0.5)))]==>Active_Cdc2_kinase+Cyclin	
+#			reaction_for_M_decay	
+1	0	0	Active_Cdc2_kinase+S[USER;cActive_Cdc2_kinase:(2/(1*cActive_Cdc2_kinase+0.002))]==>sink	
+#			reaction_for_X_production	
+1	0	0	Active_Cdc2_kinase+S[USER;cActive_APC:(1*(1-cActive_APC)/(1.01-cActive_APC))]==>Active_APC+Active_Cdc2_kinase	
+#			reaction_for_X_decay	
+1	0	0	Active_APC+S[USER;cActive_APC:(0.7/(1*cActive_APC+0.01))]==>sink	
+END				

@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Tang2020 - Estimation of transmission risk of COVID-19 and impact of public health interventions  (BIOMD0000000971, curated BioModels; source file Tang2020.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Susceptible_to_Exposed term 1/4	
+1	0	0	Susceptible+Asymptomatic+S[USER;cp_c:(2.1011e-8*cp_c)]==>Exposed+Asymptomatic	
+#			Susceptible_to_Exposed term 2/4	
+1	0	0	Susceptible+Infected+S[USER;cp_c:(2.1011e-8*cp_c)]==>Exposed+Infected	
+#			Susceptible_to_Exposed term 3/4	
+1	0	0	source+S[USER;cAsymptomatic,cSusceptible,cp_c,cp_q:(2.1011e-8*cAsymptomatic*cSusceptible*cp_c*cp_q)]==>Susceptible	
+#			Susceptible_to_Exposed term 3/4 (consumes Exposed)	
+1	0	0	source+S[USER;cAsymptomatic,cSusceptible,cp_c,cp_q:((-1*2.1011e-8*cAsymptomatic*cSusceptible*cp_c*cp_q))]==>Exposed	
+#			Susceptible_to_Exposed term 4/4	
+1	0	0	source+S[USER;cInfected,cSusceptible,cp_c,cp_q:(2.1011e-8*cInfected*cSusceptible*cp_c*cp_q)]==>Susceptible	
+#			Susceptible_to_Exposed term 4/4 (consumes Exposed)	
+1	0	0	source+S[USER;cInfected,cSusceptible,cp_c,cp_q:((-1*2.1011e-8*cInfected*cSusceptible*cp_c*cp_q))]==>Exposed	
+#			Susceptible_to_Susceptible_quarantined term 1/2	
+1	0	0	Susceptible+Asymptomatic+S[USER;cp_c,cp_q:(0.999999978989*cp_c*cp_q)]==>Susceptible_quarantined+Asymptomatic	
+#			Susceptible_to_Susceptible_quarantined term 2/2	
+1	0	0	Susceptible+Infected+S[USER;cp_c,cp_q:(0.999999978989*cp_c*cp_q)]==>Susceptible_quarantined+Infected	
+#			Quarantined_to_Susceptible	
+0.0714285	0	0	Susceptible_quarantined==>Susceptible	
+#			Exposed_to_Infected	
+0.12404844738000001	0	0	Exposed==>Infected	
+#			Exposed_to_Asymptomatic	
+0.018808552620000002	0	0	Exposed==>Asymptomatic	
+#			Infected_to_Hospitalised	
+0.13266	0	0	Infected==>Hospitalised	
+#			Infected_to_Recovered	
+0.33029	0	0	Infected==>Recovered	
+#			Asymptomatic_to_Recovered	
+0.13978	0	0	Asymptomatic==>Recovered	
+#			Hospitalised_to_Recovered	
+0.11624	0	0	Hospitalised==>Recovered	
+#			Infected_to_Deceased	
+1.7826e-5	0	0	Infected==>sink	
+#			Hospitalised_to_Deceased	
+1.7826e-5	0	0	Hospitalised==>sink	
+#			Susceptible_to_Exposed_quarantined term 1/2	
+1	0	0	Susceptible+Asymptomatic+S[USER;cp_c,cp_q:(2.1011e-8*cp_c*cp_q)]==>Exposed_quarantined+Asymptomatic	
+#			Susceptible_to_Exposed_quarantined term 2/2	
+1	0	0	Susceptible+Infected+S[USER;cp_c,cp_q:(2.1011e-8*cp_c*cp_q)]==>Exposed_quarantined+Infected	
+#			Exposed_quarantined_to_Hospitalised	
+0.1259	0	0	Exposed_quarantined==>Hospitalised	
+END				

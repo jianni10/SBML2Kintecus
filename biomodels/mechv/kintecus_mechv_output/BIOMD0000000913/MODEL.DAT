@@ -1,0 +1,49 @@
+#			Model Description SpreadSheet	
+#			dePillis2008 - Optimal control of mixed immunotherapy and chemotherapy of tumors  (BIOMD0000000913, curated BioModels; source file dePillis2008.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Detection_and_induction_of_tumor_cell_population	
+1	0	0	T1+S[USER;cT1:(0.002-2.04e-12*cT1)]==>2T1	
+#			Elimination_of_tumor_by_the_action_of_immune_response term 1/3	
+3.23e-7	0	0	T1+N==>N	
+#			Elimination_of_tumor_by_the_action_of_immune_response term 2/3	
+0.8	0	0	T1+M1==>M1	
+#			Elimination_of_tumor_by_the_action_of_immune_response term 3/3	
+1	0	0	T1+S[USER;cL,cT1:(5*(cL/cT1)^2/(1*(cL/(cT1+1e-30))^2+0.3))]==>sink	
+#			Activation_and_transfer_of_tumor_specific_CTL_at_the_site_of_tumor term 1/2	
+3e-11	0	0	C+T1==>L+C+T1	
+#			Activation_and_transfer_of_tumor_specific_CTL_at_the_site_of_tumor term 2/2	
+1	0	0	I+L+S[USER;cI:(0.125/(cI+20000000))]==>2L+I	
+#			Elimination_of_tumor_specific_CLT term 1/4	
+3	0	0	L+L==>L	
+#			Elimination_of_tumor_specific_CLT term 2/4	
+0.02	0	0	L==>sink	
+#			Elimination_of_tumor_specific_CLT term 3/4	
+0.6	0	0	L+M1==>M1	
+#			Elimination_of_tumor_specific_CLT term 4/4	
+3.42e-10	0	0	L+T1==>T1	
+#			Activation_of_nonspecific_effector_immune_cell_population term 1/2	
+13000	0	0	source==>N	
+#			Activation_of_nonspecific_effector_immune_cell_population term 2/2	
+1	0	0	N+S[USER;cT1:(0.025*cT1/(cT1+600))]==>2N	
+#			Inactivation_and_elimination_of_non_specific_effector_immune_cell_population term 1/3	
+0.0412	0	0	N==>sink	
+#			Inactivation_and_elimination_of_non_specific_effector_immune_cell_population term 2/3	
+1e-7	0	0	N+T1==>T1	
+#			Inactivation_and_elimination_of_non_specific_effector_immune_cell_population term 3/3	
+0.6	0	0	N+M1==>M1	
+#			Activation_and_increase_of_circulating_lymphocyte_population	
+500000000	0	0	source==>C	
+#			Removal_of_ciruclating_lymphocyte_population term 1/2	
+0.012	0	0	C==>sink	
+#			Removal_of_ciruclating_lymphocyte_population term 2/2	
+0.6	0	0	C+M1==>M1	
+#			Increase_in_IL_2_concentration term 1/2	
+0.0002	0	0	I+L==>2I+L	
+#			Increase_in_IL_2_concentration term 2/2	
+1	0	0	L+T1+S[USER;cT1:(0.6/(cT1+100000))]==>I+L+T1	
+#			Decrease_in_IL_2_production	
+10	0	0	I==>sink	
+#			Decrease_in_chemotherapy_Drug_in_the_blood	
+0.9	0	0	M1==>sink	
+END				

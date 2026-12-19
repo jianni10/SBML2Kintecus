@@ -1,0 +1,77 @@
+#			Model Description SpreadSheet	
+#			Ciliberto2003 - CyclinE / Cdk2 timer in the cell cycle of Xenopus laevis embryo  (BIOMD0000000697, curated BioModels; source file BIOMD0000000697_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Xic_Cdk2_CycE_association	
+0.1	0	0	Cdk2_CycE+Xic==>Xic_Cdk2_CycE	
+#			Xic_Cdk2_CycErem_association	
+0.1	0	0	Cdk2_CycErem+Xic==>Xic_Cdk2_CycErem	
+#			Xic_Cdk2_CycE_dissociation	
+0.001	0	0	Xic_Cdk2_CycE==>Cdk2_CycE+Xic	
+#			Xic_Cdk2_CycErem_dissociation	
+0.001	0	0	Xic_Cdk2_CycErem==>Cdk2_CycErem+Xic	
+#			Cdk2_CycErem_to_not_rem	
+0.0001	0	0	Cdk2_CycErem==>Cdk2_CycE	
+#			PCdk2_CycE_to_not_rem	
+0.0001	0	0	PCdk2_CycErem==>PCdk2_CycE	
+#			Cdk2_CycE_to_rem term 1/2	
+1	0	0	Cdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(2e-5/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Cdk2_CycErem	
+#			Cdk2_CycE_to_rem term 2/2	
+1	0	0	Cdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(0.02*(cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Cdk2_CycErem	
+#			PCdk2_CycE_to_rem term 1/2	
+1	0	0	PCdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(2e-5/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>PCdk2_CycErem	
+#			PCdk2_CycE_to_rem term 2/2	
+1	0	0	PCdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(0.02*(cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>PCdk2_CycErem	
+#			X_degadation	
+0.01	0	0	Xic_Cdk2_CycErem==>Cdk2_CycErem	
+#			X_degradation_phosphorylated_complex	
+0.01	0	0	Xic_PCdk2_CycErem==>PCdk2_CycErem	
+#			Degradation_XicPCdk2_CycErem	
+0.017	0	0	Xic_PCdk2_CycErem+Deg_a==>Xicrem+Deg_a	
+#			Degradation_XicCdk2_CycErem	
+0.017	0	0	Xic_Cdk2_CycErem+Deg_a==>Xicrem+Deg_a	
+#			Dephos_Xic_PCdk2_CycE	
+0.1	0	0	Xic_PCdk2_CycE==>Xic_Cdk2_CycE	
+#			Dephos_PCdk2_CycE	
+0.1	0	0	PCdk2_CycE==>Cdk2_CycE	
+#			Degradation_increase	
+1	0	0	source+S[USER;cCdk2_CycErem:(0.023*((cCdk2_CycErem-0.3)/(2*(abs(cCdk2_CycErem-0.3)+1e-300))+0.5))]==>Deg_a	
+#			Phos_Xic_PCdk2_CycE	
+1.5	0	0	Xic_Cdk2_CycE+Wee1_a==>Xic_PCdk2_CycE+Wee1_a	
+#			Phos_PCdk2_CycE	
+1.5	0	0	Cdk2_CycE+Wee1_a==>PCdk2_CycE+Wee1_a	
+#			Kinase__regulation term 1/2	
+1	0	0	source+S[USER;cKin_a:(0.15*(1-cKin_a)/(1.01-cKin_a))]==>Kin_a	
+#			Kinase__regulation term 2/2	
+1	0	0	Cdk2_CycE+Kin_a+S[USER;cKin_a:(0.6/(1*cKin_a+0.01))]==>Cdk2_CycE	
+#			Xic_PCdk2_CycE_association	
+0.1	0	0	PCdk2_CycE+Xic==>Xic_PCdk2_CycE	
+#			Xic_PCdk2_CycErem_association	
+0.1	0	0	PCdk2_CycErem+Xic==>Xic_PCdk2_CycErem	
+#			Xic_PCdk2_CycE_dissociation	
+0.001	0	0	Xic_PCdk2_CycE==>PCdk2_CycE+Xic	
+#			Xic_PCdk2_CycErem_dissociation	
+0.001	0	0	Xic_PCdk2_CycErem==>PCdk2_CycErem+Xic	
+#			Degradation_Cdk2_CycErem	
+0.017	0	0	Cdk2_CycErem+Deg_a==>Deg_a	
+#			Degradation_PCdk2_CycErem	
+0.017	0	0	PCdk2_CycErem+Deg_a==>Deg_a	
+#			Xicrem_degradation	
+0.01	0	0	Xicrem==>sink	
+#			Xic_PCdk2_CycErem_to_not_rem	
+0.0001	0	0	Xic_PCdk2_CycErem==>Xic_PCdk2_CycE	
+#			Xic_Cdk2_CycErem_to_not_rem	
+0.0001	0	0	Xic_Cdk2_CycErem==>Xic_Cdk2_CycE	
+#			Xic_PCdk2_CycE_to_rem term 1/2	
+1	0	0	Xic_PCdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(2e-5/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Xic_PCdk2_CycErem	
+#			Xic_PCdk2_CycE_to_rem term 2/2	
+1	0	0	Xic_PCdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(0.02*(cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Xic_PCdk2_CycErem	
+#			Xic_Cdk2_CycE_to_rem term 1/2	
+1	0	0	Xic_Cdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(2e-5/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Xic_Cdk2_CycErem	
+#			Xic_Cdk2_CycE_to_rem term 2/2	
+1	0	0	Xic_Cdk2_CycE+S[USER;cCdk2_CycErem,cPCdk2_CycErem,cXic_Cdk2_CycErem,cXic_PCdk2_CycErem:(0.02*(cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4/((cCdk2_CycErem+cPCdk2_CycErem+cXic_Cdk2_CycErem+cXic_PCdk2_CycErem)^4+0.025600000000000005))]==>Xic_Cdk2_CycErem	
+#			Wee1_regulation term 1/2	
+1	0	0	source+S[USER;cWee1_a:(1*(5.999999999999985-0.75*cWee1_a)/(8.00999999999998-cWee1_a))]==>Wee1_a	
+#			Wee1_regulation term 2/2	
+1	0	0	Wee1_a+Kin_a+S[USER;cWee1_a:(1.5/(1*cWee1_a+0.01))]==>Kin_a	
+END				

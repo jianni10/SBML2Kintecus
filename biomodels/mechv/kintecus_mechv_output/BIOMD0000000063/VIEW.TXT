@@ -1,0 +1,1202 @@
+
+
+ Kintecus V2027  Copyright (c) 1995-2027 James C. Ianni
+
+              All Rights Reserved.
+
+
+
+ Kintecus is a registered trademark of James C. Ianni.
+
+
+
+  This version may only be utilized by the University
+
+        of
+
+
+
+   under the care of (tester).
+
+   Outside usage of this product is
+
+   STRICTLY PROHIBITED.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+ Please cite Kintecus in your work:
+
+
+
+ Ianni, James C., Kintecus, Windows Version 2027, 2027,www.kintecus.com
+
+
+
+ There are some journals that do not allow internet
+
+ references. If you cannot use the above "soft"
+
+ reference, please use the below "hard" reference:
+
+
+
+  Ianni, James C. , "A Comparison of the Bader-Deuflhard and the Cash-Karp Runge
+
+ -Kutta Integrators for the GRI-MECH 3.0 Model Base on the
+
+ Chemical Kinetics Code Kintecus", pg.1368-1372,
+
+  Computational Fluid and Solid Mechanics,
+
+  2003, K.J. Bathe editor, Elsevier Science Ltd., Oxford, UK.
+
+--------------------------------------------------------------------------------
+
+  Compiled with INTEL FORTRAN
+
+ Utilizing compiler version : 1110-20090930
+
+ compiled on date: Dec 14 2026-13:15:19
+
+  Compiled for Intel 64-bit (Intel-64) architecture.
+
+
+
+
+
+ skipping checks...
+
+
+
+  Simulation started at:
+
+ Date: 12/15/2026
+
+ Time:  7:17:34 PM
+
+
+
+
+
+ Modified BD integrator in use.
+
+
+
+  Reading in parameter spreadsheet file....
+
+
+
+
+
+ Concentration units set to moles/liter, sec.
+
+
+
+ After line 1842 DYSCAL=  1.000000000000000E-025
+
+
+
+  Reading in SPECIES.DAT species file...
+
+
+
+
+
+  Reading and parsing MODEL.DAT model file...
+
+
+
+ NFITC=      0
+
+ Species:Gly is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:EtOH is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:Carbo is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+ Species:Glco is not used in any kinetic equation,
+
+ BUT CAN contribute to other physical
+
+ properties such as Cp, [M] and others...
+
+
+
+
+
+ Running Simulation ...
+
+
+
+
+
+
+
+ Total Species in this model:     13
+
+ Total Species in this model:     13
+
+ Total Reactions in this model:     13
+
+ Total Reactions in this model:     13
+
+
+
+
+
+
+
+ *****************************************************************
+
+  Performing mechanism validation ....
+
+
+
+  Please see references below for further details:
+
+ "Systematic Application of the Principle of Detailed Balancing to
+
+   Complex Homogeneous Chemical Reaction Mechanisms";
+
+  David M. Stanbury and Dean Hoffman;
+
+  J. Phys. Chem A; 2019; 123, p5436-5445
+
+
+
+ ***************************************************************************
+
+ There are no Reversible Reactions, skipping Reversible Reactions Loop Analysis.
+
+ ....
+
+
+
+ Adding in an additional           13  irreversible reactions to analyze...
+
+
+
+ =================================================================
+
+ Now Perform Loop Analysis on entire mechanism:
+
+***************************************************************************
+
+ Performing Reversible Reactions Loop Analysis on FULL MECHANISM:
+
+
+
+ DEBUG2= F
+
+=========================================================================
+
+==================================--=======================================
+
+FOR FULL MECHANISM All reactions have valid loops!
+
+Will now proceed to Part 2, Test #2, 2nd rho reduction loop test.
+
+====================================--=====================================
+
+
+
+========================================---=================================
+
+PART2: Now check for Illegal loops in second rho reduction ..................
+
+
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R1+(1)R3-()R5+(1)R9+(0)R10+(1)R11-()R12
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    3 [   10 ]
+
+-    5 [   14 ]
+
++    9 [   22 ]
+
++   10 [   24 ]
+
++   11 [   26 ]
+
+-   12 [   28 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [source==>Glci]
+
+  [
+
+ ATP+Glci+S[USER;cATP,cGlci:(68.5/(0.11*cATP+0.1*cGlci+1*(cATP+1e-30)*(cGlci+1e-
+
+ 30)+0.00062))]==>G6P]
+
+  [
+
+ source+S[USER;cG6P:((-1*15.741000000000001*cG6P^8.25/(1.5714285714285716*cG6P^7
+
+ .25+2.428571428571429*cG6P^8.25+739.3470520702632+478.4010336925233/cG6P)))]==>
+
+ ATP]
+
+  [
+
+ ATP+G6P+S[USER;cATP,cG6P:((3.17e7*cATP^3*cG6P+1.09812e8*cATP^2*cG6P*(-cATP^2+4*
+
+ cATP)^0.5-3.8357e8*cATP^2*cG6P-6.643627e8*cATP*cG6P*(-cATP^2+4*cATP)^0.5+9.51e7
+
+ *cATP*cG6P*(-cATP^2+4*cATP)+1.160299e9*cATP*cG6P)/(1673348*cATP+8795.386*cG6P+1
+
+ 000000*(cATP+1e-30)^4*(cG6P+1e-30)^2+666706.9*(cATP+1e-30)^4*(cG6P+1e-30)+24516
+
+ 2.4*(cATP+1e-30)^4+3464102*(cATP+1e-30)^3*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2
+
+ +4e-30)^0.5-1.2088e7*(cATP+1e-30)^3*(cG6P+1e-30)^2+2309540*(cATP+1e-30)^3*(cG6P
+
+ +1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-8023356*(cATP+1e-30)^3*(cG6P+1e-30)+8
+
+ 49267.6*(cATP+1e-30)^3*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-3629174*(cATP+1e-30)^3
+
+ -2.091625e7*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+300
+
+ 0000*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+3.645734e7*(cA
+
+ TP+1e-30)^2*(cG6P+1e-30)^2-1.382064e7*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP
+
+ +1e-30)^2+4e-30)^0.5+2000121*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2
+
+ +4e-30)+2.387242e7*(cATP+1e-30)^2*(cG6P+1e-30)-6234958*(cATP+1e-30)^2*(4*cATP-(
+
+ cATP+1e-30)^2+4e-30)^0.5+735487.3*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+
+
+ 1.361618e7*(cATP+1e-30)^2-251369.1*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e
+
+ -30)^2+4e-30)^0.5+36000*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-3
+
+ 0)+438794.4*(cATP+1e-30)*(cG6P+1e-30)^2-921456.3*(cATP+1e-30)*(cG6P+1e-30)*(4*c
+
+ ATP-(cATP+1e-30)^2+4e-30)^0.5+132014.5*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+
+
+ 1e-30)^2+4e-30)+1607963*(cATP+1e-30)*(cG6P+1e-30)-757367.1*(cATP+1e-30)*(4*cATP
+
+ -(cATP+1e-30)^2+4e-30)^0.5+88258.48*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-
+
+ 754.4817*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+108*(cG6P+1e-30)^2*(4
+
+ *cATP-(cATP+1e-30)^2+4e-30)+1317.691*(cG6P+1e-30)^2-5034.204*(cG6P+1e-30)*(4*cA
+
+ TP-(cATP+1e-30)^2+4e-30)^0.5+720.4343*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30
+
+ )-22812.73*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+2647.754*(4*cATP-(cATP+1e-30)^2+4e
+
+ -30)+50595.57))]==>FDP]
+
+  [
+
+ FDP+S[USER;cATP,cFDP:((-1*49.9/(0.03637519306559991*cATP*(cFDP+1e-30)+2.4527247
+
+ 056238037*cATP-1.3495428708647492*cFDP+0.01968865078898317*(-cATP^2+4*cATP)^0.5
+
+ *(cFDP+1e-30)+1.3275761897249516*(-cATP^2+4*cATP)^0.5-23.81915146810374)))]==>2
+
+ ATP+2PEP]
+
+  [
+
+ PEP+S[USER;cATP,cFDP,cPEP:(43326.79233115776*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0
+
+ .3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0.049999999999999996*cF
+
+ DP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+0.
+
+ 01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)+(5*cFDP+1)^2*(-0.01*cATP+
+
+ 0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.594997770685396*cPE
+
+ P+0.01*(-3*cATP^2+12*cATP)^0.5+0.1))/(177.73206166441668*(0.049999999999999996*
+
+ cFDP+1)^2*(-0.1*cATP+0.01999997481000446*cPEP+0.001999997481000446*(-cATP+(-3*c
+
+ ATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2+1.08317728519
+
+ 7927*(5*cFDP+1)^2*(-0.1*cATP+125.94997770685396*cPEP+1.2594997770685397*(-cATP+
+
+ (-3*cATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2))]==>ATP
+
+ ]
+
+  [
+
+ source+S[USER;cATP,cFDP,cPEP:((-1*1278.3922737245675*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)*(-0.01*cATP+0.3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*
+
+ (0.049999999999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3
+
+ *cATP^2+12*cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)/(
+
+ 5*cFDP+1)^2+0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.5949977
+
+ 70685396*cPEP+0.01*(-3*cATP^2+12*cATP)^0.5+0.1)/(177.73206166441668*(0.04999999
+
+ 9999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2/(5*cFDP+1)
+
+ ^2+1.083177285197927*(-0.1*cATP+1.2594997770685397*cPEP*(-cATP+(-3*cATP^2+12*cA
+
+ TP)^0.5)+125.94997770685396*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2)))]==>FDP]
+
+---------------------------------------------------------------------
+
+---------------------------------------------------------------------
+
+
+
+ This illegal loop is composed of these reactions:
+
++(1)R2+(1)R3-()R5+(1)R9+(0)R10+(1)R11-()R12
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] in your MODEL spreadsheet
+
++    2 [    8 ]
+
++    3 [   10 ]
+
+-    5 [   14 ]
+
++    9 [   22 ]
+
++   10 [   24 ]
+
++   11 [   26 ]
+
+-   12 [   28 ]
+
+  And the actual reactions in your MODEL sheet:
+
+  [source+S[USER;cG6P:((-1*3.7*cG6P))]==>Glci]
+
+  [
+
+ ATP+Glci+S[USER;cATP,cGlci:(68.5/(0.11*cATP+0.1*cGlci+1*(cATP+1e-30)*(cGlci+1e-
+
+ 30)+0.00062))]==>G6P]
+
+  [
+
+ source+S[USER;cG6P:((-1*15.741000000000001*cG6P^8.25/(1.5714285714285716*cG6P^7
+
+ .25+2.428571428571429*cG6P^8.25+739.3470520702632+478.4010336925233/cG6P)))]==>
+
+ ATP]
+
+  [
+
+ ATP+G6P+S[USER;cATP,cG6P:((3.17e7*cATP^3*cG6P+1.09812e8*cATP^2*cG6P*(-cATP^2+4*
+
+ cATP)^0.5-3.8357e8*cATP^2*cG6P-6.643627e8*cATP*cG6P*(-cATP^2+4*cATP)^0.5+9.51e7
+
+ *cATP*cG6P*(-cATP^2+4*cATP)+1.160299e9*cATP*cG6P)/(1673348*cATP+8795.386*cG6P+1
+
+ 000000*(cATP+1e-30)^4*(cG6P+1e-30)^2+666706.9*(cATP+1e-30)^4*(cG6P+1e-30)+24516
+
+ 2.4*(cATP+1e-30)^4+3464102*(cATP+1e-30)^3*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2
+
+ +4e-30)^0.5-1.2088e7*(cATP+1e-30)^3*(cG6P+1e-30)^2+2309540*(cATP+1e-30)^3*(cG6P
+
+ +1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-8023356*(cATP+1e-30)^3*(cG6P+1e-30)+8
+
+ 49267.6*(cATP+1e-30)^3*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-3629174*(cATP+1e-30)^3
+
+ -2.091625e7*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+300
+
+ 0000*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+3.645734e7*(cA
+
+ TP+1e-30)^2*(cG6P+1e-30)^2-1.382064e7*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP
+
+ +1e-30)^2+4e-30)^0.5+2000121*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2
+
+ +4e-30)+2.387242e7*(cATP+1e-30)^2*(cG6P+1e-30)-6234958*(cATP+1e-30)^2*(4*cATP-(
+
+ cATP+1e-30)^2+4e-30)^0.5+735487.3*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+
+
+ 1.361618e7*(cATP+1e-30)^2-251369.1*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e
+
+ -30)^2+4e-30)^0.5+36000*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-3
+
+ 0)+438794.4*(cATP+1e-30)*(cG6P+1e-30)^2-921456.3*(cATP+1e-30)*(cG6P+1e-30)*(4*c
+
+ ATP-(cATP+1e-30)^2+4e-30)^0.5+132014.5*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+
+
+ 1e-30)^2+4e-30)+1607963*(cATP+1e-30)*(cG6P+1e-30)-757367.1*(cATP+1e-30)*(4*cATP
+
+ -(cATP+1e-30)^2+4e-30)^0.5+88258.48*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-
+
+ 754.4817*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+108*(cG6P+1e-30)^2*(4
+
+ *cATP-(cATP+1e-30)^2+4e-30)+1317.691*(cG6P+1e-30)^2-5034.204*(cG6P+1e-30)*(4*cA
+
+ TP-(cATP+1e-30)^2+4e-30)^0.5+720.4343*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30
+
+ )-22812.73*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+2647.754*(4*cATP-(cATP+1e-30)^2+4e
+
+ -30)+50595.57))]==>FDP]
+
+  [
+
+ FDP+S[USER;cATP,cFDP:((-1*49.9/(0.03637519306559991*cATP*(cFDP+1e-30)+2.4527247
+
+ 056238037*cATP-1.3495428708647492*cFDP+0.01968865078898317*(-cATP^2+4*cATP)^0.5
+
+ *(cFDP+1e-30)+1.3275761897249516*(-cATP^2+4*cATP)^0.5-23.81915146810374)))]==>2
+
+ ATP+2PEP]
+
+  [
+
+ PEP+S[USER;cATP,cFDP,cPEP:(43326.79233115776*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0
+
+ .3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0.049999999999999996*cF
+
+ DP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+0.
+
+ 01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)+(5*cFDP+1)^2*(-0.01*cATP+
+
+ 0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.594997770685396*cPE
+
+ P+0.01*(-3*cATP^2+12*cATP)^0.5+0.1))/(177.73206166441668*(0.049999999999999996*
+
+ cFDP+1)^2*(-0.1*cATP+0.01999997481000446*cPEP+0.001999997481000446*(-cATP+(-3*c
+
+ ATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2+1.08317728519
+
+ 7927*(5*cFDP+1)^2*(-0.1*cATP+125.94997770685396*cPEP+1.2594997770685397*(-cATP+
+
+ (-3*cATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2))]==>ATP
+
+ ]
+
+  [
+
+ source+S[USER;cATP,cFDP,cPEP:((-1*1278.3922737245675*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)*(-0.01*cATP+0.3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*
+
+ (0.049999999999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3
+
+ *cATP^2+12*cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)/(
+
+ 5*cFDP+1)^2+0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.5949977
+
+ 70685396*cPEP+0.01*(-3*cATP^2+12*cATP)^0.5+0.1)/(177.73206166441668*(0.04999999
+
+ 9999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2/(5*cFDP+1)
+
+ ^2+1.083177285197927*(-0.1*cATP+1.2594997770685397*cPEP*(-cATP+(-3*cATP^2+12*cA
+
+ TP)^0.5)+125.94997770685396*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2)))]==>FDP]
+
+---------------------------------------------------------------------
+
+==================================--=======================================
+
+Part II: FOR FULL MECHANISM there are reactions that have INVALID LOOPS!
+
+They are listed above....
+
+Will now proceed to Linear Programming (LP) to test for further illegal loops.
+
+====================================--=====================================
+
+
+
+ 888      d8b
+
+
+
+ 888      Y8P
+
+
+
+ 888
+
+
+
+ 888      888 88888b.   .d88b.   8888b.  888d888
+
+
+
+ 888      888 888 "88b d8P  Y8b     "88b 888P"
+
+
+
+ 888      888 888  888 88888888 .d888888 888
+
+
+
+ 888      888 888  888 Y8b.     888  888 888
+
+
+
+ 88888888 888 888  888  "Y8888  "Y888888 888
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 8888888b.
+
+ d8b
+
+ 888   Y88b
+
+ Y8P
+
+ 888    888
+
+
+
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+
+ 888 88888b.   .d88b.
+
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+
+ 888 888 "88b d88P"88b
+
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+
+ 888 888  888 888  888
+
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
+
+ 888 888  888 Y88b 888
+
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
+
+ 888 888  888  "Y88888
+
+                                888
+
+                  888
+
+                           Y8b d88P
+
+             Y8b d88P
+
+                            "Y88P"
+
+              "Y88P"
+
+
+
+
+
+*******************************************************************
+
+Now Performing Linear Programming (LP) Test for more illegal loops:
+
+
+
+================================================================================
+
+============
+
+
+
+ *** WARNING  ERROR 1 from D_DENSE_LP.  Some constraints were discarded
+
+ ***          because they were too linearly dependent on other active
+
+ ***          constraints.
+
+ Objective-120.0000
+
+
+
+                    Solution
+
+      1       2       3       4       5       6
+
+  60.00    0.00    0.00   20.00   20.00   20.00
+
+******************************************************************************
+
+ IERR=           3
+
+WARNING: There were problems finding a solution to the LP
+
+linear programming part, it may be incomplete.
+
+
+
+Now check for Linear Programming solution for illegal loops:
+
+
+
+
+
+ Linear Programming (LP) solution #           1
+
+  60.0  0.0  0.0 20.0 20.0 20.0
+
+
+
+-------------------------------------
+
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
+
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(3)R1+(3)R3-(2)R5+(1)R6+(1)R7+(1)R8+(2)R10+(4)R11-(1)R12
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    1 [    6 ]
+
++    3 [   10 ]
+
+-    5 [   14 ]
+
++    6 [   16 ]
+
++    7 [   18 ]
+
++    8 [   20 ]
+
++   10 [   24 ]
+
++   11 [   26 ]
+
+-   12 [   28 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [source==>Glci]
+
+  + [
+
+ ATP+Glci+S[USER;cATP,cGlci:(68.5/(0.11*cATP+0.1*cGlci+1*(cATP+1e-30)*(cGlci+1e-
+
+ 30)+0.00062))]==>G6P]
+
+  - [
+
+ source+S[USER;cG6P:((-1*15.741000000000001*cG6P^8.25/(1.5714285714285716*cG6P^7
+
+ .25+2.428571428571429*cG6P^8.25+739.3470520702632+478.4010336925233/cG6P)))]==>
+
+ ATP]
+
+  + [
+
+ ATP+G6P+S[USER;cATP,cG6P:((190200*cATP^2*cG6P+658872.1*cATP*cG6P*(-cATP^2+4*cAT
+
+ P)^0.5-2301420*cATP*cG6P-3986176*cG6P*(-cATP^2+4*cATP)^0.5+570600*cG6P*(-cATP^2
+
+ +4*cATP)+6961795*cG6P)/(1673348*cATP+8795.386*cG6P+1000000*(cATP+1e-30)^4*(cG6P
+
+ +1e-30)^2+666706.9*(cATP+1e-30)^4*(cG6P+1e-30)+245162.4*(cATP+1e-30)^4+3464102*
+
+ (cATP+1e-30)^3*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-1.2088e7*(cATP+
+
+ 1e-30)^3*(cG6P+1e-30)^2+2309540*(cATP+1e-30)^3*(cG6P+1e-30)*(4*cATP-(cATP+1e-30
+
+ )^2+4e-30)^0.5-8023356*(cATP+1e-30)^3*(cG6P+1e-30)+849267.6*(cATP+1e-30)^3*(4*c
+
+ ATP-(cATP+1e-30)^2+4e-30)^0.5-3629174*(cATP+1e-30)^3-2.091625e7*(cATP+1e-30)^2*
+
+ (cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+3000000*(cATP+1e-30)^2*(cG6P+1
+
+ e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+3.645734e7*(cATP+1e-30)^2*(cG6P+1e-30)^2-
+
+ 1.382064e7*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+200012
+
+ 1*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+2.387242e7*(cATP+1e
+
+ -30)^2*(cG6P+1e-30)-6234958*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+73
+
+ 5487.3*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+1.361618e7*(cATP+1e-30)^2-2
+
+ 51369.1*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+36000*(cA
+
+ TP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+438794.4*(cATP+1e-30)*(c
+
+ G6P+1e-30)^2-921456.3*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0
+
+ .5+132014.5*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+1607963*(cA
+
+ TP+1e-30)*(cG6P+1e-30)-757367.1*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+
+
+ 88258.48*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-754.4817*(cG6P+1e-30)^2*(4*
+
+ cATP-(cATP+1e-30)^2+4e-30)^0.5+108*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)
+
+ +1317.691*(cG6P+1e-30)^2-5034.204*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.
+
+ 5+720.4343*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-22812.73*(4*cATP-(cATP+1e
+
+ -30)^2+4e-30)^0.5+2647.754*(4*cATP-(cATP+1e-30)^2+4e-30)+50595.57))]==>FDP]
+
+  + [
+
+ ATP+G6P+S[USER;cATP,cG6P:((634000*cATP^2+2196240*cATP*(-cATP^2+4*cATP)^0.5-7671
+
+ 400*cATP-1.328725e7*(-cATP^2+4*cATP)^0.5+1902000*(-cATP^2+4*cATP)+2.320598e7)/(
+
+ 1673348*cATP+8795.386*cG6P+1000000*(cATP+1e-30)^4*(cG6P+1e-30)^2+666706.9*(cATP
+
+ +1e-30)^4*(cG6P+1e-30)+245162.4*(cATP+1e-30)^4+3464102*(cATP+1e-30)^3*(cG6P+1e-
+
+ 30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-1.2088e7*(cATP+1e-30)^3*(cG6P+1e-30)^2+
+
+ 2309540*(cATP+1e-30)^3*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-8023356*(
+
+ cATP+1e-30)^3*(cG6P+1e-30)+849267.6*(cATP+1e-30)^3*(4*cATP-(cATP+1e-30)^2+4e-30
+
+ )^0.5-3629174*(cATP+1e-30)^3-2.091625e7*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(
+
+ cATP+1e-30)^2+4e-30)^0.5+3000000*(cATP+1e-30)^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e
+
+ -30)^2+4e-30)+3.645734e7*(cATP+1e-30)^2*(cG6P+1e-30)^2-1.382064e7*(cATP+1e-30)^
+
+ 2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+2000121*(cATP+1e-30)^2*(cG6P+1
+
+ e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+2.387242e7*(cATP+1e-30)^2*(cG6P+1e-30)-6234
+
+ 958*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+735487.3*(cATP+1e-30)^2*(4
+
+ *cATP-(cATP+1e-30)^2+4e-30)+1.361618e7*(cATP+1e-30)^2-251369.1*(cATP+1e-30)*(cG
+
+ 6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+36000*(cATP+1e-30)*(cG6P+1e-30)^2
+
+ *(4*cATP-(cATP+1e-30)^2+4e-30)+438794.4*(cATP+1e-30)*(cG6P+1e-30)^2-921456.3*(c
+
+ ATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+132014.5*(cATP+1e-30)
+
+ *(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+1607963*(cATP+1e-30)*(cG6P+1e-30)-7
+
+ 57367.1*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+88258.48*(cATP+1e-30)*(4
+
+ *cATP-(cATP+1e-30)^2+4e-30)-754.4817*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-3
+
+ 0)^0.5+108*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+1317.691*(cG6P+1e-30)^2
+
+ -5034.204*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+720.4343*(cG6P+1e-30)*
+
+ (4*cATP-(cATP+1e-30)^2+4e-30)-22812.73*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+2647.7
+
+ 54*(4*cATP-(cATP+1e-30)^2+4e-30)+50595.57))]==>FDP]
+
+  + [
+
+ ATP+G6P+S[USER;cATP,cG6P:((1.056667e7*cATP^3+3.660401e7*cATP^2*(-cATP^2+4*cATP)
+
+ ^0.5-1.278567e8*cATP^2-2.214542e8*cATP*(-cATP^2+4*cATP)^0.5+3.17e7*cATP*(-cATP^
+
+ 2+4*cATP)+3.867664e8*cATP)/(1673348*cATP+8795.386*cG6P+1000000*(cATP+1e-30)^4*(
+
+ cG6P+1e-30)^2+666706.9*(cATP+1e-30)^4*(cG6P+1e-30)+245162.4*(cATP+1e-30)^4+3464
+
+ 102*(cATP+1e-30)^3*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5-1.2088e7*(c
+
+ ATP+1e-30)^3*(cG6P+1e-30)^2+2309540*(cATP+1e-30)^3*(cG6P+1e-30)*(4*cATP-(cATP+1
+
+ e-30)^2+4e-30)^0.5-8023356*(cATP+1e-30)^3*(cG6P+1e-30)+849267.6*(cATP+1e-30)^3*
+
+ (4*cATP-(cATP+1e-30)^2+4e-30)^0.5-3629174*(cATP+1e-30)^3-2.091625e7*(cATP+1e-30
+
+ )^2*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+3000000*(cATP+1e-30)^2*(cG
+
+ 6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+3.645734e7*(cATP+1e-30)^2*(cG6P+1e-30
+
+ )^2-1.382064e7*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+20
+
+ 00121*(cATP+1e-30)^2*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+2.387242e7*(cAT
+
+ P+1e-30)^2*(cG6P+1e-30)-6234958*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.
+
+ 5+735487.3*(cATP+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+1.361618e7*(cATP+1e-30)
+
+ ^2-251369.1*(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+36000
+
+ *(cATP+1e-30)*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e-30)+438794.4*(cATP+1e-30
+
+ )*(cG6P+1e-30)^2-921456.3*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-3
+
+ 0)^0.5+132014.5*(cATP+1e-30)*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)+1607963
+
+ *(cATP+1e-30)*(cG6P+1e-30)-757367.1*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)^
+
+ 0.5+88258.48*(cATP+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-754.4817*(cG6P+1e-30)^2
+
+ *(4*cATP-(cATP+1e-30)^2+4e-30)^0.5+108*(cG6P+1e-30)^2*(4*cATP-(cATP+1e-30)^2+4e
+
+ -30)+1317.691*(cG6P+1e-30)^2-5034.204*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30
+
+ )^0.5+720.4343*(cG6P+1e-30)*(4*cATP-(cATP+1e-30)^2+4e-30)-22812.73*(4*cATP-(cAT
+
+ P+1e-30)^2+4e-30)^0.5+2647.754*(4*cATP-(cATP+1e-30)^2+4e-30)+50595.57))]==>FDP]
+
+  + [
+
+ FDP+S[USER;cATP,cFDP:((-1*49.9/(0.03637519306559991*cATP*(cFDP+1e-30)+2.4527247
+
+ 056238037*cATP-1.3495428708647492*cFDP+0.01968865078898317*(-cATP^2+4*cATP)^0.5
+
+ *(cFDP+1e-30)+1.3275761897249516*(-cATP^2+4*cATP)^0.5-23.81915146810374)))]==>2
+
+ ATP+2PEP]
+
+  + [
+
+ PEP+S[USER;cATP,cFDP,cPEP:(43326.79233115776*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0
+
+ .3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*(0.049999999999999996*cF
+
+ DP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+0.
+
+ 01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)+(5*cFDP+1)^2*(-0.01*cATP+
+
+ 0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.594997770685396*cPE
+
+ P+0.01*(-3*cATP^2+12*cATP)^0.5+0.1))/(177.73206166441668*(0.049999999999999996*
+
+ cFDP+1)^2*(-0.1*cATP+0.01999997481000446*cPEP+0.001999997481000446*(-cATP+(-3*c
+
+ ATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2+1.08317728519
+
+ 7927*(5*cFDP+1)^2*(-0.1*cATP+125.94997770685396*cPEP+1.2594997770685397*(-cATP+
+
+ (-3*cATP^2+12*cATP)^0.5)*(cPEP+1e-30)+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2))]==>ATP
+
+ ]
+
+  - [
+
+ source+S[USER;cATP,cFDP,cPEP:((-1*1278.3922737245675*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)*(-0.01*cATP+0.3281675866724772*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)*
+
+ (0.049999999999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3
+
+ *cATP^2+12*cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)/(
+
+ 5*cFDP+1)^2+0.12594997770685395*cPEP*(-cATP+(-3*cATP^2+12*cATP)^0.5)+12.5949977
+
+ 70685396*cPEP+0.01*(-3*cATP^2+12*cATP)^0.5+0.1)/(177.73206166441668*(0.04999999
+
+ 9999999996*cFDP+1)^2*(-0.1*cATP+0.001999997481000446*cPEP*(-cATP+(-3*cATP^2+12*
+
+ cATP)^0.5)+0.01999997481000446*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2/(5*cFDP+1)
+
+ ^2+1.083177285197927*(-0.1*cATP+1.2594997770685397*cPEP*(-cATP+(-3*cATP^2+12*cA
+
+ TP)^0.5)+125.94997770685396*cPEP+0.1*(-3*cATP^2+12*cATP)^0.5+1)^2)))]==>FDP]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
+
+
+
+ Linear Programming (LP) solution #           2
+
+   0.0  0.0  0.0  0.0  0.0  0.0
+
+
+
+ ::::::::::::::::::::::::.##::::::.########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.... ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##:::: ##:::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::########::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##.....:::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::##:::::::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::::########:##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::........:..:::::::::::::::::::::::::::::::::::::
+
+ :.######::.#######:.##::::::.##::::.##.########.####:.#######:.##::: ##:
+
+ .##... ##.##.... ##:##:::::::##:::: ##... ##..:. ##:.##.... ##:###:: ##:
+
+ .##:::..::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:####: ##:
+
+ . ######::##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:## ## ##:
+
+ :..... ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##. ####:
+
+ .##::: ##:##:::: ##:##:::::::##:::: ##::: ##:::: ##::##:::: ##:##:. ###:
+
+ . ######:. #######::########. #######:::: ##:::.####. #######::##::. ##:
+
+ :......:::.......::........::.......:::::..::::....::.......::..::::..::
+
+ ::::::::::::::::::::::::.##.##:::.#######::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##::.##.... ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########..::::: ##:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::.#######::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.#########.##::::::::::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::.. ## ##.::##::::::::::::::::::::::::::::::::::::
+
+ :::::::::::::::::::::::: ## ##:::#########:::::::::::::::::::::::::::::
+
+ ::::::::::::::::::::::::..:..:::.........::::::::::::::::::::::::::::::
+
+
+
+-------------------------------------
+
+LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+
+ for LP solution #           2
+
+ ^^^^^^^^^^-----------------  Out of linear program
+
+***************************************************************************
+
+
+
+ 888    888
+
+ 888    888
+
+ 888    888
+
+ 8888888888  .d88b.  888  888  888
+
+ 888    888 d88""88b 888  888  888
+
+ 888    888 888  888 888  888  888
+
+ 888    888 Y88..88P Y88b 888 d88P
+
+ 888    888  "Y88P"   "Y8888888P"
+
+
+
+     88888888888
+
+         888
+
+         888
+
+         888   .d88b.
+
+         888  d88""88b
+
+         888  888  888
+
+         888  Y88..88P
+
+         888   "Y88P"
+
+
+
+ 8888888888 d8b          .d8888b.
+
+ 888        Y8P         d88P  Y88b
+
+ 888                         .d88P
+
+ 8888888    888 888  888   .d88P"
+
+ 888        888  Y8bd8P    888"
+
+ 888        888   X88K     888
+
+ 888        888 .d8""8b.
+
+ 888        888 888  888   888
+
+
+
+***************************************************************************
+
+
+
+=============================================================================
+
+
+
+  The following mechanism loop issues were identified:
+
+  ===================================================
+
+ > In second rho-reduction: One or more illegal irreversible loops were found!
+
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
+
+
+  HOW TO CORRECT THESE MECHANISM PROBLEMS?
+
+ ============================================
+
+
+
+ 1. It is likely that some illegal loops may not lead to any gross error.
+
+ This is likely true if the Atropos-Kintecus companion program marks parts
+
+ of the illegal loop(s) as insignificant and can be safely dropped.
+
+
+
+ 2. If the Atropos-Kintecus companion program does NOT mark
+
+ such parts of the illegal loop as insignificant then the user can:
+
+(a) For microscopic reversibility inconsistencies:
+
+  You can correct these microscopic reversibility inconsistencies by
+
+   reevaluating the equilibrium constants that define the illegal loops.
+
+   If you are fitting rate constants and one (or more) rate constants are
+
+   part of this illegal loop, you can equations to constraint the rate
+
+   constant against the equilibrium constants of the other reactions.
+
+   Please see the section:
+
+   "Global Data Fitting/Regressing with Multiple User Defined Constraints"
+
+   in the Kintecus manual
+
+ (b) Repair illegal loops by making some steps reversible
+
+ (c) Try making some steps irreversible
+
+ (d) Removing some steps
+
+ (e) You can email David M. Stanbury (one of the authors of the
+
+       referenced paper) for suggestions.
+
+
+
+ Also, check back for future versions of Kintecus that
+
+ might automatically correct (or suggest corrections) to your mechanism.
+
+
+
+=============================================================================
+
+
+
+
+
+  Ending mechanism validation ....
+
+
+
+
+
+ ******** End of Simulation at:
+
+
+
+ Date: 12/15/2026
+
+ Time:  7:17:35 PM
+
+
+
+ Total elapsed time for simulation:
+
+ 0 Days  0 Hours  0 Minutes  1 Seconds
+
+
+
+
+
+ **************** For Your Information ****************
+
+  FYI Code #  2
+
+ Concentration of displayed species are stored in
+
+ CONC.TXT file.
+
+ ******************************************************
+
+
+
+
+

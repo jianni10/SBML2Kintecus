@@ -1,0 +1,39 @@
+#			Model Description SpreadSheet	
+#			Fallon2000 - Interleukin-2 dynamics  (BIOMD0000000665, curated BioModels; source file BIOMD0000000665_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			Receptor_binding_to_Ligand	
+0.0012432432432432433	0	0	Rs_0+L_0==>Cs_0+L_0	
+#			Receptor_Ligand_complex_dissocation	
+0.0138	0	0	Cs_0==>Rs_0	
+#			Upregulation_of_Receptor_Synthesis	
+0.0011	0	0	Cs_0==>Rs_0+Cs_0	
+#			Receptor_Internalisation	
+0.007	0	0	Rs_0==>Ri_0	
+#			Receptor_Synthesis	
+11	0	0	source==>Rs_0	
+#			Endocytosis_of_Receptor_Ligand_complex	
+0.04	0	0	Cs_0==>Ci_0	
+#			IL_2_binding_to_free_BetaGamma_heterodimer_1	
+0.0001104	0	0	Ri_0+Li_0==>Ci_0+Li_0	
+#			Dissocation_of_IL_2_Heterodimer_complex	
+0.1104	0	0	Ci_0==>Ri_0	
+#			Degradation_of_heterodimer	
+0.035	0	0	Ri_0==>sink	
+#			Degradation_of_IL_2_heterodimer_complex	
+0.035	0	0	Ci_0==>Ld_0	
+#			IL_2_binding_dissociating term 1/2	
+18.332779807372965	0	0	Ci_0==>Li_0+Ci_0	
+#			IL_2_binding_dissociating term 2/2	
+0.20645022305600186	0	0	Li_0+Ri_0==>Ri_0	
+#			Ligand_recycling	
+0.15	0	0	Li_0==>sink	
+#			Ligand_Binding_Dissociation_Recycling term 1/3	
+2.2915974759216207e-14	0	0	Cs_0+Y_0==>L_0+Cs_0+Y_0	
+#			Ligand_Binding_Dissociation_Recycling term 2/3	
+1.5e-15	0	0	Li_0+Y_0==>L_0+Li_0+Y_0	
+#			Ligand_Binding_Dissociation_Recycling term 3/3	
+2.0645022305600186e-15	0	0	L_0+Rs_0+Y_0==>Rs_0+Y_0	
+#			rate rule dY_0/dt term 1	
+1	0	0	source+S[USER;cCs_0:(1000*(300*cCs_0/(cCs_0+250)+abs(600*cCs_0/(cCs_0+250)-200)/2-100))]==>Y_0	
+END				

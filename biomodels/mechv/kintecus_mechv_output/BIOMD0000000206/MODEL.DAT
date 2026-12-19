@@ -1,0 +1,45 @@
+#			Model Description SpreadSheet	
+#			Wolf2000_Glycolytic_Oscillations  (BIOMD0000000206, curated BioModels; source file BIOMD0000000206_url.xml)	
+#			Converted from SBML by sbml2kin_batch.py; verified against libRoadRunner (see .kintpack description)	
+#	T^m	Ea	Reaction	Comments
+#			v1	
+1	0	0	s1+S[USER;cat:(550*cat/(1*cat^4+1))]==>s2	
+#			v1 (consumes at)	
+1	0	0	at+S[USER;cat,cs1:(1100*cs1/(1*cat^4+1))]==>sink	
+#			v2	
+9.8	0	0	s2==>2s3	
+#			v3 term 1/2	
+1	0	0	na+s3+S[USER;cat,cna:((24741914.180000003*cat-98967656.72000001)/(76411.1*cat+57823.1*cna-363467.5))]==>at+s4	
+#			v3 term 2/2	
+1	0	0	source+S[USER;cat,cna,cs4:(1370407.47*cat*cs4*(cna-1)/(-76411.1*cat-57823.1*cna+363467.5))]==>at+s4	
+#			v3 term 2/2 (consumes na)	
+1	0	0	source+S[USER;cat,cna,cs4:((-1*1370407.47*cat*cs4*(cna-1)/(-76411.1*cat-57823.1*cna+363467.5)))]==>na	
+#			v3 term 2/2 (consumes s3)	
+1	0	0	source+S[USER;cat,cna,cs4:((-1*1370407.47*cat*cs4*(cna-1)/(-76411.1*cat-57823.1*cna+363467.5)))]==>s3	
+#			v4 term 1/2	
+320	0	0	s4==>at+s5	
+#			v4 term 2/2	
+1	0	0	at+S[USER;cs4:(80*cs4)]==>s4	
+#			v4 term 2/2 (consumes s5)	
+1	0	0	source+S[USER;cat,cs4:((-1*80*cat*cs4))]==>s5	
+#			v5	
+9.7	0	0	s5==>s6	
+#			v7	
+28	0	0	at==>sink	
+#			v8 term 1/2	
+85.7	0	0	s3==>na	
+#			v8 term 2/2	
+85.7	0	0	na+s3==>2s3	
+#			v9	
+80	0	0	s6o==>sink	
+#			v10 term 1/2	
+375	0	0	s6==>0.1s6o	
+#			v10 term 2/2	
+1	0	0	0.1s6o+S[USER;cs6o:(375*cs6o^0.9)]==>s6	
+#			v6 term 1/2	
+2000	0	0	s6==>na	
+#			v6 term 2/2	
+2000	0	0	na+s6==>2s6	
+#			v0	
+50	0	0	source==>s1	
+END				
