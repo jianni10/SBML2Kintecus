@@ -3,7 +3,7 @@
 Converts SBML models (Level 2 all versions, Level 3 core) to [Kintecus](https://www.kintecus.com), and back.
 Supports mass-action and general kinetic laws (Michaelis–Menten, Hill, Arrhenius and any other MathML rate law)
 through Kintecus USER syntax, with SBML events, delays, logical (SBML-qual) models and flux-balance models
-handled through Kintecus Lua scripts and the Kintecus `-linprog` linear-programming solver.
+handled through Kintecus.
 
 ## Results on the BioModels collection
 
