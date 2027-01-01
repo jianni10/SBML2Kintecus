@@ -14,9 +14,9 @@ Kintecus V2027 and compared with the original SBML simulated by [libRoadRunner](
 | Off, partial, or no SBML reference to check against | 4 |
 | No pack (nothing convertible / converter error / not SBML) | 9 |
 
-Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-15. libRoadRunner simulates 1,048 of the 1,072 entries; Kintecus passes 1,059 (1,054 packs + 5 linear programs).
+Match error = max over species of |Kintecus − SBML| / peak of that species. Status as of 2026-12-29. libRoadRunner simulates 1,042 of the 1,063 SBML models as published, and 5 more once the `fast` flags it does not support are removed; Kintecus passes 1,059 (1,054 packs + 5 linear programs).
 
-Every PASS/FAIL now carries marks: **[1]** libRoadRunner fails on the SBML, **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare; **[4]** = linear program solved by Kintecus `-linprog`, optimum matches the reference. Breakdown: PASS 919, PASS[1] 8, PASS[2] 112, PASS[1,2] 15, PASS[4] 5 · FAIL[2] 2, FAIL[1,2] 2 · no pack 9. See the `result` column and the note at the bottom of each table.
+Every PASS/FAIL now carries marks: **[1]** libRoadRunner cannot simulate the SBML, runs it only at its default tolerances (0288, 0451, 0540) or gives no converged result (0286), **[2]** the SciPy run of the same deck cannot run or misses by more than 4%, **[1,2]** both; **COMPLETED[3]** = Kintecus ran, nothing to compare; **[4]** = linear program solved by Kintecus `-linprog`, optimum matches the reference. Breakdown: PASS 926, PASS[1] 1, PASS[2] 115, PASS[1,2] 12, PASS[4] 5 · FAIL[2] 2, FAIL[1,2] 2 · no pack 9. See the `result` column and the note at the bottom of each table.
 
 **Kintecus itself is not included.** It is copyrighted, proprietary software; get it from
 [kintecus.com](http://www.kintecus.com/). The packs need the build of 2026-11-05 08:40:46 or later
@@ -67,7 +67,16 @@ DLPRS / SLPRS; SOLVER 0 = automatic with fallback). All five match the reference
 4.1e-10 or better and keep every species balance and bound (mark PASS[4], status LP_MATCH). See
 [`4_linear_programs/README_LINPROG.txt`](4_linear_programs/README_LINPROG.txt).
 
-**Converter check (2026-12-14):** all 1058 packs were rebuilt from their original SBML — 1042 identical to the released
+**Converter update and check (2026-12-27):** formula-set and changing stoichiometry, conversion factors, submodels, the
+rest of the MathML functions, state events, delays and event priorities now convert for any SBML file, and anything left
+out is announced as an INCOMPLETE CONVERSION. All 1058 packs rebuild as before (1042 identical, 16 rerun). The 1823 SBML
+Test Suite cases were run in Kintecus itself and compared with the official answers: 1392 pass, 4 more match
+but have a variable that could not be compared, 120 are wrong with a warning, 9 are refused, 4 stop with an error, 294 have
+nothing to run; none is wrong without a warning. (Corrected 2026-12-29; the first count, 1382, left some variables out.)
+Run it yourself on Windows: [`sbml_test_suite/README_TEST_SUITE.txt`](sbml_test_suite/README_TEST_SUITE.txt). See
+[`converter/CONVERTER_CHECK_20261227.txt`](converter/CONVERTER_CHECK_20261227.txt).
+
+**Earlier converter check (2026-12-14):** all 1058 packs were rebuilt from their original SBML — 1042 identical to the released
 packs, the other 16 written differently and rerun in Kintecus with the same results (0775 improves to 0.0003%). The SBML
 Test Suite (1823 cases): 780 decks match libRoadRunner within 0.1%; the SBML features not handled (conversion factors,
 stoichiometry set by initial assignments, …) are listed in
@@ -111,7 +120,7 @@ stoichiometry set by initial assignments, …) are listed in
 * [`BioModels_Kintecus_Catalog.xlsx`](BioModels_Kintecus_Catalog.xlsx) — the same results with model names,
   descriptions and filters.
 * [`plots/`](plots) — Kintecus vs. SBML overlay for every model that ran
-  ([`plots/PLOT_INDEX.csv`](plots/PLOT_INDEX.csv)).
+  ([`plots/PLOT_INDEX.csv`](plots/PLOT_INDEX.csv)); `PLOT_RESULTS.bat` makes the same plots from your own runs.
 * [`README.txt`](README.txt) — the full release notes, conversion conventions and known Kintecus issues
   ([`KINTECUS_ISSUES.txt`](KINTECUS_ISSUES.txt)).
 
@@ -132,8 +141,11 @@ stoichiometry set by initial assignments, …) are listed in
 | `RUN_ALL_CHECKS.bat` | re-run every pack on your PC and compare with the SBML |
 | `RUN_SLOW_JOBS.bat` | run the packs that were too slow here, without a time limit ([`SLOW_JOBS_README.txt`](SLOW_JOBS_README.txt)) |
 | `RUN_REGRESSION.bat` | after a Kintecus change: re-run the passing packs and list any that now fail |
+| `PLOT_RESULTS.bat` | overlay plots (SBML solid, Kintecus dashed) from your own runs: run `RUN_ALL_CHECKS.bat --keep` first; writes `my_plots\` (uses `plots/plot_results.py`; needs matplotlib, numpy) |
+| `RUN_MECHV.bat` | rerun the `-MECHV` test (packs with a non-integer coefficient are skipped) and rebuild the per-model CSV (`mechv/run_mechv.py`; needs pywinpty) |
+| `sbml/` | the 1,063 original SBML files the packs were converted from |
 | `repros/` | small decks that reproduce Kintecus issues |
-| `mechv/` | **separate test**: Kintecus `-MECHV` mechanism validation of every kinetic pack with more than one reaction line (summary, per-model CSV, Kintecus output, independent SciPy check of 4 models); the catalog's Illegal Loops column comes from here |
+| `mechv/` | **separate test**: Kintecus `-MECHV` mechanism validation of every kinetic pack with more than one reaction line and only integer coefficients: 1,012 tested, 1,009 completed, 445 with no violation ([summary](mechv/MECHANISM_VALIDATION_SUMMARY_20261226c.txt), per-model CSV, Kintecus output, exact check in `mechv/scripts/exact_proof.py`); the catalog's Illegal Loops column comes from here. Use a Kintecus build of 2026-12-26 or later: in earlier builds the Case 4 (LP) verdict could change with the run folder. |
 
 ## Converting your own SBML
 

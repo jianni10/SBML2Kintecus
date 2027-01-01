@@ -264,6 +264,36 @@ INTERFACE NOTES
     column is. Found while checking BIOMD0000000111, whose term (slp1T - slp1)/(slp1T - slp1 + 0.001) has a
     denominator near 6.5e-9 (that model itself is now PASS with -INT:4 at accuracy 1e-10; the slp1 branch is lost by
     -INT:1 at 1e-8 or 1e-10, a conditioning problem of the model, not a Kintecus fault).
+49. FIXED in the build of 2026-12-26 (found 2026-12-22, build 2026-12-14c) -MECHV: the Case 4 (linear programming) verdict depends on the run folder.
+    Same deck, same switches (-ig:mass -MECHV): BIOMD0000000094 prints the same LP solution #1 in every folder, but
+    "LP HAS LOCATED A FEW ILLEGAL LOOPS!" when the folder path is 19-27 or 33-39 characters long and "LP HAS NOT
+    LOCATED ANY ILLEGAL LOOPS!" at 10-18, 28-31 and 49+ (Wine paths). Deterministic within one folder. Over 1,033
+    BioModels packs run in four folders, Cases 1-3 never changed; Case 4 changed in 34 models, every one after the
+    "LP ... may be incomplete" warning (count 533-540; published 536). Repro: repros/MECHV_LP_FOLDER_BIOMD0000000094; details: mechv/CASE4_PATH_DEPENDENCE.txt.
+    UPDATE 2026-12-25: still present in the build of 2026-12-25 (0094 LOCATED up to a 56-character path, NOT LOCATED at
+    57). Cause found and fixed in the build of 2026-12-26.
+50. FIXED in the build of 2026-12-26 22:04 (found 2026-12-25) -MECHV Case 4 prints loops that run
+    irreversible lines both ways by 1 or more: 0061
+    0105 0268 0285 0380 0391 0410 0450 0559 0674. NOT an LP error: in all 10 the IMSL solution satisfies every constraint it
+    was given. The printed loop was summed from coefficients
+    that had not been cut to integers.
+51. NOT A BUG (James, 2026-12-25/26): -MECHV does not handle fractions. A mechanism with one or more non-integer
+    coefficients is not validated (32 models, mechv/fractional_stoichiometry_models.csv); run_mechv.py skips them.
+    Loop coefficients are cut to integers before the direction test (anything under 1 is zero; James, 2026-12-26).
+52. MINOR (2026-12-26) -MECHV Case 4, 0255: the printed loop string stops at 2,159 characters (21 of 294 terms missing).
+53. FIXED in the build of 2026-12-26 23:34 (found 2026-12-26) -MECHV "Double Check Final Net reaction" printed the wrong species names.
+    Example 0380: prints hv, t6p; correct glc, source.
+54. FIXED in the build of 2026-12-27 22:02 (found 2026-12-27) -INT:1 and -INT:2 used a wrong rate, with no message, when a species appears
+    only inside S[USER;...] (on neither side of any reaction), is not constant (column 7 = No), and no species in the
+    model is constant. -INT:4 and -INT:5 are right. repros/USER_ONLY_SPECIES_54:
+        1     S1+S[USER;cS2:(0.75*cS2)]==>S3
+        0.25  S3==>S1                          S1 = 1, S2 = 2, S3 = 1, all with column 7 = No
+    At t = 0.1 S1 must be 0.885326 (k1 = 1.5): -INT:1 gives 1.01891, -INT:2 1.01012, -INT:4 and -INT:5 0.885326.
+    Any one constant species in SPECIES.DAT (even an unused one), or S2 in any reaction, gives the right result.
+    No released pack gives a wrong result; sbml2kintpack.py now adds a constant species in that case.
+    Checked in the 2026-12-27 22:02 build: right with -INT:1, 2, 4 and 5; six event cases that change such a species pass
+    without the added constant species; all 1823 SBML Test Suite cases give the same outcome as before; 237 of 237 packs with
+    a reference still pass (208 -INT:1, 29 -INT:5, 1 -INT:4, one of the 238 has no reference).
 25. (2026-11-07) Kintecus's stiff integrators are much slower than CVODE/LSODA on a few correct decks:
     BIOMD0000000506 (56 species, 108k characters of USER: LSODA 3 s, CVODE 0.02 s, -INT:1 reaches t=220 of 1000
     in 150 s regardless of sampling or maximum step), BIOMD0000000608 (LSODA 0.4 s; -INT:1 t=41,000 of 100,000

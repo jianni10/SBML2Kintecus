@@ -57,6 +57,12 @@ below 0 near a switch (sqrt -> NaN; BIOMD0000000056 at t = 4.45). Off unless nam
 Explicit formulas of time: a model with no reactions or rate rules to convert whose outputs are assignment rules of
 time and constants only (y = f(t), e.g. fitted aggregation curves) is converted with y as a state, dy/dt = f'(t)
 (exact sympy derivative), y(0) = f(0). KIN_TIME_RULES=0 turns this off.
+
+2026-12-27: stoichiometric coefficients set by a formula or changing during the run, conversion factors and submodels
+(sbmlprep.py), the rest of the MathML functions, event priorities. A model without release settings gets a Lua script
+whenever its events, delays or rate laws need one (--no-lua: never). Anything the package leaves out or changes is
+printed as "INCOMPLETE CONVERSION" and stands first in the package description. Not supported: algebraic rules,
+reactions marked fast (treated as ordinary ones, with a warning), delay() inside an event.
 """
 import argparse, datetime, glob, json, math, os, random, shutil, subprocess, sys, tempfile, time, re
 import xml.etree.ElementTree as ET
@@ -412,6 +418,19 @@ def model_id(path):
     return None
 
 
+def unsupported_packages(doc):
+    """SBML Level 3 packages that change what a model computes and that the converter does not read."""
+    out = []
+    for i in range(doc.getNumPlugins()):
+        pk = doc.getPlugin(i).getPackageName()
+        if pk not in ("comp", "fbc", "qual", "layout", "render", "groups", "l3v2extendedmath") and doc.getPackageRequired(pk):
+            out.append(f"SBML package '{pk}' is not read")
+    for i in range(doc.getNumUnknownPackages()):
+        if doc.getUnknownPackagePrefix(i) not in ("layout", "render", "groups"):
+            out.append(f"SBML package '{doc.getUnknownPackagePrefix(i)}' is not read")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="SBML -> Kintecus .kintpack + DAT files")
     ap.add_argument("sbml", help="SBML file (.xml / .sbml)")
@@ -427,6 +446,8 @@ def main():
     ap.add_argument("--no-shift", action="store_true", help="do not shift states that go below zero (signed lines only)")
     ap.add_argument("--no-release-settings", action="store_true",
                     help="ignore release_settings.csv (duration, sampling, switches, accuracy of the released packs)")
+    ap.add_argument("--no-lua", action="store_true", help="never write a Lua script: events on the state of the model, "
+                    "delays and very long rate laws are then left out and listed")
     ap.add_argument("--no-roadrunner", action="store_true", help="do not use libRoadRunner even if installed")
     ap.add_argument("--kintecus", help="Kintecus.exe: evaluation check of long USER lines (recommended)")
     ap.add_argument("--runner", help='launch template for --kintecus outside Windows, e.g. "wine {cmd}"')
@@ -448,25 +469,47 @@ def main():
     # variable compartment volumes (2026-12-10): the model is rewritten with constant volumes (vvol.py) and the
     # rewritten SBML is converted; the original file name stays in the description
     mpath = path
-    import libsbml as _ls, rateof as _ro
-    _m = _ls.readSBMLFromFile(path).getModel()
+    import libsbml as _ls, rateof as _ro, sbmlprep as _pr
+    missing = []                               # SBML content the package leaves out or changes (told to the user)
+    _d = _ls.readSBMLFromFile(path)
+    if _pr.needed(_d):                         # conversion factors, formula coefficients, submodels (2026-12-27)
+        os.makedirs(out, exist_ok=True)
+        mpath = os.path.join(out, f"{name}_prep.xml")
+        try:
+            notes += _pr.rewrite(path, mpath, init)
+        except (ValueError, K.Unsupported) as ex:
+            sys.exit(f"this model cannot be converted: {ex}")
+        if rr is not None or not a.no_roadrunner:
+            try:
+                rr, init = rr_load(mpath)
+            except Exception:
+                rr, init = None, {}
+    missing += unsupported_packages(_d)
+    _m = _ls.readSBMLFromFile(mpath).getModel()
     if _m is not None and _ro.needed(_m):      # rateOf(x) -> the rate expression of x (2026-12-10)
         os.makedirs(out, exist_ok=True)
-        mpath = os.path.join(out, f"{name}_rateof.xml")
-        notes += _ro.rewrite(path, mpath)
+        src, mpath = mpath, os.path.join(out, f"{name}_rateof.xml")
+        notes += _ro.rewrite(src, mpath)
         if rr is not None:
             rr, init = rr_load(mpath)
+    if not init:                               # no libRoadRunner values: worked out here (2026-12-27)
+        try:
+            init = _pr.initial_values(mpath)
+        except Exception:
+            init = {}
     if os.environ.get("KIN_VVOL", "1") != "0":
         import vvol as _vv
         _m = _ls.readSBMLFromFile(mpath).getModel()
         if _m is not None and _vv.needed(_m):
-            if rr is None:
-                sys.exit("variable compartment volumes need libRoadRunner (initial concentrations)")
+            missing += _vv.doubtful(_m)
             txt, vnotes = _vv.transform(mpath, init)
             os.makedirs(out, exist_ok=True)
             mpath = os.path.join(out, f"{name}_vvol.xml")
-            open(mpath, "w").write(txt)
-            rr, init = rr_load(mpath)
+            open(mpath, "w", encoding="utf-8").write(txt)
+            if rr is not None:
+                rr, init = rr_load(mpath)
+            else:
+                init = _pr.initial_values(mpath)
             notes += vnotes
     # release settings: a BioModels entry converted with the same duration, sampling, switches and accuracy as the
     # verified pack in biomodels_kintpacks_final.zip (release_settings.csv next to this file; also the deck variant: shifted states, unshifted, or legacy)
@@ -498,6 +541,8 @@ def main():
     # states the SBML takes below zero are written shifted (state + shift > 0) with an OUTC[] output of the true value
     variant = rel["variant"] if rel and rel.get("variant") else "plain"
     variant, *vflags = variant.split("+")
+    if not rel and not a.no_lua:            # any other model (2026-12-27): events, delays and rate laws that have no
+        vflags = ["lua", "luaev", "luarate", "luadelay"]     # plain Kintecus form go to a Lua script (used only if needed)
     if "luarate" in vflags:                 # over-long rate laws as S[LUA;n] lines (Kintecus build 2026-12-08b)
         K.LUA_RATES = True
     if "luadelay" in vflags:                # delay(): S[LUA;n] rates with the solution history in Lua (2026-12-10)
@@ -545,7 +590,19 @@ def main():
         notes.append(f"{len(shifts)} state(s) go below zero in the SBML: written shifted, true value as OUTC[] output")
     if variant == "legacy":                  # deck written as by the converter before 2026-11-01
         K.DIV_MODE, K.ARULE_SWITCH = "eps", False
+    K.RELEASED = bool(rel)
     conv = K.convert(mpath, init, t_end, offsets=shifts) if shifts else K.convert(mpath, init, t_end)
+    bad = lambda c: sum(s == "blocker" for s, _ in c.flags)
+    if not rel and K.LUA_EVENTS and not conv.lua_events and any(
+            s == "blocker" and t.startswith("event") for s, t in conv.flags):
+        K.LUA_ALL = True                       # a time event whose new value needs the running state: all events to Lua
+        c2 = K.convert(mpath, init, t_end, offsets=shifts) if shifts else K.convert(mpath, init, t_end)
+        if bad(c2) < bad(conv):
+            conv = c2
+        K.LUA_ALL = False
+    if not rel:
+        missing += [t.replace("integrated as normal kinetics", "(fast=\"true\") treated as an ordinary reaction")
+                    for s, t in conv.flags if t.startswith("fast reaction")]
     ev = sorted({e["t"] for e in conv.events} | set(getattr(conv, "switch_times", [])))
     samp = float(rel["sampling"]) if rel and not a.t_end and not a.points else choose_sampling(t_end, n_pts, ev)
     if t_end / samp > 100000:
@@ -601,6 +658,11 @@ def main():
             f"Simulation: 0 to {K.num(t_end)} time units ({dur_src}), sampling {K.num(samp)}.",
             f"Run switches: {a.switches}", "Not verified (converted by sbml2kintpack.py).",
             "SBML time units are used unchanged as Kintecus seconds."]
+    # anything left out or changed: said first in the description and last on the screen (2026-12-27)
+    missing += [t for s, t in conv.flags if s == "blocker" or (s == "partial" and "O_ file limit" not in t)]
+    if missing:
+        desc[1:1] = [f"WARNING: INCOMPLETE CONVERSION. {len(missing)} part(s) of the SBML model are missing or changed, so "
+                     f"the results will differ from the SBML model:"] + ["  - " + t for t in missing]
     if conv.flags or notes:
         desc.append("Conversion notes:")
         desc += [f"  [{s}] {t}" for s, t in conv.flags] + [f"  [note] {t}" for t in notes]
@@ -611,7 +673,6 @@ def main():
                       datetime.datetime.now(datetime.timezone.utc).isoformat())
     kp = os.path.join(out, f"{name}.kintpack")
     json.dump(pack, open(kp, "w"), indent=1)
-    blockers = [t for s, t in conv.flags if s == "blocker"]
     print(f"{title}\n  {conv.m.getNumReactions()} SBML reactions -> {len(conv.lines)} Kintecus lines "
           f"({sum('S[USER;' in rx for _, rx, _ in conv.lines)} USER"
           f"{', %d LUA' % len(conv.lua_rates) if conv.lua_rates else ''}), {len(conv.species_rows)} species")
@@ -619,13 +680,21 @@ def main():
     print(f"  wrote {kp}\n  wrote {deck}{os.sep}  (MODEL.DAT, SPECIES.DAT, PARM.DAT"
           f"{', ' + ', '.join(o['filename'] for o in conv.ofiles) if conv.ofiles else ''})")
     print(f"  run:  Kintecus.exe {a.switches}   (in {deck})")
-    if blockers:
-        print(f"  NOT converted ({len(blockers)}):")
-        for t in blockers[:10]:
-            print("    - " + t)
     for t in notes:
         print("  note: " + t)
+    if missing:
+        print(f"\n  *** WARNING: INCOMPLETE CONVERSION. NOT converted ({len(missing)}):")
+        for t in missing[:20]:
+            print("    - " + t)
+        if len(missing) > 20:
+            print(f"    ... and {len(missing) - 20} more (see the package description)")
+        print("  *** The results will differ from the SBML model.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as ex:
+        if os.environ.get("KIN_TRACE"):
+            raise
+        sys.exit(f"this model cannot be converted: {type(ex).__name__ + ': ' if not isinstance(ex, (K.Unsupported, ValueError)) else ''}{ex}")

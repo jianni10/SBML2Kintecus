@@ -14,6 +14,7 @@ import roadrunner
 
 REF = f"{B}/references"
 MAX_ROWS = 1000
+ATOL = float(os.environ.get("REF_ATOL", "1e-16"))   # 1e-12 for 55 165 179 180 250 286 658 858 859 948 1025 (CVODE fails at 1e-16)
 os.makedirs(REF, exist_ok=True)
 
 
@@ -101,8 +102,8 @@ def make(mid):
     try:
         if not DEFAULT_TOL:
             rr.integrator.relative_tolerance = 1e-10
-            rr.integrator.absolute_tolerance = 1e-16
-            rr.integrator.maximum_num_steps = 200000
+            rr.integrator.absolute_tolerance = ATOL
+            rr.integrator.maximum_num_steps = 200000 if ATOL < 1e-15 else 5000000
     except Exception:
         pass
     ref = np.asarray(rr.simulate(times=list(times)))
@@ -131,7 +132,7 @@ def make(mid):
                     "deck_check", fmt((res.get("deck_check") or {}).get("err", float("nan")))])
         w.writerow(["#source", f"libRoadRunner {roadrunner.__version__}",
                     *(["default tolerances (CVODE fails at rtol 1e-10)", ""] if os.environ.get("REF_DEFAULT_TOL") == "1"
-                      else ["rtol 1e-10", "atol 1e-16"]),
+                      else ["rtol 1e-10", f"atol {ATOL:g}"]),
                     f"{len(rows)} of {int(keep.sum())} compared rows"])
         w.writerow(["#scale"] + [fmt(scales[j - 1]) for j in cols])
         w.writerow(["Time"] + [sel[j - 1][0] for j in cols])

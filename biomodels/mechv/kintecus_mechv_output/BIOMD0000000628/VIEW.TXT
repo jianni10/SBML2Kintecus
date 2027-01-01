@@ -60,7 +60,7 @@
 
  Utilizing compiler version : 1110-20090930
 
- compiled on date: Dec 14 2026-13:15:19
+ compiled on date: Dec 26 2026-23:34:37
 
   Compiled for Intel 64-bit (Intel-64) architecture.
 
@@ -74,9 +74,9 @@
 
   Simulation started at:
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:26:57 PM
+ Time:  5: 5:43 AM
 
 
 
@@ -95,8 +95,6 @@
  Concentration units set to moles/liter, sec.
 
 
-
- After line 1842 DYSCAL=  1.000000000000000E-025
 
 
 
@@ -4024,9 +4022,7 @@ PART2: Now check for Illegal loops in second rho reduction ..................
 
  This illegal loop is composed of these reactions:
 
--(1)R120-(1)R132-(1)R144-(1)R145+(1)R181+(1)R216+(1)R228+(1)R240+(1)R241+(1)R312
-
-+(1)R313
+-(1)R120-(1)R132-(1)R144-(1)R145+(1)R181+(1)R216+(1)R228+(1)R240+(1)R241+(1)R312+(1)R313
 
 
 
@@ -4968,31 +4964,17 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
  888      d8b
 
-
-
  888      Y8P
-
-
 
  888
 
-
-
  888      888 88888b.   .d88b.   8888b.  888d888
-
-
 
  888      888 888 "88b d8P  Y8b     "88b 888P"
 
-
-
  888      888 888  888 88888888 .d888888 888
 
-
-
  888      888 888  888 Y8b.     888  888 888
-
-
 
  88888888 888 888  888  "Y8888  "Y888888 888
 
@@ -5002,57 +4984,27 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
 
 
+ 8888888b.                                                                       d8b
 
-
-
-
-
-
-
-
- 8888888b.
-
- d8b
-
- 888   Y88b
-
- Y8P
+ 888   Y88b                                                                      Y8P
 
  888    888
 
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b.  888 88888b.   .d88b.
 
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b 888 888 "88b d88P"88b
 
- 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888 888 888  888 888  888
 
- 888 88888b.   .d88b.
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888 888 888  888 Y88b 888
 
- 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888 888 888  888  "Y88888
 
- 888 888 "88b d88P"88b
+                                888                                                               888
 
- 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+                           Y8b d88P                                                          Y8b d88P
 
- 888 888  888 888  888
-
- 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
-
- 888 888  888 Y88b 888
-
- 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
-
- 888 888  888  "Y88888
-
-                                888
-
-                  888
-
-                           Y8b d88P
-
-             Y8b d88P
-
-                            "Y88P"
-
-              "Y88P"
+                            "Y88P"                                                            "Y88P"
 
 
 
@@ -5064,9 +5016,7 @@ Now Performing Linear Programming (LP) Test for more illegal loops:
 
 
 
-================================================================================
-
-============
+============================================================================================
 
 
 
@@ -5128,37 +5078,441 @@ Now check for Linear Programming solution for illegal loops:
 
  Linear Programming (LP) solution #           1
 
-   0.0  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.
-
-3  1.3 39.1  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.
-
-6  2.6  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.
-
-3  1.3
+   0.0  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3 39.1  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  2.6  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.3
 
 
 
 -------------------------------------
 
-LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
- for LP solution #           1
 
- ----------------------------------------------------------------------
 
- LP has found another solution and will now test that LP solution::
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R100+(1)R181+(1)R182+(1)R183+(1)R184+(1)R185+(1)R186+(1)R187+(1)R188+(1)R189+(1)R190+(1)R191+(1)R192+(1)R193+(1)R194+(1)R195+(1)R196-(1)R212+(30)R245+(30)R246+(2)R247+(2)R248+(2)R249+(2)R250+(2)R251+(2)R252+(2)R253+(2)R254+(2)R255+(2)R256+(2)R257
+
++(2)R258+(2)R259+(2)R260+(2)R261+(2)R262+(2)R263+(2)R264+(2)R265+(2)R266+(2)R267+(2)R268+(2)R269+(2)R270+(2)R271+(2)R272+(2)R273+(2)R274+(2)R275+(2)R276+(1)R280+(1)R281+(1)R282+(1)R283+(1)R284+(1)R285+(1)R286+(1)R287+(1)R288+(1)R289+(1)R290+(1)R291+(
+
+1)R292+(1)R293+(1)R294+(1)R295+(1)R296+(1)R297+(1)R298+(1)R299+(1)R300+(1)R301+(1)R302+(1)R303+(1)R304+(1)R305+(1)R306+(1)R307+(1)R308+(1)R309+(1)R310+(1)R311
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++  100 [  366 ] [  398 ]
+
++  181 [  720 ]
+
++  182 [  722 ]
+
++  183 [  724 ]
+
++  184 [  726 ]
+
++  185 [  728 ]
+
++  186 [  730 ]
+
++  187 [  732 ]
+
++  188 [  734 ]
+
++  189 [  736 ]
+
++  190 [  738 ]
+
++  191 [  740 ]
+
++  192 [  742 ]
+
++  193 [  744 ]
+
++  194 [  746 ]
+
++  195 [  748 ]
+
++  196 [  750 ]
+
+-  212 [  812 ] [  814 ]
+
++  245 [  944 ] [  946 ]
+
++  246 [  948 ]
+
++  247 [  950 ] [  952 ]
+
++  248 [  954 ]
+
++  249 [  956 ] [  958 ]
+
++  250 [  960 ]
+
++  251 [  962 ] [  964 ]
+
++  252 [  966 ]
+
++  253 [  968 ] [  970 ]
+
++  254 [  972 ]
+
++  255 [  974 ] [  976 ]
+
++  256 [  978 ]
+
++  257 [  980 ] [  982 ]
+
++  258 [  984 ]
+
++  259 [  986 ] [  988 ]
+
++  260 [  990 ]
+
++  261 [  992 ] [  994 ]
+
++  262 [  996 ]
+
++  263 [  998 ] [ 1000 ]
+
++  264 [ 1002 ]
+
++  265 [ 1004 ] [ 1006 ]
+
++  266 [ 1008 ]
+
++  267 [ 1010 ] [ 1012 ]
+
++  268 [ 1014 ]
+
++  269 [ 1016 ] [ 1018 ]
+
++  270 [ 1020 ]
+
++  271 [ 1022 ] [ 1024 ]
+
++  272 [ 1026 ]
+
++  273 [ 1028 ] [ 1030 ]
+
++  274 [ 1032 ]
+
++  275 [ 1034 ] [ 1036 ]
+
++  276 [ 1038 ]
+
++  280 [ 1050 ] [ 1052 ]
+
++  281 [ 1054 ]
+
++  282 [ 1056 ] [ 1058 ]
+
++  283 [ 1060 ]
+
++  284 [ 1062 ] [ 1064 ]
+
++  285 [ 1066 ]
+
++  286 [ 1068 ] [ 1070 ]
+
++  287 [ 1072 ]
+
++  288 [ 1074 ] [ 1076 ]
+
++  289 [ 1078 ]
+
++  290 [ 1080 ] [ 1082 ]
+
++  291 [ 1084 ]
+
++  292 [ 1086 ] [ 1088 ]
+
++  293 [ 1090 ]
+
++  294 [ 1092 ] [ 1094 ]
+
++  295 [ 1096 ]
+
++  296 [ 1098 ] [ 1100 ]
+
++  297 [ 1102 ]
+
++  298 [ 1104 ] [ 1106 ]
+
++  299 [ 1108 ]
+
++  300 [ 1110 ] [ 1112 ]
+
++  301 [ 1114 ]
+
++  302 [ 1116 ] [ 1118 ]
+
++  303 [ 1120 ]
+
++  304 [ 1122 ] [ 1124 ]
+
++  305 [ 1126 ]
+
++  306 [ 1128 ] [ 1130 ]
+
++  307 [ 1132 ]
+
++  308 [ 1134 ] [ 1136 ]
+
++  309 [ 1138 ]
+
++  310 [ 1140 ] [ 1142 ]
+
++  311 [ 1144 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [Q1+CamR_Ca4_ABCD==>Q46]
+
+  -=> Reverse [Q46==>Q1+CamR_Ca4_ABCD]
+
+  + [Q49+S[LUA;1]==>Q50]
+
+  + [Q4+S[LUA;2]==>Q5]
+
+  + [Q7+S[LUA;3]==>Q8]
+
+  + [Q10+S[LUA;4]==>Q11]
+
+  + [Q13+S[LUA;5]==>Q14]
+
+  + [Q16+S[LUA;6]==>Q17]
+
+  + [Q19+S[LUA;7]==>Q20]
+
+  + [Q22+S[LUA;8]==>Q23]
+
+  + [Q25+S[LUA;9]==>Q26]
+
+  + [Q28+S[LUA;10]==>Q29]
+
+  + [Q31+S[LUA;11]==>Q32]
+
+  + [Q34+S[LUA;12]==>Q35]
+
+  + [Q37+S[LUA;13]==>Q38]
+
+  + [Q40+S[LUA;14]==>Q41]
+
+  + [Q43+S[LUA;15]==>Q44]
+
+  + [Q46+S[LUA;16]==>Q47]
+
+  - [Q2+CamR_Ca4_ABCD==>Q47]
+
+  -=> Reverse [Q47==>Q2+CamR_Ca4_ABCD]
+
+  + [D+PKA==>D_PKA]
+
+  -=> Reverse [D_PKA==>D+PKA]
+
+  + [D_PKA==>Dp+PKA]
+
+  + [CamR_PP2B+Dp==>Dp_CamR_PP2B]
+
+  -=> Reverse [Dp_CamR_PP2B==>CamR_PP2B+Dp]
+
+  + [Dp_CamR_PP2B==>CamR_PP2B+D]
+
+  + [CamR_Ca1_A_PP2B+Dp==>Dp_CamR_Ca1_A_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca1_A_PP2B==>CamR_Ca1_A_PP2B+Dp]
+
+  + [Dp_CamR_Ca1_A_PP2B==>CamR_Ca1_A_PP2B+D]
+
+  + [CamR_Ca1_B_PP2B+Dp==>Dp_CamR_Ca1_B_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca1_B_PP2B==>CamR_Ca1_B_PP2B+Dp]
+
+  + [Dp_CamR_Ca1_B_PP2B==>CamR_Ca1_B_PP2B+D]
+
+  + [CamR_Ca1_C_PP2B+Dp==>Dp_CamR_Ca1_C_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca1_C_PP2B==>CamR_Ca1_C_PP2B+Dp]
+
+  + [Dp_CamR_Ca1_C_PP2B==>CamR_Ca1_C_PP2B+D]
+
+  + [CamR_Ca1_D_PP2B+Dp==>Dp_CamR_Ca1_D_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca1_D_PP2B==>CamR_Ca1_D_PP2B+Dp]
+
+  + [Dp_CamR_Ca1_D_PP2B==>CamR_Ca1_D_PP2B+D]
+
+  + [CamR_Ca2_AB_PP2B+Dp==>Dp_CamR_Ca2_AB_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_AB_PP2B==>CamR_Ca2_AB_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_AB_PP2B==>CamR_Ca2_AB_PP2B+D]
+
+  + [CamR_Ca2_AC_PP2B+Dp==>Dp_CamR_Ca2_AC_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_AC_PP2B==>CamR_Ca2_AC_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_AC_PP2B==>CamR_Ca2_AC_PP2B+D]
+
+  + [CamR_Ca2_AD_PP2B+Dp==>Dp_CamR_Ca2_AD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_AD_PP2B==>CamR_Ca2_AD_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_AD_PP2B==>CamR_Ca2_AD_PP2B+D]
+
+  + [CamR_Ca2_BC_PP2B+Dp==>Dp_CamR_Ca2_BC_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_BC_PP2B==>CamR_Ca2_BC_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_BC_PP2B==>CamR_Ca2_BC_PP2B+D]
+
+  + [CamR_Ca2_BD_PP2B+Dp==>Dp_CamR_Ca2_BD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_BD_PP2B==>CamR_Ca2_BD_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_BD_PP2B==>CamR_Ca2_BD_PP2B+D]
+
+  + [CamR_Ca2_CD_PP2B+Dp==>Dp_CamR_Ca2_CD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca2_CD_PP2B==>CamR_Ca2_CD_PP2B+Dp]
+
+  + [Dp_CamR_Ca2_CD_PP2B==>CamR_Ca2_CD_PP2B+D]
+
+  + [CamR_Ca3_ABC_PP2B+Dp==>Dp_CamR_Ca3_ABC_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca3_ABC_PP2B==>CamR_Ca3_ABC_PP2B+Dp]
+
+  + [Dp_CamR_Ca3_ABC_PP2B==>CamR_Ca3_ABC_PP2B+D]
+
+  + [CamR_Ca3_ABD_PP2B+Dp==>Dp_CamR_Ca3_ABD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca3_ABD_PP2B==>CamR_Ca3_ABD_PP2B+Dp]
+
+  + [Dp_CamR_Ca3_ABD_PP2B==>CamR_Ca3_ABD_PP2B+D]
+
+  + [CamR_Ca3_ACD_PP2B+Dp==>Dp_CamR_Ca3_ACD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca3_ACD_PP2B==>CamR_Ca3_ACD_PP2B+Dp]
+
+  + [Dp_CamR_Ca3_ACD_PP2B==>CamR_Ca3_ACD_PP2B+D]
+
+  + [CamR_Ca3_BCD_PP2B+Dp==>Dp_CamR_Ca3_BCD_PP2B]
+
+  -=> Reverse [Dp_CamR_Ca3_BCD_PP2B==>CamR_Ca3_BCD_PP2B+Dp]
+
+  + [Dp_CamR_Ca3_BCD_PP2B==>CamR_Ca3_BCD_PP2B+D]
+
+  + [Q2+PP1a==>Q3]
+
+  -=> Reverse [Q3==>Q2+PP1a]
+
+  + [Q3==>Q1+PP1a]
+
+  + [Q50+PP1a==>Q51]
+
+  -=> Reverse [Q51==>Q50+PP1a]
+
+  + [Q51==>Q49+PP1a]
+
+  + [Q5+PP1a==>Q6]
+
+  -=> Reverse [Q6==>Q5+PP1a]
+
+  + [Q6==>Q4+PP1a]
+
+  + [Q8+PP1a==>Q9]
+
+  -=> Reverse [Q9==>Q8+PP1a]
+
+  + [Q9==>Q7+PP1a]
+
+  + [Q11+PP1a==>Q12]
+
+  -=> Reverse [Q12==>Q11+PP1a]
+
+  + [Q12==>Q10+PP1a]
+
+  + [Q14+PP1a==>Q15]
+
+  -=> Reverse [Q15==>Q14+PP1a]
+
+  + [Q15==>Q13+PP1a]
+
+  + [Q17+PP1a==>Q18]
+
+  -=> Reverse [Q18==>Q17+PP1a]
+
+  + [Q18==>Q16+PP1a]
+
+  + [Q20+PP1a==>Q21]
+
+  -=> Reverse [Q21==>Q20+PP1a]
+
+  + [Q21==>Q19+PP1a]
+
+  + [Q23+PP1a==>Q24]
+
+  -=> Reverse [Q24==>Q23+PP1a]
+
+  + [Q24==>Q22+PP1a]
+
+  + [Q26+PP1a==>Q27]
+
+  -=> Reverse [Q27==>Q26+PP1a]
+
+  + [Q27==>Q25+PP1a]
+
+  + [Q29+PP1a==>Q30]
+
+  -=> Reverse [Q30==>Q29+PP1a]
+
+  + [Q30==>Q28+PP1a]
+
+  + [Q32+PP1a==>Q33]
+
+  -=> Reverse [Q33==>Q32+PP1a]
+
+  + [Q33==>Q31+PP1a]
+
+  + [Q35+PP1a==>Q36]
+
+  -=> Reverse [Q36==>Q35+PP1a]
+
+  + [Q36==>Q34+PP1a]
+
+  + [Q38+PP1a==>Q39]
+
+  -=> Reverse [Q39==>Q38+PP1a]
+
+  + [Q39==>Q37+PP1a]
+
+  + [Q41+PP1a==>Q42]
+
+  -=> Reverse [Q42==>Q41+PP1a]
+
+  + [Q42==>Q40+PP1a]
+
+  + [Q44+PP1a==>Q45]
+
+  -=> Reverse [Q45==>Q44+PP1a]
+
+  + [Q45==>Q43+PP1a]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
 
 
 
  Linear Programming (LP) solution #           2
 
-   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -5296,6 +5650,8 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
  > In second rho-reduction: One or more illegal irreversible loops were found!
 
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
 
 
   HOW TO CORRECT THESE MECHANISM PROBLEMS?
@@ -5368,15 +5724,15 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
 
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:27:59 PM
+ Time:  5: 7:34 AM
 
 
 
  Total elapsed time for simulation:
 
- 0 Days  0 Hours  1 Minutes  2 Seconds
+ 0 Days  0 Hours  1 Minutes 51 Seconds
 
 
 

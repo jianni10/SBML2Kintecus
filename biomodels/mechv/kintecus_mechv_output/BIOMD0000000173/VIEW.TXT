@@ -60,7 +60,7 @@
 
  Utilizing compiler version : 1110-20090930
 
- compiled on date: Dec 14 2026-13:15:19
+ compiled on date: Dec 26 2026-23:34:37
 
   Compiled for Intel 64-bit (Intel-64) architecture.
 
@@ -74,9 +74,9 @@
 
   Simulation started at:
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:18:37 PM
+ Time:  4:41:30 AM
 
 
 
@@ -95,8 +95,6 @@
  Concentration units set to moles/liter, sec.
 
 
-
- After line 1842 DYSCAL=  1.000000000000000E-025
 
 
 
@@ -238,7 +236,7 @@ PART2: Now check for Illegal loops in second rho reduction ..................
 
  This illegal loop is composed of these reactions:
 
-+(1)R31+(0)R33-()R34-()R35+(0)R36-()R41-()R42
++(1)R31
 
 
 
@@ -248,37 +246,9 @@ Reaction #, [ Line Number ] in your MODEL spreadsheet
 
 +   31 [   76 ]
 
-+   33 [   80 ]
-
--   34 [   82 ]
-
--   35 [   84 ] [   86 ]
-
-+   36 [   88 ] [   90 ]
-
--   41 [  108 ]
-
--   42 [  110 ]
-
   And the actual reactions in your MODEL sheet:
 
   [source+S[USER;cpG_c:(0.0059299999999999995*cpG_c)]==>pG_n]
-
-  [pG_c==>sink]
-
-  [source+S[USER;cpG_n:(0.005550660792951542*cpG_n)]==>pG_c]
-
-  [pG_c+pG_c==>GG_c]
-
- -=> Reverse [GG_c==>2pG_c]
-
-  [pG_n+pG_n==>GG_n]
-
- -=> Reverse [GG_n==>2pG_n]
-
-  [source+S[USER;cGG_c:(0.033634782099999996*cGG_c)]==>GG_n]
-
-  [GG_c==>sink]
 
 ---------------------------------------------------------------------
 
@@ -296,31 +266,17 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
  888      d8b
 
-
-
  888      Y8P
-
-
 
  888
 
-
-
  888      888 88888b.   .d88b.   8888b.  888d888
-
-
 
  888      888 888 "88b d8P  Y8b     "88b 888P"
 
-
-
  888      888 888  888 88888888 .d888888 888
 
-
-
  888      888 888  888 Y8b.     888  888 888
-
-
 
  88888888 888 888  888  "Y8888  "Y888888 888
 
@@ -330,57 +286,27 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
 
 
+ 8888888b.                                                                       d8b
 
-
-
-
-
-
-
-
- 8888888b.
-
- d8b
-
- 888   Y88b
-
- Y8P
+ 888   Y88b                                                                      Y8P
 
  888    888
 
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b.  888 88888b.   .d88b.
 
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b 888 888 "88b d88P"88b
 
- 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888 888 888  888 888  888
 
- 888 88888b.   .d88b.
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888 888 888  888 Y88b 888
 
- 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888 888 888  888  "Y88888
 
- 888 888 "88b d88P"88b
+                                888                                                               888
 
- 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+                           Y8b d88P                                                          Y8b d88P
 
- 888 888  888 888  888
-
- 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
-
- 888 888  888 Y88b 888
-
- 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
-
- 888 888  888  "Y88888
-
-                                888
-
-                  888
-
-                           Y8b d88P
-
-             Y8b d88P
-
-                            "Y88P"
-
-              "Y88P"
+                            "Y88P"                                                            "Y88P"
 
 
 
@@ -392,9 +318,7 @@ Now Performing Linear Programming (LP) Test for more illegal loops:
 
 
 
-================================================================================
-
-============
+============================================================================================
 
 
 
@@ -444,9 +368,7 @@ Now check for Linear Programming solution for illegal loops:
 
  Linear Programming (LP) solution #           1
 
-   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0120.0  0.0
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0120.0  0.0
 
 
 
@@ -460,7 +382,7 @@ LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
 Reactions composing this illegal loop::
 
-+(1)R31+(0)R33-()R34-()R35+(0)R36-()R41-()R42
++(1)R31
 
 **************************************************
 
@@ -472,49 +394,131 @@ Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
 
 +   31 [   76 ]
 
-+   33 [   80 ]
-
--   34 [   82 ]
-
--   35 [   84 ] [   86 ]
-
-+   36 [   88 ] [   90 ]
-
--   41 [  108 ]
-
--   42 [  110 ]
-
  < And the actual reactions in your MODEL sheet: >
 
   + [source+S[USER;cpG_c:(0.0059299999999999995*cpG_c)]==>pG_n]
-
-  + [pG_c==>sink]
-
-  - [source+S[USER;cpG_n:(0.005550660792951542*cpG_n)]==>pG_c]
-
-  - [pG_c+pG_c==>GG_c]
-
-  -=> Reverse [GG_c==>2pG_c]
-
-  + [pG_n+pG_n==>GG_n]
-
-  -=> Reverse [GG_n==>2pG_n]
-
-  - [source+S[USER;cGG_c:(0.033634782099999996*cGG_c)]==>GG_n]
-
-  - [GG_c==>sink]
 
 ---------------------------------------------------------------------
 
  Double Check Final Net reaction=
 
+ pG_n
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                              1.00000000000000
+
+ source
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                             -1.00000000000000
+
 
 
  Linear Programming (LP) solution #           2
 
-   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -722,9 +726,9 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
 
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:18:37 PM
+ Time:  4:41:30 AM
 
 
 

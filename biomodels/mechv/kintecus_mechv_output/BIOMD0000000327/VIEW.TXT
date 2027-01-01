@@ -60,7 +60,7 @@
 
  Utilizing compiler version : 1110-20090930
 
- compiled on date: Dec 14 2026-13:15:19
+ compiled on date: Dec 26 2026-23:34:37
 
   Compiled for Intel 64-bit (Intel-64) architecture.
 
@@ -74,9 +74,9 @@
 
   Simulation started at:
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:21:34 PM
+ Time:  4:43:42 AM
 
 
 
@@ -95,8 +95,6 @@
  Concentration units set to moles/liter, sec.
 
 
-
- After line 1842 DYSCAL=  1.000000000000000E-025
 
 
 
@@ -944,31 +942,17 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
  888      d8b
 
-
-
  888      Y8P
-
-
 
  888
 
-
-
  888      888 88888b.   .d88b.   8888b.  888d888
-
-
 
  888      888 888 "88b d8P  Y8b     "88b 888P"
 
-
-
  888      888 888  888 88888888 .d888888 888
 
-
-
  888      888 888  888 Y8b.     888  888 888
-
-
 
  88888888 888 888  888  "Y8888  "Y888888 888
 
@@ -978,57 +962,27 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
 
 
+ 8888888b.                                                                       d8b
 
-
-
-
-
-
-
-
- 8888888b.
-
- d8b
-
- 888   Y88b
-
- Y8P
+ 888   Y88b                                                                      Y8P
 
  888    888
 
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b.  888 88888b.   .d88b.
 
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b 888 888 "88b d88P"88b
 
- 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888 888 888  888 888  888
 
- 888 88888b.   .d88b.
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888 888 888  888 Y88b 888
 
- 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888 888 888  888  "Y88888
 
- 888 888 "88b d88P"88b
+                                888                                                               888
 
- 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+                           Y8b d88P                                                          Y8b d88P
 
- 888 888  888 888  888
-
- 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
-
- 888 888  888 Y88b 888
-
- 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
-
- 888 888  888  "Y88888
-
-                                888
-
-                  888
-
-                           Y8b d88P
-
-             Y8b d88P
-
-                            "Y88P"
-
-              "Y88P"
+                            "Y88P"                                                            "Y88P"
 
 
 
@@ -1040,9 +994,7 @@ Now Performing Linear Programming (LP) Test for more illegal loops:
 
 
 
-================================================================================
-
-============
+============================================================================================
 
  Objective-120.0000
 
@@ -1098,33 +1050,257 @@ Now check for Linear Programming solution for illegal loops:
 
  Linear Programming (LP) solution #           1
 
-   0.0 24.0  0.0  0.0  0.0  0.0  0.0 24.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0 12.0 12.0 12.0  0.0 12.0 12.0 12.0
+   0.0 24.0  0.0  0.0  0.0  0.0  0.0 24.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 12.0 12.0 12.0  0.0 12.0 12.0 12.0
 
 
 
 -------------------------------------
 
-LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
- for LP solution #           1
 
- ----------------------------------------------------------------------
 
- LP has found another solution and will now test that LP solution::
+**************************************************
+
+Reactions composing this illegal loop::
+
++(2)R2+(2)R8+(1)R40+(1)R42+(1)R43+(1)R49+(1)R50+(6)R51+(1)R52
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++    2 [    8 ]
+
++    8 [   20 ]
+
++   40 [   86 ]
+
++   42 [   90 ]
+
++   43 [   92 ]
+
++   49 [  104 ]
+
++   50 [  106 ]
+
++   51 [  110 ] [  112 ]
+
++   52 [  114 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [
+
+ bi+bi+S[USER;cQ1,cbi,cbl,cci:(0.05342795460434265*cQ1^2*cbl^2*log(cbi/cbl)^3/(0
+
+ .2*cQ1*cbi^2*cbl*log(cbi/cbl)-0.2*cQ1*cbi*cbl^2*log(cbi/cbl)-1*cQ1*cbl*cci*(cbi
+
+ -cbl)^2*log(cci/(160-cbl))/(cbl+cci-160)+160*cQ1*cci*(cbi-cbl)^2*log(cci/(160-c
+
+ bl))/(cbl+cci-160)+3*(cbi-cbl)^2))]==>3bi]
+
+  + [
+
+ bi+ci+S[USER;cQ1,cbi,cbl,cci:(0.26713977302171327*(cQ1*cQ1)*(cbl*cbl)*(cbi-cbl)
+
+ *(cbl+cci-160)*log(cbi/cbl)*((log(cci/(160-cbl)))*(log(cci/(160-cbl))))/((cbi-c
+
+ bl+1e-30)*(cbl+cci-160)*(-480*cbi-3*(cbl*cbl)-3*cbl*cci+3*cbl*(cbi+1e-30)+480*c
+
+ bl+3*cci*(cbi+1e-30)-4.8e-28)+(cbi-cbl+1e-30)*(1*cQ1*(cbl*cbl*cbl)*cci*log(cci/
+
+ (160-cbl))+1*cQ1*(cbl*cbl)*(cci*cci)*log(cci/(160-cbl))-1*cQ1*(cbl*cbl)*cci*(cb
+
+ i+1e-30)*log(cci/(160-cbl))-320*cQ1*(cbl*cbl)*cci*log(cci/(160-cbl))-1*cQ1*cbl*
+
+ (cci*cci)*(cbi+1e-30)*log(cci/(160-cbl))-160*cQ1*cbl*(cci*cci)*log(cci/(160-cbl
+
+ ))+320*cQ1*cbl*cci*(cbi+1e-30)*log(cci/(160-cbl))+25600*cQ1*cbl*cci*log(cci/(16
+
+ 0-cbl))+160*cQ1*(cci*cci)*(cbi+1e-30)*log(cci/(160-cbl))-25600*cQ1*cci*(cbi+1e-
+
+ 30)*log(cci/(160-cbl)))+(cbl+cci-160)*(-0.2*cQ1*(cbl*cbl*cbl)*(cbi+1e-30)*log((
+
+ cbi+1e-30)/cbl)-0.2*cQ1*(cbl*cbl)*cci*(cbi+1e-30)*log((cbi+1e-30)/cbl)+0.2*cQ1*
+
+ (cbl*cbl)*((cbi+1e-30)*(cbi+1e-30))*log((cbi+1e-30)/cbl)+32*cQ1*(cbl*cbl)*(cbi+
+
+ 1e-30)*log((cbi+1e-30)/cbl)+0.2*cQ1*cbl*cci*((cbi+1e-30)*(cbi+1e-30))*log((cbi+
+
+ 1e-30)/cbl)-32*cQ1*cbl*((cbi+1e-30)*(cbi+1e-30))*log((cbi+1e-30)/cbl))))]==>ci]
+
+  + [
+
+ bl+S[USER;cQ1,cbi,cbl,cci:(2137.1181841737057*cQ1^2*cci^2*log(cci/(160-cbl))^3/
+
+ (0.2*cQ1*cbi*cbl*(cbl+cci-160)^2*log(cbi/cbl)/(cbi-cbl)-1*cQ1*cbl^2*cci*log(cci
+
+ /(160-cbl))-1*cQ1*cbl*cci^2*log(cci/(160-cbl))+320*cQ1*cbl*cci*log(cci/(160-cbl
+
+ ))+160*cQ1*cci^2*log(cci/(160-cbl))-25600*cQ1*cci*log(cci/(160-cbl))+3*(cbl+cci
+
+ -160)^2))]==>2bl]
+
+  + [
+
+ bl+bl+bl+S[USER;cQ1,cbi,cbl,cci:(0.08348117906928539*cQ1^2*cci^2*log(cci/(160-c
+
+ bl))^3/(0.2*cQ1*cbi*cbl*(cbl+cci-160)^2*log(cbi/cbl)/(cbi-cbl)-1*cQ1*cbl^2*cci*
+
+ log(cci/(160-cbl))-1*cQ1*cbl*cci^2*log(cci/(160-cbl))+320*cQ1*cbl*cci*log(cci/(
+
+ 160-cbl))+160*cQ1*cci^2*log(cci/(160-cbl))-25600*cQ1*cci*log(cci/(160-cbl))+3*(
+
+ cbl+cci-160)^2))]==>4bl]
+
+  + [
+
+ bl+bl+bl+S[USER;cQ1,cbi,cbl,cci:(0.0033392471627714158*cQ1^2*cbi^2*log(cbi/cbl)
+
+ ^3/(0.2*cQ1*cbi^2*cbl*log(cbi/cbl)-0.2*cQ1*cbi*cbl^2*log(cbi/cbl)-1*cQ1*cbl*cci
+
+ *(cbi-cbl)^2*log(cci/(160-cbl))/(cbl+cci-160)+160*cQ1*cci*(cbi-cbl)^2*log(cci/(
+
+ 160-cbl))/(cbl+cci-160)+3*(cbi-cbl)^2))]==>4bl]
+
+  + [
+
+ bl+S[USER;cQ1,cbi,cbl,cci,cni:(5.342795460434265*cQ1*cci*log(140/cni)*log(cci/(
+
+ 160-cbl))/(0.2*cQ1*cbi*cbl^2*log(cbi/cbl)/(cbi-cbl)+0.2*cQ1*cbi*cbl*cci*log(cbi
+
+ /cbl)/(cbi-cbl)-32*cQ1*cbi*cbl*log(cbi/cbl)/(cbi-cbl)-1*cQ1*cbl^2*cci*log(cci/(
+
+ 160-cbl))/(cbl+cci-160)-1*cQ1*cbl*cci^2*log(cci/(160-cbl))/(cbl+cci-160)+320*cQ
+
+ 1*cbl*cci*log(cci/(160-cbl))/(cbl+cci-160)+160*cQ1*cci^2*log(cci/(160-cbl))/(cb
+
+ l+cci-160)-25600*cQ1*cci*log(cci/(160-cbl))/(cbl+cci-160)+3*cbl+3*cci-480))]==>
+
+ 2bl]
+
+  + [
+
+ bl+S[USER;cQ1,cbi,cbl,cci,cni:(26.713977302171322*cQ1*cci*log(1.475796930342385
+
+ e-5*cbi^2*cni)*log(cci/(160-cbl))/(0.2*cQ1*cbi*cbl^2*log(cbi/cbl)/(cbi-cbl)+0.2
+
+ *cQ1*cbi*cbl*cci*log(cbi/cbl)/(cbi-cbl)-32*cQ1*cbi*cbl*log(cbi/cbl)/(cbi-cbl)-1
+
+ *cQ1*cbl^2*cci*log(cci/(160-cbl))/(cbl+cci-160)-1*cQ1*cbl*cci^2*log(cci/(160-cb
+
+ l))/(cbl+cci-160)+320*cQ1*cbl*cci*log(cci/(160-cbl))/(cbl+cci-160)+160*cQ1*cci^
+
+ 2*log(cci/(160-cbl))/(cbl+cci-160)-25600*cQ1*cci*log(cci/(160-cbl))/(cbl+cci-16
+
+ 0)+3*cbl+3*cci-480))]==>2bl]
+
+  + [
+
+ bl+bl+bl+S[USER;cQ1,cbi,cbl,cci:(0.01669623581385708*(cQ1*cQ1)*cbi*cci*(cbi-cbl
+
+ )*(cbl+cci-160)*log(cbi/cbl)*((log(cci/(160-cbl)))*(log(cci/(160-cbl))))/((cbi-
+
+ cbl-1e-30)*(cbl+cci-160)*(3*cbi*cci+3*cbi*(cbl+1e-30)-480*cbi+480*cbl-3*cci*(cb
+
+ l+1e-30)-3*((cbl+1e-30)*(cbl+1e-30))+4.8e-28)+(cbi-cbl-1e-30)*(-1*cQ1*cbi*(cci*
+
+ cci)*(cbl+1e-30)*log(cci/(160-cbl))+160*cQ1*cbi*(cci*cci)*log(cci/(160-cbl))-1*
+
+ cQ1*cbi*cci*((cbl+1e-30)*(cbl+1e-30))*log(cci/(160-cbl))+320*cQ1*cbi*cci*(cbl+1
+
+ e-30)*log(cci/(160-cbl))-25600*cQ1*cbi*cci*log(cci/(160-cbl))+1*cQ1*(cci*cci)*(
+
+ (cbl+1e-30)*(cbl+1e-30))*log(cci/(160-cbl))-160*cQ1*(cci*cci)*(cbl+1e-30)*log(c
+
+ ci/(160-cbl))+1*cQ1*cci*((cbl+1e-30)*(cbl+1e-30)*(cbl+1e-30))*log(cci/(160-cbl)
+
+ )-320*cQ1*cci*((cbl+1e-30)*(cbl+1e-30))*log(cci/(160-cbl))+25600*cQ1*cci*(cbl+1
+
+ e-30)*log(cci/(160-cbl)))+(cbl+cci-160)*(0.2*cQ1*(cbi*cbi)*cci*(cbl+1e-30)*log(
+
+ cbi/(cbl+1e-30))+0.2*cQ1*(cbi*cbi)*((cbl+1e-30)*(cbl+1e-30))*log(cbi/(cbl+1e-30
+
+ ))-32*cQ1*(cbi*cbi)*(cbl+1e-30)*log(cbi/(cbl+1e-30))-0.2*cQ1*cbi*cci*((cbl+1e-3
+
+ 0)*(cbl+1e-30))*log(cbi/(cbl+1e-30))-0.2*cQ1*cbi*((cbl+1e-30)*(cbl+1e-30)*(cbl+
+
+ 1e-30))*log(cbi/(cbl+1e-30))+32*cQ1*cbi*((cbl+1e-30)*(cbl+1e-30))*log(cbi/(cbl+
+
+ 1e-30)))))]==>2bl]
+
+  -=> Reverse [
+
+ bl+bl+S[USER;cQ1,cbi,cbl,cci:(2.6713977302171323*(cQ1*cQ1)*cbi*cci*log(cbi/cbl)
+
+ *((log(cci/(160-cbl)))*(log(cci/(160-cbl))))/(0.2*cQ1*(cbi*cbi)*(cbl*cbl)*log(c
+
+ bi/cbl)/(cbi-cbl)+0.2*cQ1*(cbi*cbi)*cbl*cci*log(cbi/cbl)/(cbi-cbl)-32*cQ1*(cbi*
+
+ cbi)*cbl*log(cbi/cbl)/(cbi-cbl)-0.2*cQ1*cbi*(cbl*cbl*cbl)*log(cbi/cbl)/(cbi-cbl
+
+ )-1*cQ1*cbi*(cbl*cbl)*cci*log(cci/(160-cbl))/(cbl+cci-160)-0.2*cQ1*cbi*(cbl*cbl
+
+ )*cci*log(cbi/cbl)/(cbi-cbl)+32*cQ1*cbi*(cbl*cbl)*log(cbi/cbl)/(cbi-cbl)-1*cQ1*
+
+ cbi*cbl*(cci*cci)*log(cci/(160-cbl))/(cbl+cci-160)+320*cQ1*cbi*cbl*cci*log(cci/
+
+ (160-cbl))/(cbl+cci-160)+160*cQ1*cbi*(cci*cci)*log(cci/(160-cbl))/(cbl+cci-160)
+
+ -25600*cQ1*cbi*cci*log(cci/(160-cbl))/(cbl+cci-160)+1*cQ1*(cbl*cbl*cbl)*cci*log
+
+ (cci/(160-cbl))/(cbl+cci-160)+1*cQ1*(cbl*cbl)*(cci*cci)*log(cci/(160-cbl))/(cbl
+
+ +cci-160)-320*cQ1*(cbl*cbl)*cci*log(cci/(160-cbl))/(cbl+cci-160)-160*cQ1*cbl*(c
+
+ ci*cci)*log(cci/(160-cbl))/(cbl+cci-160)+25600*cQ1*cbl*cci*log(cci/(160-cbl))/(
+
+ cbl+cci-160)+3*cbi*cbl+3*cbi*cci-480*cbi-3*(cbl*cbl)-3*cbl*cci+480*cbl))]==>3bl
+
+ ]
+
+  + [
+
+ bl+bl+S[USER;cQ1,cbi,cbl,cci:(2.6713977302171323*(cQ1*cQ1)*cbi*cci*((log(cbi/cb
+
+ l))*(log(cbi/cbl)))*log(cci/(160-cbl))/(0.2*cQ1*(cbi*cbi)*(cbl*cbl)*log(cbi/cbl
+
+ )/(cbi-cbl)+0.2*cQ1*(cbi*cbi)*cbl*cci*log(cbi/cbl)/(cbi-cbl)-32*cQ1*(cbi*cbi)*c
+
+ bl*log(cbi/cbl)/(cbi-cbl)-0.2*cQ1*cbi*(cbl*cbl*cbl)*log(cbi/cbl)/(cbi-cbl)-1*cQ
+
+ 1*cbi*(cbl*cbl)*cci*log(cci/(160-cbl))/(cbl+cci-160)-0.2*cQ1*cbi*(cbl*cbl)*cci*
+
+ log(cbi/cbl)/(cbi-cbl)+32*cQ1*cbi*(cbl*cbl)*log(cbi/cbl)/(cbi-cbl)-1*cQ1*cbi*cb
+
+ l*(cci*cci)*log(cci/(160-cbl))/(cbl+cci-160)+320*cQ1*cbi*cbl*cci*log(cci/(160-c
+
+ bl))/(cbl+cci-160)+160*cQ1*cbi*(cci*cci)*log(cci/(160-cbl))/(cbl+cci-160)-25600
+
+ *cQ1*cbi*cci*log(cci/(160-cbl))/(cbl+cci-160)+1*cQ1*(cbl*cbl*cbl)*cci*log(cci/(
+
+ 160-cbl))/(cbl+cci-160)+1*cQ1*(cbl*cbl)*(cci*cci)*log(cci/(160-cbl))/(cbl+cci-1
+
+ 60)-320*cQ1*(cbl*cbl)*cci*log(cci/(160-cbl))/(cbl+cci-160)-160*cQ1*cbl*(cci*cci
+
+ )*log(cci/(160-cbl))/(cbl+cci-160)+25600*cQ1*cbl*cci*log(cci/(160-cbl))/(cbl+cc
+
+ i-160)+3*cbi*cbl+3*cbi*cci-480*cbi-3*(cbl*cbl)-3*cbl*cci+480*cbl))]==>3bl]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
 
 
 
  Linear Programming (LP) solution #           2
 
-   0.0 60.0  0.0  0.0  0.0  0.0  0.0 60.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+   0.0 60.0  0.0  0.0  0.0  0.0  0.0 60.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -1398,9 +1574,9 @@ Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
 
 
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:21:35 PM
+ Time:  4:43:43 AM
 
 
 

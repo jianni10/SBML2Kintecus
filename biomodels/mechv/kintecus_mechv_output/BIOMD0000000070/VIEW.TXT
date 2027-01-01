@@ -60,7 +60,7 @@
 
  Utilizing compiler version : 1110-20090930
 
- compiled on date: Dec 14 2026-13:15:19
+ compiled on date: Dec 26 2026-23:34:37
 
   Compiled for Intel 64-bit (Intel-64) architecture.
 
@@ -74,9 +74,9 @@
 
   Simulation started at:
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:17:37 PM
+ Time:  4:39:54 AM
 
 
 
@@ -95,8 +95,6 @@
  Concentration units set to moles/liter, sec.
 
 
-
- After line 1842 DYSCAL=  1.000000000000000E-025
 
 
 
@@ -520,7 +518,7 @@ Reaction #, [ Line Number ] in your MODEL spreadsheet
 
  This illegal loop is composed of these reactions:
 
-+(1)R18-()R35+(0)R36-()R37-()R50+(0)R55+(0)R66-()R67
++(1)R18
 
 
 
@@ -529,20 +527,6 @@ Reaction #, [ Line Number ] in your MODEL spreadsheet
 Reaction #, [ Line Number ] in your MODEL spreadsheet
 
 +   18 [   42 ]
-
--   35 [   84 ]
-
-+   36 [   86 ]
-
--   37 [   88 ]
-
--   50 [  118 ]
-
-+   55 [  128 ] [  130 ]
-
-+   66 [  154 ] [  156 ]
-
--   67 [  158 ] [  160 ]
 
   And the actual reactions in your MODEL sheet:
 
@@ -555,64 +539,6 @@ Reaction #, [ Line Number ] in your MODEL spreadsheet
  gADP+1)+(0.8333333333333334*cGri3P+1)*(2.0833333333333335*cMgATP+1)-1)))]==>MgA
 
  DP]
-
-  [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:(1*(-766666.6666666666*cADPf*cMgADP+191
-
- 666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.090909090909092
-
- *cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)))]=
-
- =>ADPf+MgADP]
-
-  [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:((-1*1*(-766666.6666666666*cADPf*cMgADP
-
- +191666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.09090909090
-
- 9092*cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)
-
- )))]==>AMPf]
-
-  [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:((-1*1*(-766666.6666666666*cADPf*cMgADP
-
- +191666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.09090909090
-
- 9092*cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)
-
- )))]==>MgATP]
-
-  [
-
- source+S[USER;cGraP,cRib5P,cSed7P,cXul5P:((-1*1*(-22.38095238095238*cGraP*cSed7
-
- P+23.5*cRib5P*cXul5P)/(48.8*cGraP*cXul5P+cGraP*(0.41139*cSed7P+12.432)+cRib5P*(
-
- 0.00774*cSed7P+0.3055)+0.00496*cSed7P+cXul5P*(cRib5P+0.4177))))]==>Rib5P]
-
-  [
-
- MgAMP+S[USER;cMgATP,cRib5P:(1.1000000000000001e-5/(cMgATP*cRib5P+0.57*cMgATP+0.
-
- 03*cRib5P+0.017099999999999997))]==>MgATP+Rib5P]
-
- -=> Reverse [
-
- MgATP+Rib5P+S[USER;cMgATP,cRib5P:(1.1/(0.57*cMgATP+0.03*cRib5P+1*(cMgATP+1e-30)
-
- *(cRib5P+1e-30)+0.017099999999999997))]==>MgAMP]
-
-  [MgADP==>ADPf+Mgf]
-
- -=> Reverse [ADPf+Mgf==>MgADP]
-
-  [MgAMP==>AMPf+Mgf]
-
- -=> Reverse [AMPf+Mgf==>MgAMP]
 
 ---------------------------------------------------------------------
 
@@ -630,31 +556,17 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
  888      d8b
 
-
-
  888      Y8P
-
-
 
  888
 
-
-
  888      888 88888b.   .d88b.   8888b.  888d888
-
-
 
  888      888 888 "88b d8P  Y8b     "88b 888P"
 
-
-
  888      888 888  888 88888888 .d888888 888
 
-
-
  888      888 888  888 Y8b.     888  888 888
-
-
 
  88888888 888 888  888  "Y8888  "Y888888 888
 
@@ -664,57 +576,27 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
 
 
+ 8888888b.                                                                       d8b
 
-
-
-
-
-
-
-
- 8888888b.
-
- d8b
-
- 888   Y88b
-
- Y8P
+ 888   Y88b                                                                      Y8P
 
  888    888
 
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b.  888 88888b.   .d88b.
 
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b 888 888 "88b d88P"88b
 
- 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888 888 888  888 888  888
 
- 888 88888b.   .d88b.
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888 888 888  888 Y88b 888
 
- 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888 888 888  888  "Y88888
 
- 888 888 "88b d88P"88b
+                                888                                                               888
 
- 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+                           Y8b d88P                                                          Y8b d88P
 
- 888 888  888 888  888
-
- 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
-
- 888 888  888 Y88b 888
-
- 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
-
- 888 888  888  "Y88888
-
-                                888
-
-                  888
-
-                           Y8b d88P
-
-             Y8b d88P
-
-                            "Y88P"
-
-              "Y88P"
+                            "Y88P"                                                            "Y88P"
 
 
 
@@ -726,9 +608,7 @@ Now Performing Linear Programming (LP) Test for more illegal loops:
 
 
 
-================================================================================
-
-============
+============================================================================================
 
 
 
@@ -784,11 +664,7 @@ Now check for Linear Programming solution for illegal loops:
 
  Linear Programming (LP) solution #           1
 
-   0.0 40.0 40.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 40.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0
+   0.0 40.0 40.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0 40.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -802,7 +678,7 @@ LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
 Reactions composing this illegal loop::
 
-+(1)R2+(1)R3+(2)R4+(1)R18-()R35+(0)R36-()R37-()R50+(0)R55+(0)R66-()R67
++(1)R2+(1)R3+(2)R4+(1)R18
 
 **************************************************
 
@@ -819,20 +695,6 @@ Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
 +    4 [   12 ]
 
 +   18 [   42 ]
-
--   35 [   84 ]
-
-+   36 [   86 ]
-
--   37 [   88 ]
-
--   50 [  118 ]
-
-+   55 [  128 ] [  130 ]
-
-+   66 [  154 ] [  156 ]
-
--   67 [  158 ] [  160 ]
 
  < And the actual reactions in your MODEL sheet: >
 
@@ -916,77 +778,127 @@ Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
 
  DP]
 
-  - [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:(1*(-766666.6666666666*cADPf*cMgADP+191
-
- 666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.090909090909092
-
- *cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)))]=
-
- =>ADPf+MgADP]
-
-  + [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:((-1*1*(-766666.6666666666*cADPf*cMgADP
-
- +191666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.09090909090
-
- 9092*cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)
-
- )))]==>AMPf]
-
-  - [
-
- source+S[USER;cADPf,cAMPf,cMgADP,cMgATP:((-1*1*(-766666.6666666666*cADPf*cMgADP
-
- +191666.66666666666*cAMPf*cMgATP)/(82.64462809917356*cADPf*cMgADP+9.09090909090
-
- 9092*cADPf+9.090909090909092*cMgADP+(12.5*cAMPf+1)*(11.11111111111111*cMgATP+1)
-
- )))]==>MgATP]
-
-  - [
-
- source+S[USER;cGraP,cRib5P,cSed7P,cXul5P:((-1*1*(-22.38095238095238*cGraP*cSed7
-
- P+23.5*cRib5P*cXul5P)/(48.8*cGraP*cXul5P+cGraP*(0.41139*cSed7P+12.432)+cRib5P*(
-
- 0.00774*cSed7P+0.3055)+0.00496*cSed7P+cXul5P*(cRib5P+0.4177))))]==>Rib5P]
-
-  + [
-
- MgAMP+S[USER;cMgATP,cRib5P:(1.1000000000000001e-5/(cMgATP*cRib5P+0.57*cMgATP+0.
-
- 03*cRib5P+0.017099999999999997))]==>MgATP+Rib5P]
-
-  -=> Reverse [
-
- MgATP+Rib5P+S[USER;cMgATP,cRib5P:(1.1/(0.57*cMgATP+0.03*cRib5P+1*(cMgATP+1e-30)
-
- *(cRib5P+1e-30)+0.017099999999999997))]==>MgAMP]
-
-  + [MgADP==>ADPf+Mgf]
-
-  -=> Reverse [ADPf+Mgf==>MgADP]
-
-  - [MgAMP==>AMPf+Mgf]
-
-  -=> Reverse [AMPf+Mgf==>MgAMP]
-
 ---------------------------------------------------------------------
 
  Double Check Final Net reaction=
+
+ MgADP
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                              1.00000000000000
+
+ source
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                             -1.00000000000000
 
 
 
  Linear Programming (LP) solution #           2
 
-   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0
+   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -1196,15 +1108,9 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
 
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:17:38 PM
-
-
-
- Total elapsed time for simulation:
-
- 0 Days  0 Hours  0 Minutes  1 Seconds
+ Time:  4:39:54 AM
 
 
 

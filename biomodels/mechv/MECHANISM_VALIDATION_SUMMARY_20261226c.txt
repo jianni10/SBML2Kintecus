@@ -1,0 +1,69 @@
+MECHANISM VALIDATION (Kintecus -MECHV) - all kinetic BioModels packs with more than one reaction line and integer coefficients   (2026-12-26c)
+
+Kintecus -ig:mass -MECHV (defaults). Only mechanisms whose coefficients are all integers are validated: a mechanism with
+one or more reactions with a non-integer coefficient is dropped (32 models, fractional_stoichiometry_models.csv: 25 with
+the fraction in the deck, 7 whose SBML fraction the converter moved into the rate). 1,012 packs tested. Not run: those 32,
+14 packs with one reaction line, the 5 linear programs (no kinetics) and the 9 entries without a pack. The models were not
+changed; species held constant or given a Constant File were released for this test only, because -MECHV refuses decks
+with constants.
+
+Case types (Kintecus manual, chapter 10, Mechanism Validation):
+  Case 1  Microscopic reversibility / rate-constant consistency (Wegscheider's condition)
+  Case 2  First rho-reduction: one or more illegal irreversible loops
+  Case 3  Second rho-reduction: one or more illegal irreversible loops
+  Case 4  Linear programming: one or more illegal irreversible loops
+
+                                          Kintecus build:   12-26-2026    published run 12-15, same 1,012 packs
+  validation completed                                    1009 of 1012   1009 of 1012
+    no violation                                           445            445
+    one or more violations                                 564            564
+  Case 1                                                    67             67
+    every Case 1 loop includes USER-rate lines              18             18
+    some Case 1 loops include USER-rate lines                4              4
+  Case 2                                                   430            430
+  Case 3                                                   511            511
+  Case 4                                                   547            525
+  case combinations (12-26, completed): none = 445, 2,3,4 = 392, 3,4 = 70, 1,2,3,4 = 34, 4 = 34, 1 = 15, 1,3,4 = 15, 2,4 = 2, 1,2 = 2
+
+The Case 4 verdict no longer depends on the run folder: a 23-character and an 87-character folder give the same cases for
+every one of the 1,009 completed models. Against the published run Cases 1-3 and "no violation" are unchanged, model by
+model; 22 models are added to Case 4 and none removed.
+
+Independent LP on every deck (exact_proof.csv, no Kintecus code): agrees with Cases 2-4 for 997 of the 1,009
+models. It proves that no illegal loop exists in 9 flagged models: 0061 0173 0247 0342 0380 0391 0765 (Cases 3 and 4) and
+0633 0719 (a reversible pair written twice). In 0126 0224 0506 one direction of a reversible pair is written twice; the
+LP counts the extra copy as an irreversible loop, Kintecus does not.
+These answers do not rest on the LP solver: scripts/exact_proof.py proves all 1,012 in exact rational arithmetic
+(exact_proof.csv), either by a whole-number loop that closes or by species weights that rule out every loop.
+Rule for loop coefficients (J. Ianni, 12-26): a coefficient is cut to an integer before the direction test, so anything
+under 1 counts as zero. Build of 12-26-2026 22:04 (md5 bd17a9e8...) applies it to the printed loops as well. In that build:
+  the cases of all 1,009 completed models are the same as in the earlier 12-26 build, and the same in both folders;
+  Case 2: all 2,072 loops are valid (checked in exact arithmetic with the earlier 12-26 build; same loop counts);
+  Case 3: 3,006 loops, Case 4: 787 loops: in every loop all irreversible reactions have the same sign (0255: checked on its
+  reaction list, because its Case 4 loop string is cut at 2,159 characters);
+  18 models show a leftover in "Double Check Final Net reaction", because fractions under the rule are dropped (0013 0061 0070
+  0091 0105 0173 0247 0268 0285 0342 0380 0391 0410 0450 0462 0559 0674 0765).
+Build of 12-26-2026 23:34 (md5 190440b2...): names the species of that net reaction correctly. All packs but 0595 were rerun,
+in both folders: same cases and loop counts. The reports differ from the 22:04 build only in dates, times and the net-reaction
+species names of those 18 models. The reports in kintecus_mechv_output are from this build (0595: 22:04 build).
+The exact proof finds no illegal loop in 0061 0173 0247 0342 0380 0391 0765; they are flagged because of this rule. In 0633
+and 0719 the loops exist only because a reversible pair is written twice. Case 1 was not checked independently for the whole set.
+
+Incomplete (Kintecus stopped before the end of the validation):
+  BIOMD0000000175    266 lines  out of memory (killed at about 6 GB)
+  BIOMD0000000595   4090 lines  did not finish within 900 s; Case 1 found before it stopped
+  BIOMD0000000834    358 lines  out of memory (killed at about 6 GB)
+
+USER-rate lines and Case 1: on a line with a USER rate the rate-constant column is usually 1 (or a scale factor) and the
+rest of the rate is in the USER expression, so a Case 1 loop through such a line compares column values that are not
+the full rate constants. Columns case1_loops / case1_loops_with_user_lines count these. Cases 2-4 depend only on the
+stoichiometry and on which lines are reversible, so they apply to every pack.
+
+Against the 2026-11-01 run (233 packs without USER rates): 219 give the same cases. 0457 and 0595 did not finish then
+(0457 now completes: 3,4; 0595 still stops, at the 900 s limit, after Case 1). 8 packs changed since then (0521, 0759,
+0769, 0770, 0777, 0845, 0988, 1048: converter updates). 4 packs with identical decks (0094, 0200, 0230, 0599) now also
+get Case 4 from the LP step; the 2026-11-01 independent check (SciPy LP) had found illegal irreversible loops in all four.
+
+FILES  mechv_results_20261226c.csv (one row per pack; c_long = second folder); kintecus_mechv_output/<ID>/ (MODEL.DAT, SPECIES.DAT, PARM.DAT as
+run, VIEW.TXT = the Kintecus -MECHV report); scripts/ (deck.py writes the deck, run1.sh runs Kintecus, analyze.py
+classifies the reports, mechv_parse.py from the 2026-11-01 run).
