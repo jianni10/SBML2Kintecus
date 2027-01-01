@@ -216,6 +216,41 @@ def _not_step(c):
     return KSTEP(-c.args[0]) if ATOMIC_STEP and isinstance(c, KSTEP) else 1 - c
 
 
+def _more_functions(t, k):
+    """MathML functions Kintecus has no function for, written with the ones it has (sec x = 1/cos x, arcsinh x =
+    ln(x + sqrt(x^2 + 1)), max(a, b) = (a + b + |a - b|)/2, ...). None: not one of these."""
+    T = libsbml
+    g = lambda name: getattr(T, name, -99)
+    x = k[0] if k else None
+    asinh = lambda z: sp.log(z + sp.sqrt(z ** 2 + 1))
+    acosh = lambda z: sp.log(z + sp.sqrt(z ** 2 - 1))
+    atanh = lambda z: sp.log((1 + z) / (1 - z)) / 2
+    one = {g("AST_FUNCTION_SEC"): lambda: 1 / sp.cos(x), g("AST_FUNCTION_CSC"): lambda: 1 / sp.sin(x),
+           g("AST_FUNCTION_COT"): lambda: sp.cos(x) / sp.sin(x), g("AST_FUNCTION_SECH"): lambda: 1 / sp.cosh(x),
+           g("AST_FUNCTION_CSCH"): lambda: 1 / sp.sinh(x), g("AST_FUNCTION_COTH"): lambda: 1 / sp.tanh(x),
+           g("AST_FUNCTION_ARCSEC"): lambda: sp.acos(1 / x), g("AST_FUNCTION_ARCCSC"): lambda: sp.asin(1 / x),
+           g("AST_FUNCTION_ARCCOT"): lambda: sp.atan(1 / x), g("AST_FUNCTION_ARCSINH"): lambda: asinh(x),
+           g("AST_FUNCTION_ARCCOSH"): lambda: acosh(x), g("AST_FUNCTION_ARCTANH"): lambda: atanh(x),
+           g("AST_FUNCTION_ARCSECH"): lambda: acosh(1 / x), g("AST_FUNCTION_ARCCSCH"): lambda: asinh(1 / x),
+           g("AST_FUNCTION_ARCCOTH"): lambda: atanh(1 / x)}
+    if t in one:
+        return one[t]()
+    if t in (g("AST_FUNCTION_MAX"), g("AST_FUNCTION_MIN")) and k:
+        sg = 1 if t == g("AST_FUNCTION_MAX") else -1
+        out = k[0]
+        for y in k[1:]:
+            out = (out + y + sg * sp.Abs(out - y)) / 2
+        return out
+    if t in (g("AST_FUNCTION_QUOTIENT"), g("AST_FUNCTION_REM")) and len(k) == 2 and all(y.is_number for y in k):
+        q = sp.Integer(int(float(k[0]) / float(k[1])))
+        return q if t == g("AST_FUNCTION_QUOTIENT") else k[0] - k[1] * q
+    if t == g("AST_LOGICAL_IMPLIES") and len(k) == 2:
+        return 1 - k[0] + k[0] * k[1]
+    if t == g("AST_FUNCTION_FACTORIAL") and x.is_number and float(x) == int(float(x)) and float(x) >= 0:
+        return sp.Float(math.factorial(int(float(x))), 17)
+    return None
+
+
 class MathConv:
     used_step = False
 
@@ -291,6 +326,9 @@ class MathConv:
             return fn[t](k[0])
         if t == T.AST_FUNCTION_CEILING:
             return sp.ceiling(k[0])
+        x = _more_functions(t, k)               # 2026-12-27: the rest of the MathML functions SBML allows
+        if x is not None:
+            return x
         if t == T.AST_LAMBDA:
             raise Unsupported("lambda")
         if t == T.AST_FUNCTION_PIECEWISE:
@@ -595,6 +633,37 @@ def kprint(e, digits=17, nopow=False):
 
 # ----------------------------------------------------------------------------- the converter
 # ---------------------------------------------------------------------------- time-determined events
+RELEASED = False          # set by sbml2kintpack.py for a BioModels entry with release settings (verified as it is)
+
+
+def _jumps(y, t_end, n=4001):
+    """True if y(t) jumps between 0 and t_end: a step between neighboring points that does not shrink when the points
+    get closer (2026-12-27; SBML Test Suite 00936)."""
+    T = sp.Symbol("cTIME_")
+    if not (y.has(sp.Abs) or y.has(KSTEP) or y.has(KPOS)):
+        return False
+    try:
+        g = sp.lambdify(T, y.replace(KSTEP, lambda z: (sp.sign(z) + 1) / 2).replace(
+            KPOS, lambda z: (z + sp.Abs(z)) / 2), "math")
+        f = lambda t: float(complex(g(t)).real)
+        ts = [t_end * (i + 0.137) / n for i in range(n)]
+        v = [f(t) for t in ts]
+        size = max(max(v) - min(v), 1e-300)
+        for i in sorted(range(n - 1), key=lambda i: -abs(v[i + 1] - v[i]))[:6]:
+            a, b, va, vb = ts[i], ts[i + 1], v[i], v[i + 1]
+            for _ in range(30):
+                m = (a + b) / 2; vm = f(m)
+                if abs(vm - va) > abs(vb - vm):
+                    b, vb = m, vm
+                else:
+                    a, va = m, vm
+            if abs(vb - va) > 1e-6 * size:
+                return True
+    except Exception:
+        return False
+    return False
+
+
 class _TD(Exception):
     pass
 
@@ -1196,7 +1265,9 @@ class Converter:
             self.lua_events = list(self.m.getListOfEvents())
             self.lua_targets = {a.getVariable() for e in self.lua_events for a in e.getListOfEventAssignments()}
             return []
-        if UNROLL and self.m.getNumEvents():
+        # events with priorities need the script: which one runs first can depend on the others (2026-12-27)
+        prio = LUA_EVENTS and not RELEASED and any(e.isSetPriority() for e in self.m.getListOfEvents())
+        if UNROLL and self.m.getNumEvents() and not prio:
             plain = True
             for ev in self.m.getListOfEvents():
                 try:
@@ -1209,12 +1280,15 @@ class Converter:
                 except _TD as ex:
                     self.flag("info", f"events not unrolled as time events ({ex})")
         if LUA_EVENTS and self.m.getNumEvents():
-            plain = True
+            plain = not prio
             for ev in self.m.getListOfEvents():
                 try:
                     self.time_trigger(ev.getTrigger().getMath() if ev.isSetTrigger() else None)
-                    if ev.isSetDelay() and not MathConv(self.resolver())(ev.getDelay().getMath()).is_Number:
+                    if ev.isSetDelay() and (self.changes(ev.getDelay().getMath()) or
+                                            not MathConv(self.resolver())(ev.getDelay().getMath()).is_Number):
                         raise Unsupported("state-dependent delay")
+                    if ev.isSetDelay() and not RELEASED and self.old_values(ev):
+                        plain = False
                 except Unsupported:
                     plain = False
             if not plain:
@@ -1228,9 +1302,11 @@ class Converter:
                 t0 = self.time_trigger(ev.getTrigger().getMath() if ev.isSetTrigger() else None)
                 if ev.isSetDelay():
                     d = MathConv(self.resolver())(ev.getDelay().getMath())
-                    if not d.is_Number:
+                    if not d.is_Number or self.changes(ev.getDelay().getMath()):
                         raise Unsupported("state-dependent delay")
                     t0 += float(d)
+                if self.true_at_start(ev, t0 if not ev.isSetDelay() else t0 - float(d)):
+                    continue            # already true at t = 0 with initialValue="true": it never turns true
                 assign = {}
                 for a in ev.getListOfEventAssignments():
                     assign[a.getVariable()] = a.getMath()
@@ -1238,6 +1314,43 @@ class Converter:
             except Unsupported as ex:
                 self.flag("blocker", f"event '{eid}' not converted ({ex})")
         return out
+
+    def old_values(self, ev):
+        """a delayed event that sets a variable from the running state at its trigger time (SBML Test Suite 01706)"""
+        if ev.isSetUseValuesFromTriggerTime() and not ev.getUseValuesFromTriggerTime():
+            return False
+        dyn = {sr.getSpecies() for x in self.m.getListOfReactions()
+               for sr in list(x.getListOfReactants()) + list(x.getListOfProducts())}
+
+        def uses(ast):
+            return ast is not None and (self.changes(ast) or (ast.getType() == libsbml.AST_NAME and ast.getName() in dyn)
+                                        or any(uses(ast.getChild(i)) for i in range(ast.getNumChildren())))
+        return any(uses(a.getMath()) for a in ev.getListOfEventAssignments())
+
+    def changes(self, ast, depth=0):
+        """True if the formula uses time or a parameter that a rate rule or an event changes, directly or through
+        assignment rules (2026-12-27, SBML Test Suite 01268: a delay taken at its t = 0 value)"""
+        if ast is None or depth > 50:
+            return False
+        if ast.getType() == libsbml.AST_NAME_TIME:
+            return True
+        if ast.getType() == libsbml.AST_NAME:
+            n = ast.getName()
+            if n in self.arule:
+                return self.changes(self.arule[n].getMath(), depth + 1)
+            return n in self.rrule or any(a.getVariable() == n for e in self.m.getListOfEvents()
+                                          for a in e.getListOfEventAssignments())
+        return any(self.changes(ast.getChild(i), depth) for i in range(ast.getNumChildren()))
+
+    @staticmethod
+    def true_at_start(ev, t0):
+        """L3 trigger initialValue="true" (the default) and the condition, true from t0 on, already holds at t = 0: the
+        event does not fire (2026-12-27, SBML Test Suite 00929). time > 0 is false at t = 0, so it does fire."""
+        tr = ev.getTrigger()
+        if ev.getLevel() < 3 or not (tr.isSetInitialValue() and tr.getInitialValue()):
+            return False
+        strict = tr.getMath().getType() in (libsbml.AST_RELATIONAL_GT, libsbml.AST_RELATIONAL_LT)
+        return t0 < 0 or (t0 == 0 and not strict)
 
     def unroll_events(self):
         """All events time-determined (see EventUnroller): their firings become plain time events."""
@@ -1821,7 +1934,7 @@ class Converter:
                 sid = sr.getSpecies()
                 if sr.isSetStoichiometryMath():
                     e = MathConv(self.resolver())(sr.getStoichiometryMath().getMath())
-                    if not e.is_Number:
+                    if not e.is_number:                     # exp(1) and the like are numbers too (2026-12-27)
                         raise Unsupported("non-constant stoichiometryMath")
                     st = float(e)
                 else:
@@ -1932,7 +2045,15 @@ class Converter:
         if True:
             if True:
                 if var in self.time_rule:        # y = f(t): dy/dt = f'(t)
-                    f = sp.diff(MathConv(self.resolver(), None)(rule.getMath()), sp.Symbol("cTIME_"))
+                    base = self.resolver()          # other rules of time are written out, not taken as states: in
+                    def full(n):            # b = a, a = time the derivative of b is 1 (Test Suite 01393)
+                        if n in self.time_rule and n != var:
+                            return MathConv(full, None)(self.rrule[n].getMath())
+                        return base(n)
+                    y = MathConv(full, None)(rule.getMath())
+                    if not RELEASED and (y.has(sp.floor) or y.has(sp.ceiling) or _jumps(y, self.t_end)):
+                        raise Unsupported(f"'{var}' jumps to a new value at some time")   # a jump has no derivative
+                    f = sp.diff(y, sp.Symbol("cTIME_"))
                     if f.has(sp.Derivative) or f.has(sp.Subs):
                         raise Unsupported(f"no closed-form derivative of the rule for '{var}'")
                 else:
@@ -2230,6 +2351,30 @@ class Converter:
             return f"((math.exp({kids[0]}) + math.exp(-{kids[0]})) / 2)"
         if T == L.AST_FUNCTION_TANH:
             return f"(1 - 2 / (math.exp(2 * {kids[0]}) + 1))"
+        g = lambda name: getattr(L, name, -99)          # the other MathML functions (2026-12-27)
+        x = kids[0] if kids else ""
+        ch, sh = f"((math.exp({x}) + math.exp(-{x})) / 2)", f"((math.exp({x}) - math.exp(-{x})) / 2)"
+        ash = lambda z: f"math.log({z} + math.sqrt({z}^2 + 1))"
+        ach = lambda z: f"math.log({z} + math.sqrt({z}^2 - 1))"
+        ath = lambda z: f"(math.log((1 + {z}) / (1 - {z})) / 2)"
+        more = {g("AST_FUNCTION_SEC"): f"(1 / math.cos({x}))", g("AST_FUNCTION_CSC"): f"(1 / math.sin({x}))",
+                g("AST_FUNCTION_COT"): f"(1 / math.tan({x}))", g("AST_FUNCTION_SECH"): f"(1 / {ch})",
+                g("AST_FUNCTION_CSCH"): f"(1 / {sh})", g("AST_FUNCTION_COTH"): f"({ch} / {sh})",
+                g("AST_FUNCTION_ARCSEC"): f"math.acos(1 / {x})", g("AST_FUNCTION_ARCCSC"): f"math.asin(1 / {x})",
+                g("AST_FUNCTION_ARCCOT"): f"math.atan(1 / {x})", g("AST_FUNCTION_ARCSINH"): ash(x),
+                g("AST_FUNCTION_ARCCOSH"): ach(x), g("AST_FUNCTION_ARCTANH"): ath(x),
+                g("AST_FUNCTION_ARCSECH"): ach(f"(1 / {x})"), g("AST_FUNCTION_ARCCSCH"): ash(f"(1 / {x})"),
+                g("AST_FUNCTION_ARCCOTH"): ath(f"(1 / {x})")}
+        if T in more and x:
+            return more[T]
+        if T == g("AST_FUNCTION_QUOTIENT") and len(kids) == 2:
+            return f"(({x} / {kids[1]}) >= 0 and math.floor({x} / {kids[1]}) or math.ceil({x} / {kids[1]}))"
+        if T == g("AST_FUNCTION_REM") and len(kids) == 2:
+            return f"math.fmod({x}, {kids[1]})"
+        if T == g("AST_LOGICAL_IMPLIES") and len(kids) == 2:
+            return f"((not {x}) or {kids[1]})"
+        if T == g("AST_FUNCTION_FACTORIAL") and n.getChild(0).getType() == L.AST_INTEGER:
+            return self.lua_num(math.factorial(n.getChild(0).getInteger()))
         if T == L.AST_RELATIONAL_EQ and n.getNumChildren() == 2 and any(
                 n.getChild(i).getType() == L.AST_NAME_TIME for i in (0, 1)):
             # time == x holds only at a call that lands on x (libRoadRunner likewise fires it only when one of
@@ -2247,6 +2392,8 @@ class Converter:
         if T == L.AST_LOGICAL_NOT:
             return f"(not {kids[0]})"
         if T == L.AST_LOGICAL_XOR:
+            if not kids:
+                return "false"
             return "(" + " ~= ".join(f"(not not {k})" for k in kids) + ")"
         if T == L.AST_FUNCTION_PIECEWISE:
             return "pw(" + ", ".join(kids) + ")"
@@ -2288,7 +2435,10 @@ class Converter:
                         w = f"{w} + {self.lua_num(self.offset[v])}"
                     sets.append((k, w, v))
                 trg = e.getTrigger()
-                evs.append(dict(id=eid, trig=trig, delay=delay, vals=vals, sets=sets,
+                pri = self.lua_expr(e.getPriority().getMath()) if e.isSetPriority() and e.getPriority().isSetMath() \
+                    else None
+                evs.append(dict(id=eid, trig=trig, delay=delay, vals=vals, sets=sets, priority=pri,
+                                from_false=trg.isSetInitialValue() and not trg.getInitialValue(),
                                 at_trigger=e.getUseValuesFromTriggerTime() if e.isSetUseValuesFromTriggerTime() else True,
                                 persistent=trg.getPersistent() if trg.isSetPersistent() else True))
             except Unsupported as ex:
@@ -2358,6 +2508,8 @@ class Converter:
             L.append(f"EV[{i}].trig = function(t, C) return {e['trig']} end")
             if e["delay"]:
                 L.append(f"EV[{i}].delay = function(t, C) return {e['delay']} end")
+            if e["priority"]:
+                L.append(f"EV[{i}].priority = function(t, C) return {e['priority']} end")
             L.append(f"EV[{i}].vals = function(t, C) return {{ " + ", ".join(e["vals"]) + " } end")
             body = "; ".join(f"C[ix[{k}]] = {w}" for k, w, _ in e["sets"])
             L.append(f"EV[{i}].apply = function(C, v) {body} end")
@@ -2439,6 +2591,53 @@ class Converter:
               *(["  rec(K)                                -- state after any events: kept for delay()"] if rates else []),
               "  return changed",
               "end"]
+        if any(e["priority"] for e in evs):
+            # events with priorities (2026-12-27): due events run one at a time, highest priority first, and the
+            # triggers are looked at again after each one (SBML L3); equal priorities are drawn at random
+            a, b = L.index("  local k = 1                           -- delayed events now due"), \
+                L.index("  return changed")
+            tail = [x for x in L[a:b] if x.startswith("  rec(K)")]
+            L[a:b] = [
+                "  local due = {}                        -- events to run now: { e = event, v = values or nil }",
+                "  for q = #queue, 1, -1 do",
+                "    if t >= queue[q].t - 1e-12 * math.max(1, math.abs(queue[q].t)) then",
+                "      table.insert(due, 1, queue[q]); table.remove(queue, q)",
+                "    end",
+                "  end",
+                "  for pass = 1, 100000 do",
+                "    for i, e in ipairs(EV) do",
+                "      local now = e.trig(t, C)",
+                "      if now and not prev[i] then",
+                "        local d = e.delay and e.delay(t, C) or 0",
+                "        local x = { t = t + d, e = i, v = e.at_trigger and e.vals(t, C) or nil }",
+                "        if d > 0 then queue[#queue + 1] = x else due[#due + 1] = x end",
+                "      end",
+                "      if not now and not e.persistent then  -- a non-persistent event is cancelled",
+                "        for q = #queue, 1, -1 do if queue[q].e == i then table.remove(queue, q) end end",
+                "        for q = #due, 1, -1 do if due[q].e == i then table.remove(due, q) end end",
+                "      end",
+                "      prev[i] = now",
+                "    end",
+                "    if #due == 0 then break end",
+                "    local best, top = {}, -math.huge",
+                "    for q, x in ipairs(due) do",
+                "      local f = EV[x.e].priority",
+                "      local p = f and f(t, C) or -1e300",
+                "      if p > top then best, top = { q }, p elseif p == top then best[#best + 1] = q end",
+                "    end",
+                "    seed = (seed * 16807) % 2147483647",
+                "    local x = table.remove(due, best[1 + math.floor(seed / 2147483647 * #best)])",
+                "    EV[x.e].apply(C, x.v or EV[x.e].vals(t, C)); changed = 1",
+                "  end"] + tail
+            L.insert(L.index("local EV = {}"), "local seed = 20261227          -- random order of events with the same priority")
+        late = [i for i, e in enumerate(evs) if e["from_false"] and e["delay"] and prev0[i]]
+        if late:        # initialValue="false" and true at t = 0: it fires at t = 0, so its delay runs from there
+            k = L.index("function step(K, icall, irxn)") - 1
+            L[k:k] = [x for i in late for x in (
+                f"  if EV[{i + 1}].delay(0, K.conc) > 0 then      -- turned true at t = 0",
+                f"    queue[#queue + 1] = {{ t = EV[{i + 1}].delay(0, K.conc), e = {i + 1}, "
+                f"v = EV[{i + 1}].at_trigger and EV[{i + 1}].vals(0, K.conc) or nil }}",
+                "  end")]
         L = "\n".join(L).split("\n")
         # Kintecus-Excel O_ sheets: no line may start with '-' (Excel reads a formula) and none may be blank
         L = [(" " + x if x[:1] in "-=+@" else x) if x.strip() else " --" for x in L]
@@ -2596,10 +2795,7 @@ class Converter:
             elif sid not in self.rrule and (s.getBoundaryCondition() or s.getConstant() or sid not in self.reacting):
                 pin = num(c0)
             if sid in self.lua_targets and pin != "No":
-                if s.getBoundaryCondition() and sid in self.reacting_any:
-                    self.flag("blocker", f"event target '{sid}' is a boundary species in reactions (Kintecus would "
-                                         f"consume it once unpinned)")
-                pin = "No"
+                pin = "No"          # a boundary species is never on either side of a line, so nothing consumes it
             if sid in self.offset:
                 sh = self.offset[sid]
                 rows.append((self.kname[sid], float(c0) + sh, "N", pin, f"{s.getName() or sid} + {num(sh)} (shifted state)",
@@ -2666,6 +2862,11 @@ class Converter:
         if PROFILE_FORMAT == "pairs" and npair < len(self.ofiles):
             self.flag("info", f"{npair} profiles as time/value pairs (Kintecus limit {PAIR_FILES_MAX} files), "
                               f"{len(self.ofiles) - npair} in the spacing format")
+        if not any(r[3] != "No" for r in rows) and any(
+                sid in self.lua_targets and sid not in self.reacting for sid in list(self.kspec) + list(self.pseudo)):
+            # Kintecus -INT:1/-INT:2 misread a species that is only in rate expressions when no species at all is
+            # constant (KINTECUS_ISSUES.txt #54): one constant species avoids it
+            rows.append((SOURCE, 1.0, "N", "1", "constant 1.0: nothing consumed", f"__{SOURCE}__"))
         if self.offset and not any(r[0] == SOURCE for r in rows):
             rows.append((SOURCE, 1.0, "N", "1", "constant 1.0: nothing consumed", f"__{SOURCE}__"))
         for sid, sh in self.offset.items():          # output-only species last (OUTC families sum top to bottom)
@@ -2765,7 +2966,7 @@ def write_deck(d, model, species, parm, ofiles):
     w("SPECIES.DAT", species, 9, True)
     w("PARM.DAT", parm, 6, True)
     for of in ofiles:
-        open(os.path.join(d, of["filename"]), "w", newline="").write("\r\n".join("\t".join(r) for r in of["rows"]) + "\r\n")
+        open(os.path.join(d, of["filename"]), "w", newline="", encoding="utf-8").write("\r\n".join("\t".join(r) for r in of["rows"]) + "\r\n")
 
 
 def kintpack(model, species, parm, ofiles, switches, description, created):

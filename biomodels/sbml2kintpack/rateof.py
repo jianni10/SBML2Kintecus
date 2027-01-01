@@ -72,7 +72,8 @@ def rate_expr(m, sid, depth=0):
         if st == 0:
             continue
         kl = r.getKineticLaw()
-        law = _rebuild(m, kl.getMath(), depth + 1)
+        law = _rebuild(m, kl.getMath(), depth + 1, {x.getId() for x in list(kl.getListOfParameters()) +
+                                                    list(kl.getListOfLocalParameters())})
         for lp in list(kl.getListOfParameters()) + list(kl.getListOfLocalParameters()):
             law.replaceArgument(lp.getId(), _num(lp.getValue()))
         term = law if st == 1 else _bin(libsbml.AST_TIMES, _num(st), law)
@@ -84,18 +85,20 @@ def rate_expr(m, sid, depth=0):
     return tot
 
 
-def _rebuild(m, ast, depth=0):
+def _rebuild(m, ast, depth=0, local=()):
     if depth > 30:
         raise ValueError("rateOf recursion")
     if ast.getType() == RATE_OF:
         ch = ast.getChild(0)
         if ch is None or ch.getType() != libsbml.AST_NAME:
             raise ValueError("rateOf of an expression")
+        if ch.getName() in local:            # a local parameter is constant (SBML Test Suite 01460)
+            return _num(0)
         return rate_expr(m, ch.getName(), depth)
     a = ast.deepCopy()
     for i in range(ast.getNumChildren()):
         if _has(ast.getChild(i)):
-            a.replaceChild(i, _rebuild(m, ast.getChild(i), depth), True)
+            a.replaceChild(i, _rebuild(m, ast.getChild(i), depth, local), True)
     return a
 
 
@@ -107,7 +110,9 @@ def rewrite(path_in, path_out):
     n = 0
     for o in list(_maths(m)):
         if o.isSetMath() and _has(o.getMath()):
-            o.setMath(_rebuild(m, o.getMath())); n += 1
+            loc = {x.getId() for x in list(o.getListOfParameters()) + list(o.getListOfLocalParameters())} \
+                if isinstance(o, libsbml.KineticLaw) else ()
+            o.setMath(_rebuild(m, o.getMath(), 0, loc)); n += 1
     libsbml.writeSBMLToFile(doc, path_out)
     return [f"rateOf(): {n} formula(s) use the rate of change of a variable; written out as that variable's "
             f"rate expression (reaction kinetic laws / rate rule)"]

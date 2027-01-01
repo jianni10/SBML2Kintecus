@@ -2,7 +2,7 @@
 
 For each model with both curves: plots/<ID>/<ID>_overlay.png (no Kintecus-only or SBML-only plots).
   Kintecus: CONC.TXT of the run reported in FINAL_RESULTS_TABLE (out/<ID>/run_N, N = the reported attempt).
-  SBML:     references/<ID>.csv (libRoadRunner, rtol 1e-10, atol 1e-16), the same reference RUN_ALL_CHECKS uses.
+  SBML:     references/<ID>.csv (libRoadRunner, rtol 1e-10, atol 1e-16 or 1e-12), the same reference RUN_ALL_CHECKS uses.
   Species:  up to 15 compared species with the largest SBML peak |value|; each drawn twice (SBML solid colored,
             Kintecus dashed on top), so up to 30 curves per plot.
 """

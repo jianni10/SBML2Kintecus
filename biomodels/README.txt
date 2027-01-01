@@ -31,7 +31,7 @@ WHAT IS IN THIS ZIP   (full table of contents: CONTENTS.txt)
                                    (regression_report_FAILED.csv; FAILED = over 4%, WORSE = error grew > 10x)
   kintcheck.py                     the checker the .bat runs (plain Python 3, no packages needed)
   (original SBML + SED-ML inputs: separate download biomodels_original_sbml.zip, one folder per entry)
-  references/                      SBML reference output for 1029 packs (libRoadRunner), used by kintcheck.py
+  references/                      SBML reference output for 1049 packs (libRoadRunner), used by kintcheck.py
   DESCRIPTIONS.txt                 one entry per model: results, switches, what was not converted
   KINTECUS_ISSUES.txt              Kintecus V2027 issues found, with minimal repros
   results_detail.csv               the full per-model data behind the table
@@ -110,7 +110,10 @@ EXPORTING TO SBML (kintpack2sbml/)
 
 HOW THE MATCH IS SCORED
   Reference = the original SBML simulated by libRoadRunner (relative tolerance 1e-10, absolute 1e-16) on the
-  pack's own sampling grid. For every displayed species: max over the run of |Kintecus - SBML| divided by that
+  pack's own sampling grid. 11 models (0055 0165 0179 0180 0250 0286 0658 0858 0859 0948 1025) use absolute 1e-12,
+  because CVODE fails at 1e-16; 3 (0288 0451 0540) use the libRoadRunner default tolerances (1e-6, 1e-12). 5 models
+  whose reactions are marked fast (0137 0424 0490 0512 0588), which libRoadRunner rejects, were simulated with the fast
+  flags removed. Delay and logical models have independent references. For every displayed species: max over the run of |Kintecus - SBML| divided by that
   species' peak |value|; the pack's match error is the worst species. SUCCESS < 4% (0.1% before 2026-10-30).
   Rows within half a sampling interval of an event time are skipped (both sides jump there), and so is the part
   before the SED-ML output start time. The deck column in the table is the same score for the deck integrated
@@ -174,7 +177,8 @@ CONVERSION CONVENTIONS (also in each pack's description)
     reference by up to 99-110% there. Each counts as PASS (status PASS_REFERENCE_SPREAD) because every species is
     within 4% of the reference or within that libRoadRunner scatter; the slow variables agree to under 1%. 0373
     passes the same test with Accuracy 1e-10 (2026-12-11: V 60.0% against a 63.4% scatter; it missed at 1e-8).
-    Added 2026-12-11 (14 more SUCCESS, 1050 in all; libRoadRunner simulates 1,048 of the 1,072 entries):
+    Added 2026-12-11 (14 more SUCCESS, 1050 in all; libRoadRunner simulates 1,042 of the 1,063
+    SBML models as published, and 5 more once their fast flags are removed):
     - Dose-response models 0673, 1008 (no time course, only assignment rules): a dummy reaction dummyA ==> dummyB keeps
       Kintecus running and DOSE.LUA (-LUA:DOSE.LUA:1) sets the next dose of the SED-ML scan every second and
       calculates every assignment rule; the output row at t = k + 1 is dose point k. Reference: the same scan by
@@ -232,16 +236,23 @@ CONVERSION CONVENTIONS (also in each pack's description)
     balance and bound kept: mark PASS[4], status LP_MATCH. On 1062 and 1063 SLPRS stops with IMSL error 46 (dependent
     rows in the stoichiometric matrix) and the automatic order falls back to DENSE_LP. Details and the rerun .bat:
     4_linear_programs/README_LINPROG.txt.
-    Converter check (2026-12-14, converter/CONVERTER_CHECK_20261214.txt): all 1058 packs rebuilt from their original
+    Converter update and check (2026-12-27, converter/CONVERTER_CHECK_20261227.txt): formula-set and changing
+    stoichiometry, conversion factors, submodels, the rest of the MathML functions, state events, delays and event
+    priorities now convert for any SBML file; anything left out is announced as an INCOMPLETE CONVERSION. All 1058 packs
+    rebuild as before (1042 identical, 16 rerun). SBML Test Suite run in Kintecus itself against the official answers:
+    1392 pass, 4 more match but have a variable that could not be compared, 120 wrong with a warning, 9 refused, 4 stop
+    with an error, 294 have nothing to run; none is wrong without a warning. (Corrected 2026-12-29; the first count, 1382,
+    left some variables out.) To run it on Windows: sbml_test_suite\RUN_SBML_TEST_SUITE.bat (README_TEST_SUITE.txt there).
+    Earlier converter check (2026-12-14, converter/CONVERTER_CHECK_20261214.txt): all 1058 packs rebuilt from their original
     SBML; 1042 identical to the released packs, the other 16 written differently and rerun in Kintecus with the same
     results (0775 better: 0.0003%). 0338/0339 release settings corrected (+zeropinev) so they rebuild as released.
     SBML Test Suite (1823 cases): 780 decks match libRoadRunner within 0.1%; the gaps (conversion factors,
     stoichiometry set by initial assignments, ...) are listed there. Xor with 3 or more arguments fixed.
-    Marks (2026-12-10): every PASS/FAIL carries [1] when libRoadRunner fails on the SBML (cannot simulate it, or only at
-    default tolerances), [2] when the SciPy run of the same deck cannot run or does not reproduce the SBML within 4%,
+    Marks (2026-12-10): every PASS/FAIL carries [1] when libRoadRunner cannot simulate the SBML, runs it only at its
+    default tolerances (0288, 0451, 0540) or gives no converged result (0286), [2] when the SciPy run of the same deck cannot run or does not reproduce the SBML within 4%,
     [1,2] for both; COMPLETED[3] means Kintecus ran but there is nothing to compare; [4] (2026-12-14) a linear program
-    solved by Kintecus -linprog whose optimum matches the reference. Counts (2026-12-15): PASS 919, PASS[1] 8,
-    PASS[2] 112, PASS[1,2] 15, PASS[4] 5; FAIL[2] 2, FAIL[1,2] 2; no pack 9. Column 'result' in
+    solved by Kintecus -linprog whose optimum matches the reference. Counts (2026-12-29): PASS 926, PASS[1] 1,
+    PASS[2] 115, PASS[1,2] 12, PASS[4] 5; FAIL[2] 2, FAIL[1,2] 2; no pack 9. Column 'result' in
     FINAL_RESULTS_TABLE.csv / results_detail.csv; the note is at the bottom of each table and sheet.
     Laptop runs (James, 2026-12-10): -INT:1 at accuracy 1e-8 finishes 0469-0473, 0496, 0497 in 82-205 min and matches
     the SBML to 0.00046% (0496) and 0.0005% (0497), checked here against libRoadRunner over every output species; these

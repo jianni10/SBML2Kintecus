@@ -60,7 +60,7 @@
 
  Utilizing compiler version : 1110-20090930
 
- compiled on date: Dec 14 2026-13:15:19
+ compiled on date: Dec 26 2026-23:34:37
 
   Compiled for Intel 64-bit (Intel-64) architecture.
 
@@ -74,9 +74,9 @@
 
   Simulation started at:
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:27:20 PM
+ Time:  4:48:37 AM
 
 
 
@@ -95,8 +95,6 @@
  Concentration units set to moles/liter, sec.
 
 
-
- After line 1842 DYSCAL=  1.000000000000000E-025
 
 
 
@@ -888,31 +886,17 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
  888      d8b
 
-
-
  888      Y8P
-
-
 
  888
 
-
-
  888      888 88888b.   .d88b.   8888b.  888d888
-
-
 
  888      888 888 "88b d8P  Y8b     "88b 888P"
 
-
-
  888      888 888  888 88888888 .d888888 888
 
-
-
  888      888 888  888 Y8b.     888  888 888
-
-
 
  88888888 888 888  888  "Y8888  "Y888888 888
 
@@ -922,57 +906,27 @@ Will now proceed to Linear Programming (LP) to test for further illegal loops.
 
 
 
+ 8888888b.                                                                       d8b
 
-
-
-
-
-
-
-
- 8888888b.
-
- d8b
-
- 888   Y88b
-
- Y8P
+ 888   Y88b                                                                      Y8P
 
  888    888
 
+ 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b.  888 88888b.   .d88b.
 
+ 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b 888 888 "88b d88P"88b
 
- 888   d88P 888d888 .d88b.   .d88b.  888d888 8888b.  88888b.d88b.  88888b.d88b. 
+ 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888 888 888  888 888  888
 
- 888 88888b.   .d88b.
+ 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888 888 888  888 Y88b 888
 
- 8888888P"  888P"  d88""88b d88P"88b 888P"      "88b 888 "888 "88b 888 "888 "88b
+ 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888 888 888  888  "Y88888
 
- 888 888 "88b d88P"88b
+                                888                                                               888
 
- 888        888    888  888 888  888 888    .d888888 888  888  888 888  888  888
+                           Y8b d88P                                                          Y8b d88P
 
- 888 888  888 888  888
-
- 888        888    Y88..88P Y88b 888 888    888  888 888  888  888 888  888  888
-
- 888 888  888 Y88b 888
-
- 888        888     "Y88P"   "Y88888 888    "Y888888 888  888  888 888  888  888
-
- 888 888  888  "Y88888
-
-                                888
-
-                  888
-
-                           Y8b d88P
-
-             Y8b d88P
-
-                            "Y88P"
-
-              "Y88P"
+                            "Y88P"                                                            "Y88P"
 
 
 
@@ -984,9 +938,7 @@ Now Performing Linear Programming (LP) Test for more illegal loops:
 
 
 
-================================================================================
-
-============
+============================================================================================
 
  Objective-120.0000
 
@@ -1036,29 +988,121 @@ Now check for Linear Programming solution for illegal loops:
 
  Linear Programming (LP) solution #           1
 
-   0.0  0.0  0.0 24.0 24.0 24.0  0.0  0.0  0.0  0.0 24.0 24.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+   0.0  0.0  0.0 24.0 24.0 24.0  0.0  0.0  0.0  0.0 24.0 24.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
 -------------------------------------
 
-LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
- for LP solution #           1
 
- ----------------------------------------------------------------------
 
- LP has found another solution and will now test that LP solution::
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R10+(1)R13+(1)R14-(5)R21-(2)R22+(2)R24+(3)R29-(3)R31+(1)R32+(1)R34-(5)R35+(1)R42+(1)R45-(1)R48-(1)R53
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++   10 [   36 ]
+
++   13 [   44 ]
+
++   14 [   46 ]
+
+-   21 [   72 ] [   74 ]
+
+-   22 [   76 ] [   78 ]
+
++   24 [   84 ] [   86 ]
+
++   29 [   96 ] [   98 ]
+
+-   31 [  104 ] [  106 ]
+
++   32 [  108 ]
+
++   34 [  112 ]
+
+-   35 [  114 ] [  182 ]
+
++   42 [  132 ] [  134 ]
+
++   45 [  140 ] [  142 ]
+
+-   48 [  148 ] [  150 ]
+
+-   53 [  160 ] [  162 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [G==>Gbg+Gt]
+
+  + [RG==>Gbg+RGt]
+
+  + [LRG==>Gbg+LRGt]
+
+  - [RrgsG==>RrgsGd+Gbg]
+
+  -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  - [LRrgsG==>G+LRrgs]
+
+  -=> Reverse [G+LRrgs==>LRrgsG]
+
+  + [LRrgsGt==>LRrgs+Gt]
+
+  -=> Reverse [LRrgs+Gt==>LRrgsGt]
+
+  + [RrgsG==>Rrgs+G]
+
+  -=> Reverse [Rrgs+G==>RrgsG]
+
+  - [RrgsGt==>Rrgs+Gt]
+
+  -=> Reverse [Rrgs+Gt==>RrgsGt]
+
+  + [LRrgsG==>Gbg+LRrgsGt]
+
+  + [RrgsG==>Gbg+RrgsGt]
+
+  - [RrgsGd==>RrgsGt]
+
+  -=> Reverse [RrgsGt==>RrgsGd]
+
+  + [RrgsG==>RG]
+
+  -=> Reverse [RG+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsG]
+
+  + [LRrgsG==>LRG]
+
+  -=> Reverse [LRG+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsG]
+
+  - [RrgsGt==>RGt]
+
+  -=> Reverse [RGt+S[USER;crgs:(0.003873195619711299*crgs)]==>RrgsGt]
+
+  - [LRrgsGt==>LRGt]
+
+  -=> Reverse [LRGt+S[USER;crgs:(0.003873195619711299*crgs)]==>LRrgsGt]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
 
 
 
  Linear Programming (LP) solution #           2
 
-   0.0  0.0  0.0120.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.
-
-0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+   0.0  0.0  0.0120.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
 
 
 
@@ -1114,9 +1158,57 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
 -------------------------------------
 
-LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
+LP HAS LOCATED A FEW ILLEGAL LOOPS!
 
- for LP solution #           2
+
+
+**************************************************
+
+Reactions composing this illegal loop::
+
++(1)R10-(1)R21+(1)R29-(1)R31-(1)R35
+
+**************************************************
+
+
+
+  Again the reactions along with the line numbers:
+
+Reaction #, [ Line Number ] ([Reverse Reaction Line]) in your MODEL spreadsheet
+
++   10 [   36 ]
+
+-   21 [   72 ] [   74 ]
+
++   29 [   96 ] [   98 ]
+
+-   31 [  104 ] [  106 ]
+
+-   35 [  114 ] [  182 ]
+
+ < And the actual reactions in your MODEL sheet: >
+
+  + [G==>Gbg+Gt]
+
+  - [RrgsG==>RrgsGd+Gbg]
+
+  -=> Reverse [RrgsGd+Gbg==>RrgsG]
+
+  + [RrgsG==>Rrgs+G]
+
+  -=> Reverse [Rrgs+G==>RrgsG]
+
+  - [RrgsGt==>Rrgs+Gt]
+
+  -=> Reverse [Rrgs+Gt==>RrgsGt]
+
+  - [RrgsGd==>RrgsGt]
+
+  -=> Reverse [RrgsGt==>RrgsGd]
+
+---------------------------------------------------------------------
+
+ Double Check Final Net reaction=
 
  ^^^^^^^^^^-----------------  Out of linear program
 
@@ -1194,6 +1286,8 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
  > In second rho-reduction: One or more illegal irreversible loops were found!
 
+ > In the Linear-Programming: One or more illegal irreversible loops were found!
+
 
 
   HOW TO CORRECT THESE MECHANISM PROBLEMS?
@@ -1266,15 +1360,15 @@ LP HAS NOT LOCATED ANY ILLEGAL LOOPS!
 
 
 
- Date: 12/15/2026
+ Date: 12/27/2026
 
- Time:  7:27:22 PM
+ Time:  4:48:38 AM
 
 
 
  Total elapsed time for simulation:
 
- 0 Days  0 Hours  0 Minutes  2 Seconds
+ 0 Days  0 Hours  0 Minutes  1 Seconds
 
 
 

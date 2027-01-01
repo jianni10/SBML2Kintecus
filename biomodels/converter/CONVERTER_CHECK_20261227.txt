@@ -1,0 +1,52 @@
+Converter check, 2026-12-27
+================================================================================================
+What changed in the converter (sbml2kintpack/, new file sbmlprep.py; no release setting changed):
+  - stoichiometric coefficients set by a formula, used in a formula, or changing during the run (rule, event);
+  - species and model conversion factors; submodels (comp package, flattened with libSBML);
+  - the remaining MathML functions (sec, csc, cot, the inverse hyperbolic functions, max, min, quotient, rem, ...);
+  - events on the state of the model, delays and very long rate laws go to a Lua script by default for any model without
+    release settings (--no-lua: as before); event priorities; delayed events whose delay or new value uses the running
+    state; a trigger already true at t = 0 with initialValue="true" does not fire; an event that sets a concentration
+    and the volume together;
+  - assignment rules of time that use other such rules; a rule of time that jumps is refused, not smoothed;
+  - initial values worked out from the SBML when libRoadRunner is missing or cannot load the model;
+  - ANYTHING LEFT OUT OR CHANGED IS NOW SAID PLAINLY: "INCOMPLETE CONVERSION" on the screen and at the top of the package
+    description. Before, 40 of the 85 wrong test-suite cases of 2026-12-14 gave no hint of it.
+Found on the way: a Kintecus issue in -INT:1 and -INT:2 (KINTECUS_ISSUES.txt #54); the converter avoids it.
+
+1. EVERY RELEASED PACK REBUILT FROM ITS ORIGINAL SBML (CONVERTER_CHECK_20261227.csv; rebuild_check.py)
+     1042 identical (in 9 of them the Lua script has newer helper lines; every rate and event is the same).
+       16 written differently, exactly as with the converter of 2026-12-14; all 16 rerun in Kintecus: PASS as before.
+
+CORRECTED 2026-12-29 (SBML_TEST_SUITE_20261229.csv; sbml_test_suite/sts_windows.py; Kintecus build of 12-27-2026 22:02)
+   The count in section 2 left out variables that Kintecus does not write; 374 of its 1382 passes had at least one. They are
+   now worked out from CONC.TXT (reaction rates, assignment rules, rateOf, delay) or, for constants, compared as the value in
+   the SBML file (sbml_test_suite/sbmlvalue.py). That alone gives 1366 passes. With libRoadRunner 2.12.0 in place of 2.11.0,
+   which also gives values at t = 0 for models with algebraic rules, 29 cases change and the result is:
+     1392  PASS, every variable compared (4937 variables, 521 of them constants); 1390 are within 0.1%, the largest is 0.12%.
+           30 of them have an algebraic rule that only keeps something constant; the converter still warns about it.
+        4  match, but one variable could not be worked out from the output (00981 00982 01527 01593)
+      120  wrong, with a warning: algebraic rules (73), reactions marked fast (34), delay() inside an event (7), other (6)
+        9  refused by the converter: delay() where it cannot be written (6), no finite value at t = 0 (3)
+        4  Kintecus stops with an error (#167): curves of time whose slope is infinite at t = 0
+      260  nothing to integrate, 34 not a time course, 0 wrong without a warning
+   Linux Python 3.13 and Windows Python 3.12 (under Wine) give the same result in all 1823 cases.
+   Also corrected: two files are now always written as UTF-8 (on Windows a model with special characters could fail).
+
+2. SBML TEST SUITE, 1823 SEMANTIC CASES (SBML_TEST_SUITE_20261227.csv; sts_run.py), this time run in Kintecus itself
+   (build of 12-26-2026 23:34) and compared with the official answers of the suite, by the suite's own rule
+   (|x - answer| <= absolute + relative * |answer| at every output time). No release settings.
+     1382  PASS. Largest difference 0.12% of the variable's peak; 1380 are within 0.1%.
+      128  wrong, with a warning from the converter: algebraic rules (81), reactions marked fast (34), delay() inside an
+           event (7), a delayed event together with a changing volume (2), other (4)
+       10  refused by the converter: delay() where it cannot be written (6), no finite value at t = 0 (4)
+        4  Kintecus stops with an error (#167): curves of time whose slope is infinite at t = 0
+      265  nothing to integrate: no reactions or rate rules
+       34  not a time course
+        0  wrong without a warning
+   All 780 cases that passed on 2026-12-14 still pass. Of the 85 that were wrong, 83 now pass; the other 2 (00959, 01488)
+   are among the 4 that stop with an error.
+   Kintecus does not write constant compartments, reaction rates or a few rule results; those are not compared (columns
+   variables_compared and variables_asked).
+   None of the 1063 BioModels files has an algebraic rule. Five mark reactions as fast (0137 0424 0490 0512 0588); both
+   programs run them as ordinary reactions, and they pass.

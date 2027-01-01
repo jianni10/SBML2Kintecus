@@ -3,7 +3,7 @@ KINTECUS vs SBML OVERLAY PLOTS - BioModels -> Kintecus kintpack conversion   (20
 One folder per BioModels entry (biomodels_kintecus_vs_sbml_plots/<ID>/) with one plot:
 
   <ID>_overlay.png    Kintecus drawn on top of the original SBML:
-                        SBML (libRoadRunner 2.11.0, rtol 1e-10, atol 1e-16; the same reference files
+                        SBML (libRoadRunner 2.11.0, rtol 1e-10, atol 1e-16 or 1e-12; the same reference files
                         RUN_ALL_CHECKS.bat compares against) = solid colored lines
                         Kintecus (CONC.TXT of the run reported in FINAL_RESULTS_TABLE; switches in the title)
                         = black dashed lines over the matching colored line

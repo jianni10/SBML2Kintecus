@@ -1,4 +1,4 @@
-CONTENTS - biomodels_kintpacks_final.zip   (2026-12-14)
+CONTENTS - biomodels_kintpacks_final.zip   (2026-12-27)
 ================================================================================================
 Start with README.txt, then FINAL_RESULTS_TABLE.csv.
 
@@ -42,28 +42,90 @@ SELF-CHECK ON YOUR PC
                             other integrators to try, what each attempt did here.
   SLOW_JOBS_README.txt      What to do on your PC to run and finish those jobs.
   NOT_TIME_PROBLEMS.csv     Packs that stopped on a Kintecus error (FATAL #999/#167/#95, UFHS88), not on time.
+  PLOT_RESULTS.bat          Overlay plots from YOUR runs: run RUN_ALL_CHECKS.bat --keep first (keeps each run
+                            folder in kintcheck_work\), then this. One PNG per model in my_plots\ (SBML solid colors,
+                            Kintecus black dashes, match error in the title) and plot_index.csv. Options: --only,
+                            --top N species, --out. Uses plots\plot_results.py; needs matplotlib and numpy (installs them).
+  RUN_MECHV.bat             Reruns the separate -MECHV test on every pack (Kintecus.exe -ig:mass -MECHV, one model at
+                            a time, constants released as published) and writes mechv\my_mechv_results.csv (same
+                            columns as mechv_results_20261226c.csv) and mechv\my_mechv_summary.txt; each report kept in
+                            mechv_work\<ID>\view.txt. Options: --only, --cap (default 900 s). Uses mechv\run_mechv.py;
+                            needs pywinpty (installs it) because Kintecus writes the report straight to the console.
+                            Packs with a non-integer coefficient are skipped. Needs a Kintecus build of 2026-12-26
+                            or later for repeatable Case 4 results.
+  sbml/                     The 1,063 original SBML files the packs were converted from (sbml\README_SBML.txt):
+                            rebuild a pack, re-make a reference with libRoadRunner, or open a model in another tool.
   kintcheck.py              The checker the .bat runs (Python 3.8+, no extra packages). Writes
                             kintcheck_report.csv / .txt, including the result each pack gave when it was built.
   references/               1029 CSV files of reference output from the original SBML (190 MB, the bulk of
                             the zip). The other 16 packs have no reference (their SBML can't be simulated by
                             libRoadRunner, or nothing in it changes); the checker reports those as NO_REFERENCE.
 
-CONVERTER CHECK (2026-12-14)
+CONVERTER CHECK (2026-12-27)
+  converter/CONVERTER_CHECK_20261227.txt   What changed in the converter, and the two checks after it: every released
+                                           pack rebuilt from its original SBML (1042 identical, 16 rerun in Kintecus),
+                                           and the 1823 SBML Test Suite cases run in Kintecus (1392 pass, none wrong
+                                           without a warning; count corrected 2026-12-29).
+  converter/CONVERTER_CHECK_20261227.csv   One row per pack: identical / differs.
+  converter/SBML_TEST_SUITE_20261229.csv   One row per test-suite case: result, largest error, warning, SBML features.
+                                           (..._20261227.csv is the first count, in which some variables were left out.)
+  converter/sts_run.py, rebuild_check.py   The two check scripts (paths are those of the build machine).
+
+REFERENCES CORRECTED 2026-12-29
+  11 references (0055 0165 0179 0180 0250 0286 0658 0858 0859 0948 1025) were made with libRoadRunner's default tolerances
+  because CVODE failed at rtol 1e-10 with atol 1e-16. They run at rtol 1e-10 with atol 1e-12 and were made again that way.
+  Except for 0286, which has no converged solution, no value moved by more than 0.002% of a peak. All 14 models that were
+  marked "default tolerances" were rerun in Kintecus (12-27-2026 22:02 build): the same 13 pass and 0286 fails. 10 models lost
+  mark [1]. No PASS or FAIL changed. The kintpack files are unchanged; their descriptions still quote the earlier errors.
+
+RERUN ONLY THE MODELS THAT RAN OUT OF TIME
+  RERUN_TIMEOUTS.bat, rerun_timeouts.py    Reads kintcheck_report.csv and runs the TIMEOUT, STALLED and TOO_SLOW models again
+                                           with new limits, e.g. RERUN_TIMEOUTS.bat 14400 7200 (seconds; 0 = no limit).
+                                           Results: kintcheck_rerun_1.csv and .txt, then _2, ...
+
+KINTECUS AND SBML SIDE BY SIDE
+  MAKE_COMPARISONS.bat, make_compare.py    After RUN_ALL_CHECKS.bat with --keep: one CSV file per model for Excel with the
+                                           Kintecus value, the SBML value and the difference for every species, in
+                                           kintcheck_compare; _SUMMARY.csv lists all models, largest difference first.
+
+RUN THE SBML TEST SUITE YOURSELF (WINDOWS)
+  sbml_test_suite\RUN_SBML_TEST_SUITE.bat   Converts the cases, runs them in Kintecus.exe and compares them with the
+                                           official answers. Every case keeps its input files, CONC.TXT and a
+                                           side-by-side compare.csv. Read README_TEST_SUITE.txt first.
+
+EARLIER CONVERTER CHECK (2026-12-14)
   converter/CONVERTER_CHECK_20261214.txt   How the converter was re-checked: every released pack rebuilt from its
                                            original SBML and compared (1042 identical, 16 rerun in Kintecus), and the
                                            1823 SBML Test Suite cases (780 match libRoadRunner; gaps listed).
   converter/CONVERTER_CHECK_20261214.csv   One row per pack: identical / differs, and the Kintecus rerun result.
   converter/SBML_TEST_SUITE_20261214.csv   One row per test-suite case: result, error, SBML components and tags.
-  converter/sts_run.py                     The test-suite driver (paths are those of the build machine).
 
 CONVERT YOUR OWN SBML FILES
   sbml2kintpack/sbml2kintpack.py   One SBML file in -> <name>.kintpack + <name>_deck\ (MODEL.DAT, SPECIES.DAT,
                                    PARM.DAT, profile files). Duration from --t-end, a .sedml next to the model,
                                    or the dynamics. --kintecus PATH checks long USER lines in Kintecus itself.
                                    Needs: pip install python-libsbml sympy (libroadrunner numpy recommended).
-  sbml2kintpack/sbml2kin_batch.py  The converter it uses (the same one that built this collection).
+  sbml2kintpack/sbml2kin_batch.py  The converter it uses (updated 2026-12-27; it rebuilds this collection, see
+                                   converter/CONVERTER_CHECK_20261227.txt).
+  sbml2kintpack/sbmlprep.py        Rewrites formula-set stoichiometry, conversion factors and submodels first.
   sbml2kintpack/release_settings.csv  Duration, sampling, switches, accuracy, deck variant of every released pack.
   sbml2kintpack/MAKE_KINTPACK.bat  Drag SBML files onto it (set the Kintecus.exe path at the top for the check).
+
+MECHANISM VALIDATION (-MECHV, a separate test; no concentrations compared)
+  mechv/MECHANISM_VALIDATION_SUMMARY_20261226c.txt counts of Cases 1-4 over the 1,012 packs with more than one
+                                                   reaction line and only integer coefficients (current results)
+  mechv/mechv_results_20261226c.csv                one row per pack: status, cases, loop counts, constants released
+                                                   (_long = the same run in an 87-character folder; same cases)
+  mechv/fractional_stoichiometry_models.csv        the 32 models with a non-integer coefficient (not tested)
+  mechv/kintecus_mechv_output/<ID>/                the decks as run and Kintecus's report (VIEW.TXT, build of 2026-12-26)
+  mechv/exact_proof.csv                            exact answer for every pack: does an illegal irreversible loop exist?
+                                                   (scripts/exact_proof.py; uses no Kintecus output)
+  mechv/INDEPENDENT_CHECK_0094_0200_0230_0599.txt  exact (SciPy, fractions) check of 4 models
+  mechv/CASE4_PATH_DEPENDENCE.txt                  how that was found (2026-12-22); repro:
+                                                   repros/MECHV_LP_FOLDER_BIOMD0000000094
+  mechv/*_20261215.*                               the earlier run (build 2026-12-14c, 1,044 packs), superseded
+  mechv/run_mechv.py                               the runner RUN_MECHV.bat uses (Python 3.8+, pywinpty on Windows)
+  mechv/scripts/                                   the Linux scripts of the published run (reference)
 
 RUN A PACK FROM THE COMMAND LINE
   runkintpack/runkintpack.py       Unpacks any .kintpack (all sheets and files, tab-delimited) into a run folder

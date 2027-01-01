@@ -83,6 +83,18 @@ def needed(m):
     return [c.getId() for c in m.getListOfCompartments() if not c.getConstant() and (c.getId() in rr or c.getId() in ea)]
 
 
+def doubtful(m):
+    """events this rewrite cannot carry over exactly"""
+    var = set(needed(m)); out = []
+    inside = {s.getId() for s in m.getListOfSpecies() if s.getCompartment() in var}
+    for e in m.getListOfEvents():
+        sets = {a.getVariable() for a in e.getListOfEventAssignments()}
+        if e.isSetDelay() and sets & (inside | var):
+            out.append(f"event '{e.getId()}' has a delay and acts on a compartment whose volume changes: the volume at "
+                       f"its trigger time is used, not the one when it takes effect")
+    return out
+
+
 def transform(path, init):
     doc = libsbml.readSBMLFromFile(path)
     cp = libsbml.ConversionProperties(); cp.addOption("expandFunctionDefinitions", True)
@@ -222,8 +234,10 @@ def transform(path, init):
             continue
         for s in spc[C]:
             sid = s.getId()
-            if s.getConstant() or sid in asg or sid in rate:
+            if sid in asg or sid in rate:
                 continue
+            if s.getConstant():                  # constant amount: its concentration still follows the volume
+                s.setConstant(False); s.setBoundaryCondition(True)     # (2026-12-27, SBML Test Suite 01117)
             term = _div(_mul(_name(sid), dC[C]), _name(C))
             if s.getBoundaryCondition():
                 rr_ = m.createRateRule(); rr_.setVariable(sid); rr_.setMath(_neg(term))
@@ -257,14 +271,20 @@ def transform(path, init):
             if sid in sets:
                 C = moved[sid]
                 sets[sid].setMath(_div(sets[sid].getMath(), new_vol.get(C, _name(C))))
+        for sid, a in sets.items():              # a concentration set in the same event as the volume: the amount is
+            C = moved.get(sid)                   # value * old volume, then the volume changes (Test Suite 01506)
+            if C in new_vol and sid not in hosu:
+                a.setMath(_div(_mul(a.getMath(), _name(C)), new_vol[C]))
         for C, cnew in new_vol.items():
             if e.isSetDelay():
                 notes.append(f"event '{e.getId()}' changes volume '{C}' after a delay: concentrations rescaled with "
                              f"the values at its trigger time")
             for s in spc[C]:
                 sid = s.getId()
-                if s.getConstant() or sid in asg or sid in sets:
+                if sid in asg or sid in sets:
                     continue
+                if s.getConstant():
+                    s.setConstant(False); s.setBoundaryCondition(True)
                 a = e.createEventAssignment(); a.setVariable(sid)
                 a.setMath(_div(_mul(_name(sid), _name(C)), cnew))
                 nev += 1

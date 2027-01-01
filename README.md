@@ -17,11 +17,11 @@ A model passes when Kintecus is within 4% of the SBML result for every species.
 | SBML models (the other 9 are machine-learning models, not SBML) | 1,063 |
 | **SUCCESS** — Kintecus reproduces the SBML (1,054 time courses within 4%, plus 5 flux-balance models whose optimum matches) | **1,059 (99.6%)** |
 | … of which within 0.1% | 1,030 |
-| Models libRoadRunner cannot run, or runs only at looser tolerances, that Kintecus passes | 27 |
+| Models libRoadRunner cannot run (16), or runs only at its default, looser tolerances (3), that Kintecus passes | 18 of 19 |
 
 
 Every converted model was also checked for thermodynamically illegal loops with Kintecus mechanism validation
-(`-MECHV`): 1,044 packs tested, 1,039 completed, 460 with no violation. See [`biomodels/mechv/`](biomodels/mechv).
+(`-MECHV`): 1,012 packs with whole-number coefficients tested, 1,009 completed, 445 with no violation. See [`biomodels/mechv/`](biomodels/mechv).
 
 Per-model results: [`biomodels/FINAL_RESULTS_TABLE.csv`](biomodels/FINAL_RESULTS_TABLE.csv) and
 [`biomodels/BioModels_Kintecus_Catalog.xlsx`](biomodels/BioModels_Kintecus_Catalog.xlsx).
@@ -41,10 +41,14 @@ Full details, marks and layout: [`biomodels/README.md`](biomodels/README.md).
 | [`biomodels/kintpack2sbml/`](biomodels/kintpack2sbml) | **`.kintpack` → SBML** (L3V2) and SED-ML |
 | [`biomodels/1_success_under_4pct/`](biomodels/1_success_under_4pct) | the verified packs |
 | [`biomodels/4_linear_programs/`](biomodels/4_linear_programs) | flux-balance models as linear programs for Kintecus `-linprog` |
+| [`biomodels/sbml/`](biomodels/sbml) | the original BioModels SBML (XML) files |
 | [`biomodels/references/`](biomodels/references) | libRoadRunner reference results used by the checks |
 | [`biomodels/plots/`](biomodels/plots) | Kintecus vs. SBML overlay plot for each model |
 | [`biomodels/mechv/`](biomodels/mechv) | mechanism validation (`-MECHV`) results, a separate test |
 | `biomodels/RUN_ALL_CHECKS.bat` | re-run every pack on your PC and compare it with the SBML |
+| `biomodels/MAKE_COMPARISONS.bat` | after a run with `--keep`: one Excel-ready file per model, Kintecus and SBML side by side |
+| `biomodels/RERUN_TIMEOUTS.bat` | run again only the packs that ran out of time, with new limits |
+| [`biomodels/sbml_test_suite/`](biomodels/sbml_test_suite) | run the SBML Test Suite in Kintecus on Windows |
 | `biomodels/RUN_REGRESSION.bat` | after a Kintecus update: list packs that no longer pass |
 | [`biomodels/converter/`](biomodels/converter) | the batch pipeline that built and verified the collection |
 | `sbml2kintecus.py` | the original single-file converter (below) |

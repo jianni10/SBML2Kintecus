@@ -1,0 +1,74 @@
+FIXED in the Kintecus build of 2026-12-26. Text below as written on 2026-12-22.
+
+-MECHV CASE 4 DEPENDS ON THE RUN FOLDER  (found 2026-12-22 while testing RUN_MECHV.bat; build 2026-12-14c)
+================================================================================================
+Cases 1, 2 and 3 are reproducible. The Case 4 (linear programming) verdict of this Kintecus build can change
+with the folder the model is run in, for a model whose LP step ends with the warning "There were problems
+finding a solution to the LP linear programming part, it may be incomplete" (after a DENSE_LP warning).
+
+How it was found
+  The published run (mechv_results_20261215.csv) used run folders /home/claude/mechv2/runs/<ID> under Wine.
+  All 1,058 packs were rerun with mechv/run_mechv.py, same build, same decks, in three more folders:
+     run A  /tmp/pA/<ID>                        (path 23 characters)
+     run B  /tmp/pBBBBBBB/<ID>                  (path 29 characters)
+     run C  /tmp/pCCCCCCCCCCCCCCCCCCC/<ID>      (path 41 characters)
+  (published: 40 characters). Each run is deterministic: rerunning a model in the same folder gives the same
+  report every time. BIOMD0000000094 in folders that differ only in name length: see
+  repros/MECHV_LP_FOLDER_BIOMD0000000094 (the same LP solution is printed every time; the verdict printed under
+  it flips between LOCATED and NOT LOCATED as the path gets longer).
+
+Result over the 1,033 models that completed in all four runs
+  Case 1, Case 2, Case 3   identical in all four runs for every model.
+  Case 4                   same verdict in all four runs for 999 models; differs for 34.
+                           All 34 have the "it may be incomplete" LP warning.
+                           Case 4 count: published 536, run A 540, run B 533, run C 537.
+                           Case 4 in all four runs: 517 models; in at least one run: 551.
+  Effect on "illegal irreversible loops: yes/no" (Cases 2-4 together): 32 of the 34 also have Case 2 or 3, so
+  only 2 models change - BIOMD0000000496 and 0497 have no violation in the published run but Case 4 in some
+  folders. The independent exact check of 0094, 0200, 0230 and 0599 (INDEPENDENT_CHECK_0094_0200_0230_0599.txt)
+  found illegal loops in 0094 and 0230, so LOCATED is the verdict consistent with it.
+  Of the 1,039 models completed in the published run, 6 did not complete in some of runs A-C because three
+  runs shared the machine's memory (Linux "Killed"); run one at a time, all 6 completed with the published
+  status (0019, 0049, 0183, 0255 (548 s), 0543, 0667).
+
+What this means for the published counts (MECHANISM_VALIDATION_SUMMARY_20261215.txt, catalog, paper)
+  Case 1: 70, Case 2: 440, Case 3: 524 stand. Case 4: 538 is the count for that run's folders; another folder
+  gives a count a few higher or lower (533-540 on the 1,033 common models). The "460 with no violation" can
+  change by up to 2 (0496, 0497).
+
+The 34 models (yes = Case 4 reported)
+   model            published  run A  run B  run C   other cases found (published)
+   BIOMD0000000048  no         yes    yes    yes     1,2,3
+   BIOMD0000000056  yes        yes    no     yes     1,2,3
+   BIOMD0000000094  yes        yes    no     no      3
+   BIOMD0000000140  no         no     yes    no      3
+   BIOMD0000000147  yes        yes    no     yes     3
+   BIOMD0000000151  no         yes    yes    no      1,2,3
+   BIOMD0000000184  no         yes    no     no      1,2,3
+   BIOMD0000000205  no         no     yes    no      1,3
+   BIOMD0000000223  no         no     no     yes     1,2,3
+   BIOMD0000000230  yes        yes    no     yes     1,2,3
+   BIOMD0000000244  no         no     yes    yes     2,3
+   BIOMD0000000268  no         no     yes    yes     2,3
+   BIOMD0000000303  yes        yes    yes    no      3
+   BIOMD0000000370  yes        no     no     yes     2,3
+   BIOMD0000000404  yes        yes    yes    no      2,3
+   BIOMD0000000412  yes        no     no     yes     1,3
+   BIOMD0000000450  no         yes    yes    yes     2,3
+   BIOMD0000000473  yes        yes    no     yes     1,3
+   BIOMD0000000496  no         yes    no     no      none
+   BIOMD0000000497  no         yes    yes    yes     none
+   BIOMD0000000536  yes        no     no     yes     1,2,3
+   BIOMD0000000537  no         yes    no     yes     1,2,3
+   BIOMD0000000571  yes        yes    no     yes     1,2,3
+   BIOMD0000000638  no         no     yes    no      1,3
+   BIOMD0000000666  yes        no     yes    yes     2,3
+   BIOMD0000000674  yes        yes    no     yes     2,3
+   BIOMD0000000700  yes        yes    no     no      2,3
+   BIOMD0000000702  yes        yes    yes    no      1,3
+   BIOMD0000000833  no         yes    yes    yes     2,3
+   BIOMD0000000856  yes        yes    no     yes     2,3
+   BIOMD0000000883  yes        no     no     no      2,3
+   BIOMD0000000896  yes        yes    no     no      1,3
+   BIOMD0000000920  no         yes    yes    yes     1,2,3
+   BIOMD0000001065  yes        yes    yes    no      1,2,3
